@@ -1,0 +1,32 @@
+php_value display_errors on
+RewriteEngine On
+#    RewriteCond %{REQUEST_FILENAME} !-d
+#    RewriteCond %{REQUEST_FILENAME} !-f
+#    RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+
+
+RewriteRule ^assets/.* - [PT]
+#RewriteCond %{DOCUMENT_ROOT}%{REQUEST_FILENAME} !-d
+#RewriteCond %{DOCUMENT_ROOT}%{REQUEST_FILENAME} !-f
+#RewriteRule ^admin/(.*) indexcms.php?requestpage=/$1&requestapp=admin [QSA,L]
+
+#    RewriteCond %{REQUEST_FILENAME} !-d
+#    RewriteCond %{REQUEST_FILENAME} !-f
+#    RewriteRule ^(.*)$ backsoon.html [QSA,L]
+
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_FILENAME} !-f
+RewriteRule ^(.+) index.php?requestpage=/$1 [QSA,L]
+
+#RewriteCond %{REQUEST_FILENAME} !-d
+#RewriteCond %{REQUEST_FILENAME} !-f
+#RewriteRule ^(.*) backsoon.html [QSA,L]
+
+#Alias /olli/assets/admin /usr/web/olli/framework/base/assets/admin
+#Alias /olli/assets/global /usr/web/olli/framework/base/assets/global
+#/usr/web/olli/
+
+#<Directory /usr/web/olli/admin>
+php_value auto_prepend_file /usr/web/olli/framework/base/config/config.php
+php_value auto_append_file /usr/web/olli/framework/base/config/render.php
+#</Directory>
