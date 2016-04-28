@@ -1,0 +1,94 @@
+<@Page templateId="admin-default" title="View Course">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="index.html"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Back to Courses</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+<!--
+	<div class="panel-tabs">
+		<ul>
+			<li id="tab-semesters"><a href="#">Course Semesters</a></li>
+			<li id="tab-description"><a href="#">Description</a></li>
+		</ul>
+	</div>
+-->
+	<script type="text/javascript">
+		function activateTab(name) {
+			jQuery('.tab-panel').hide();
+			jQuery('.panel-tabs ul li').removeClass('selected');
+			jQuery('#tab-' + name).addClass('selected');
+			jQuery('#content-' + name).show();
+		}
+		
+		jQuery(document).ready(function(){
+			jQuery('.panel-tabs ul li').each(function(){
+				if (this.id.substr(0,4) == 'tab-') {
+					var content_id = this.id.substr(4);
+					if ($(this).is(':first-child')) activateTab(content_id);;
+					$(this).click(function(){
+						activateTab(content_id);
+					});
+					
+				}
+			});
+		});
+	</script>
+	<!--<cms:WrapOutput wrapClassId="panel">-->
+		<div id="content-description">
+			<cms:WrapOutput wrapClassId="actionbar">
+				<cms:WrapOutput wrapClassId="actionbar-action"><a href="edit.html?cid=<?php echo Page::get('cid') ?>">Edit Course Title/Description</a></cms:WrapOutput>
+			</cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel">
+				<cms:WrapOutput wrapClassId="panel-header">
+					<cms:WrapOutput wrapClassId="panel-title">Course Description</cms:WrapOutput>
+				</cms:WrapOutput>
+				<cms:WrapOutput wrapClassId="panel-body-content">
+					<p><cms:Literal id="lbl_course_desc" /></p>
+				</cms:WrapOutput>
+			<!-- <cms:Literal id="lbl_course_id" /> - <cms:Literal id="lbl_course_enable" /> -->
+			</cms:WrapOutput>
+		</div>
+		<div id="content-semesters"><!-- class="panel-body panel-content tab-panel">-->
+			<cms:WrapOutput wrapClassId="actionbar">
+				<cms:WrapOutput wrapClassId="actionbar-action"><a href="editterm.html?cid=<?php echo Page::get('cid'); ?>">Add New Semester</a></cms:WrapOutput>
+			</cms:WrapOutput>
+				
+			<cms:WrapOutput wrapClassId="panel">
+				<cms:WrapOutput wrapClassId="panel-header">
+					<cms:WrapOutput wrapClassId="panel-title"><cms:Literal id="lbl_course_name" /></cms:WrapOutput>
+					<cms:WrapOutput wrapClassId="panel-description">Manage terms for this course.</cms:WrapOutput>
+				</cms:WrapOutput>
+				<cms:WrapOutput wrapClassId="panel-body">
+					<table cellspacing="0" cellpadding="0" border="0" class="datagrid">
+						<tr>
+							<th width="16">&nbsp;</th>
+							<th>Semester</th>
+							<th width="100">Class Size</th>
+							<th width="100">Tuition</th>
+							<th width="100">Fees</th>
+							<th width="100">Reports</th>
+							<th width="100">Actions</th>
+						</tr>
+						<cms:DataList id="dl_terms">
+							<Template>
+								<ItemTemplate><![CDATA[
+									<tr>
+										<td width="16"><Data field="term_status_icon"/></td>
+										<td valign="top"><a href="editterm.html?cid=<?php echo Page::get('cid') ?>&t=<Data field="object_id" />"><Data field="display_name" /></a></td>
+										<td align="center" valign="top"><Data field="stock_qty" /></td>
+										<td align="right" valign="top">$<Data field="price" format="number_format('%field', 2)" /></td>
+										<td align="right" valign="top">$<Data field="fees" format="number_format('%field', 2)" /></td>
+										<td width="100" align="center"><a href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>olli/reports/courses/?t=<Data field="sku_id" />"><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>i_course.png" border="0" align="absmiddle" /></a> <a href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>olli/reports/courses/?t=<Data field="sku_id" />">Enrollment</a></td>
+										<td valign="top" class="actions"><a href="editterm.html?cid=<?php echo Page::get('cid') ?>&t=<Data field="object_id" />">Edit</a></td>
+									</tr>
+								]]></ItemTemplate>
+								<EmptyTemplate><![CDATA[<tr><td colspan="7"><em>There are not currently any terms setup for this course.  <a href="editterm.html?cid=<?php echo Page::get('cid'); ?>">Add one now</a>.</em></td></tr>]]></EmptyTemplate>
+							</Template>
+						</cms:DataList>
+					</table>
+				</cms:WrapOutput>
+			</cms:WrapOutput>
+		</div>
+	<!--</cms:WrapOutput>-->
+</cms:Content>

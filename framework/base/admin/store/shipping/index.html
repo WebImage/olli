@@ -1,0 +1,26 @@
+<@Page templateId="admin-default" title="Shipping Manager">
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Shipping Manager</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			<a href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>store/shipping/carriers.html" class="section-option">
+				<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_ups.gif" align="absmiddle" /> <span class="name">SHIPPING CARRIERS</span><br />
+				<span class="description">Manage shipping carriers (system classes).</span>
+			</a>
+			<a href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>store/shipping/countries.html" class="section-option">
+				<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_world.gif" align="absmiddle" /> <span class="name">COUNTRIES</span><br />
+				<span class="description">View countries.</span>
+			</a>
+			<a href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>store/shipping/warehouses.html" class="section-option">
+				<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_warehouse.gif" align="absmiddle" /> <span class="name">WAREHOUSES</span><br />
+				<span class="description">Manage the warehouses that you ship products from.</span>
+			</a>
+			<a href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>store/shipping/packages.html" class="section-option">
+				<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_box.gif" align="absmiddle" /> <span class="name">PACKAGES</span><br />
+				<span class="description">Manage the packages that you use to ship products.</span>
+			</a>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

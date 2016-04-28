@@ -1,0 +1,109 @@
+<@Page templateId="admin-default" title="Edit Term">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="view.html?cid=<?php echo Page::get('cid') ?>"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Back to Course</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+
+	<style type="text/css">
+		textarea.semester-description-edit {
+			width:400px;
+			height:100px;
+			}
+	</style>
+	<form method="post">
+		<cms:Input type="hidden" id="cid" />
+		<cms:Input type="hidden" struct="sku" structKey="id" />
+		<cms:Input type="hidden" struct="coursesku" structKey="id" />
+		
+		<cms:WrapOutput wrapClassId="panel">
+			<cms:WrapOutput wrapClassId="panel-header">
+				<cms:WrapOutput wrapClassId="panel-title">Semester Info</cms:WrapOutput>
+				<cms:WrapOutput wrapClassId="panel-description">Edit information associated with this specific semester.</cms:WrapOutput>
+			</cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel-body">
+				<table cellspacing="7" cellpadding="0" border="0" class="detaileditview-sidebyside" width="100%">
+					<tr>
+						<td colspan="2" class="sidebyside-cell sidebyside-full">
+							<div class="section-title"><cms:Literal id="lbl_course_name" /></div>
+							<div class="section-body"><cms:Literal id="lbl_course_description" /></div>
+						</td>
+					</tr>
+					<tr>
+						<td class="sidebyside-cell sidebyside-left" valign="top">
+							<div class="section-title">Semester Details</div>
+							<div class="section-body">
+								<table cellspacing="0" cellpadding="0" border="0" class="detaileditview" width="100%">
+									<tr>
+										<td width="100" class="field divider-bottom">Term:</td>
+										<td class="value divider-bottom"><cms:Select id="skus_course_term_id" struct="coursesku" structKey="term_id" defaultText="-- Select Term --" /></td>
+									</tr>
+									<tr>
+										<td width="100" class="field divider-bottom">Enable: </td>
+										<td class="value divider-bottom"><cms:Input type="checkbox" value="1" struct="sku" structKey="enable" /></td>
+									</tr>
+									<tr>
+										<td width="100" class="field divider-bottom">Tuition: </td>
+										<td class="value divider-bottom">
+											<cms:Input type="text" struct="sku" structKey="price" size="5" />
+											<div class="description">The cost to take this course<br>(not including additional fees).</div>
+											<hr />
+											<cms:Input type="checkbox" struct="coursesku" structKey="free_member_tuition" value="1" /> Don't charge members tuition.
+										</td>
+									</tr>
+									<tr>
+										<td width="100" class="field divider-bottom">Fee: </td>
+										<td class="value divider-bottom">
+											<cms:Input type="text" struct="coursesku" structKey="fee" size="5" />
+											<div class="description">Additional fees associated with this course.</div>
+											<hr />
+											<cms:Input type="checkbox" struct="coursesku" structKey="free_member_fee" value="1" /> Exclude members from this fee
+										</td>
+									</tr>
+									<tr>
+										<td width="100" class="field divider-bottom">Class Size: </td>
+										<td class="value divider-bottom"><cms:Input type="text" struct="sku" structKey="stock_qty" size="5" /><div class="description">Maximum number of students allowed per class.</div></td>
+									</tr>
+									<tr>
+										<td width="100" class="field">Exclude from Free: </td>
+										<td class="value">
+											<cms:Input type="checkbox" struct="coursesku" structKey="exclude_free" value="1" />
+											<div class="description">Excludes this course from counting torwards a members free courses.<br />
+											Members will be charged the price above (unless &quot;No tuition for members&quot; is checked).</div>
+										</td>
+									</tr>
+								</table>
+							</div>
+						</td>
+						<td class="sidebyside-cell sidebyside-right" valign="top">
+							<div class="section-title">Semester Description</div>
+							<div class="section-body">
+								<table cellspacing="0" cellpadding="0" border="0" class="detaileditview" width="100%">
+									<tr>
+										<td width="100" class="field divider-bottom">Day/Time:</td>
+										<td class="value divider-bottom"><cms:Input type="textarea" struct="coursesku" structKey="day_info" class="semester-description-edit" /></td>
+									</tr>
+									<tr>
+										<td width="100"  class="field divider-bottom">Facilitator:</td>
+										<td class="value divider-bottom"><cms:Input type="textarea" struct="coursesku" structKey="facilitator" class="semester-description-edit" /></td>
+									</tr>
+									
+									<tr>
+										<td width="100"  class="field">Location: </td>
+										<td class="value"><cms:Input type="textarea" struct="coursesku" structKey="location" class="semester-description-edit" /></td>
+									</tr>
+								</table>
+							</div>
+						</td>
+					</tr>
+				</table>
+			</cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+				<input type="submit" value="Save" />
+			</cms:WrapOutput>
+		</cms:WrapOutput>
+		
+		
+	</form>
+</cms:Content>

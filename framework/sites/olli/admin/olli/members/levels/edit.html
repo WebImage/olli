@@ -1,0 +1,94 @@
+<@Page templateId="admin-default" title="Edit Membership Level">
+
+<cms:Content placeHolderId="ph_page_actions">
+	<div class="page-actionbar">
+		<div class="action"><a href="index.html">Back to Membership Types</a></div>
+	</div>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+	<form method="post">
+		<cms:Input type="hidden" struct="sku" structKey="id" />
+		<cms:Input type="hidden" struct="sku" structKey="product_id" />
+		<cms:Input type="hidden" struct="membersku" structKey="id" />
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Membership Levels/Types</cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel-description">Description</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+				<tr>
+					<td width="200" valign="top" class="field"><label>Enabled:</label></td>
+					<td valign="top" class="value"><cms:Input type="checkbox" struct="sku" structKey="enable" value="1" /></td>
+				</tr>
+				<tr>
+					<td width="200" valign="top" class="field"><label>Name:</label></td>
+					<td valign="top" class="value"><cms:Input type="text" struct="sku" structKey="name" size="30" maxlength="30" /></td>
+				</tr>
+				<tr>
+					<td width="200" valign="top" class="field"><label>Price:</label></td>
+					<td valign="top" class="value"><cms:Input type="text" struct="sku" structKey="price" size="5" maxlength="6" /></td>
+				</tr>
+				<tr>
+					<td width="200" valign="top" class="field"><label>Description:</label></td>
+					<td valign="top" class="value"><cms:Input type="textarea" struct="sku" structKey="description" /></td>
+				</tr>
+				<tr>
+					<td width="200" valign="top" class="field"><label>Sorting Weight:</label></td>
+					<td valign="top" class="value"><cms:Input type="text" struct="sku" structKey="sortorder" size="3" maxlength="3" /></td>
+				</tr>
+			</table>					
+		</cms:WrapOutput>
+		
+		<cms:WrapOutput wrapClassId="panel-header2">
+			<cms:WrapOutput wrapClassId="panel-title">Rules</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+				<tr>
+					<td width="200" valign="top" class="field divider-bottom">Complimentary Courses/Term:</td>
+					<td valign="top" class="value divider-bottom">
+						<cms:Input type="text" struct="membersku" structKey="num_free_courses" size="4" />
+						<div class="description">
+							The number of complimentary courses included for each term.
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="200" valign="top" class="field divider-bottom"># of Terms:</td>
+					<td valign="top" class="value divider-bottom">
+						<cms:Input type="text" struct="membersku" structKey="num_terms" size="4" />
+						<div class="description">
+							The number of terms that this membership spans.
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="200" valign="top" class="field">System Role:</td>
+					<td valign="top" class="value">
+						<cms:Select type="text" id="cbo_roles" struct="membersku" structKey="role" defaultText="-- Select Role --" />
+						<div class="description">
+							The role that the user gets added to on purchase.
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td width="200" valign="top" class="field">Require # of Terms to be in the same academic year?:</td>
+					<td valign="top" class="value">
+						<cms:Input type="checkbox" struct="membersku" structKey="terms_same_year" value="1" />
+						<div class="description">
+							If checked, this membership type will only be made available for purchase when the &quot;# of Terms&quot; are available in the same academic year.
+							<hr />
+							For example, if the current term is the Spring semester and &quot;# of Terms&quot; above is set to 2, this membership will not be visible to users because there are not enough semesters left in the same year for this membership to apply.  If we were in the Fall semester, however, this would appear because there are two semesters available (Fall and Spring).
+						</div>
+					</td>
+				</tr>
+			</table>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<input type="submit" value="Save" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	</form>
+</cms:Content>

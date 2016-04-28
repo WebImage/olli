@@ -1,0 +1,41 @@
+<@Page templateId="admin-default" title="Warehouses">
+<cms:Content placeHolderId="ph_admin_main">
+	
+	<cms:WrapOutput wrapClassId="actionbar">
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="warehouseedit.html">Add New Warehouse</a></cms:WrapOutput>
+	</cms:WrapOutput>
+	
+	<cms:DataList id="warehouselist" dataSource="OfficeLogic::getAllWarehouses()">
+		<Template>
+			<HeaderTemplate><![CDATA[
+				<table cellspacing="0" cellpadding="0" border="0" class="datagrid">
+				<tr>
+					<th>Warehouse Name</th>
+					<th>Phone</th>
+					<th>City</th>
+					<th>Zip</th>
+					<th class="actions">Actions</th>
+				</tr>
+			]]></HeaderTemplate>
+			<ItemTemplate><![CDATA[
+				<tr>
+					<td><a href="warehouseedit.html?officeid=<Data field="id" />"><Data field="name" /></a></td>
+					<td><Data field="phone1" /></td>
+					<td><Data field="city" /></td>
+					<td width="100"><Data field="zip" /></td>
+					<td width="80" class="actions"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_warehouse.gif" align="absmiddle" /> <a href="warehouseedit.html?officeid=<Data field="id" />" class="action">Edit</a></td>
+				</tr>
+			]]></ItemTemplate>
+			<xItemTemplate><![CDATA[
+				<tr>
+					<td class="altrow1"><a href="warehouseedit.html?officeid=<Data field="id" />"><Data field="name" /></a></td>
+					<td class="altrow1"><Data field="phone1" /></td>
+					<td class="altrow1"><Data field="city" /></td>
+					<td class="altrow1"><Data field="zip" /></td>
+					<td class="altrow1" class="actions-altrow1"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_warehouse.gif" align="absmiddle" /> <a href="warehouseedit.html?officeid=<Data field="id" />" class="action">Edit</a></td>
+				</tr>
+			]]></xItemTemplate>
+			<FooterTemplate><![CDATA[</table>]]></FooterTemplate>
+		</Template>
+	</cms:DataList>
+</cms:Content>

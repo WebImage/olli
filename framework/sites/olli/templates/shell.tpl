@@ -1,0 +1,65 @@
+<?php
+	$img_path = ConfigurationManager::get('DIR_WS_ASSETS_IMG');
+	if (Page::isSecure()) $img_path = str_replace('http://', 'https://', $img_path);
+	
+	$css_path = ConfigurationManager::get('DIR_WS_ASSETS_CSS');
+	if (Page::isSecure()) $css_path = str_replace('http://', 'https://', $css_path);
+?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<!--<title>Osher Lifelong Learning Institute</title>-->
+<?php Page::addStylesheetToTop($css_path . 'default.css'); ?>
+<?php echo Page::renderHeader(true); ?>
+</head>
+
+<body>
+<div id="site">
+	<div id="header">
+		<div id="header-logos">
+			<div id="olli-logo"><img src="<?php echo $img_path ?>tmpl/logo_olli3.png" width="114" height="108" border="0" /></div>
+			<div id="csumb-logo"><a href="http://www.csumb.edu/" target="_blank"><img src="<?php echo $img_path ?>tmpl/logo_csumb2.png" width="156" height="45 border="0" /></a></div>
+		</div>
+		<div id="nav">
+			<ul>
+				<li><cms:Link href="~/"><img src="<?php echo $img_path ?>tmpl/nav/b_home.png" width="69" height="30" alt="Home Button" border="0" /></cms:Link></li>
+				<li><cms:Link href="~/courses/" ><img src="<?php echo $img_path ?>tmpl/nav/b_courseschedule.png" width="148" height="30" alt="Education Button" border="0" /></cms:Link></li>
+				<li><cms:Link href="~/about/more-info.html"><img src="<?php echo $img_path ?>tmpl/nav/b_moreinfo.png" width="101" height="30" alt="More Info Button" border="0" /></cms:Link></li>
+				<li><cms:Link href="~/news/"><img src="<?php echo $img_path ?>tmpl/nav/b_ollinews.png" width="100" height="30" alt="News Button" border="0" /></cms:Link></li>
+				<li><cms:Link href="~/volunteers/"><img src="<?php echo $img_path ?>tmpl/nav/b_volunteers.png" width="159" height="30" alt="Volunteers &amp; Donors Button" border="0" /></cms:Link></li>
+				<li><cms:Link href="~/about/directions.html"><img src="<?php echo $img_path ?>tmpl/nav/b_directions.png" width="99" height="30" alt="Directions Button" border="0" /></cms:Link></li>
+				<li><cms:Link href="~/about/contact.html"><img src="<?php echo $img_path ?>tmpl/nav/b_contact.png" width="98" height="30" alt="Contact Button" border="0" /></cms:Link></li>
+			</ul>
+		</div>
+	</div>
+	<div id="body">
+		<div align="right" style="margin-right:10px;">
+			<a href="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>members/cart/"><img src="<?php echo $img_path ?>tmpl/b_viewshoppingcart.png" width="179" height="39" border="0" /></a>
+		</div>
+		<cms:PlaceHolder id="ph_shell_main" />
+		
+		<div id="footer">
+			<cms:Link href="~/">Home</cms:Link> | 
+			<cms:Link href="~/courses/">Course Schedule</cms:Link> | 
+			<cms:Link href="~/news/">News</cms:Link> | 
+			<cms:Link href="~/volunteers/">Volunteers &amp; Donors</cms:Link> | 
+			<cms:Link href="~/members/cart/">Shopping Cart</cms:Link> | 
+			<cms:Link href="~/about/directions.html">Directions</cms:Link>
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-4860091-4']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+</body>
+</html>

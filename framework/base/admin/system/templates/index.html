@@ -1,0 +1,40 @@
+<@Page templateId="admin-default" title="Templates">
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:WrapOutput wrapClassId="actionbar">
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="edit.html"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_layout.gif" align="absmiddle" /> Add Template</a></cms:WrapOutput>
+	</cms:WrapOutput>
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Templates</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataList id="dl_templates" class="datagrid">
+				<Template>
+					<HeaderTemplate><![CDATA[
+						<table cellspacing="0">
+							<tr>
+								<th>Name</th>
+								<th>File</th>
+								<th>Type</th>
+							</tr>
+					]]></HeaderTemplate>
+					<ItemTemplate><![CDATA[
+						<tr>
+							<td><a href="edit.html?tplid=<Data field="id" />"><Data field="name" /></a></td>
+							<td><Data field="file_src" /></td>
+							<td><Data field="type" /></td>
+						</tr>
+					]]></ItemTemplate>
+					<ItemTemplate><![CDATA[
+						<tr>
+							<td class="altrow1"><a href="edit.html?tplid=<Data field="id" />"><Data field="name" /></a></td>
+							<td class="altrow1"><Data field="file_src" /></td>
+							<td class="altrow1"><Data field="type" /></td>
+						</tr>
+					]]></ItemTemplate>
+					<FooterTemplate><![CDATA[</table>]]></FooterTemplate>
+				</Template>
+			</cms:DataList>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

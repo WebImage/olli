@@ -1,0 +1,21 @@
+<@Page templateId="admin-default" title="Table Fields">
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:Literal id="lbl_breadcrumb" />
+		
+	<div class="panel-tabs">
+		<ul>
+			<li class="selected"><a href="#">Fields</a></li>
+			<li><a href="forms.html?aid=<?php echo $app_id ?>&table=<?php echo $table; ?>">Forms</a></li>
+			<li><a href="relationships.html?aid=<?php echo $app_id ?>&table=<?php echo $table; ?>">Relationships</a></li>
+			<li><a href="addfields.html?aid=<?php echo Page::get('aid'); ?>&table=<?php echo Page::get('table'); ?>">Add Fields</a></li>
+		</ul>
+	</div>
+	<cms:DataGrid id="dg_fields" class="datagrid">
+		 <Columns rowClass=",altrow1">
+			<Column headerText="Order" field="sortorder" width="100"/>
+			<Column headerText="Field Label" width="300"><![CDATA[<a href="editfield.html?aid=<?php echo Page::get('aid') ?>&table=<?php echo Page::get('table') ?>&f=<Data field="name" />"><Data field="label" /></a>]]></Column>
+			<Column headerText="Type" field="field_type_label" />
+		</Columns>
+	</cms:DataGrid>
+
+</cms:Content>

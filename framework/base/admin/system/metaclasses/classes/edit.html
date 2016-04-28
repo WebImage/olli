@@ -1,0 +1,91 @@
+<@Page templateId="admin-default" title="Edit Class">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="index.html"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Back to Classes</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+	<form method="post" action="edit.html">
+		<cms:Input type="hidden" struct="metaclass" structKey="id" />
+		<cms:WrapOutput wrapClassId="panel">
+			<cms:WrapOutput wrapClassId="panel-header">
+				<cms:WrapOutput wrapClassId="panel-title">Class Details</cms:WrapOutput>
+			</cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel-body">
+				<table cellspacing="0" cellpadding="0" border="0" class="detaileditview-sidebyside" width="100%"><tr>
+					<td width="50%" valign="top" class="sidebyside-cell sidebyside-left spaceright">
+						<div class="section-title">General Information</div>
+						<div class="section-body">
+							<table cellspacing="0" cellpadding="0" border="0" class="detaileditview" width="100%">
+								<tr>
+									<td width="120" class="field divider-bottom">Name:</td>
+									<td class="value divider-bottom"><cms:Input type="text" struct="metaclass" structKey="name" /></td>		
+								</tr>
+								<tr>
+									<td width="120" class="field divider-bottom">Friendly Name:</td>
+									<td class="value divider-bottom"><cms:Input type="text" struct="metaclass" structKey="friendly_name" /></td>		
+								</tr>
+								<tr>
+									<td width="120" class="field">Description:</td>
+									<td class="value"><cms:Input type="text" struct="metaclass" structKey="description" size="30" /></td>
+								</tr>
+							</table>
+						</div>
+					</td>
+					<td width="50%" valign="top" class="sidebyside-cell sidebyside-right">
+						<div class="section-title">Database Table Information</div>
+						<div class="section-body">
+							<table cellspacing="0" cellpadding="0" border="0" class="detaileditview" width="100%">
+								<tr>
+									<td width="100" class="field divider-bottom">Type:</td>
+									<td class="value divider-bottom"><cms:Select struct="metaclass" structKey="parent_id" dataSource="MetaLogic::getAllSystemMetaClasses()" defaultKey="0" defaultText="System Object" /></td>		
+								</tr>
+								<tr>
+									<td width="100" class="field divider-bottom">Primary Key:</td>
+									<td class="value divider-bottom"><cms:Input type="text" struct="metaclass" structKey="primary_key" /></td>		
+								</tr>
+								<tr>
+									<td width="100" class="field">Table Name:</td>
+									<td class="value"><cms:Input type="text" struct="metaclass" structKey="table_name" /></td>		
+								</tr>
+							</table>
+						</div>
+					</td></tr>
+				</table>
+			</cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel-header2">
+				<cms:WrapOutput wrapClassId="panel-title">Attributes</cms:WrapOutput>
+				<cms:WrapOutput wrapClassId="panel-description">Select the attributes that this class should have.</cms:WrapOutput>
+			</cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel-body">
+						<table cellspacing="0" class="datagrid">
+							<tr>
+								<th>Select</th>
+								<th>Sort</th>
+								<th>Name</th>
+							</tr>
+						<?php 
+						$count = 0;
+						while ($meta_field = $meta_fields->getNext()) {
+							$count ++;
+							$tr_class = ($count % 2 == 0) ? ' class="altrow1"': '';
+							?>
+							<tr <?php echo $tr_class; ?>>
+								<td>
+									<input type="hidden" name="fields[]" value="<?php echo $meta_field->id ?>" />
+									<input type="checkbox" name="field<?php echo $meta_field->id ?>_enable" value="1" <?php if (isset($selected_fields[$meta_field->id])) echo ' checked="true"'; ?> /></td>
+								<td><input type="text" name="field<?php echo $meta_field->id ?>_sortorder" value="<?php if (isset($selected_fields[$meta_field->id])) echo $selected_fields[$meta_field->id]; ?>"size="3" /></td>
+								<td><?php echo $meta_field->name ?></td>
+							</tr>
+							<?php
+						}
+						?>
+						</table>
+			</cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+				<cms:Input type="submit" value="Save" class="save" />
+			</cms:WrapOutput>
+		</cms:WrapOutput>
+	</form>
+	
+</cms:Content>

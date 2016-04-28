@@ -1,0 +1,26 @@
+<siteMap>
+	<siteMapNode title="Programs">
+		<siteMapNode title="Programs">
+			<siteMapNode title="Courses (Current)" url="%DIR_WS_ADMIN%olli/courses/" description="Add and edit courses" />
+			<siteMapNode title="All Courses" url="%DIR_WS_ADMIN%olli/courses/viewall.html" description="Add and edit courses" />
+			<siteMapNode title="Membership Types" url="%DIR_WS_ADMIN%olli/members/levels/" description="Edit membership types" />
+		</siteMapNode>
+		<siteMapNode title="Registrants">
+			<siteMapNode title="Most Recent Users" url="%DIR_WS_ADMIN%olli/members/" description="Manage registered site users" />
+			<siteMapNode title="Search All Users" url="%DIR_WS_ADMIN%olli/members/viewall.html" description="Manage registered site users" />
+		</siteMapNode>
+		<siteMapNode title="Academic Terms">
+			<siteMapNode title="Terms" url="%DIR_WS_ADMIN%olli/terms/" description="Add and edit academic terms" />
+		</siteMapNode>
+	</siteMapNode>
+	<siteMapNode title="Reports">
+		<siteMapNode title="Memberships">
+			<siteMapNode title="By Term" url="%DIR_WS_ADMIN%olli/reports/" />
+		</siteMapNode>
+		<siteMapNode title="Orders">
+			<siteMapNode title="Recent Orders" url="%DIR_WS_ADMIN%olli/reports/orders/" />
+			<siteMapNode title="Donations" url="%DIR_WS_ADMIN%olli/reports/donations/" />
+			<siteMapNode title="Gift Memberships" url="%DIR_WS_ADMIN%olli/reports/orders/giftmemberships.html" />
+		</siteMapNode>
+	</siteMapNode>
+</siteMap>

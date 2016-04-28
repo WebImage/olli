@@ -1,0 +1,57 @@
+<@Page masterPageFile="~/templates/store/full.tpl">
+<cms:Content placeHolderId="ph_store_main">
+	<div class="cart-content">
+		<h1>Your Cart</h1>
+		
+		<cms:Content id="content_cart_items_noresults" visible="false">
+			<p><a href="/shop/"><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/b_shopmore.gif" alt="Shop for more products" border="0" /></a></p>
+			<p>There are not currently any items in your cart.</p>
+		</cms:Content>
+		
+		<cms:Content id="content_cart_items" visible="false">
+			<p><a href="/shop/"><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/b_shopmore.gif" alt="Shop for more products" border="0" /></a></p>
+			<form method="post" action="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>cart/">
+			<input type="hidden" name="checkout" value="1" />
+			<table cellspacing="0" cellpadding="4" border="0" width="100%" class="cart">
+			<tr>
+				<th class="left" width="10%">Qty.</th>
+				<th width="70%">Name</th>
+				<th width="10%">Price</th>
+				<th class="right" width="10%">Total</th>
+			</tr>
+			<cms:DataList id="dl_cart_items">
+				<Template>
+					<ItemTemplate><![CDATA[
+						<tr>
+							<td align="left" class="cartrow">
+							<input type="hidden" name="item_<Data field="item_index" />" value="<Data field="id" format="dechex(%field)" />" />
+							<input type="hidden" name="cur_qty_<Data field="item_index" />" value="<Data field="quantity" />" />
+							<input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/i_trash.gif" width="16" height="16" name="delete.<Data field="item_index" />" />
+							<Data field="quantity_field" /></td>
+							<td class="cartrow"><Data field="display_name" /></td>
+							<td class="cartrow" align="right">$<Data field="sku_price" /></td>
+							<td align="right" class="cartrow">$<Data field="total_price" /></td>
+						</tr>
+					]]></ItemTemplate>
+				</Template>
+			</cms:DataList>
+			<tr>
+				<td><input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/b_update.gif" name="action" value="Update Quantity" /></td>
+				<td colspan="3"><hr /></td>
+			</tr>
+			<tr>
+				<td colspan="3" align="right" class="carttally">Sub Total:</td>
+				<td align="right" class="carttally">$<cms:Literal id="lbl_sub_total" /></td>
+			</tr>
+			<tr>
+				<td align="right" colspan="4">
+					<input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/b_checkout.gif" name="action" value="Proceed to Checkout" />
+				</td>
+			</tr>
+			</table>
+	
+			<cms:Input type="hidden" id="item_count" />
+		</cms:Content>
+		</form>
+	</div>
+</cms:Content>

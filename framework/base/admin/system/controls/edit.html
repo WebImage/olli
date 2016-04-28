@@ -1,0 +1,35 @@
+<@Page templateId="admin-default" title="Edit Control">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="index.html"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Back to Controls</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content id="content1" placeHolderId="ph_admin_main">
+	<form method="post" action="edit.html">
+	<cms:Input type="hidden" id="id" struct="control" />
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Edit Control</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+				<tr>
+					<td class="field"><cms:Literal for="label">Label: </cms:Literal></td>
+					<td class="value"><cms:Input type="text" id="label" struct="control" size="30" /></td>
+				</tr>
+				<tr>
+					<td class="field"><cms:Literal for="class_name">Class Name: </cms:Literal></td>
+					<td class="value"><cms:Input type="text" id="class_name" struct="control" size="30" /></td>
+				</tr>
+				<tr>
+					<td class="field"><cms:Literal for="file_src">File Source: </cms:Literal></td>
+					<td class="value"><cms:Input type="text" id="file_src" struct="control" size="50" /></td>
+				</tr>
+			</table>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<cms:Input type="submit" value="Save" class="save" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	</form>
+</cms:Content>

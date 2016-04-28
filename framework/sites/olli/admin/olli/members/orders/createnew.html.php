@@ -1,0 +1,108 @@
+<?php
+
+// Load libraries
+FrameworkManager::loadLibrary('store');
+
+// Load logic
+FrameworkManager::loadLogic('member'); // OLLI member logic
+FrameworkManager::loadLogic('memberterm');
+FrameworkManager::loadLogic('course');
+FrameworkManager::loadLogic('term');
+
+// Load structs
+FrameworkManager::loadStruct('store'); // For OrderStruct
+
+$membership_id = Page::get('membershipid');
+if (!$membership_id) Page::redirect('index.html');
+if (!$user = Membership::getUser($membership_id)) Page::redirect('index.html');
+
+
+$selected_member_type = Page::get('member_type');
+$selected_courses = Page::get('courses', array());
+
+if (Page::isPostBack()) {
+	$order_items = array();
+	$order_total = 0;
+	
+	if (empty($selected_member_type) && count($selected_courses) == 0) ErrorManager::addError('An order cannot be created without at least one membership type or course selected.');
+	
+	if (!ErrorManager::anyDisplayErrors()) {
+		$order_struct = new OrderStruct();
+		$order_struct->customer_id = $membership_id;
+		$order_struct->email = $user->getEmail();
+		$order_struct->total = 0;
+		
+		if (!empty($selected_member_type)) {
+			$order_sku_struct = new OrderSkuStruct();
+			$order_sku_struct->sku_id = $selected_member_type;
+			$order_sku_struct->price = $order_sku_struct->total_price = Page::get('price_' . $selected_member_type);
+			$order_sku_struct->quantity = 1;
+			array_push($order_items, $order_sku_struct);
+			$order_struct->total += $order_sku_struct->price;
+		}
+		
+		foreach($selected_courses as $selected_course) {
+			$order_sku_struct = new OrderSkuStruct();
+			$order_sku_struct->sku_id = $selected_course;
+			$order_sku_struct->price = $order_sku_struct->total_price = Page::get('price_' . $selected_course);
+			$order_sku_struct->quantity = 1;
+			array_push($order_items, $order_sku_struct);
+			$order_struct->total += $order_sku_struct->price;
+		}
+		
+		$order = new Order($order_struct);
+		foreach($order_items as $order_item) {
+			$order->addOrderItem($order_item);
+		}
+	
+		$order->complete();
+		Page::redirect('../view.html?membershipid=' . $membership_id);
+	}
+}
+
+
+
+/**
+ * Get the currently available membership types
+ */
+$member_types = MemberSkuLogic::getAvailableMemberTypes();
+
+if ($member_types->getCount() > 0) {
+
+	$term = TermLogic::getActiveRegistrationTerm();
+	
+	if (!MemberTermLogic::isMemberInTerm($membership_id, $term->id)) { // Make sure the user is not already a member - what would be the point of purchasing a membership if they are already a member
+		$rs_member_types = new ResultSet();
+		while ($member_type = $member_types->getNext()) {
+			$member_type->selected = '';
+			if (Page::get('member_type') == $member_type->sku_id) $member_type->selected = ' checked="true"'; // Make sure to check the box
+			$rs_member_types->add($member_type);
+		}
+		$dl_member_types = &Page::getControlById('dl_member_types');
+		$dl_member_types->setData($rs_member_types);
+	}	
+}
+
+
+/**
+ * Get the courses for the current registration term
+ */
+$courses = CourseLogic::getActiveRegistrationCourses();
+
+$rs_courses = new ResultSet();
+
+while ($course = $courses->getNext()) {
+	$course->selected = '';
+	$course->customer_price = Page::get('price_' . $course->sku_id, $course->price + $course->fee);
+
+	if (is_array($selected_courses) && in_array($course->sku_id, $selected_courses)) {
+		$course->selected = ' checked="true"';
+	}
+	$rs_courses->add($course);
+}
+
+if ($dl_courses = Page::getControlById('dl_courses')) {
+	$dl_courses->setData($rs_courses);
+}
+
+?>

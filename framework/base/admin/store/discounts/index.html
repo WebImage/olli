@@ -1,0 +1,42 @@
+<@Page templateId="admin-default" title="Store - Discounts">
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:WrapOutput wrapClassId="actionbar">
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="edit.html">Add Discount</a></cms:WrapOutput>
+	</cms:WrapOutput>
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Discounts</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataList id="discountlist" dataSource="DiscountLogic::getAllDiscounts()" emptyTemplateWrapClassId="datagrid-noresults">
+				<Template>
+					<HeaderTemplate><![CDATA[
+						<table cellspacing="0" cellpadding="0" border="0" class="datagrid">
+						<tr>
+							<th>Name</th>
+							<th>Internal ID</th>
+							<th class="actions">Actions</th>
+						</tr>
+					]]></HeaderTemplate>
+					<ItemTemplate><![CDATA[
+					<tr>
+						<td><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_tagblue.gif" align="absmiddle" /> <a href="edit.html?discountid=<Data field="id"/>"><Data field="name" /></a></td>
+						<td width="100"><Data field="id"/></td>
+						<td width="100" class="actions">N/A<!--<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_tagblue.gif" align="absmiddle" /> <a href="edit.html?discountid=<Data field="id"/>" class="action">Edit</a>--></td>
+					</tr>
+					]]></ItemTemplate>
+					<ItemTemplate><![CDATA[
+					<tr>
+						<td class="altrow1"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_tagblue.gif" align="absmiddle" /> <a href="edit.html?discountid=<Data field="id"/>"><Data field="name" /></a></td>
+						<td width="100" class="altrow1"><Data field="id"/></td>
+						<td width="100" class="altrow1" class="actions-altrow1">N/A<!--<nobr><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_tagblue.gif" align="absmiddle" /> <a href="edit.html?discountid=<Data field="id"/>" class="action">Edit</a></nobr>--></td>
+					</tr>
+					]]></ItemTemplate>
+					<FooterTemplate><![CDATA[</table>]]></FooterTemplate>
+					<EmptyTemplate>There are not currently any discounts.</EmptyTemplate>
+				</Template>
+			</cms:DataList>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

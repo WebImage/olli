@@ -1,0 +1,86 @@
+<@Page masterPageFile="~/templates/default.tpl">
+<cms:Content placeHolderId="ph_main">
+	<h1>OLLI Membership Gift</h1>
+	<cms:Content id="membership_nolevels" visible="false">
+		<p>There are not currently any memberships available.  Please check back, as new memberships will be released shortly.</p>
+	</cms:Content>
+	<cms:Content id="membership_levels">
+		<p>Purchase a membership as a gift for somebody else.</p>
+		
+		<cms:Literal id="account_message" />
+
+		<hr />
+		<form method="post" action="gift.html">
+		
+			<h2>1. Gift for:</h2>
+			<style type="text/css">
+				table.form {}
+				table.form td.field-name, table.form td.field-value { padding:5px 0; }
+				table.form td.field-name { padding-right:10px; }
+				table.form tr { _background-color:#efefef; }
+				table.form tr.altrow { background-color:#fff; }
+				
+			</style>
+			<script type="text/javascript">
+				function updateCharCount() {
+				}
+			</script>
+			<div style="padding-left:50px;">
+				<table cellspacing="0" cellpadding="0" border="0">
+				<tr>
+					<td><label for="first_name">First Name: </label></td>
+					<td style="padding-right:10px;"><cms:Input type="text" id="first_name" size="10" /></td>
+					<td><label for="last_name">Last Name: </label></td>
+					<td><cms:Input type="text" id="last_name" size="10" /></td>
+				</tr>
+				<tr><td colspan="4">&nbsp;</td></tr>
+				<tr>
+					<td><label for="email">Email:</label><br /><em>Optional</em></td>
+					<td colspan="3"><cms:Input type="text" id="email" size="30" />
+						<br  /><em>Required if electronic delivery is selected below.</em>
+					</td>					
+				</tr>
+				</table>
+			</div>			
+			<cms:Input type="hidden" value="0" id="member_gift" />
+			<h2>2. Membership Level</h2>
+			<cms:DataList id="dl_membership_levels" style="margin-bottom:20px;padding-left:50px;">
+				<Template>
+					<ItemTemplate><![CDATA[
+					<div style="background-color:#e1e1e1;padding:5px;padding-right:10px;margin-bottom:5px;">
+						<table cellspacing="0" cellpadding="0" border="0" width="100%"><tr>
+							<td><input type="radio" name="member_level" id="member_level_<Data field="sku_id" />" value="<Data field="sku_id" />" <Data field="selected" /> /> <label for="member_level_<Data field="sku_id" />" /><Data field="name" /></label></td>
+							<td align="right">$<Data field="price" format="number_format('%field', 2)"/></td>
+						</tr></table>
+					</div>
+					]]></ItemTemplate>
+				</Template>
+			</cms:DataList>
+			
+			<h2>3. Delivery Options:</h2>
+			
+			<div style="padding-left:50px;">
+			<p><strong>How do you want to give the recipient their membership?</strong></p>
+				<p><table cellspacing="0" cellpadding="0" border="0">
+					<tr>
+						<td width="30" valign="top"><cms:Input type="radio" name="delivery_method" value="email" /></td>
+						<td valign="top">
+							<span style="font-weight:bold;color:#335599;">Option #1: Email / Electronically:</span>
+							<p>Your gift recipient will receive an email notification letting them know about their gift membership.  The email will contain instructions describing how to take advantage of their new membership.</p> 
+							<p>Your personal message to the recipient:<br />
+							<cms:Input type="textarea" id="gift_recipient_message" style="width:300px;height:100px;" /></p>
+						</td>
+					</tr>
+					<tr>
+						<td width="30" valign="top"><cms:Input type="radio" name="delivery_method" value="certificate" /></td>
+						<td valign="top">
+							<span style="font-weight:bold;color:#335599;">Option #2: Gift Certificate:</span>
+							<p>A gift certificate will be sent directly to you at the billing address you supply during checkout.  You can then give the certificate directly to the recipient.</p>
+						</td>
+					</tr>
+				</table></p>
+			</div>
+			<p><input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>b_submit.png" width="72" height="26" border="0" /></p>
+		</form>
+	</cms:Content>
+</cms:Content>

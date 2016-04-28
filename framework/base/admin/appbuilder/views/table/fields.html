@@ -1,0 +1,8 @@
+<script><!--
+function startCallback() { alert('start'); }
+function completeCallback() { alert('complete'); }
+--></script>
+<form onsubmit="return AIM.submit(this, {'onStart' : startCallback, 'onComplete' : completeCallback})">
+	<input type="text" name="temp" />
+	<input type="submit" value="Test" />
+</form>

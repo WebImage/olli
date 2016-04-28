@@ -1,0 +1,70 @@
+<@Page templateId="admin-default">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="viewterms.html?y=<cms:Literal struct="term" structKey="academic_year" />"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Back to Terms</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+	<form method="post">
+	<cms:Input type="hidden" struct="term" structKey="id" />
+	<cms:Input type="hidden" struct="term" structKey="academic_year" />
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Semester Details</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-header2">
+			<cms:WrapOutput wrapClassId="panel-title">Semester Information</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			<table cellspacing="0" cellpadding="0" border="0" class="detaileditview" width="100%">
+			<tr>
+				<td width="180" class="field divider-bottom">Term / Semester Name:</td>
+				<td class="value divider-bottom">
+					<cms:Input type="text" struct="term" structKey="name" />
+					<div class="description">The name of the term (i.e. Fall, Spring, etc.)</div>
+				</td>
+			</tr>
+			<tr>
+				<td width="180" class="field divider-bottom">Start Date:</td>
+				<td class="value divider-bottom">
+					<cms:Input type="text" struct="term" structKey="term_start" />
+					<div class="description">The first day of this semester.</div>
+				</td>
+			</tr>
+			<tr>
+				<td width="180" class="field">End End:</td>
+				<td class="value">
+					<cms:Input type="text" struct="term" structKey="term_end" />
+					<div class="description">The last day of this semester.</div>
+				</td>
+			</tr>
+			</table>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-header2">
+			<cms:WrapOutput wrapClassId="panel-title">Registration Period</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+
+			<table cellspacing="0" cellpadding="0" border="0" class="detaileditview" width="100%">
+			<tr>
+				<td width="180" class="field divider-bottom">Start Date:</td>
+				<td class="value divider-bottom">
+					<cms:Input type="text" struct="term" structKey="registration_start" />
+					<div class="description">The earliest date that students will be able to register for courses in this semester.</div>
+				</td>
+			</tr>
+			<tr>
+				<td width="180" class="field">End Date:</td>
+				<td class="value">
+					<cms:Input type="text" struct="term" structKey="registration_end" />
+					<div class="description">The latest date that students will be able to register for courses in this semester.</div>
+				</td>
+			</tr>
+			</table>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<input type="submit" value="Save" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	</form>
+</cms:Content>

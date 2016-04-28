@@ -1,0 +1,15 @@
+<?php
+$append_url = '&controltype=' . Page::get('controltype') . '&pageid=' . Page::get('pageid') .'&placeholder=' . Page::get('placeholder');
+?>
+<script type="text/javascript">
+	function selectFeedAndGo(select_obj) {
+		//var link = ConfigurationManager::get('DIR_WS_HOME') + 'admin/pagecontrols/edit.html?feedid=' + document.getElementById('test').value + '&editmode=AssignFeed<?php echo $append_url; ?>';
+		//window.location.replace(link);
+	}
+</script>
+
+<p><strong>Select Existing: </strong><br />
+
+<cms:Select id="existingfeedid" dataSource="FeedLogic::getAllFeeds()" defaultKey="" defaultText="-- Select Feed --" onchange="selectFeedAndGo(this)" />
+
+<p><a href="ChangeScreen(EditFeed)<?php echo $append_url ?>">Create Brand New Feed</a></p>

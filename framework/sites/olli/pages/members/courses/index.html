@@ -1,0 +1,28 @@
+<@Page masterPageFile="~/templates/default.tpl">
+<cms:Content placeHolderId="ph_main">
+	<h1>Enrolled Courses</h1>
+	<p><a href="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>courses/"><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/b_viewmorecourses.gif" alt="Browser courses" border="0" /></a></p>
+	<cms:DataList id="dl_courses">
+		<Template>
+			<HeaderTemplate><![CDATA[
+				<table cellspacing="0" cellpadding="0" border="0" class="datagrid">
+					<tr>
+						<th>Course Name</th>
+						<th>Registration Date</th>
+						<th>Semester / Term</th>
+					</tr>
+			]]></HeaderTemplate>
+			<ItemTemplate><![CDATA[
+				<tr>
+					<td><strong><Data field="course_name" /></strong></td>
+					<td><Data field="register_date" format="database_format_date('F d, Y', '%field')" /></td>
+					<td><Data field="term_name" /> (<Data field="academic_year" />)</td>
+				</tr>
+			]]></ItemTemplate>
+			<FooterTemplate><![CDATA[
+				</table>
+			]]></FooterTemplate>
+			<EmptyTemplate><![CDATA[<p>You are not registered in any courses.</p>]]></EmptyTemplate>
+		</Template>
+	</cms:DataList>
+</cms:Content>

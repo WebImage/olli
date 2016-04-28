@@ -1,0 +1,32 @@
+<@Page templateId="admin-default" title="Role Manager">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="../"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Back </a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:WrapOutput wrapClassId="actionbar">
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="edit.html"> Add Roles</a></cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="permissions/"> Permissions</a></cms:WrapOutput>
+	</cms:WrapOutput>
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Role Manager</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataGrid id="dg_roles" class="datagrid">
+				<Columns>
+					<Column headerText="Role"><![CDATA[<a href="permissions.html?roleid=<Data field="id" />"><Data field="name" /></a>]]></Column>
+					<Column headerText="Description" field="description" />
+					<Column headerText="Start Page" field="start_page" />
+					<Column headerText="Internal ID" field="id" />
+					<Column headerText="Actions" headerClass="actions" class="actions" width="200"><![CDATA[
+						<a href="edit.html?roleid=<Data field="id" />">Edit</a> | 
+						<a href="permissions.html?roleid=<Data field="id" />">Permissions</a>
+					]]></Column>
+				</Columns>
+			</cms:DataGrid>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

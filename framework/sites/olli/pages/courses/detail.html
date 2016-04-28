@@ -1,0 +1,58 @@
+<@Page masterPageFile="~/templates/default.tpl">
+
+<cms:Content placeHolderId="ph_main">
+	<p><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>i_folderup.png" width="14" height="14" alt="Go Back" /> <a href="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>courses/">View All Courses</a></p>
+	<h1><cms:Literal id="course_name" /></h1>
+
+	<table cellspacing="0" cellpadding="0" border="0">
+		<tr>
+			<td width="340" valign="top">
+				<div class="course-desc"><cms:Literal id="course_description" /></div>
+			</td>
+			<td width="20">&nbsp;</td>
+			<td style="width:180px;padding-left:19px;border-left:1px solid #e1e1e1;" valign="top">
+			<?php
+			if (isset($enrolled) && $enrolled) {
+				?>
+				<?php /* <p style="color:#cc0000;font-weight:bold;">You are already enrolled in this course.</p> */ ?>
+				<p><img type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>b_alreadyregistered.png" width="177" height="28" border="0" alt="Already Registered" /></p>
+				<?php
+			} else {
+				?>
+				<form method="post" action="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>courses/add.html">
+				<cms:Input type="hidden" id="option" />
+				<p><input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>b_registermyself.png" width="152" height="28" border="0" alt="Register Myself" /></p>
+				</form>
+				<?php
+			}
+			?>
+			<form method="post" action="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>courses/addguest.html">
+			<cms:Input type="hidden" id="option" />
+			<p><input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>b_registerguest.png" width="150" height="28" border="0" alt="Register Guest" /></p>
+			</form>
+			</td>
+		</tr>
+	</table>
+	<div class="class-info">
+		<div class="class-info-section">
+			<h3>Day/Time</h3>
+			<p><cms:Literal id="course_day_info" /></p>
+		</div>
+		
+		<div class="class-info-section">
+			<h3>Location</h3>
+			<p><cms:Literal id="course_location" /></p>
+		</div>
+	
+		<div class="class-info-section">
+			<p><strong>Tuition:</strong> <cms:Literal id="course_price" /></p>	
+			<p><strong>Additional Fees: </strong> <cms:Literal id="course_fee" /></p>
+		</div>
+		
+		<div class="class-info-section">
+			<h3><strong>Facilitator:</strong></h3>
+			<p><cms:Literal id="course_facilitator" /></p>
+		</div>
+	</div>
+
+</cms:Content>

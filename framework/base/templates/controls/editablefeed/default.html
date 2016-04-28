@@ -1,0 +1,8 @@
+<cms:Literal id="feed_name" />
+<cms:DataList id="feed_items">
+	<Template>
+		<ItemTemplate><![CDATA[
+			<a href="<?php echo ConfigurationManager::get('DIR_WS_HOME'); ?>feed/<Data field="feed_id" />/<Data field="id" />/"><Data field="title" /></a><br />
+		]]></ItemTemplate>
+	</Template>
+</cms:DataList>

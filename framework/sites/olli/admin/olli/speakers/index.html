@@ -1,0 +1,24 @@
+<@Page templateId="admin-default" title="All Courses">
+
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">All Courses</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataGrid id="dg_speakers" class="datagrid" dataSource="SpeakerLogic::getSpeakers()">
+				<Columns class="">
+					<Column headerText="Speaker"><![CDATA[
+						<a href="edit.html?series=<Data field="id" />"><Data field="speaker" /></a>
+					]]></Column>
+					<Column headerText="Speaker" field="name" />
+					<Column headerText="Speaker" align="right" field="date" format="database_format_date('F d, Y', '%field')" />
+					<Column headerText="Speaker" field="time" />
+					<Column headerText="Actions"><![CDATA[
+						<a href="edit.html?series=<Data field="id" />">Edit</a>
+					]]></Column>
+				</Columns>
+			</cms:DataGrid>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

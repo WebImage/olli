@@ -1,0 +1,34 @@
+<@Page templateId="admin-default" title="Memberships">
+<cms:Content placeHolderId="ph_admin_main">
+		
+	<p><form method="post" action="index.html">
+		Keyword: <cms:Input type="text" id="q" size="15" /> 
+		<input type="submit" value="Search" />
+	</form></p>
+	
+	<cms:WrapOutput wrapClassId="actionbar">
+		<!--<cms:WrapOutput wrapClassId="actionbar-action"><a href=""><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Back </a></cms:WrapOutput>-->
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="edit.html"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_useradd.gif" align="absmiddle" /> Add User</a></cms:WrapOutput>
+	</cms:WrapOutput>
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Memberships</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataGrid id="dg_membership" class="datagrid">
+				<Columns>
+					<Column headerText="Username"><![CDATA[<a href="edit.html?membershipid=<Data field="id" />"><Data field="username" /></a>]]></Column>
+					<Column headerText="Email" field="email" />
+					<Column headerText="Actions"><![CDATA[
+						<a href="edit.html?membershipid=<Data field="id" />">Edit</a> | 
+						<a href="roles.html?membershipid=<Data field="id" />">Roles</a>
+					]]></Column>
+				</Columns>
+			</cms:DataGrid>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			<cms:Paging forControlId="dg_membership" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

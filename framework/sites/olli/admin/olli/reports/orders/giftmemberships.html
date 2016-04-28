@@ -1,0 +1,24 @@
+<@Page templateId="admin-default">
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Gift Memberships History</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataGrid id="dg_gifts" class="datagrid">
+				<Columns>
+					<Column headerText="Order ID" field="order_id" />
+					<Column headerText="Created" field="created" format="date('m/d/Y', strtotime('%field'))" />
+					<Column headerText="Purchaser Email" field="email" />
+					<Column headerText="Purchaser ID" field="customer_id" />
+					<Column headerText="Order Status" field="order_status" />
+					<Column headerText="Membership Type" field="sku_name" />
+					<Column headerText="Delivery Method" field="delivery_method" />
+					<Column headerText="Actions" headerClass="actions"><![CDATA[
+					<a href="details.html?orderid=<Data field="order_id" />">View Order</a>
+					]]></Column>
+				</Columns>
+			</cms:DataGrid>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

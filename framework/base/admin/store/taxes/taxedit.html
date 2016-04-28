@@ -1,0 +1,29 @@
+<@Page templateId="admin-default" title="Edit Tax">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="configure.html">Back to Configure Taxes</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+
+	<form method="post" action="taxedit.html">
+	<cms:Input type="hidden" struct="tax" structKey="id" />
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Edit Tax</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+				<tr>
+					<td class="field"><label>Tax Name: </label></td>
+					<td class="value"><cms:Input type="text" struct="tax" structKey="name" /></td>
+				</tr>
+			</table>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<cms:Input type="submit" value="Save" class="save" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	</form>
+
+</cms:Content>

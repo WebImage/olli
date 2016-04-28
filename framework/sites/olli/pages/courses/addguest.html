@@ -1,0 +1,26 @@
+<@Page masterPageFile="~/templates/default.tpl">
+
+<cms:Content placeHolderId="ph_main">
+	<h1><cms:Literal id="course_name" /></h1>
+
+	<form method="post" action="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>courses/addguest.html">
+	<cms:Input type="hidden" id="option" />
+	<h2>Guest's Information:</h2>
+	<table cellspacing="0" cellpadding="5" border="0">
+		<tr>
+			<td>First: </td>
+			<td><cms:Input type="text" id="first" /></td>
+		</tr>
+		<tr>
+			<td>Last: </td>
+			<td><cms:Input type="text" id="last" /></td>
+		</tr>
+		<tr>
+			<td>Email (if known): </td>
+			<td><cms:Input type="text" id="email" /></td>
+		</tr>
+	</table>
+	
+	<p><input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>b_registerguest.png" width="150" height="28" border="0" alt="Register Guest" /></p>
+	</form>
+</cms:Content>

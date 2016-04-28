@@ -1,0 +1,47 @@
+<@Page masterPageFile="~/templates/admin/store/products/edit.tpl">
+<cms:Content placeHolderId="ph_product_main">
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Currently Selected Categories</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			
+			<cms:DataList id="dl_existing_product_categories">
+				<Template>
+					<HeaderTemplate><![CDATA[
+						<table cellspacing="0" class="datagrid">
+							<tr>
+								<th>Name</th>
+								<th class="actions">Action</th>
+							</tr>
+					]]></HeaderTemplate>
+					<ItemTemplate><![CDATA[
+						<tr>
+							<td><Data field="name" /></td>
+							<td width="100" class="actions"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_delete.gif" border="0" align="absmiddle" /> <a href="categories.html?action=removecategory&prodid=<?php echo Page::get('prodid')?>&catid=<Data field="id" />">Remove</a></td>
+						</tr>
+					]]></ItemTemplate>
+					<FooterTemplate><![CDATA[
+						</table>
+					]]></FooterTemplate>
+				</Template>
+			</cms:DataList>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<cms:DataList id="dl_product_categories">
+				<Template>
+					<HeaderTemplate><![CDATA[
+						<form method="get" action="categories.html">
+							<input type="hidden" name="action" value="addcategory" />
+							<input type="hidden" name="prodid" value="<?php echo Page::get('prodid') ?>" />
+							<select name="catid">
+					]]></HeaderTemplate>
+					<ItemTemplate><![CDATA[<option value="<Data field="id" />"><Data field="name" /></option>]]></ItemTemplate>
+					<FooterTemplate><![CDATA[
+						</select> <input type="submit" value="Add Category" /></form>
+					]]></FooterTemplate>
+				</Template>
+			</cms:DataList>
+		</cms:WrapOutput>
+	</cms:WrapOutput>	
+</cms:Content>

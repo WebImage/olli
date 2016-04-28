@@ -1,0 +1,70 @@
+<@Page templateId="admin-default" title="Edit Field">
+<cms:Content placeHolderId="ph_admin_main">
+	<form method="post">
+	<cms:Input type="hidden" id="table" />
+	<cms:Input type="hidden" id="f" />
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Edit Field</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+		
+			<table cellspacing="0" cellpadding="5" border="0" class="detaileditview">
+				<tr>
+					<td class="field" valign="top"><label>Label:</label> </td>
+					<td class="value" valign="top"><cms:Input type="text" struct="pvttablefield" structKey="label" /></td>
+				</tr>
+				<tr>
+					<td class="field" valign="top"><label>Type:</label> </td>
+					<td class="value" valign="top"><cms:Literal id="lbl_field_type" struct="pvttablefield" structKey="field_type_label" /></td>
+				</tr>
+				<tr>
+					<td class="field" valign="top"><label>Internal Name:</label> </td>
+					<td class="value" valign="top"><cms:Literal id="lbl_internal_name" struct="pvttablefield" structKey="name" /></td>
+				</tr>
+				<cms:Content id="content_required" wrapOutput="" visible="false">
+				<tr>
+					<td class="field" valign="top"><label>Required:</label> </td>
+					<td class="value" valign="top"><cms:Input type="checkbox" struct="pvttablefield" structKey="required" value="1" /></td>
+				</tr>
+				</cms:Content>
+				<cms:Content id="content_default" wrapOutput="" visible="false">
+				<tr>
+					<td class="field" valign="top"><label>Default Value:</label> </td>
+					<td class="value" valign="top"><cms:Input type="text" struct="pvttablefield" structKey="default_value" /></td>
+				</tr>
+				</cms:Content>
+				<cms:Content id="content_choices" wrapOutput="" visible="false">
+				<tr>
+					<td class="field" valign="top"><label>Choices:</label> </td>
+					<td class="value" valign="top">
+						<cms:Input type="radio" struct="pvttablefield" structKey="choice_type" value="N">None</cms:Input><br />
+						<cms:Input type="radio" struct="pvttablefield" structKey="choice_type" value="M">Multiple Choice</cms:Input><br />
+						<div style="padding-left:50px;">
+							Choices:<br />
+							<cms:Input type="textarea" struct="pvttablefield" structKey="choices" style="border:1px solid #000;width:300px;height:200px;" />
+						</div>
+						<cms:Input type="radio" struct="pvttablefield" structKey="choice_type" value="L">Lookup</cms:Input>
+					</td>
+				</tr>
+				</cms:Content>
+				<!--
+				<tr>
+					<td class="field" valign="top"><label>Permission:</label> </td>
+					<td class="value" valign="top">N/A</td>
+				</tr>
+				<tr>
+					<td class="field" valign="top"><label>Unique:</label> </td>
+					<td class="value" valign="top">N/A</td>
+				</tr>
+				-->
+				<cms:Literal id="literal_config" />
+			</table>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<input type="submit" value="Save" class="save" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</form>
+</cms:Content>

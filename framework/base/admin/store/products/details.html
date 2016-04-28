@@ -1,0 +1,26 @@
+<@Page masterPageFile="~/templates/admin/store/products/edit.tpl" title="Product Details">
+<cms:Content placeHolderId="ph_product_main">
+	<form method="post" action="details.html" enctype="multipart/form-data">
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Product Specific Details</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			
+			<input type="hidden" name="prodid" value="<?php echo $product_id; ?>" />
+			<table cellspacing="0" cellpadding="0" border="0" class="detaileditview" width="100%">
+			<tr>
+				<td class="field"><label>Product:</label></td>
+				<td class="value"><?php echo $product->getName() ?></td>
+			</tr>
+			<?php echo $form_html; ?>
+			</table>
+			
+
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<input type="submit" value="Save" class="save" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	</form>
+</cms:Content>

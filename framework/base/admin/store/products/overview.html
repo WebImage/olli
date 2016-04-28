@@ -1,0 +1,98 @@
+<@Page masterPageFile="~/templates/admin/store/products/edit.tpl" title="Edit Product">
+<cms:Content placeHolderId="ph_product_main">
+	<table cellspacing="0" cellpadding="0" border="0" class="detaileditview" width="100%">
+	<tr>
+		<td class="section" colspan="2">Product Details</td>
+	</tr>
+	<tr>
+		<td class="field"><label>Language:</label> </td>
+		<td class="value">All <span style="color:#999;font-style:italic;">(not currently configurable)</span></td>
+	</tr>
+	<tr>
+		<td class="field"><label>Name:</label> </td>
+		<td class="value"><cms:Literal id="lbl_product_name" /></td>
+	</tr>
+	<!--
+	<tr>
+		<td class="field"><label>Attribute Class:</label> </td>
+		<td class="value">
+			<cms:Select struct="product" structKey="meta_class_id" dataSource="MetaLogic::getAllNonSystemMetaClasses(2)" defaultKey="0" defaultText="-- No Class --" />
+			<br />
+			<em>Additional attributes appear on the Product Details page</em>
+		</td>
+	</tr>
+	<tr>
+		<td class="field"><label>Product Template:</label> </td>
+		<td class="value">
+			<cms:Select struct="product" structKey="template_id" dataSource="TemplateLogic::getTemplates('Product')" defaultKey="" defaultText="-- Select Template --" />
+		</td>
+	</tr>
+	<tr>
+		<td class="field"><label>Code:</label> </td>
+		<td class="value"><cms:Input type="text" struct="product" structKey="code" /></td>
+	</tr>
+	<tr><td colspan="2">
+		<cms:Input type="checkbox" struct="product" structKey="enable" value="1">Product Available</cms:Input>
+	</td></tr>
+	<tr>
+		<td class="field"><label>Manufacturer:</label> </td>
+		<td class="value">
+			<cms:Select struct="product" structKey="manufacturer_id" dataSource="ManufacturerLogic::getAllManufacturers()" defaultKey="" defaultText="-- Select Manufacturer --" />
+		</td>
+	</tr>
+	-->
+	</table>
+	
+	<cms:DataList id="product_sku_list">
+		<Template>
+			<HeaderTemplate><![CDATA[
+				<div class="panel-header spacetop"><div class="panel-header-inner"><div class="panel-header-title">Product SKUs</div></div></div>
+				<table cellspacing="0" class="datagrid">
+				<tr>
+					<th>ID</th>
+					<th>Name</th>
+					<th>SKU</th>
+					<th>Price</th>
+				</tr>
+			]]></HeaderTemplate>
+			<ItemTemplate><![CDATA[
+				<tr>
+					<td width="50"><Data field="id" /></td>
+					<td><a href="skuedit.html?skuid=<Data field="id" />"><Data field="name" /></a></td>
+					<td width="100"><Data field="code"/></td>
+					<td width="50" align="right">$<Data field="price" /></td>
+				</tr>
+			]]></ItemTemplate>
+			<ItemTemplate><![CDATA[
+				<tr>
+					<td class="altrow1"><Data field="id" /></td>
+					<td class="altrow1"><a href="skuedit.html?skuid=<Data field="id" />"><Data field="name" /></a></td>
+					<td class="altrow1"><Data field="code"/></td>
+					<td align="right" class="altrow1">$<Data field="price" /></td>
+				</tr>
+			]]></ItemTemplate>
+			<FooterTemplate><![CDATA[</table>]]></FooterTemplate>
+		</Template>
+	</cms:DataList>
+	
+	<cms:DataList id="dl_existing_product_categories">
+		<Template>
+			<HeaderTemplate><![CDATA[
+				<div class="panel-header spacetop"><div class="panel-header-inner"><div class="panel-header-title">Product Categories</div></div></div>
+				<table cellspacing="0" class="datagrid spacetop">
+					<tr>
+						<th>Name</th>
+					</tr>
+			]]></HeaderTemplate>
+			<ItemTemplate><![CDATA[
+				<tr>
+					<td><Data field="name" /></td>
+				</tr>
+			]]></ItemTemplate>
+			<FooterTemplate><![CDATA[
+				</table>
+			]]></FooterTemplate>
+		</Template>
+	</cms:DataList>
+
+</cms:Content>

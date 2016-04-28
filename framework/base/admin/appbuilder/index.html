@@ -1,0 +1,28 @@
+<@Page templateId="admin-default" title="Applications">
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:WrapOutput wrapClassId="actionbar">
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="edit.html"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_cog.gif" align="absmiddle" /> Add App</a></cms:WrapOutput>
+	</cms:WrapOutput>
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Applications</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			<cms:DataList id="applist1" dataSource="PvtTableLogic::getAllApps()">
+				<Template>
+					<HeaderTemplate><![CDATA[<table cellspacing="5" cellpadding="10" border="0">]]></HeaderTemplate>
+					<GroupTemplate itemsPerGroup="5"><![CDATA[<tr>%s</tr>]]></GroupTemplate>
+					<ItemTemplate><![CDATA[
+						<td align="center" valign="top">
+							<a href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>appbuilder/tables/?aid=<Data field="id" />"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>appbuilder/i_app_150x150.png" width="150" height="150" border="0" style="margin:10px;" /></a><br />
+							<a href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>appbuilder/tables/?aid=<Data field="id" />"><Data field="name" /></a>
+							[ <a href="edit.html?aid=<Data field="id" />">Edit</a> ]
+						</td>
+					]]></ItemTemplate>
+					<EmptyItemTemplate><![CDATA[<td>&nbsp;</td>]]></EmptyItemTemplate>
+					<FooterTemplate><![CDATA[</table>]]></FooterTemplate>
+				</Template>
+			</cms:DataList>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

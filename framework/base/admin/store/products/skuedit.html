@@ -1,0 +1,219 @@
+<@Page masterPageFile="~/templates/admin/store/products/edit.tpl" title="Sku Info">
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="skus.html?prodid=<?php echo Page::getStructFieldValue('sku', 'product_id') ?>"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Back to Skus</a></cms:WrapOutput>
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="edit.html?prodid=<?php echo Page::getStructFieldValue('sku', 'product_id') ?>"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Back to Product</a></cms:WrapOutput>
+	<!--<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="../index.html"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Back to Store</a></cms:WrapOutput>-->
+</cms:Content>
+<cms:Content placeHolderId="ph_product_main">
+	<form method="post" action="skuedit.html">
+	<cms:Input type="hidden" struct="sku" structKey="id"/>	
+	<cms:Input type="hidden" struct="sku" structKey="product_id" />
+
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">General Sku Details</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<table cellspacing="0" cellpadding="0" border="0" class="detaileditview-sidebyside" width="100%">
+				<tr>
+					<td width="50%" valign="top" class="sidebyside-cell sidebyside-left">
+						<div class="section-body">
+							<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+								<tr>
+									<td class="field"><label>Language:</label></td>
+									<td class="value">All <span style="color:#999;font-style:italic;">(not currently configurable)</span></td>
+								</tr>
+								<tr>
+									<td class="field"><label>Product:</label></td>
+									<td class="value"><cms:Literal id="product_name" /></td>
+								</tr>
+								<tr>
+									<td class="field"><label>Name:</label></td>
+									<td class="value">
+										<cms:Input type="text" struct="sku" structKey="name" size="30" maxlength="100" class="input" />
+										<div class="description">
+										The name appended to the product name to distinguish it from other product variations/SKUs.  Should be unique.  Example, if the SKU is black and small the name might be: &quot;Black (small)&quot;.</div>
+									</td>
+								</tr>
+								<tr>
+									<td class="field"><label>Price (USD):</label></td>
+									<td class="value"><cms:Input type="text" struct="sku" structKey="price" size="10" /></td>
+								</tr>
+								<tr>
+									<td class="field"><label>Visible:</label></td>
+									<td class="value">
+										<cms:Input type="checkbox" struct="sku" structKey="visible" value="1">Yes, customers can see this SKU.</cms:Input></td>
+								</tr>
+							</table>
+						</div>
+					</td>
+					<td width="50%" valign="top" class="sidebyside-cell sidebyside-right">
+						<div class="section-body">
+							<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+								<tr>
+									<td class="field"><label>Attribute Class:</label></td>
+									<td class="value">
+										<cms:Select struct="sku" structKey="meta_class_id" dataSource="MetaLogic::getAllNonSystemMetaClasses(3)" defaultKey="0" defaultText="-- No Class --" />
+										<div class="description">Adds SKU specific attributes like size, color, etc.  Additional options are available after you have saved the SKU for the first time.</div>
+									</td>
+								</tr>
+								<tr>
+									<td class="field"><label>Tax Category:</label></td>
+									<td class="value"><cms:Select struct="sku" structKey="tax_category_id" dataSource="TaxLogic::getAllTaxCategories()" defaultKey="0" defaultText="-- Select Tax Category --" /></td>
+								</tr>
+								<tr>
+									<td class="field"><label>Stock-keeping Unit (SKU):</label></td>
+									<td class="value"><cms:Input type="text" struct="sku" structKey="code" class="input" /></td>
+								</tr>
+								<tr>
+									<td class="field"><label>Sort Order:</label></td>
+									<td class="value"><cms:Input type="text" struct="sku" structKey="sortorder" size="4" /></td>
+								</tr>
+							</table>
+						</div>
+					</td>
+				</tr>
+			</table>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-header2">
+			<cms:WrapOutput wrapClassId="panel-title">SKU Attributes</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+				<tr><td colspan="2">
+					<div class="section-body">
+						<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+						<?php echo $form_html; ?>
+						</table>
+					</div>
+				</td></tr>
+			</table>
+		</cms:WrapOutput>
+	
+		<cms:WrapOutput wrapClassId="panel-header2">
+			<cms:WrapOutput wrapClassId="panel-title">Shipping Information</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">		
+			<table cellspacing="0" cellpadding="7" border="0" class="detaileditview-sidebyside">
+				<tr>
+					<td width="50%" valign="top" class="sidebyside-cell sidebyside-left">
+						<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+							<tr><td colspan="2"><cms:Input type="checkbox" struct="sku" structKey="ship_enabled" value="1">Item can be shipped</cms:Input></td></tr>
+							<tr>
+								<td class="field"><label>Warehouse:</label></td>
+								<td class="value">
+									<cms:Select struct="sku" structKey="warehouse_id" dataSource="OfficeLogic::getAllWarehouses()" defaultKey="0" defaultText="-- Select Warehouse --" />
+									<div class="description">The warehouse where this item will be shipped from.</div>
+								</td>
+							</tr>
+						</table>
+					</td>
+					<td width="50%" valign="top" class="sidebyside-cell sidebyside-right">
+						<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+							<tr>
+								<td class="field"><label>Weight:</label></td>
+								<td class="value">
+									<cms:Input type="text" struct="sku" structKey="weight" size="4" />
+									<div class="description">Weight, in pounds.  Used by some shipping carriers to calculate shipping price.</div>
+								</td>
+							</tr>
+							<tr>
+								<td class="field"><label>Shipping Package:</label></td>
+								<td class="value">
+									<cms:Select struct="sku" structKey="package_id" dataSource="PackageLogic::getAllPackages()" defaultKey="0" defaultText="-- Select Package --" />
+									<div class="description">Select a package that will be used for shipping.  Each package depends on shipping provider used and specified in Pakcage table.  You can add new package types from the &quot;Packages Screen&quot;.</div>
+								</td>
+							</tr>
+							<!--
+							<tr>
+								<td class="field"><label>Stock Quantity:</label></td>
+								<td class="value"><cms:Input type="text" struct="sku" structKey="stock_qty" size="4" /></td>
+							</tr>
+							<tr>
+								<td class="field"><label>Reserved Quantity:</label></td>
+								<td class="value"><cms:Input type="text" struct="sku" structKey="reserve_qty" size="4" /></td>
+							</tr>
+							<tr>
+								<td class="field"><label>Reorder Min Qty:</label></td>
+								<td class="value"><cms:Input type="text" struct="sku" structKey="reorder_min_qty" size="4" /></td>
+							</tr>
+							<tr><td colspan="2"><cms:Input type="checkbox" struct="sku" structKey="out_of_stock_visible" value="1">Out of Stock Visible</cms:Input>
+							<div class="description">Should this item be visible if out of stock.</div>
+							</td></tr>
+							-->
+						</table>
+					</td>
+				</tr>
+			</table>
+		</cms:WrapOutput>
+	
+	
+		<cms:Content visible="false">
+		<!--
+				<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+	
+					<tr><td colspan="2"><hr /></td></tr>
+		-->		
+			<!--
+					<tr><td colspan="2"><hr /></tr></tr>
+					<tr><td colspan="2"><h2>Regular Billing Cycle</h2></td></tr>
+					<tr>
+						<td>Cycle Length:</td>
+						<td><cms:Input type="text" struct="sku" structKey="cycle_length" /></td>
+					</tr>
+					<tr>
+						<td>Cycle Mode:</td>
+						<td><cms:Input type="text" struct="sku" structKey="cycle_mode" /></td>
+					</tr>
+					<tr>
+						<td>Max Cycles Count:</td>
+						<td><cms:Input type="text" struct="sku" structKey="max_cycles_count" /></td>
+					</tr>
+					<tr><td colspan="2"><hr /></tr></tr>
+					<tr><td colspan="2"><h2>Software Specific Parameters</h2></td></tr>
+			-->
+					<!--Licence type-->
+			<!--
+					<tr>
+						<td>License Agreement:</td>
+						<td><cms:Input type="text" struct="sku" structKey="license_agreement_id" /></td>
+					</tr>
+			-->
+					<!-- Serial Number Set -->
+			<!--
+					<tr>
+						<td>SN Package ID:</td>
+						<td><cms:Input type="text" struct="sku" structKey="sn_package_id" /></td>
+					</tr>
+			
+					<tr>
+						<td>Currency Id:</td>
+						<td><cms:Input type="text" struct="sku" structKey="currency_id" /></td>
+					</tr>
+					<!--
+					<tr>
+						<td>Description:</td>
+						<td><cms:Input type="textarea" struct="sku" structKey="description" /></td>
+					</tr>
+					<tr>
+						<td>Sku_template_id:</td>
+						<td><cms:Input type="text" struct="sku" structKey="sku_template_id" /></td>
+					</tr>
+					<tr>
+						<td>Sku_type:</td>
+						<td><cms:Input type="text" struct="sku" structKey="sku_type" /></td>
+					</tr>
+					-->
+			<!--
+					
+				</table>
+			
+		
+		<hr />-->
+		</cms:Content>
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<input type="submit" value="Save" class="save" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	</form>
+</cms:Content>

@@ -1,0 +1,15 @@
+<@Page templateId="admin-default" title="Cross-Selling">
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:WrapOutput wrapClassId="actionbar">
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="edit.html?prodid=<?php echo Page::get('prodid') ?>">Overview</a></cms:WrapOutput> 
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="details.html?prodid=<?php echo Page::get('prodid') ?>">Details</a></cms:WrapOutput> 
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="categories.html?prodid=<?php echo Page::get('prodid') ?>">Categories</a></cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="skus.html?prodid=<?php echo Page::get('prodid') ?>">Skus</a></cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="crossselling.html?prodid=<?php echo Page::get('prodid') ?>">Cross-Selling</a></cms:WrapOutput> 
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="accessories.html?prodid=<?php echo Page::get('prodid') ?>">Accessories</a></cms:WrapOutput> 
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="pictures.html?prodid=<?php echo Page::get('prodid') ?>">Pictures</a></cms:WrapOutput> 
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="downloads.html?prodid=<?php echo Page::get('prodid') ?>">Downloads</a></cms:WrapOutput> 
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="reviews.html?prodid=<?php echo Page::get('prodid') ?>">Reviews</a></cms:WrapOutput>
+	</cms:WrapOutput>
+	<p>This option is not currently available.</p>
+</cms:Content>

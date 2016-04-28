@@ -1,0 +1,46 @@
+<div class="actionbar">
+	<a href="ChangeScreen(Categories)">View Categories</a>
+	<a href="ChangeScreen(FeedItems)">View Items</a></p>
+</div>
+
+<cms:Input type="hidden" struct="feeditem" structKey="id" />
+<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+	<tr>
+		<td class="field">Title</td>
+		<td class="value"><cms:Input type="text" struct="feeditem" structKey="title" size="50" /></td>
+	</tr>
+	
+	<tr>
+		<td class="field">Short Title</td>
+		<td class="value"><cms:Input type="text" struct="feeditem" structKey="short_title" /></td>
+	</tr>
+	<tr>
+		<td class="field">Abstract</td>
+		<td class="value"><cms:Input type="textarea" struct="feeditem" structKey="abstract" /></td>
+	</tr>
+	<tr>
+		<td class="field">Body</td>
+		<td class="value"><cms:Input type="textarea" struct="feeditem" structKey="body" enableEditor="true" /></td>
+	</tr>
+	<tr><td colspan="2"><hr /></td></tr>
+	<tr>
+		<td colspan="2"><cms:Input type="checkbox" struct="feeditem" structKey="enable_comments">Enable Comments</cms:Input></td>
+	</tr>
+	<tr><td colspan="2"><hr /></td></tr>
+	<tr>
+		<td colspan="2"><cms:Input type="checkbox" struct="feeditem" structKey="is_draft">Is Draft</cms:Input></td>
+	</tr>
+	<tr><td colspan="2"><hr /></td></tr>
+	<tr>
+		<td class="field">Feed Category ID</td>
+		<td class="value"><cms:Input type="text" struct="feeditem" structKey="feed_category_id" /></td>
+	</tr>
+	<tr>
+		<td class="field">Publish Start</td>
+		<td class="value"><cms:Input type="date" struct="feeditem" structKey="publish_start" /></td>
+	</tr>
+	<tr>
+		<td class="field">Publish End</td>
+		<td class="value"><cms:Input type="date" struct="feeditem" structKey="publish_end" /></td>
+	</tr>
+</table>

@@ -1,0 +1,30 @@
+<@Page templateId="admin-default" title="Category Details">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="pageactions-action"><a href="index.html">Back to Categories</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:WrapOutput wrapClassId="actionbar">
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="edit.html?catid=<?php echo Page::get('catid') ?>">Overview</a></cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="products.html?catid=<?php echo Page::get('catid') ?>">Products</a></cms:WrapOutput>
+	</cms:WrapOutput>
+	<form method="post" action="detail.html" enctype="multipart/form-data">
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Category Details</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+		
+			<input type="hidden" name="catid" value="<?php echo $category_id; ?>" />
+			
+			<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+			<?php echo $form_html; ?>
+			</table>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<input type="submit" value="Save" class="save" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	</form>
+</cms:Content>

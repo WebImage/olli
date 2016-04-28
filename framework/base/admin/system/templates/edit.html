@@ -1,0 +1,38 @@
+<@Page templateId="admin-default" title="Edit Template">
+
+<cms:Content id="content1" placeHolderId="ph_admin_main">
+
+<form method="post">
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Template Details</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+
+			<cms:Input type="hidden" struct="template" structKey="id" />
+			<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+				<tr>
+					<td class="field"><label>Template Name (20 chars):</label> </td>
+					<td class="value"><cms:Input type="text" struct="template" structKey="name" maxlength="20" /></td>
+				</tr>
+				<tr>
+					<td class="field"><label>File Path:</label> </td>
+					<td class="value"><cms:Input type="text" struct="template" structKey="file_src" size="50" maxlength="255" /></td>
+				</tr>
+				<tr>
+					<td class="field"><label>Contents:</label> </td>
+					<td class="value"><cms:Input type="textarea" struct="template" structKey="file_contents" size="50" maxlength="255" /></td>
+				</tr>
+				<tr>
+					<td class="field"><label>Type:</label> </td>
+					<td class="value"><cms:Input type="text" struct="template" structKey="type" value="Page" /></td>
+				</tr>
+			</table>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<cms:Input type="submit" value="Save" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</form>
+
+</cms:Content>

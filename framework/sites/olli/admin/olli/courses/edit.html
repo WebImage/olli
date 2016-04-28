@@ -1,0 +1,40 @@
+<@Page templateId="admin-default" title="Edit Course">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="index.html"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Back to Courses</a></cms:WrapOutput>
+	<?php if ($course_id = Page::get('cid')) { ?><cms:WrapOutput wrapClassId="page-actionbar-action"><a href="view.html?cid=<?php echo $course_id; ?>"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Course Semesters</a></cms:WrapOutput><?php } ?>
+</cms:Content>
+
+
+<cms:Content placeHolderId="ph_admin_main">
+	
+	<form method="post">
+		<cms:Input type="hidden" struct="course" structKey="id" />
+		<cms:Input type="hidden" struct="course" structKey="product_course_id" />
+		
+		<cms:WrapOutput wrapClassId="panel">
+			<cms:WrapOutput wrapClassId="panel-header">
+				<cms:WrapOutput wrapClassId="panel-title">Course Details</cms:WrapOutput>
+			</cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel-body-content">				
+				<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+					<tr>
+						<td class="field">Course Name: </td>
+						<td class="value">
+							<cms:Input type="text" struct="course" structKey="name" size="60" maxlength="100" />
+							<cms:Input type="checkbox" id="course_enabled" value="1" /> <label for="course_enabled">Enabled?</label>
+						</td>
+					</tr>
+					<tr>
+						<td class="field">Description: </td>
+						<td class="value"><cms:Input type="textarea" struct="course" structKey="description" style="width:500px;height:300px;" /></td>
+					</tr>
+				</table>
+				<p><strong>Note: </strong> Editing this title/description, changes the description for all semesters that this course belongs to.</p>
+			</cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+				<input type="submit" value="Save" />
+			</cms:WrapOutput>
+		</cms:WrapOutput>
+	</form>
+</cms:Content>

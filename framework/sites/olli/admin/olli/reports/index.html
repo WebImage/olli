@@ -1,0 +1,49 @@
+<@Page templateId="admin-default" title="Membership Stats">
+
+<cms:Content placeHolderId="ph_admin_main">
+	<!--<table cellspacing="0" cellpadding="0" border="0" width="100%">
+		<tr>
+			<td width="70%" valign="top">-->
+			<cms:WrapOutput wrapClassId="panel">
+				<cms:WrapOutput wrapClassId="panel-header">
+					<cms:WrapOutput wrapClassId="panel-title">Semester Statistics</cms:WrapOutput>
+					<cms:WrapOutput wrapClassId="panel-description">
+						<form method="get"><strong>Change Term: </strong><cms:Select id="termid" defaultText="-- Select Term --" /> <cms:Select id="filter" defaultText="-- No Filter --" /> <input type="submit" value="Update" /></form>
+					</cms:WrapOutput>
+				</cms:WrapOutput>
+				
+				<cms:WrapOutput wrapClassId="panel-header2">
+					<cms:WrapOutput wrapClassId="panel-title">PLUM vs. Standard Members</cms:WrapOutput>
+				</cms:WrapOutput>
+			
+				<cms:WrapOutput wrapClassId="panel-body-content">
+						<div align="center">
+							<cms:Literal id="member_nonmember_chart" /><br>
+							<strong>Total Users: <cms:Literal id="lbl_total_users" /></strong><br />
+							<em>Based on students that actually registered for courses.</em><br />
+							<a href="index.html?termid=<?php echo $term_id; ?>&export=1"><span style="font-size:1.8em;">Export List</span></a>
+						</div>
+				</cms:WrapOutput>
+				<cms:WrapOutput wrapClassId="panel-body">
+						<cms:DataGrid id="dg_members" class="datagrid">
+							<Columns rowClass=",altrow1">
+								<Column headerText="Membership ID" field="membership_id" width="100" />
+								<Column headerText="Member"><![CDATA[
+									<a href="../members/view.html?membershipid=<Data field="membership_id" />"><Data field="name" /></a>
+								]]></Column>
+								<Column headerText="Type" field="membership_type" />
+								<Column headerText="Enrolled Courses" field="courses" width="100" />
+							</Columns>
+						</cms:DataGrid>
+				</cms:WrapOutput>
+		
+			</cms:WrapOutput>
+<!--			</td>
+		
+			<td width="30%" valign="top">
+			Right
+			</td>
+		</tr>
+	</table>
+-->
+</cms:Content>

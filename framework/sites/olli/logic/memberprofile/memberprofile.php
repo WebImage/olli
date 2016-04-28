@@ -1,0 +1,54 @@
+<?php
+
+FrameworkManager::loadDAO('memberprofile');
+class MemberProfileLogic {
+	function getMemberProfiles() {
+		$member_profile_dao = new MemberProfileDAO();
+		$query = $member_profile_dao->getMemberProfiles();
+		return $member_profile_dao->getMemberProfiles();
+	}
+	function getRecentMemberProfiles($num_to_retrieve=20) {
+		if (!is_numeric($num_to_retrieve)) $num_to_retrieve = 20;
+		$member_profile_dao = new MemberProfileDAO();
+		return $member_profile_dao->getMemberProfiles($num_to_retrieve);
+	}
+	
+	function getMemberProfilesByFirstNameAndLastName($first_name, $last_name) {
+		$member_profile_dao = new MemberProfileDAO();
+		return $member_profile_dao->getMemberProfilesByFirstNameAndLastName($first_name, $last_name);
+	}
+		
+	function getMemberProfileById($id) {
+		$member_profile_dao = new MemberProfileDAO();
+		return $member_profile_dao->load($id);
+	}
+	
+	function getMemberProfileByMembershipId($membership_id) {
+		$member_profile_dao = new MemberProfileDAO();
+		return $member_profile_dao->getMemberProfileByMembershipId($membership_id);
+	}
+	
+	function save($member_profile_struct) {
+		/**
+		 * Check if membership_id is defined but no id.
+		 * Member profiles have a 1:1 relationship with memberships, 
+		 * therefore if membership_id is not empty but id is then
+		 * we should double check that this user does not already have a 
+		 * membership_profile record.
+		 */
+		if (strlen($member_profile_struct->id) == 0 && strlen($member_profile_struct->membership_id) > 0) {
+			/**
+			 * If an existing profile record exists, add the id so that this record
+			 * will be updated instead of inserted as a new profile record
+			 */
+			if ($profile_struct = MemberProfileLogic::getMemberProfileByMembershipId($member_profile_struct->membership_id)) {
+				$member_profile_dao->id = $profile_struct->id;
+			}
+		}
+		// Save the record
+		$member_profile_dao = new MemberProfileDAO();
+		return $member_profile_dao->save($member_profile_struct);
+	}
+}
+
+?>

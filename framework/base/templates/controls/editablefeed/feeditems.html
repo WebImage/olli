@@ -1,0 +1,25 @@
+<h3>Content Items</h3>
+<div class="actionbar">
+	<a href="ChangeScreen(EditFeed)">Edit Feed Settings</a>
+	<a href="ChangeScreen(EditFeedItem)">Add Entry</a>
+</div>
+<cms:Literal id="whatever" />
+<cms:DataList id="feeditems">
+	<Template>
+		<HeaderTemplate><![CDATA[<table cellspacing="0" cellpadding="0" border="0" class="datagrid"><tr><th>ID</th><th>Title</th><th>Publish Start</th><th>Publish End</th>]]></HeaderTemplate>
+		<GroupItemTemplate><![CDATA[<tr>%s</tr>]]></GroupItemTemplate>
+		<ItemTemplate><![CDATA[
+			<td><a href="edit.html?pagecontrolid=<?php echo Page::get('pagecontrolid') ?>&editmode=EditFeedItem&itemid=<Data field="id" />"><Data field="id" /></a></td>
+			<td><a href="edit.html?pagecontrolid=<?php echo Page::get('pagecontrolid') ?>&editmode=EditFeedItem&itemid=<Data field="id" />"><Data field="title" /></a></td>
+			<td><Data field="publish_start" /></td>
+			<td><Data field="publish_end" /></td>
+		]]></ItemTemplate>
+		<ItemTemplate><![CDATA[
+			<td bgcolor="#e1e1e1"><a href="edit.html?pagecontrolid=<?php echo Page::get('pagecontrolid') ?>&editmode=EditFeedItem&itemid=<Data field="id" />"><Data field="id" /></a></td>
+			<td bgcolor="#e1e1e1"><a href="edit.html?pagecontrolid=<?php echo Page::get('pagecontrolid') ?>&editmode=EditFeedItem&itemid=<Data field="id" />"><Data field="title" /></a></td>
+			<td bgcolor="#e1e1e1"><Data field="publish_start" /></td>
+			<td bgcolor="#e1e1e1"><Data field="publish_end" /></td>
+		]]></ItemTemplate>
+		<FooterTemplate><![CDATA[</table>]]></FooterTemplate>
+	</Template>
+</cms:DataList>

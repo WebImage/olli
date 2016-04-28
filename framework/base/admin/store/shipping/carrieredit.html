@@ -1,0 +1,128 @@
+<@Page templateId="admin-default" title="Edit Shipping Carrier">
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:WrapOutput wrapClassId="actionbar">
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="carriers.html">Back to Carriers</a></cms:WrapOutput>
+	</cms:WrapOutput>
+	<form method="post" action="carrieredit.html">
+	<cms:Input type="hidden" struct="shippingoption" structKey="id" />
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Edit Shipping Carrier</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<table cellspacing="0" cellpadding="0" border="0" class="detaileditview-sidebyside" width="100%">
+			<tr>
+				<td width="50%" valign="top" class="sidebyside-cell sidebyside-left spaceright">
+					<div class="section-title">Name and Sorting</div>
+					<div class="section-body">
+						<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+							<tr>
+								<td class="field">Name</td>
+								<td class="value"><cms:Input type="text" struct="shippingoption" structKey="name" /></td>
+							</tr>
+							<tr>
+								<td class="field">Sort Order</td>
+								<td class="value"><cms:Input type="text" struct="shippingoption" structKey="sortorder" size="2" /></td>
+							</tr>
+						</table>
+					</div>
+				</td>
+				<td width="50%" valign="top" class="sidebyside-cell sidebyside-right">
+					<div class="section-title">System Required Fields</div>
+					<div class="section-body">
+						<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+							<tr>
+								<td class="field">System Key</td>
+								<td class="value"><cms:Input type="text" struct="shippingoption" structKey="system_key" size="10" maxlength="50" /></td>
+							</tr>
+							<tr>
+								<td class="field">File Key</td>
+								<td class="value"><cms:Input type="text" struct="shippingoption" structKey="file_key" size="50" /></td>
+							</tr>
+						</table>
+					</div>
+				</td>
+			</tr>
+			</table>
+		</cms:WrapOutput>
+
+	<?php
+	
+	if (!$is_new_carrier){
+	
+	?>
+		<cms:WrapOutput wrapClassId="panel-header2">
+			<cms:WrapOutput wrapClassId="panel-title">Shipping Parameters</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<table cellspacing="0" cellpadding="0" border="0" class="datagrid">
+				<tr>
+					<th>&nbsp;</th>
+					<th width="20%">Parameter</th>
+					<th width="20%">Value</th>
+					<th width="60%" class="actions">Actions</th>
+				</tr>
+				<cms:DataList id="dl_shipping_params">
+					<Template>
+						<ItemTemplate><![CDATA[
+						<input type="hidden" name="parameters[]" value="<Data field="id" />" />
+						<input type="hidden" name="parameter_name_<Data field="id" />" value="<Data field="parameter" />" />
+						<tr>
+							<td><a href="carrieredit.html?action=deleteparam&paramid=<Data field="id" />&id=<?php echo $shipping_option->id; ?>">Delete</a></td>
+							<td><Data field="parameter" /></td>
+							<td><input type="text" name="parameter_value_<Data field="id" />" value="<Data field="value" />" /></td>
+							<td>&nbsp;</td>
+						</tr>
+						]]></ItemTemplate>
+					</Template>
+				</cms:DataList>
+				<tr>
+					<td>&nbsp;</td>
+					<td><input type="text" name="newparam" /></td>
+					<td><input type="text" name="newparamvalue" /></td>
+					<td class="actions"><input type="submit" value="Add" /></td>
+				</tr>
+			</table>
+		</cms:WrapOutput>
+		
+		<cms:WrapOutput wrapClassId="panel-header2">
+			<cms:WrapOutput wrapClassId="panel-title">Shipping Packages</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataList id="dl_shipping_packages">
+				<Template>
+					<HeaderTemplate><![CDATA[
+						<table cellspacing="0" cellpadding="0" border="0" class="datagrid">
+						<tr>
+							<th>&nbsp;</th>
+							<th>Carrier Name</th>
+							<th>System Name (Visible to User)</th>
+							<th>Dimensions (LxWxH)</th>
+						</tr>
+					]]></HeaderTemplate>
+					<ItemTemplate><![CDATA[
+						<input type="hidden" name="packages[]" value="<Data field="package_id" />" />
+						<input type="hidden" name="existing_id_<Data field="package_id" />" value="<Data field="id" />" />
+						<tr>
+							<td><input type="checkbox" name="checkedpackages[]" value="<Data field="package_id" />" <Data field="checkbox_html"/> /></td>
+							<td><input type="text" name="package_name_<Data field="package_id" />" value="<Data field="package_name" />" /></td>
+							<td><Data field="system_name" /></td>
+							<td><Data field="package_length" /> x <Data field="package_width" /> x <Data field="package_height" /></td>
+						</tr>
+					]]></ItemTemplate>
+					<FooterTemplate><![CDATA[</table>]]></FooterTemplate>
+				</Template>
+			</cms:DataList>
+		</cms:WrapOutput>
+	<?php
+	
+	}
+	
+	?>
+	
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<input type="submit" value="Save" class="save" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	</form>
+</cms:Content>

@@ -1,0 +1,30 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Edit Category</title>
+<link type="text/css" rel="stylesheet" href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_CSS') ?>assetmanager.css" />
+</head>
+<body>
+<div class="navtabs">
+	<ul>
+		<li><a href="<?php echo $home_url ?>"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_picture.gif" align="absmiddle" /> Assets</a></li>
+		<li class="active"><a href="<?php echo $category_url ?>"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_folder.gif" align="absmiddle" /> Categories</a></li>
+		<li><a href="<?php echo $upload_url ?>"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_picturesave.gif" align="absmiddle" /> Add New</a></li>
+
+	</ul>
+	<br style="clear:both;" />
+</div>
+
+<h1>Edit Category</h1>
+<form method="post" action="editcategory.html">
+	<?php echo CWI_STRING_UrlManipulator::makeHidden($base_url); ?>
+	
+	<cms:Input type="hidden" id="id" struct="assetcategory" />
+	<p><cms:Literal for="">Category Name</cms:Literal><br />
+	<cms:Input type="text" id="name" struct="assetcategory" size="50" maxlength="50" /></p>
+	<p><cms:Input type="submit" value="Update" /></p>
+</form>
+
+</body>
+</html>

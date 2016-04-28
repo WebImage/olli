@@ -1,0 +1,53 @@
+<@Page templateId="admin-default" title="All Courses">
+
+<cms:Content placeHolderId="ph_page_actions">
+	<div class="page-actionbar">
+		<div class="action"><a href="index.html">Back to Speaker Series</a></div>
+	</div>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+	<form method="post">
+		<cms:Input type="hidden" struct="speakerseries" structKey="id" />
+		<cms:WrapOutput wrapClassId="panel">
+			<cms:WrapOutput wrapClassId="panel-header">
+				<cms:WrapOutput wrapClassId="panel-title">Speaker Series Details</cms:WrapOutput>
+			</cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel-body-content">
+				<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+					<tr>
+						<td class="field"><label for="">Name:</label></td>
+						<td class="value"><cms:Input type="text" struct="speakerseries" structKey="name" size="50" maxlength="100" /></td>
+					</tr>
+					<tr>
+						<td class="field"><label for="">Speaker:</label></td>
+						<td class="value"><cms:Input type="text" struct="speakerseries" structKey="speaker" maxlength="20" /></td>
+					</tr>
+					<tr>
+						<td class="field"><label for="">Date:</label></td>
+						<td class="value">
+							<cms:Input type="text" struct="speakerseries" structKey="date" size="10" maxlength="10" /><br />
+							<div class="description">MM/DD/YYYY</div>
+						</td>
+					</tr>
+					<tr>
+						<td class="field"><label for="">Time:</label></td>
+						<td class="value"><cms:Input type="text" struct="speakerseries" structKey="time" size="10" maxlength="20" /></td>
+					</tr>
+					<tr>
+						<td class="field"><label for="">Location:</label></td>
+						<td class="value"><cms:Input type="text" struct="speakerseries" structKey="location" size="50" maxlength="100"/></td>
+					</tr>
+					<tr>
+						<td class="field"><label for="">Description:</label></td>
+						<td class="value"><cms:Input type="textarea" struct="speakerseries" structKey="description" style="width:600px;height:300px;" /></td>
+					</tr>
+				</table>
+			</cms:WrapOutput>
+			
+			<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+				<input type="submit" value="Save" />
+			</cms:WrapOutput>
+		</cms:WrapOutput>
+	</form>
+</cms:Content>

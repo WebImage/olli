@@ -1,0 +1,37 @@
+<@Page masterPageFile="~/templates/default.tpl" />
+<cms:Content placeHolderId="ph_main">
+	<form action="https://www.paypal.com/us/cgi-bin/webscr" method="post">
+		<input type="hidden" name="cmd" value="_cart" />
+		<cms:Input type="hidden" id="business" />
+		<input type="hidden" name="currency_code" value="USD" />
+		<input type="hidden" name="upload" value="1" />
+		
+		<h1>Transferring to PayPal...</h1>
+		
+		<p>You will now be forwarded to PayPal for payment.  Please click the &quot;Buy Now&quot; button below.</p>
+		
+		<cms:DataList id="dl_cart_items" wrapOutput="">
+			<Template>
+				<ItemTemplate><![CDATA[
+					<input type="hidden" name="item_name_<Data field="index" />" value="<Data field="name" />" />
+					<input type="hidden" name="quantity_<Data field="index" />" value="<Data field="quantity" />" />
+					<input type="hidden" name="amount_<Data field="index" />" value="<Data field="price" />" />
+				]]></ItemTemplate>
+			</Template>
+		</cms:DataList>
+	
+		<cms:Input type="hidden" id="invoice" />
+		<cms:Input type="hidden" id="address1" />
+		<cms:Input type="hidden" id="address2" />
+		<cms:Input type="hidden" id="city" />
+		<cms:Input type="hidden" id="country" />
+		<cms:Input type="hidden" id="email" />
+		<cms:Input type="hidden" id="first_name" />
+		<cms:Input type="hidden" id="last_name" />
+		<cms:Input type="hidden" id="state" />
+		<cms:Input type="hidden" id="zip" />
+		<cms:Input type="hidden" id="return" />
+	
+		<p><input type="image" src="http://www.paypal.com/en_US/i/btn/x-click-but01.gif" name="submit" alt="Make payments with PayPal - it's fast, free and secure!"></p>
+	</form>
+</cms:Content>

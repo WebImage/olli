@@ -1,0 +1,19 @@
+<@Page templateId="admin-default" title="Tax Management">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="index.html">Back to Tax Jurisdictions</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Confirm Deletion</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			<p>You are about to delete the tax region: <strong><cms:Literal id="lbl_region_name" /></strong>.  Doing so will completely and permanently remove any tax values associated with it.  The site will immediately stop process taxes related to this jurisdiction rule.</p>
+			<p>Are you sure you want to delete <span style="font-size:medium;font-weight:bold"><cms:Literal id="lbl_region_name" />?</span></p>
+			<p style="font-size:large;"><a href="regiondelete.html?regionid=<?php echo Page::get('regionid') ?>&confirm=1" style="color:#cc0000;"><strong>YES</strong>, delete the tax jurisdiction for <cms:Literal id="lbl_region_name" /></a></p>
+			<p><a href="index.html"><strong>NO</strong>, cancel this request</a></p>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

@@ -1,0 +1,51 @@
+<h1>OLLI Educational Sessions</h1>
+<h2>OLLI Courses</h2>
+
+<p>Thank you for your support of OLLI at CSUMB.  We look forward to seeing you again in Fall 2009.  Please check back in August 2009 for our new offering of courses.  Interested in receiving a catalog?  Please call (831) 582-5500 and leave your name and mailing address.  Or send an email to: <a href="mailto:michele_crompton@csumb.edu">michele_crompton@csumb.edu</a></p>
+
+<p>Wishing you a safe and happy summer.</p>
+
+<!--<ul>
+<?php
+/*
+if (isset($categories) && is_array($categories) && count($categories) > 0) { 
+	foreach($categories as $category) {
+		?>
+		<li><p><a href="<?php echo DIR_WS_HOME ?>courses/byCategory/<?php echo $category['CourseCategory']['id'] ?>"><?php echo htmlentities($category['CourseCategory']['name']) ?></a></p></li>
+		<?php
+	}
+} else {
+	?>
+	<li>There are not currently any course categories.</li>
+	<?php
+}
+*/
+?>
+</ul>-->
+
+<?php
+if (isset($courses) && is_array($courses) && count($courses) > 0) { 
+	?>
+	<table cellspacing="0" cellpadding="0" border="0" class="datagrid" width="100%">
+		<tr><th colspan="2">Course Name</th></tr>
+	<?php
+	$count = 0;
+	foreach($courses as $course) {
+	$count++;
+	$class = ($count % 2 == 0) ? ' class="even"':'';
+	?>
+	<tr>
+		<td <?php echo $class ?>><a href="<?php echo DIR_WS_HOME ?>courses/detail/<?php echo $course['Course']['id'] ?>"><?php echo $course['Product']['name'] ?></a></td>
+		<td <?php echo $class ?>><?php echo $course['Course']['day'] ?></td>
+	</tr>
+	<?php
+	}
+	?>
+	</table>
+	<?php
+} else {
+	?>
+	<p>There are not currently any courses.</p>
+	<?php
+}
+?>

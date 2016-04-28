@@ -1,0 +1,31 @@
+<h1>Speaker Series</h1>
+<!--<p><img src="<?php echo DIR_WS_HOME ?>assets/i/i_folderup.png" width="14" height="14" alt="Go Back" /> <a href="<?php echo DIR_WS_HOME ?>pages/education/index">Back to Education Home Page</a></p>-->
+<p>[ <a href="edit/">Add Speaker</a> ]</p>
+<?php if (isset($speakers) && is_array($speakers) && count($speakers) > 0) { ?>
+<table cellspacing="0" cellpadding="0" border="0" class="datagrid" width="100%">
+	<tr>
+		<th>Speaker</th>
+		<th>Title</th>
+		<th>Date</th>
+		<th>Time</th>
+	</tr>
+	<?php 
+	$count = 0;
+	foreach($speakers as $speaker) {
+		$count++;
+		$class = ($count % 2 == 0) ? ' class="even"':'';
+		$edit_link = DIR_WS_HOME . 'admin/speakerSeries/edit/' . $speaker['SpeakerSeries']['id'];
+		?>
+		<tr>
+			<td <?php echo $class ?>><a href="<?php echo $edit_link ?>"><?php echo htmlentities($speaker['SpeakerSeries']['speaker']) ?></a></td>
+			<td <?php echo $class ?>><a href="<?php echo $edit_link ?>"><?php echo htmlentities($speaker['SpeakerSeries']['name']) ?></a></td>
+			<td <?php echo $class ?>><?php echo date('m/d/Y', cwi_db_to_timestamp($speaker['SpeakerSeries']['date'])) ?></td>
+			<td <?php echo $class ?>><?php echo htmlentities($speaker['SpeakerSeries']['time']) ?></td>
+		</tr>
+		<?php
+	}
+	?>
+</table>
+<?php } else { ?>
+<p>There are not currently any speakers in the speaker series program.</p>
+<?php } ?>

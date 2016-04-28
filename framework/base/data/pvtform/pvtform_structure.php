@@ -1,0 +1,16 @@
+<?php
+
+/**
+ * Data structure for PvtForms
+ * 
+ * @author Robert Jones II 
+ * @copyright Copyright (c) 2007 Corporate Web Image, Inc.
+ * @package DataAccessObject
+ * @version 1.0 (05/05/2009), Athena_v1.0
+ */
+
+class PvtFormStruct {
+	var $id, $name, $table;
+}
+
+?>

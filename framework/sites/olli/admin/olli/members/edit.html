@@ -1,0 +1,85 @@
+<@Page templateId="admin-default" title="User Details">
+<cms:Content placeHolderId="ph_admin_main">
+	<form method="post">
+		<cms:Input type="hidden" struct="memberprofile" structKey="id" />
+		<p><strong>Note:</strong> If creating a new user, please double check that the user does not already exist.</p>
+		
+		<cms:WrapOutput wrapClassId="panel">
+			<cms:WrapOutput wrapClassId="panel-header">
+				<cms:WrapOutput wrapClassId="panel-title">Login Settings</cms:WrapOutput>
+			</cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel-body-content">
+				<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+					<tr>
+						<td class="field"><label>Username:</label> </td>
+						<td class="value"><cms:Input type="text" id="username" /></td>
+					</tr>
+					<tr>
+						<td class="field"><label>Email:</label> </td>
+						<td class="value"><cms:Input type="text" id="email" size="30" /></td>
+					</tr>
+					<tr>
+						<td class="field"><label>Password:</label> </td>
+						<td class="value"><cms:Input type="password" id="password" /> (entering a value changes the password)</td>
+					</tr>
+				</table>
+			</cms:WrapOutput>
+			
+			<cms:WrapOutput wrapClassId="panel-header2">
+				<cms:WrapOutput wrapClassId="panel-title">Profile Settings</cms:WrapOutput>
+			</cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel-body-content">
+				<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+					<tr>
+						<td class="field">First Name:</td>
+						<td class="value">
+							<table cellspacing="5" cellpadding="0" border="0"><tr><td>
+								<cms:Input type="text" id="first_name" struct="memberprofile" structKey="fname" size="15" /><br />
+								<label for="first_name">First</label>
+							</td>
+							<td>
+								<cms:Input type="text" struct="memberprofile" structKey="mname" size="5" /><br />
+								<label for="middle_i">Middle Init.</label>
+							</td>
+							<td>
+								<cms:Input type="text" id="last_name" struct="memberprofile" structKey="lname" size="15" /><br />
+								<label for="last_name">Last</label>
+							</td>
+							</tr></table>
+						</td>
+					</tr>
+
+					<tr>
+						<td class="field">Address 1:</td>
+						<td class="value"><cms:Input type="text" struct="memberprofile" structKey="addr1" size="30" /></td>
+					</tr>
+					<tr>
+						<td class="field">Address 2:</td>
+						<td class="value"><cms:Input type="text" struct="memberprofile" structKey="addr2" size="30" /></td>
+					</tr>
+					<tr>
+						<td class="field">City:</td>
+						<td class="value"><cms:Input type="text" struct="memberprofile" structKey="city" /></td>
+					</tr>
+					<tr>
+						<td class="field">Zip:</td>
+						<td class="value"><cms:Input type="text" struct="memberprofile" structKey="zip" size="5" /></td>
+					</tr>
+					<tr>
+						<td class="field">Phone: :</td>
+						<td class="value"><cms:Input type="text" struct="memberprofile" structKey="phone1" size="14" /></td>
+					</tr>
+					<tr>
+						<td class="field">Admin Notes (internal only):</td>
+						<td class="value"><cms:Input type="textarea" struct="memberprofile" structKey="admin_notes" style="width:300px;height:100px;" /></td>
+					</tr>
+
+				</table>
+			</cms:WrapOutput>
+			
+			<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+				<input type="submit" value="Save" />
+			</cms:WrapOutput>
+		</cms:WrapOutput>
+	</form>
+</cms:Content>

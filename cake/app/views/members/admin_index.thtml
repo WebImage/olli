@@ -1,0 +1,105 @@
+<h1>OLLI Members</h1>
+<p>[ <a href="new/">Add Student</a> ]</p>
+<h2>Academic Year User Summary</h2>
+<p>
+<?php
+if (isset($academic_year_stats) && is_array($academic_year_stats) && count($academic_year_stats) > 0) {
+	foreach($academic_year_stats as $stat) {
+		echo $stat['term_name'] . ': ' . $stat['total'] . '<br />';
+	}
+} else {
+	?>
+	No Data
+	<?php
+}
+?>
+</p>
+
+<h2>Total # of Courses Registered</h2>
+
+<p>
+<?php
+if (isset($non_member_course_stats) && is_array($non_member_course_stats) && count($non_member_course_stats) > 0) {
+	foreach($non_member_course_stats as $stat) {
+		echo $stat['term_name'] . ': ' . $stat['total'] . '<br />';
+	}
+} else {
+	?>
+	No Data
+	<?php
+}
+?>
+</p>
+<form method="get">
+	First Name: <input type="text" name="fname" value="<?php echo $fname; ?>" size="10" />
+	Last Name: <input type="text" name="lname" value="<?php echo $lname; ?>" size="10" />
+	<input type="submit" value="Search Members" />
+</form>
+<?php 
+
+if (isset($members) && is_array($members) && count($members) > 0) {
+	?>
+	<table cellspacing="0" cellpadding="0" border="0" class="datagrid" width="100%">
+	<?php
+	$last_member_type = -1;
+		
+	$count=0;
+	foreach($members as $member) {
+		if ($member['Member']['olli_member_type'] != $last_member_type) {
+			$count = 0;
+			$last_member_type = $member['Member']['olli_member_type'];
+			switch ($member['Member']['olli_member_type']) {
+				case 'annual':
+					$display_member_type = 'Year Annual Members';
+					break;
+				case 'semi-annual':
+					$display_member_type = 'Year Semi-Annual Members';
+					break;
+				default:
+					$display_member_type = 'Basic Members';
+			}
+			?>
+			<tr><td colspan="7"><strong><?php echo $display_member_type ?></strong></td></tr>
+			<tr>
+				<th>#</th>
+				<th>First Name</th>
+				<th>Last Name</th>
+				<th>Phone</th>
+				<th>Age</th>
+				<th>Membership Dates</th>
+			</tr>
+			<?php
+		}
+		$count++;
+		$class = ( ($count % 2)==0 ) ? 'even':'';
+		
+		$display_member_dates = '&nbsp;';
+		
+		if ($member['Member']['olli_member_startdate'] != '0000-00-00 00:00:00') {
+			$member_start = cwi_db_to_timestamp($member['Member']['olli_member_startdate']);
+			$member_end = cwi_db_to_timestamp($member['Member']['olli_member_enddate']);
+			$display_member_start = date("F m, Y", $member_start);
+			$display_member_end = date("F m, Y", $member_end);
+	
+			$display_member_dates = ($member['Member']['olli_member'] == 1) ? $display_member_start . ' - ' . $display_member_end : '';
+		}
+		?>
+		<tr>
+			<td class="<?php echo $class ?>"><?php echo $count; ?></td>
+			<td class="<?php echo $class ?>"><img src="<?php echo DIR_WS_HOME ?>assets/i/i_useredit.png" width="16" height="16" border="0" /> <a href="<?php echo DIR_WS_HOME ?>admin/members/edit/<?php echo $member['Member']['id'] ?>"><?php echo $member['Member']['fname'] ?></a></td>
+			<td class="<?php echo $class ?>"><a href="<?php echo DIR_WS_HOME ?>admin/members/edit/<?php echo $member['Member']['id'] ?>"><?php echo $member['Member']['mname'] ?> <?php echo $member['Member']['lname'] ?></a></td>
+			<td class="<?php echo $class ?>"><?php echo $member['Member']['phone1'] ?></td>
+			<td class="<?php echo $class ?>"><?php if (empty($member['Member']['age'])) echo 'N/A'; else echo $member['Member']['age'] ?></td>
+			<td class="<?php echo $class ?>"><?php echo $display_member_dates ?></td>
+		</tr>
+		<?php
+	}
+	?>
+	</table>
+	<?php
+} else {
+	?>
+	<p>There are not currently any members to manage.</p>
+	<?php
+}
+?>

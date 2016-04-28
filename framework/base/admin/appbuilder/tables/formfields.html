@@ -1,0 +1,109 @@
+<@Page templateId="admin-default">
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:Literal id="lbl_breadcrumb" />
+	<style type="text/css">
+		.option-normal {
+			background-color:#fff;
+		}
+		.option-used {
+			background-color:#99ddff;
+		}
+	</style>
+	<table cellspacing="0" cellpadding="0" border="0">
+		<tr>
+			<td valign="top">
+				<div style="height:400px;overflow-y:scroll;">
+				<form method="post">
+				<cms:Literal id="hidden_fields" />
+				<cms:DataList id="dl_fields">
+					<Template>
+						<HeaderTemplate><![CDATA[<table cellspacing="1" cellpadding="10" border="0">]]></HeaderTemplate>
+						<ItemTemplate><![CDATA[
+							<tr onclick="alert('true')">
+								<td bgcolor="#e1e1e1"><Data field="field" /></td>
+								<td bgcolor="#e1e1e1">&nbsp;</td>
+							</tr>
+						]]></ItemTemplate>
+						<FooterTemplate><![CDATA[</table>]]></FooterTemplate>
+					</Template>
+				</cms:DataList>
+				<input type="submit" value="Save Fields" />
+				</form>
+				</div>
+			</td>
+			<td width="300" valign="top" height="500">
+				<p><strong>Field: <span id="field_name">Field Name</span></strong></p>
+				<div style="padding:15px;">
+					<input type="checkbox" value="1" /> Use Alternate Label Text<br />
+					<input type="checkbox" value="1" /> Read-only<br />
+					<input type="checkbox" value="1" /> Required<br />
+					
+				</div>
+			</td>
+		</tr>
+	</table>
+	<script type="text/javascript" language="javascript">
+		var availableFields = new Array();
+		<?php
+		while ($field = $fields->getNext()) {
+			$label = $field->label;
+			$value = $field->table . '|' . $field->name;
+			echo "availableFields[availableFields.length] = new Option('" . $label . "', '" . $value . "');\r\n";
+		}
+		?>
+		
+		var usedFieldValues = new Array();
+		function resetUsedFieldValues() {
+			
+			usedFieldValues = new Array();
+			cbo_fields = jQuery('#frm_fields select');
+			// First iteration to check which fields are being used.
+			cbo_fields.each(function(){
+				//field = jQuery(this);
+				field_value = this.options[this.selectedIndex].value;
+
+				if (field_value.length > 0) {
+					usedFieldValues[usedFieldValues.length] = field_value;
+				}
+			});
+		}
+		function isFieldValueUsed(field_value) {
+			for (i=0; i < usedFieldValues.length; i++) {
+				if (field_value == usedFieldValues[i]) return true;
+			}
+			return false;
+		}
+
+		function highlightOptionFields(field) {
+			//cbo_fields = jQuery('#frm_fields select');
+			//cbo_fields.each(function() {
+				//field = jQuery(this);
+				field.children('option').each(function() {
+					option = jQuery(this);
+					option_value = option.attr('value');
+					if (option_value.length > 0) {
+						if (isFieldValueUsed(option_value)) {
+							option.attr('class', 'option-used');
+						} else {
+							option.attr('class', 'option-normal');
+						}
+					}
+				});
+			//});
+			return true;
+		}
+		function resetFields() {
+			resetUsedFieldValues();
+			//highlightOptionFields();
+			
+		}
+		$(document).ready(function() {
+			jQuery('#frm_fields select').mouseover(function() {
+				highlightOptionFields($(this));
+			});
+			jQuery('#frm_fields select').change(resetUsedFieldValues);
+			resetUsedFieldValues();
+						
+		});
+	</script>
+</cms:Content>

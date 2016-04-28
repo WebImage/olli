@@ -1,0 +1,22 @@
+<html><body>
+<form method="post">
+<table cellspacing="0" cellpadding="5" border="1">
+<tr><td><strong>plural_name (table_names)</strong></td>
+<td><cms:Input type="text" id="plural_name" /></td></tr>
+
+<tr><td><strong>singular_name (table_name)</strong></td>
+<td><cms:Input type="text" id="singular_name" /></td></tr>
+
+<tr><td><strong>update_fields (field1,field2)</strong></td>
+<td><cms:Input type="text" id="update_fields" size="40" /></td></tr>
+
+<tr><td><strong>primary_key (id)</strong></td>
+<td><cms:Input type="text" id="primary_key" /></td></tr>
+
+<tr><td><strong>simple_key (name)</strong></td>
+<td><cms:Input type="text" id="simple_key" /></td></tr>
+</table>
+<input type="submit" value="Generate" />
+</form>
+<hr /><cms:Literal id="generated_output" />
+</body></html>

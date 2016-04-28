@@ -1,0 +1,15 @@
+<@Page masterPageFile="~/templates/store/full.tpl">
+<cms:Content placeHolderId="ph_store_main">
+	<cms:Content id="payment_form">
+		<h1>Confirm Purchase</h1>
+	
+		<p>You will now be taken to the payment page.</p>
+		
+		<form method="post" action="https://commerce.cashnet.com/csumb_ubempay">
+		
+		<cms:Literal id="cashnet_fields" />
+		
+		<input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/b_continuewithpayment.png" border="0" />
+		</form>
+	</cms:Content>
+</cms:Content>

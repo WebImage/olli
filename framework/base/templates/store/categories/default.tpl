@@ -1,0 +1,1 @@
+<cms:Literal id="category_name" />

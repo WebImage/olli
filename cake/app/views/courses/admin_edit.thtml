@@ -1,0 +1,75 @@
+<p><img src="<?php echo DIR_WS_HOME ?>assets/i/i_folderup.png" width="14" height="14" border="0" /> <a href="<?php echo DIR_WS_HOME ?>admin/courses/"><strong>Back to Courses</strong></a></p>
+<h1>Edit Course</h1>
+<form method="post" action="<?php echo DIR_WS_HOME ?>admin/courses/edit/">
+<?php echo $html->hidden('Course/id') ?>
+<?php echo $html->hidden('Product/id') ?>
+
+
+<p><strong>Show on website:</strong> <?php echo $html->radio('Course/enable', array('1'=>'Yes', '0'=>'No')) ?></p>
+<hr />
+<table cellspacing="1" cellpadding="0" border="0" width="100%">
+<tr><th colspan="2" bgcolor="#cccccc" style="color:#333;padding:5px;">Course Information</th></tr>
+<tr>
+	<td valign="top">
+		<table cellspacing="1" cellpadding="5" border="0">
+			<tr>
+				<td bgcolor="#e1e1e1" valign="top"><strong>Name:</strong></td>
+				<td><?php echo $html->input('Product/name', array('size'=>40, 'maxlength'=>100)) ?></td>
+			</tr>
+			<tr>
+				<td bgcolor="#e1e1e1" valign="top"><strong>Location:</strong></td>
+				<td><?php echo $html->input('Course/location', array('size'=>40, 'maxlength'=>100)) ?></td>
+			</tr>
+			<tr>
+				<td bgcolor="#e1e1e1" valign="top"><strong>Day:</strong></td>
+				<td><?php echo $html->input('Course/day', array('size'=>30)) ?></td>
+			</tr>
+		</table>
+	</td><td valign="top">
+		<table cellspacing="1" cellpadding="5" border="0">
+			<tr>
+				<td bgcolor="#e1e1e1" valign="top"><strong>Course Num:</strong><br /><em>(from catalog)</em></td>
+				<td><?php echo $html->input('Course/course_num', array('size'=>8, 'maxlength'=>15)) ?></td>
+			</tr>
+			<tr>
+				<td bgcolor="#e1e1e1" valign="top"><strong>Category:</strong></td>
+				<td><?php echo $html->selectTag('Course/category_id', $categories) ?></td>
+			</tr>
+			<tr>
+				<td bgcolor="#e1e1e1" valign="top"><strong>Session: </strong><br /><em>(i.e. Fall,Spring)</em></td>
+				<td><?php echo $html->input('Course/session', array('size'=>2, 'maxlength'=>1)) ?></td>
+			</tr>
+		</table>
+	</td>
+</tr></table>
+
+<table cellspacing="1" cellpadding="5" border="0" width="100%" style="margin-top:20px;">
+	<tr><th colspan="2" bgcolor="#cccccc"><span style="color:#333;">Course Descriptions</span></th></tr>
+	<tr>
+		<td valign="top" bgcolor="#e1e1e1"><strong>Description:</strong></td>
+		<td><?php echo $html->textarea('Product/description', array('cols'=>70, 'rows'=>10)) ?></td>
+	</tr>
+	<tr>
+		<td valign="top" bgcolor="#e1e1e1"><strong>Facilitator:</strong></td>
+		<td><?php echo $html->textarea('Course/facilitator', array('cols'=>70, 'rows'=>6)) ?></td>
+	</tr>
+</table>
+
+<table cellspacing="1" cellpadding="5" border="0" width="100%" style="margin-top:20px;">
+	<tr><th colspan="2" bgcolor="#cccccc"><span style="color:#333;">Course Fees</span></th></tr>
+	<tr>
+		<td width="200" bgcolor="#e1e1e1"><strong>Tuition:</strong></td>
+		<td><?php echo $html->input('Product/price', array('size'=>5, 'maxlength'=>7)) ?></td>
+	</tr>
+	<tr>
+		<td bgcolor="#e1e1e1"><strong>Fee:</strong></td>
+		<td><?php echo $html->input('Course/fee', array('size'=>5, 'maxlength'=>7)) ?></td>
+	</tr>
+	<tr>
+		<td bgcolor="#e1e1e1"><strong>Free to members?</strong></td>
+		<td><?php echo $html->radio('Course/members_free', array('1'=>'Yes', '0'=>'No')) ?></td>
+	</tr>
+</table>
+<hr />
+<input type="image" src="<?php echo DIR_WS_HOME ?>assets/i/b_submit.png" width="72" height="26" border="0" />
+</form>

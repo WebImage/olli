@@ -1,0 +1,57 @@
+<@Page templateId="admin-default" title="New Orders">
+
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Orders</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<table class="datagrid">
+				<tr>
+					<th>Order No.</th>
+					<th>Order Date</th>
+					<th>Total</th>
+					<th>Billing</th>
+					<th>Shipping</th>
+					<th>Email</th>
+					<th>Status</th>
+					<th>Actions</th>
+				</tr>
+			<cms:DataList id="dl_order" wrapOutput="">
+				<Template>
+					<HeaderTemplate><![CDATA[
+						
+					]]></HeaderTemplate>
+					<ItemTemplate><![CDATA[
+						<tr>
+							<td width="200"><nobr><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_applicationform.gif" align="absmiddle" /> <a href="detail.html?id=<Data field="id" />">#<Data field="display_id" /></a></nobr></td>
+							<td width="100"><Data field="created" format="database_format_date('m/d/Y', '%field')" /></td>
+							<td width="100">$<Data field="total" format="number_format('%field', 2)" /></td>
+							<td><Data field="billing_name" /></td>
+							<td><Data field="shipping_name" /></td>
+							<td><Data field="email" /></td>
+							<td><Data field="order_status" /></td>
+							<td><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_applicationformedit.gif" align="absmiddle" /> <a href="detail.html?id=<Data field="id" />" class="action">View</a></td>
+						</tr>
+					]]></ItemTemplate>
+					<ItemTemplate><![CDATA[
+						<tr>
+							<td class="altrow1"><nobr><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_applicationform.gif" align="absmiddle" /> <a href="detail.html?id=<Data field="id" />">#<Data field="display_id" /></a></nobr></td>
+							<td class="altrow1"><Data field="created" format="database_format_date('m/d/Y', '%field')" /></td>
+							<td class="altrow1">$<Data field="total" format="number_format('%field', 2)" /></td>
+							<td class="altrow1"><Data field="billing_name" /></td>
+							<td class="altrow1"><Data field="shipping_name" /></td>
+							<td class="altrow1"><Data field="email" /></td>
+							<td class="altrow1"><Data field="order_status" /></td>
+							<td class="altrow1"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_applicationformedit.gif" align="absmiddle" /> <a href="detail.html?id=<Data field="id" />" class="action">View</a></td>
+						</tr>
+					]]></ItemTemplate>
+					<FooterTemplate><![CDATA[
+					]]></FooterTemplate>
+					<EmptyTemplate><![CDATA[<tr><td colspan="7">There are not currently any new orders in queue.</td></tr>]]></EmptyTemplate>
+				</Template>
+			</cms:DataList>
+			</table>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

@@ -1,0 +1,119 @@
+<@Page templateId="admin-default" title="Edit Warehouse">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="warehouses.html"><img src="/assets/admin/img/icons/i_back.gif" align="absmiddle" /> Back to Warehouses</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+	
+	<form method="post" action="warehouseedit.html">
+	<cms:Input type="hidden" struct="office" structKey="id" />
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">General Information</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<table cellspacing="0" cellpadding="0" border="0" class="detaileditview-sidebyside" width="100%">
+				<tr>
+				<td width="50%" valign="top" class="sidebyside-cell sidebyside-left">
+					<div class="section-body">
+						<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+							<tr>
+								<td class="field divider-bottom"><label>Name:</label></td>
+								<td class="value divider-bottom">
+									<cms:Input type="text" struct="office" structKey="name" size="30" />
+									<div class="description">Label this warehouse/location.  Should be a public friendly name.</div>
+								</td>
+							</tr>
+							<tr>
+								<td class="field" valign="top"><label>Location:</label></td>
+								<td class="value multiple-values">
+									<p><cms:Input type="text" id="office_address1" struct="office" structKey="address1" /><br />
+									<label for="office_address1">Street Address 1</label></p>
+									
+									<p><cms:Input type="text" id="office_address2" struct="office" structKey="address2" /><br />
+									<label for="office_address2">Street Address 2</label></p>
+									
+									<table cellspacing="0" cellpadding="0" border="0" class="paragraph"><tr>
+										<td class="spaceright"><cms:Input type="text" id="office_city" struct="office" structKey="city" /><br />
+											<label for="office_city">City</label></td>
+										<td class="spaceright"><cms:Select struct="office" id="office_state_province_id" structKey="state_province_id" dataSource="StateProvinceLogic::getStateProvinces()" defaultText="-- State --" textField="abbrev" /><br />
+											<label for="office_state_province_id">State</label></td>
+										<td><cms:Input type="text" id="office_zip" struct="office" structKey="zip" size="5" /><br />
+											<label for="office_zip">Zip</label></td>
+									</tr></table>
+									<cms:Select id="office_country_id" struct="office" structKey="country_id" dataSource="CountryLogic::getAllCountries()" textField="iso_code_3" /><br />
+									<label for="office_country_id">Country</label>
+								</td>
+							</tr>
+						</table>
+					</div>
+				</td>
+				<td width="50%" valign="top" class="sidebyside-cell sidebyside-right">
+					<div class="section-body">
+						<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+							<tr>
+								<td class="field divider-bottom"><label>Company:</label></td>
+								<td class="value divider-bottom">
+									<cms:Input type="text" struct="office" structKey="company" size="30" />
+									<div class="description">Used internally only (e.g. drop shipper)</div>
+								</td>
+							</tr>
+							<tr>
+								<td class="field divider-bottom"><label>Contact:</label></td>
+								<td class="value divider-bottom"><cms:Input type="text" struct="office" structKey="contact" size="30" maxlength="50" /></td>
+							</tr>
+							<tr>
+								<td class="field divider-bottom"><label>Email:</label></td>
+								<td class="value divider-bottom"><cms:Input type="text" struct="office" structKey="email" size="50" maxlength="50" /></td>
+							</tr>
+							<tr>
+								<td class="field divider-bottom"><label>Phone:</label></td>
+								<td class="value divider-bottom"><cms:Input type="text" struct="office" structKey="phone1" /></td>
+							</tr>
+							<tr>
+								<td class="field"><label>Fax:</label></td>
+								<td class="value"><cms:Input type="text" struct="office" structKey="fax" /></td>
+							</tr>
+						</table>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td width="50%" valign="top" class="sidebyside-cell sidebyside-left">
+					<div class="section-title">Active</div>
+					<div class="section-body section-content">
+						<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+							<tr>
+								<td class="field"><label>Used by store?</label></td>
+								<td class="value">
+									<cms:Input type="checkbox" struct="office" structKey="is_active" value="1" />
+									<div class="description">Is this location being used actively?</div>
+								</td>
+							</tr>
+						</table>
+					</div>
+				</td>
+				<td width="50%" valign="top" class="sidebyside-cell sidebyside-right">
+					<div class="section-title">Public Display</div>
+					<div class="section-body">
+						<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+							<tr>
+								<td class="field"><label>Public:</label></td>
+								<td class="value">
+									<cms:Input type="checkbox" struct="office" structKey="is_public" value="1" />
+									<div class="description">In the event that your offices/warehouses are displayed publicly, should this location be listed?</div>
+								</td>
+							</tr>
+						</table>
+					</div>
+				</td>
+			</tr>
+			</table>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<cms:Input type="submit" value="Save" class="save" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	</form>
+</cms:Content>

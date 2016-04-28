@@ -1,0 +1,34 @@
+<@Page templateId="admin-default">
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:Literal id="lbl_breadcrumb" />
+
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Table Relationships</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataGrid id="dg_relationships" class="datagrid" emptyTemplateWrapClassId="datagrid-noresults">
+				<Columns>
+					<Column headerText="Table #1" field="table1_friendly_name" />
+					<Column headerText="Table #1 Key" field="table1_key" />
+					<Column headerText="Table #2" field="table2_friendly_name" />
+					<Column headerText="Table #2 Key" field="table2_key" />
+					<Column headerText="Relationship Type" field="type" />
+					<Column headerText="Actions"><![CDATA[[Remove]]]></Column>
+					<NoResults><![CDATA[
+						Test
+					]]></NoResults>
+				</Columns>		
+			</cms:DataGrid>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Create New Relationship</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			<cms:Form id="frm_relationships" />	
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+	<!-- config/fileTypes/fileType[@mimeType] is optional at this point -->
+	<fileTypes>
+		<fileType id="img" name="Image" classFile="~/libraries/assets/assettypes/image.php" className="CWI_ASSET_ImageAsset" admin="%DIR_WS_ADMIN%assetmanager/">
+			<extensions>
+				<extension fileExt="jpeg" mimeType="image/jpeg" />
+				<extension fileExt="jpg" mimeType="image/jpeg" />
+				<extension fileExt="gif" mimeType="image/gif" />
+				<extension fileExt="png" mimeType="image/png" />
+			</extensions>
+		</fileType>
+		<fileType id="pdf" name="Adobe PDF" classFile="~/libraries/assets/assettypes/linked.php" className="CWI_ASSET_LinkedAsset" mimeType="application/pdf">
+			<extensions>
+				<extension fileExt="pdf" />
+			</extensions>
+		</fileType>
+		<fileType id="doc" name="Microsoft Word" classFile="~/libraries/assets/assettypes/linked.php" className="CWI_ASSET_LinkedAsset" mimeType="application/msword">
+			<extensions>
+				<extension fileExt="doc" />
+				<extension fileExt="docx" mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+			</extensions>
+		</fileType>
+		<fileType id="xls" name="Microsoft Excel" classFile="~/libraries/assets/assettypes/linked.php" className="CWI_ASSET_LinkedAsset">
+			<extensions>
+				<extension fileExt="xls" />
+				<extension fileExt="xlsx" />
+			</extensions>
+		</fileType>
+		<fileType id="fla" name="Flash" classFile="~/libraries/assets/assettypes/flash.php" className="CWI_ASSET_FlashAsset">
+			<extensions>
+				<extension fileExt="swf" />
+				<extension fileExt="fla" />
+			</extensions>
+		</fileType>
+	</fileTypes>
+</config>

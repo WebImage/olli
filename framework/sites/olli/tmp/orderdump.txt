@@ -1,0 +1,15 @@
+DATE: 2016-04-21 14:56:48
+NAME_G = James J Colangelo
+ADDR_G = 1086 4th Street
+CITY_G = Monterey
+ZIP_G = 93940
+STATE_G = CA
+EMAIL_G = jimcolpg@gmail.com
+UB_ORDER_ID = 8622
+FOUND
+Response: success
+Success
+Order Found
+Status Valid, Updating to New
+
+-------------------------------------------------------------

@@ -1,0 +1,49 @@
+<@Page templateId="admin-default" title="Meta Fields">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="../index.html"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Back to Class Manager</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:WrapOutput wrapClassId="actionbar">
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="edit.html"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_pluginadd.gif" align="absmiddle" /> Add Field</a></cms:WrapOutput>
+	</cms:WrapOutput>
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Meta Fields</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataList dataSource="MetaLogic::getAllMetaFields()" emptyTemplateWrapClassId="datagrid-noresults">
+				<Template>
+					<HeaderTemplate><![CDATA[
+						<table cellspacing="0" class="datagrid">
+						<tr>
+							<th>Field Name</th>
+							<th>Friendly Name</th>
+							<th>Internal ID</th>
+							<th class="actions">Actions</th>
+						</tr>
+					]]></HeaderTemplate>
+					<ItemTemplate><![CDATA[
+						<tr>
+							<td><a href="edit.html?metafieldid=<Data field="id" />"><Data field="name" /></a></td>
+							<td><a href="edit.html?metafieldid=<Data field="id" />"><Data field="friendly_name" /></a></td>
+							<td><Data field="id" /></td>
+							<td width="100" class="actions"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_pluginedit.gif" align="absmiddle" /> <a href="edit.html?metafieldid=<Data field="id" />">Edit</a></td>
+						</tr>
+					]]></ItemTemplate>
+					<ItemTemplate><![CDATA[
+						<tr>
+							<td class="altrow1"><a href="edit.html?metafieldid=<Data field="id" />"><Data field="name" /></a></td>
+							<td class="altrow1"><a href="edit.html?metafieldid=<Data field="id" />"><Data field="friendly_name" /></a></td>
+							<td class="altrow1"><Data field="id" /></td>
+							<td class="altrow1 actions-altrow1"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_pluginedit.gif" align="absmiddle" /> <a href="edit.html?metafieldid=<Data field="id" />">Edit</a></td>
+						</tr>
+					]]></ItemTemplate>
+					<FooterTemplate><![CDATA[</table>]]></FooterTemplate>
+					<EmptyTemplate>There are not currently any meta fields.</EmptyTemplate>
+				</Template>
+			</cms:DataList>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

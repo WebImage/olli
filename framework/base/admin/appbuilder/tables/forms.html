@@ -1,0 +1,23 @@
+<@Page templateId="admin-default">
+<cms:Content placeHolderId="ph_admin_main">
+
+	<cms:Literal id="lbl_breadcrumb" />
+	<p><a href="editform.html?aid=<?php echo $app_id; ?>&table=<?php echo $table; ?>">Add Form</a></p>
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Forms</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataGrid id="dg_forms" class="datagrid">
+				<Columns>
+					<Column headerText="Form Name" field="name" />
+					<Column headerText="Actions" width="100"><![CDATA[
+						<a href="formfields.html?aid=<?php echo $app_id; ?>&table=<?php echo $table; ?>&formid=<Data field="id" />">Fields</a>
+						<a href="editform.html?aid=<?php echo $app_id; ?>&table=<?php echo $table; ?>&formid=<Data field="id" />">Edit</a>
+					]]></Column>
+				</Columns>
+			</cms:DataGrid>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

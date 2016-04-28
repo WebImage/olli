@@ -1,0 +1,146 @@
+<@Page templateId="admin-default" title="Page Title">
+
+<cms:Content placeHolderId="ph_admin_main">
+
+	<p><strong>Breadcrumb:</strong></p>
+	
+	<div class="breadcrumb">
+		<a href="#" class="breadcrumb-link"><span class="breadcrumb-element">Home</span></a>
+		<a href="#" class="breadcrumb-link"><span class="breadcrumb-element">Test</span></a>
+		<span class="breadcrumb-element">Admin Dashboard</span>
+	</div>
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Basic Panel</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">Panel Content</cms:WrapOutput>
+	</cms:WrapOutput>
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Panel w/ Description</cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel-description">Description</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">Panel Content</cms:WrapOutput>
+	</cms:WrapOutput>
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Panel w/ Sub Header</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-header2">
+			<cms:WrapOutput wrapClassId="panel-title">Sub Header</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">Panel Content</cms:WrapOutput>
+	</cms:WrapOutput>
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">DataGrid</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<div class="datagrid">
+				<table cellspacing="0" cellpadding="0" border="0">
+					<tr>
+						<th>Column #1</th>
+						<th>Column #2</th>
+						<th class="actions">Action Column</th>
+					</tr>
+					<tr>
+						<td>Odd Row</td>
+						<td>Odd Row</td>
+						<td width="100" class="actions"><a href="#">Action</a></td>
+					</tr>
+					<tr>
+						<td class="altrow1">Even Row</td>
+						<td class="altrow1">Even Row</td>
+						<td width="100" class="actions"><a href="#">Action</a></td>
+					</tr>
+					<tr>
+						<td class="section" colspan="3">Section</td>
+					</tr>
+					<tr>
+						<td class="altrow1">Even Row</td>
+						<td class="altrow1">Even Row</td>
+						<td width="100" class="actions"><a href="#">Action</a></td>
+					</tr>
+				</table>
+			</div>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">DataGrid with Summary</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<div class="datagrid">
+				<table cellspacing="0" cellpadding="0" border="0">
+					<tr>
+						<th>Column #1</th>
+						<th>Column #2</th>
+						<th>Price</th>
+					</tr>
+					<tr>
+						<td class="filter">Filter #1</td>
+						<td class="filter">Filter #2</td>
+						<td class="filter">&nbsp;</td>
+					</tr>
+					<tr>
+						<td>Text</td>
+						<td>Text</td>
+						<td width="100" class="currency">$100.00</td>
+					</tr>
+					<tr>
+						<td class="altrow">Text</td>
+						<td class="altrow">Text</td>
+						<td width="100" class="currency">$200.00</td>
+					</tr>
+					
+					<tr class="summary">
+						<td colspan="2" class="summary-name">Total</td>
+						<td class="summary-value currency">$300.00</td>
+					</tr>
+				</table>
+			</div>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Detail View</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<table cellspacing="0" cellpadding="0" border="0" class="detaileditview-sidebyside" width="100%">
+				<tr>
+					<td width="50%" class="sidebyside-cell" valign="top">
+						<div class="section-title">Title</div>
+						<div class="section-body">
+							<table cellspacing="0" border="0" border="0" class="detaileditview" width="100%">
+								<tr>
+									<td class="field divider-bottom">Field Name: </td>
+									<td class="value divider-bottom"><input type="text" /></td>
+								</tr>
+								<tr>
+									<td class="field">Field Name: </td>
+									<td class="value"><input type="text" /></td>
+								</tr>
+							</table>
+						</div>
+					</td>
+					<td width="50%" class="sidebyside-cell" valign="top">
+						<div class="section-title">Title</div>
+						<div class="section-body">
+							<table cellspacing="0" border="0" border="0" class="detaileditview" width="100%">
+								<tr>
+									<td class="field">Field Name: </td>
+									<td class="value"><textarea></textarea></td>
+								</tr>
+							</table>
+							
+						</div>
+					</td>
+				</tr>
+			</table>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

@@ -1,0 +1,276 @@
+<config version="1.0">
+	<settings>
+		<var name="DIR_WS_ADMIN" value="/admin/" helpText="Website location for admin" />
+		<var name="DIR_WS_ADMIN_CONTENT" value="%DIR_WS_ADMIN%content/" helpText="Website location for accessing the admin version website content" />
+		<var name="DIR_WS_HOME" value="/" helpText="Website location for home directory" />
+		
+		<!-- // Admin Assets // -->
+		<var name="DIR_WS_ADMIN_ASSETS" value="/assets/admin/" />
+		<var name="DIR_WS_ADMIN_ASSETS_IMG" value="%DIR_WS_ADMIN_ASSETS%img/" />
+		<var name="DIR_WS_ADMIN_ASSETS_CSS" value="%DIR_WS_ADMIN_ASSETS%css/" />
+		<var name="DIR_WS_ADMIN_ASSETS_JS" value="%DIR_WS_ADMIN_ASSETS%js/" />
+		
+		<!-- // Site Specific Assets // -->
+		<var name="DIR_WS_ASSETS" value="/assets/%SITE_KEY%/" />
+		<var name="DIR_WS_ASSETS_IMG" value="%DIR_WS_ASSETS%img/" />
+		<var name="DIR_WS_ASSETS_CSS" value="%DIR_WS_ASSETS%css/" />
+		<var name="DIR_WS_ASSETS_JS" value="%DIR_WS_ASSETS%js/" />
+		<var name="DIR_WS_ASSETS_WMS" value="%DIR_WS_ASSETS%wms/" />
+		
+		<!-- // Global Assets // -->
+		<var name="DIR_WS_GASSETS" value="/assets/global/" />
+		<var name="DIR_WS_GASSETS_IMG" value="%DIR_WS_GASSETS%img/" />
+		<var name="DIR_WS_GASSETS_CSS" value="%DIR_WS_GASSETS%css/" />
+		<var name="DIR_WS_GASSETS_JS" value="%DIR_WS_GASSETS%js/" />
+
+		<var name="DIR_FS_TMP" value="%DIR_FS_FRAMEWORK_APP%tmp/" />
+		<var name="DIR_FS_PLUGINS" value="%DIR_FS_TMP%plugins/" />
+		<var name="DIR_FS_CACHE" value="%DIR_FS_TMP%cache/" />
+		<var name="DIR_FS_ASSETS_WMS" value="%DIR_FS_HOME%assets/%SITE_KEY%/wms/" />
+		<var name="ENABLE_CACHE" value="true" />
+		<var name="ENABLE_LOCALES" value="false" />
+		<var name="ENABLE_ADMIN_LOCALES" value="false" />
+		<var name="ENABLE_PROFILES" value="false" />
+		<var name="ENABLE_ADMIN_PROFILES" value="false" />
+		
+		<var name="FILE_WS_LOGIN" value="%DIR_WS_HOME%login.html" />
+		<var name="SESSION_KEY_PREPEND" value="" helpText="Value to prepend to session key" />
+		<var name="PHONE_HOME" value="no" />
+		<var name="LOG_LEVEL" value="error" />
+		<var name="EMAIL_ERRORS" value="errors@athenacms.com" />
+		<var name="EMAIL_LOGS" value="logs@athenacms.com" />
+		<var name="EMAIL_NOTIFICATIONS" value="rjones@corporatewebimage.com" />
+		
+		<var name="ENCKEY" value="95kdka%lk$dj50a9b_*$%@&}29{|al4|';lkd$kkdhji@0dkjv98L$89lsdf~19dkl4k$(l$)kdkml2djhhmvnx47U$j&*$(9k31" />
+		<!-- NOT YET USED 
+		<var name="LINK_STORE_PRODUCT" value="%DIR_WS_HOME%products/{product.name}-c{category.id}-p{product.id}" />
+		<var name="LINK_STORE_CATEGORY" value="%DIR_WS_HOME%shop/{category.name}" />-->
+		<var name="STORE_USE_SECURE_CHECKOUT" value="true" />
+		<var name="STORE_EMAIL_ORDER_NOTIFICATION" value="orders@athenacms.com" />
+		
+	</settings>
+	<pages>
+		<requestHandlers>
+			<add name="File" classFile="~/libraries/providers/requesthandlers/file/file.php" className="FileRequestHandler" />
+			<add name="Database" classFile="~/libraries/providers/requesthandlers/database/database.php" className="DatabaseRequestHandler" />
+			<!-- 
+			  -- Error: Primarily used by 404 Page Not Found
+			  -- This page request handler will handle any requests that get this far.  
+			  -->
+			<add name="Error" classFile="~/libraries/providers/requesthandlers/error/error.php" className="ErrorRequestHandler" />
+			<!-- 
+			  -- These page request handlers will never be checked because the error handler above intercepts everything
+			  -- Items here can only be called directly using a pathMappings entry below
+			  -->
+			<add name="Store" classFile="~/plugins/store/libraries/providers/requesthandlers/store/store.php" className="StoreRequestProvider" />
+			<add name="Admin" classFile="~/libraries/providers/requesthandlers/admin/admin.php" className="AdminRequestHandler" />
+		</requestHandlers>
+		<pathMappings>
+			<add path="/admin/(.*)" requestHandler="Admin" themeKey="admin" />
+			<add path="/products(/?.+\.html)" translate="/shop/productview.html?prodkey=$1" />
+			<add path="/shop/?" translate="/shop/categoryview.html?catkey=" requestHandler="Store" />
+			<add path="/shop/(.+\.html)" translate="/shop/categoryview.html?catkey=$1" exampleFile="~/shop/categoryview.html?catkey=$1" requesthandler="Store" />
+			<add path="/blog/([0-9]{4})/([0-9]{2})/([0-9]{2})/(.+).html" translate="/view.html?year=$1&month=$2&day=$3&slug=$4" requestHandler="Blog" />
+		</pathMappings>
+		<requireSecureConnection>
+			<add path="/checkout/.*" />
+		</requireSecureConnection>
+		<location path="/admin/.*" theme="athenacms" />
+		<location path="/admin/content/.*" theme="false" />
+	</pages>
+	<database>
+		<tables>
+			<!-- Base Tables -->
+			<add name="asset_categories" value="asset_categories" />
+			<add name="assets" value="assets" />
+			<add name="asset_parameters" value="asset_parameters" />
+			<add name="asset_types" value="asset_types" />
+			<add name="content" value="content" />
+			<add name="controls" value="controls" />
+			<add name="page_controls" value="page_controls" />
+			<add name="page_control_assets" value="page_control_assets" />
+			<add name="pages" value="pages" />
+			<add name="page_parameters" value="page_parameters" />
+			<add name="sites" value="sites" useGlobalPrefix="false" />
+			<add name="templates" value="templates" />
+			<add name="template_placeholders" value="template_placeholders" />
+			<add name="object_templates" value="object_templates" />
+			
+			<!-- Store -->
+			<add name="meta_classes" value="meta_classes" />
+			<add name="meta_classes_meta_fields" value="meta_classes_meta_fields" />
+			<add name="meta_class_dictionaries" value="meta_class_dictionaries" />
+			<add name="meta_data_types" value="meta_data_types" />
+			<add name="meta_fields" value="meta_fields" />
+			
+			<add name="products" value="products" />
+			<add name="products_extend" value="products_extend" />
+			<add name="products_standard" value="products_standard" />
+			<add name="products_apparel" value="products_apparel" />
+			<add name="categories" value="categories" />
+			<add name="categories_standard" value="categories_standard" />
+			
+			<add name="cart" value="cart" />
+			<add name="cart_addresses" value="cart_addresses" />
+			<add name="cart_parameters" value="cart_parameters" />
+			<add name="categorization" value="categorization" />
+			<add name="category_discounts" value="category_discounts" />
+			<add name="category_templates" value="category_templates" />
+			<add name="companies" value="companies" />
+			<add name="countries" value="countries" />
+			<add name="credit_card_types" value="credit_card_types" />
+			<add name="cross_sellings" value="cross_sellings" />
+			<add name="currencies" value="currencies" />
+			<add name="currency_rates" value="currency_rates" />
+			<add name="customer_addresses" value="customer_addresses" />
+			<add name="customer_attributes" value="customer_attributes" />
+			<add name="customer_cart_payments" value="customer_cart_payments" />
+			<add name="customer_cart_shipments" value="customer_cart_shipments" />
+			<add name="customer_discounts" value="customer_discounts" />
+			<add name="customer_payment_methods" value="customer_payment_methods" />
+			<add name="customer_sessions" value="customer_sessions" />
+			<add name="discount_histories" value="discount_histories" />
+			<add name="discount_restrictions" value="discount_restrictions" />
+			<add name="discounts" value="discounts" />
+			<add name="inventory" value="inventory" />
+			<add name="license_agreements" value="license_agreements" />
+			<add name="manufacturers" value="manufacturers" />
+			<add name="meta_classs" value="meta_classs" />
+			<add name="meta_class_meta_fields" value="meta_class_meta_fields" />
+			<add name="meta_class_dictionaries" value="meta_class_dictionaries" />
+			<add name="meta_data_types" value="meta_data_types" />
+			<add name="offices" value="offices" />
+			<add name="order_attributes" value="order_attributes" />
+			<add name="order_notes" value="order_notes" />
+			<add name="order_payments" value="order_payments" />
+			<add name="order_shipments" value="order_shipments" />
+			<add name="order_sku_shipments" value="order_sku_shipments" />
+			<add name="order_sku_sn" value="order_sku_sn" />
+			<add name="order_skus" value="order_skus" />
+			<add name="order_sku_parameters" value="order_sku_parameters" />
+			<add name="order_status" value="order_status" />
+			<add name="orders" value="orders" />
+			<add name="packages" value="packages" />
+			<add name="payment_options" value="payment_options" />
+			<add name="payment_option_parameters" value="payment_option_parameters" />
+			<add name="pre_gen_sn" value="pre_gen_sn" />
+			<add name="product_accessories" value="product_accessories" />
+			<add name="product_editorial_reviews" value="product_editorial_reviews" />
+			<add name="product_reviews" value="product_reviews" />
+			<add name="product_templates" value="product_templates" />
+			<add name="restrictions_skus" value="restrictions_skus" />
+			<add name="review_ratings" value="review_ratings" />
+			<add name="shipping_countries" value="shipping_countries" />
+			<add name="shipping_method_cases" value="shipping_method_cases" />
+			<add name="shipping_method_parameters" value="shipping_method_parameters" />
+			<add name="shipping_methods" value="shipping_methods" />
+			<add name="shipping_option_parameters" value="shipping_option_parameters" />
+			<add name="shipping_options" value="shipping_options" />
+			<add name="shipping_packages" value="shipping_packages" />
+			<add name="shipping_regions" value="shipping_regions" />
+			<add name="zips" value="zips" />
+			
+			<add name="skus" value="skus" />
+			<add name="skus_clothes" value="skus_clothes" />
+			
+			<add name="skus_discounts" value="skus_discounts" />
+			<add name="sku_templates" value="sku_templates" />
+			<add name="sn_package_parameters" value="sn_package_parameters" />
+			<add name="sn_packages" value="sn_packages" />
+			<add name="state_provinces" value="state_provinces" />
+			<add name="tax_categories" value="tax_categories" />
+			<add name="tax_regions" value="tax_regions" />
+			<add name="tax_values" value="tax_values" />
+			<add name="taxes" value="taxes" />
+
+			<!-- Membership Tables -->
+			<add name="memberships" value="memberships" />
+			<add name="memberships_roles" value="memberships_roles" />
+			<add name="membership_parameters" value="membership_parameters" />
+			<add name="permissions" value="permissions" />
+			<add name="roles" value="roles" />
+			<add name="roles_permissions" value="roles_permissions" />
+			<add name="sites" value="sites" />
+			
+			<!-- Extendable Table (Table Builder) -->
+			<add name="pvt_apps" value="pvt_apps" />
+			<add name="pvt_tables" value="pvt_tables" />
+			<add name="pvt_table_fields" value="pvt_table_fields" />
+			<add name="pvt_table_relationships" value="pvt_table_relationships" />
+			<add name="pvt_field_types" value="pvt_field_types" />
+			<add name="pvt_forms" value="pvt_forms" />
+			<add name="pvt_form_fields" value="pvt_form_fields" />
+			
+			<!-- Publishable Content Related Tables (Feeds) -->
+			<add name="feeds" value="feeds" />
+			<add name="feed_categories" value="feed_categories" />
+			<add name="feed_comments" value="feed_comments" />
+			<add name="feed_items" value="feed_items" />
+			<add name="feed_types" value="feed_types" />
+			
+			<!-- Calendars -->
+			<add name="calendars" value="calendars" />
+			<add name="calendar_items" value="calendar_items" />
+			
+			<!-- System Packages -->
+			<add name="sys_packages" value="sys_packages" />
+			
+			<!-- CRM -->
+			<add name="crm_contact_attachments" value="crm_contact_attachments" />
+			<add name="crm_addresses" value="crm_addresses" />
+			<add name="crm_companies" value="crm_companies" />
+			<add name="crm_contact_notes" value="crm_contact_notes" />
+			<add name="crm_contact_groups" value="crm_contact_groups" />
+			<add name="crm_contacts" value="crm_contacts" />
+			<add name="crm_relationships" value="crm_relationships" />
+			<add name="crm_contacts_groups" value="crm_contacts_groups" />
+			<add name="crm_relationship_types" value="crm_relationship_types" />
+			<add name="crm_tickets" value="crm_tickets" />
+			<add name="crm_ticket_status" value="crm_ticket_status" />
+			<add name="crm_lists" value="crm_lists" />
+			<add name="crm_ticket_status_history" value="crm_ticket_status_history" />
+			
+			<!-- Repo Plugin -->
+			<add name="nodes" value="nodes" />
+			<add name="node_types" value="node_types" />
+			<add name="node_spaces" value="node_spaces" />
+			<add name="namespace_registry" value="namespace_registry" />
+			
+			<!-- Plugins -->
+			<add name="plugins" value="plugins" />
+			<add name="installed_dependencies" value="installed_dependencies" />
+		</tables>
+	</database>
+	<membership defaultProvider="SqlMemberProvider">
+		<providers>
+			<add name="SqlMemberProvider" classFile="~/libraries/providers/members/sqlmembershipprovider.php" className="SqlMembershipProvider" loginUrl="/login.php" requireSSL="false" slidingExpiration="true" applicationName="MyApplication" />
+			<add name="ListingMembershipProvider" classFile="~/libraries/providers/members/listingmembershipprovider.php" className="ListingMembershipProvider" />
+			<add name="CartMember" classFile="~/libraries/providers/members/cartmember.php" className="SqlCartMembershipProvider" loginUrl="/login.php" requireSSL="false" slidingExpiration="true" applicationName="MyApplication" />
+		</providers>
+	</membership>
+	<roleManager defaultProvider="SqlRoleProvider">
+		<providers>
+			<add name="SqlRoleProvider" classFile="~/libraries/providers/roles/sqlroleprovider.php" className="SqlRoleProvider" applicationName="MyApplication" />
+		</providers>
+	</roleManager>
+	<profile >
+		<providers>
+			<!--<add name="iPhone" classFile="~/libraries/providers/profiles/iphone.php" className="IPhoneProfileProvider" />
+			<add name="Mobile" classFile="~/libraries/providers/profiles/mobile.php" className="MobileProfileProvider" />
+			<add name="Default" classFile="~/libraries/providers/profiles/default.php" className="DefaultProfileProvider" />-->
+		</providers>
+	</profile>
+	<cacheManager defaultProvider="">
+		<providers>
+			<add name="config" classFile="~/libraries/providers/cache/object.php" className="CWI_PROVIDER_ObjectCacheProvider" />
+			<add name="sync" classFile="~/libraries/providers/cache/object.php" className="CWI_PROVIDER_ObjectCacheProvider" />
+		</providers>
+	</cacheManager>
+	<store>
+		<shippingModules>
+			<add name="UPS" classFile="~/store/modules/shipping/ups.php" className="ShippingUPS" applicationName="MyApplication" />
+			<add name="Standard" classFile="~/store/modules/shipping/standard.php" className="ShippingStandard" />
+			<add name="FedEx" classFile="~/store/modules/shipping/fedex.php" className="ShippingFedEx" />
+		</shippingModules>
+	</store>
+</config>

@@ -1,0 +1,7 @@
+<cms:DataList id="applist" dataSource="PvtTableLogic::getAllApps()">
+	<Template>
+		<ItemTemplate><![CDATA[
+			<a href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>appbuilder/tables/?aid=<Data field="id" />"><Data field="name" /></a>
+		]]></ItemTemplate>
+	</Template>
+</cms:DataList>

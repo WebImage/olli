@@ -1,0 +1,76 @@
+<@Page templateId="admin-default">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>olli/courses/view.html?cid=<?php echo Page::get('product_id'); ?>"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" border="0" align="absmiddle" /> Back to Course</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+	<table cellspacing="7" cellpadding="0" border="0" width="100%" class="panel">
+		<tr>
+			<td width="250" valign="top">
+				<cms:WrapOutput wrapClassId="panel">
+					<cms:WrapOutput wrapClassId="panel-header">
+						<cms:WrapOutput wrapClassId="panel-title">Export</cms:WrapOutput>
+					</cms:WrapOutput>
+					<cms:WrapOutput wrapClassId="panel-body-content" style="font-size:large;">
+						<a href="<cms:Literal id="export_link" />">Export Enrollment</a>
+					</cms:WrapOutput>
+				</cms:WrapOutput>
+				
+				<cms:WrapOutput wrapClassId="panel">
+					<cms:WrapOutput wrapClassId="panel-header">
+						<cms:WrapOutput wrapClassId="panel-title">Total Enrolled</cms:WrapOutput>
+					</cms:WrapOutput>
+					<cms:WrapOutput wrapClassId="panel-body-content" style="font-size:large;">
+						<img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>admin/person.png" width="50" height="64" align="absmiddle" />
+						&nbsp;&nbsp;
+						<cms:Literal id="lbl_total_enrolled" />
+					</cms:WrapOutput>
+				</cms:WrapOutput>
+
+				<cms:WrapOutput wrapClassId="panel">
+					<cms:WrapOutput wrapClassId="panel-header">
+						<cms:WrapOutput wrapClassId="panel-title">By Type:</cms:WrapOutput>
+					</cms:WrapOutput>
+					<cms:WrapOutput wrapClassId="panel-body-content">
+						<table cellspacing="0" cellpadding="0" border="0" class="datagrid">
+							
+						<cms:DataList id="dl_member_types">
+							<Template>
+								<ItemTemplate><![CDATA[
+									<tr>
+										<td style="background-color:#<Data field="color" />;"><span style="color:#fff;"><Data field="type"/></span></td>
+										<td style="background-color:#<Data field="color" />;"><span style="color:#fff;"><Data field="num_enrolled"/></span></td>
+									</tr>
+								]]></ItemTemplate>
+							</Template>
+						</cms:DataList>
+						</table>
+						<cms:Literal id="chart_member_types" />
+					</cms:WrapOutput>
+				</cms:WrapOutput>
+			</td>
+			<td valign="top">
+				<cms:WrapOutput wrapClassId="panel">
+					<cms:WrapOutput wrapClassId="panel-header">
+						<cms:WrapOutput wrapClassId="panel-title"><cms:Literal id="lbl_students_header" /></cms:WrapOutput>
+					</cms:WrapOutput>
+					<cms:WrapOutput wrapClassId="panel-body">
+						<cms:DataGrid id="dg_students" class="datagrid">
+							<Columns>
+								<Column headerText="Student"><![CDATA[
+									<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_useredit.gif" width="16" height="16" border="0" align="absmiddle" /> 
+									<a href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>olli/members/view.html?membershipid=<Data field="member_id" />"><Data field="student_name" /></a>
+								]]></Column>
+								<Column headerText="Phone" field="phone1" default="&nbsp;" />
+								<Column headerText="Date Registered" field="register_date" format="database_format_date('m/d/Y', '%field')" />
+								<Column headerText="Membership" field="sku_name" default="&nbsp;" />
+								<Column headerText="Member Id" field="member_id" width="100" />
+							</Columns>
+						</cms:DataGrid>
+					</cms:WrapOutput>
+				</cms:WrapOutput>
+			</td>
+		</tr>
+	</table>
+</cms:Content>

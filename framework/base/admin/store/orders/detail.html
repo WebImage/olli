@@ -1,0 +1,190 @@
+<@Page templateId="admin-default" title="Order Details">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="index.html">Back to Orders</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Order Summary</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body" style="overflow:auto;">
+			<table cellspacing="0" cellpadding="0" border="0" width="100%" class="order-summary">
+				<tr>
+					<td align="left" valign="middle" class="order-summary-cell">
+						<table cellspacing="0" cellpadding="0" border="0"><tr>
+							<td><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>store/cart.png" width="78" height="62" border="0" /></td>
+							<td>
+								<span class="label">Order #</span><br />
+								<span class="value"><nobr><cms:Literal id="order_id" /></nobr></span><br />
+								<span class="desc">Internal system identifier.</span>
+							</td>
+						</tr></table>
+							
+					</td>
+					<td align="left" valign="middle" class="order-summary-cell-alt">
+						<table cellspacing="0" cellpadding="0" border="0"><tr>
+							<td><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>store/person.png" width="50" height="64" border="0" /></td>
+							<td>
+								<span class="label">Customer (<!--Email-->#<cms:Literal id="customer_id" />)</span><br />
+								<span class="value"><cms:Literal id="email" /></span><br />
+								<span class="desc">User's email address.</span>
+							</td>
+						</tr></table>
+					</td>
+					<td align="left" valign="middle" class="order-summary-cell">
+						<table cellspacing="0" cellpadding="0" border="0"><tr>
+							<td><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>store/calendar.png" width="60" height="64" border="0" /></td>
+							<td>
+								<span class="label">Date Ordered</span><br />
+								<span class="value"><cms:Literal id="order_date" /></span><br />
+								<span clas="desc"><cms:Literal id="order_date_year" /></span>
+							</td>
+						</tr></table>
+					</td>
+					<td align="left" valign="middle" class="order-summary-cell-alt">
+						<table cellspacing="0" cellpadding="0" border="0"><tr>
+							<td><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>store/tag.png" width="58" height="34" border="0" /></td>
+							<td>
+								<span class="label">Order Total</span><br />
+								<span class="value">$<cms:Literal id="order_total" /></span><br />
+								<span class="desc">Total Order Cost.</span>
+							</td>
+						</tr></table>
+					</td>
+					<td align="left" valign="middle" class="order-summary-cell order-summary-status">
+						<table cellspacing="0" cellpadding="0" border="0"><tr>
+							<td><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>store/refresh.png" width="64" height="62" border="0" /></td>
+							<td>
+								<span class="label2">Status</span><br />
+								<span class="value">
+									<form method="post" style="margin:0;" id="frm">
+										<cms:Input type="hidden" id="id" />
+										<cms:Select id="cbo_order_status_id" class="order-summary-select" textField="friendly_name" onchange="document.getElementById('frm').submit();" /><cms:Literal id="order_status" visible="false"/></span>
+									</form>
+								<span class="desc">Current Order Status.</span>
+							</td>
+						</tr></table>
+					</td>
+				</tr>
+			</table>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Order Items</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataGrid id="dl_order_items" class="datagrid">
+				<Columns>
+					<Column headerText="Qty." field="quantity" width="50"/>
+					<Column headerText="Sku #" field="sku_code" width="100" />
+					<Column headerText="Product Name" field="product_name" />
+					<Column headerText="Sku/Option Name" field="sku_name" />
+					<Column headerText="Unit Price" field="price" width="100" />
+					<Column headerText="Discount" field="discount" width="100" />
+					<Column headerText="Total Price" field="total_price" width="100" />
+				</Columns>
+			</cms:DataGrid>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+		
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Order Shipments</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataList id="dl_order_shipments">
+				<Template>
+					<GroupItemTemplate groupBy="order_shipment_id"><![CDATA[
+						<div class="shipment-panel">
+							<div class="shipment-panel-header">Shipment #<Data field="shipment_number" /></div>
+							<table cellspacing="7" cellpadding="0" border="0" class="shipment-panel" width="100%%">
+								<tr>
+									<td width="300" valign="top">
+										<div class="shipping-information">
+											<h1>Shipment Information</h1>
+											<h2>Ship To:</h2>
+											<div class="shipping-information-body">
+												<table cellpadding="0" cellpadding="0" border="0" class="ship-to"><tr>
+													<td><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>store/person.png" width="50" height="64" border="0" /></td>
+													<td><Data field="shipment_info" /></td>
+												</tr></table>
+											</div>
+											<h2>Shipping Order Details:</h2>
+											<div class="shipping-information-body">
+												<table cellspacing="0" cellpadding="0" border="0" width="100%%" class="shipping-order-details">
+												<tr>
+													<td valign="top">Method/Carrier:</td>
+													<td valign="top"><Data field="shipping_method_friendly_name" /></td>
+												</tr>
+												<tr>
+													<td valign="top">Shipping Cost:</td>
+													<td valign="top">$<Data field="order_shipment_shipping_cost" format="number_format('%field', 2)" /></td>
+												</tr>
+												<tr>
+													<td valign="top">Shipping Date:</td>
+													<td valign="top"><Data field="order_shipment_shipment_date" format="database_format_date('m/d/Y', '%field', 'N/A')" /></td>
+												</tr>
+												<tr>
+													<td valign="top">Tax:</td>
+													<td valign="top">$<Data field="order_shipment_tax" format="number_format('%field', 2)" /></td>
+												</tr>
+												<tr>
+													<td valign="top">Tracking Number:</td>
+													<td valign="top"><Data field="order_shipment_tracking_number" /></td>
+												</tr>
+											</table>
+											</div>
+										</div>
+										
+										
+										
+										
+									</td>
+									<td valign="top">
+									
+										<div class="order-details">
+											<h1><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>store/cart3d.png" width="59" height="61" align="absmiddle" border="0" /> Shipment Items:</h1>
+											<div class="body">
+												<table cellspacing="0" cellpadding="0" border="0" class="datagrid">
+												<tr>
+													<th>Qty</th>
+													<th>Description</th>
+													<th>Sku #</th>
+													<th>Shipped</th>
+													<th>Unit Price</th>
+													<th>Discount</th>
+													<th>Total Price</th>
+												</tr>
+												%s
+												</table>
+											</div>
+										</div>
+									</td>
+								</tr>
+							</table>
+						</div>
+					]]></GroupItemTemplate>
+					<ItemTemplate><![CDATA[
+						<tr>
+							<td><Data field="quantity" /></td>
+							<td><Data field="sku_id" /></td>
+							<td><Data field="product_name" /> - <Data field="sku_name" /></td>
+							<td class="<Data field="shipped_status_class" />"><Data field="shipped" /></td>
+							<td class="currency">$<Data field="order_sku_price" format="number_format('%field', 2)" /></td>
+							<td class="currency">$<Data field="order_sku_discount" format="number_format('%field', 2)" /></td>
+							<td class="currency">$<Data field="order_sku_total_price" format="number_format('%field', 2)" /></td>
+						</tr>
+					]]></ItemTemplate>
+					<EmptyTemplate>This order does not contain any shipments.</EmptyTemplate>
+				</Template>
+			</cms:DataList>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+
+
+</cms:Content>

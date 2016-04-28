@@ -1,0 +1,51 @@
+<@Page templateId="admin-default" title="Edit Tax Value">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="taxvalues.html?regionid=<?php echo $tax_region_id; ?>"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Back to Tax Categories</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+	<form method="post" action="taxvalueedit.html">
+	<cms:Input type="hidden" id="regionid" />
+	<cms:Input type="hidden" id="categoryid" />
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Tax Values</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-header2">
+			<cms:WrapOutput wrapClassId="panel-title"><cms:Literal id="lbl_location_category" /></cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<table cellspacing="0" cellpadding="0" border="0" class="datagrid">
+				<tr>
+					<th>Tax</th>
+					<th>Tax Basis</th>
+					<th>Tax Percentage</th>
+				</tr>
+				
+				<cms:DataList id="taxvaluelist" wrapOutput="">
+					<Template>
+						<ItemTemplate><![CDATA[
+							<input type="hidden" name="taxes[]" value="<Data field="tax_id" />" />
+							<input type="hidden" name="id_<Data field="tax_id" />" value="<Data field="id"/>" />
+							<tr>
+								<td width="100" nowrap="nowrap"><nobr><Data field="tax_name" />: </nobr></td>
+								<td width="150"><Data field="cbo_basis" /></td>
+								<td>
+									<input type="text" name="percentage_<Data field="tax_id" />" value="<Data field="percentage" />" size="6" />%
+									 Enter as a whole number.  For example, for 7.75% tax, enter 7.75 - NOT 0.075.
+								</td>
+							</tr>
+						]]></ItemTemplate>
+					</Template>
+				</cms:DataList>
+				
+			</table>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<input type="submit" value="Save" class="save" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	</form>
+</cms:Content>

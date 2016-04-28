@@ -1,0 +1,19 @@
+<config version="1.0">
+	<configurables>
+		<configurable var="contentId" type="Auto" />
+		<configurable var="class" type="Input" label="CSS Class" helpText="The CSS class that will wrap this content module" />
+		<xconfigurable var="headerType" type="Select" label="Header Type" helpText="Show the title as text or an image" onChange="refresh">
+			<option key="txt" text="Display as Text" />
+			<option key="img" text="Display as Image" />
+		</xconfigurable>
+		<configurable var="headerFormat" type="Select" label="Header Format">
+			<option key="none" text="Do Not Display" />
+			<option key="h1" text="Heading 1" />
+			<option key="h2" text="Heading 2" />
+			<option key="h3" text="Heading 3" />
+			<option key="h4" text="Heading 4" />
+			<option key="h5" text="Heading 5" />
+			<option key="h6" text="Heading 6" />
+		</configurable>
+	</configurables>
+</config>

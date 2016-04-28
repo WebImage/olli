@@ -1,0 +1,21 @@
+<config version="1.0">
+	<configurables>
+		<configurable var="feedId" type="Auto" />
+		<configurable var="class" type="Input" label="CSS Class" helpText="The CSS class that will wrap this content module" />
+		<xconfigurable var="filterType" type="Select" label="Filter Type" helpText="Filter type">
+			<option key="All" text="All" />
+			<option key="MostRecent" text="Most Recent" />
+			<option key="MostPopular" text="Most Popular" />
+		</xconfigurable>
+		<xconfigurable var="filterCategory" type="Select" label="Category" />
+		<xconfigurable var="paginate" type="Select" label="Paginate Results">
+			<option key="false" text="No" />
+			<option key="true" text="Yes" />
+		</xconfigurable>
+		<xconfigurable var="resultsPerPage" type="Input" label="Results Per Page" />
+		<configurable var="displayTitle" type="Select" label="Display Title">
+			<option key="1" text="Yes" />
+			<option key="0" text="No" />
+		</configurable>
+	</configurables>
+</config>

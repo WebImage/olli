@@ -1,0 +1,49 @@
+<@Page templateId="admin-default" title="Recent Orders" />
+
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title"><form method="get" style="margin:0;"><cms:Input type="text" id="numrecent" value="100" size="3" maxlength="4" /> Most Recent Orders <input type="submit" value="Update" /></form></cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataList id="dl_orders" class="datagrid">
+				<Template>
+					<HeaderTemplate><![CDATA[
+						<table cellspacing="0" cellpadding="0" border="0">
+							<tr>
+								<th>Order No.</th>
+								<th>Total</th>
+								<th>Order Date</th>
+								<th>Email</th>
+								<th>Status</th>
+								<th>Actions</th>
+							</tr>
+					]]></HeaderTemplate>
+					
+					<ItemTemplate><![CDATA[
+						<tr>
+							<td style="<Data field="row_style" />" nowrap="nowrap">
+								<nobr>
+									<img src="/assets/olli/img/<Data field="flag_image" />" width="16" height="16" border="0" align="absmiddle" /> 
+									<a href="details.html?orderid=<Data field="id" />"><Data field="id" /></a>
+								</nobr>
+							</td>
+							<td style="<Data field="row_style" />"><Data field="total" /></td>
+							<td style="<Data field="row_style" />"><Data field="created" /></td>
+							<td style="<Data field="row_style" />"><Data field="email" /></td>
+							<td style="<Data field="row_style" />"><Data field="order_status" /></td>
+							<td style="<Data field="row_style" />">
+								<a href="details.html?orderid=<Data field="id" />"><strong>View Order</strong></a>
+								<Data field="flag_link" />
+							</td>
+						</tr>
+					]]></ItemTemplate>
+					
+					<FooterTemplate><![CDATA[
+						</table>
+					]]></FooterTemplate>
+				</Template>
+			</cms:DataList>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

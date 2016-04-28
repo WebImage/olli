@@ -1,0 +1,52 @@
+<@Page templateId="admin-default" title="Role Permissions">
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:WrapOutput wrapClassId="actionbar">
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="index.html"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Back </a></cms:WrapOutput>
+	</cms:WrapOutput>
+	
+	<form method="post">
+	<cms:Input type="hidden" id="roleid" />
+	<style type="text/css">
+		/*tr.permission-highlight:hover td:hover { background-color:#e1e1e1; }*/
+		tr.permission-highlight td.highover { background-color:#e1e1e1; }
+	</style>
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Role Permissions</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataGrid id="dg_permissions" class="datagrid">
+				<Columns rowClass="permission-highlight">
+					<Column headerText="Permission" field="permission" />
+					<Column headerText="Create" field="can_create" width="100" align="center" />
+					<Column headerText="Read" field="can_read" width="100" align="center" />
+					<Column headerText="Update" field="can_update" width="100" align="center" />
+					<Column headerText="Delete" field="can_delete" width="100" align="center" />
+				</Columns>
+			</cms:DataGrid>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<cms:Input type="submit" value="Save" class="save" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	</form>
+	<script type="text/javascript">
+		jQuery(document).ready(function() {
+			jQuery('input[type=checkbox]').parent('td').hover(
+				function(){
+					$(this).toggleClass('highover');
+				},
+				function(){
+					$(this).toggleClass('highover');
+				}
+			);
+			jQuery('input[type=checkbox]').parent('td').click(function(event){
+				if (jQuery(event.target).is('td')) 
+					checkbox = $(this).children('input[type=checkbox]').each(function(){
+						$(this).attr('checked', !$(this).attr('checked'));
+					});
+			});
+						
+		});
+	</script>
+</cms:Content>

@@ -1,0 +1,54 @@
+<@Page templateId="admin-default" title="Registered Users">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="viewall.html">Search Users</a></cms:WrapOutput>
+</cms:Content>
+
+
+<cms:Content placeHolderId="ph_admin_main">
+	<!--<div align="center"><img src="http://chart.apis.google.com/chart?cht=p3&chd=t:20,50,30&chs=500x200&chl=Semster%20Member|Annual%20Member|Non%20Member&chco=2a5545" width="500" height="200" border="0" /></div>-->
+	<cms:WrapOutput wrapClassId="actionbar">
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="edit.html">Create New User</a></cms:WrapOutput>
+	</cms:WrapOutput>
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title"><form method="get" style="margin:0;"><cms:Input type="text" id="mostrecent" value="30" size="2" maxlength="3" /> Most Recently Added Users <input type="submit" value="Update" /></form></cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataGrid id="dg_member_profiles" class="datagrid">
+				<Columns rowClass=",altrow1">
+					<Column width="16"><![CDATA[
+						<a href="view.html?membershipid=<Data field="membership_id" />"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_useredit.gif" width="16" height="16" border="0" /></a>
+					]]></Column>
+					<Column headerText="ID" field="membership_id" />
+					<Column width="100" headerText="First Name"><![CDATA[
+						<a href="view.html?membershipid=<Data field="membership_id" />"><strong><Data field="fname" /></strong></a>
+					]]></Column>
+					<Column width="100" headerText="Last Name"><![CDATA[<a href="view.html?membershipid=<Data field="membership_id" />"><strong><Data field="lname" /></strong></a>]]></Column>
+					<Column width="60" headerText="Age" />
+					<Column headerText="Phone" field="phone1" format="normalize_student_phone_number('%field')" />
+					<Column headerText="Location"><![CDATA[
+						<Data field="location" />
+					]]></Column>
+					<Column headerText="Username" field="username" />
+					<Column headerText="Email"><![CDATA[
+						<a href="mailto:<Data field="email" />"><Data field="email" /></a>
+					]]></Column>
+					<Column headerText="Added" field="created" format="database_format_date('M d', '%field')" />
+					<Column width="100" headerText="Actions" class="actions"><![CDATA[
+						<a href="view.html?membershipid=<Data field="membership_id" />">View Student</a>
+					]]></Column>
+				</Columns>
+			</cms:DataGrid>
+			<script type="text/javascript">
+				jQuery('#dg_member_profiles tr').click(function() {
+					//alert('do something');
+					jQuery(this).children('a:first').each(function() {
+					});
+				});
+				
+			</script>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

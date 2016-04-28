@@ -1,0 +1,43 @@
+<h1>The Osher Lifelong Learning Institute at CSUMB</h1>
+
+<div id="home-questions">
+	<dl>
+		<dt><img src="<?php echo DIR_WS_HOME ?>assets/i/i_quote.gif" width="35" height="35" border="0" align="baseline" /> What is OLLI?</dt>
+		<dd>Osher Lifelong Learning Institute (OLLI) at CSUMB is a dynamic community of Adults age 50 years and better interested in the sheer joy of learning.<br />
+		<a href="<?php echo DIR_WS_HOME ?>pages/about/index">Learn More</a></dd>
+		
+		<dt><img src="<?php echo DIR_WS_HOME ?>assets/i/i_quote.gif" width="35" height="35" border="0" align="baseline" /> What is an OLLI Plum membership and how much does it cost?</dt>
+		<dd>OLLI at CSUMB is offering a special introductory OLLI Charter Membership for 2008/2009 academic school year. Take advantage of this special offer today!<br />
+		<a href="<?php echo DIR_WS_HOME ?>pages/members/about">Learn More</a></dd></dd>
+		
+		<dt><img src="<?php echo DIR_WS_HOME ?>assets/i/i_quote.gif" width="35" height="35" border="0" align="baseline" /> Do I have to be an OLLI Plum member to participate in OLLI?</dt>
+		<dd>No. You may purchase OLLI classes individually. However... <a href="<?php echo DIR_WS_HOME ?>pages/members/charter">Learn More</a></dd>
+		
+		<dt><img src="<?php echo DIR_WS_HOME ?>assets/i/i_quote.gif" width="35" height="35" border="0" align="baseline" /> How do I talk to someone about OLLI?</dt>
+		<dd>The non-profit Osher Lifelong Learning Institute (OLLI) at CSUMB is administered through CSUMB Extended Education.<br />
+		<a href="<?php echo DIR_WS_HOME ?>pages/about/contact"><nobr>View Contact Information</nobr></a></dd>
+	</dl>
+</div>
+<!--
+<p><a href="#aboutolli">What is OLLI?</a></p>
+<p><a href="<?php echo DIR_WS_HOME ?>pages/members/about">What is an OLLI charter membership and how much does it cost?</a></p>
+<p><a href="#chartermember">Do I have to be an OLLI charter member to participate in OLLI?</a></p>
+<p><a href="<?php echo DIR_WS_HOME ?>pages/about/contact">How do I talk to someone about OLLI?</a></p>
+<p><a href="<?php echo DIR_WS_HOME ?>pages/members/about">Become an OLLI charter member today!</a></p>
+
+<a name="aboutolli"></a>
+<h2>What is OLLI?</h2>
+<p>Osher Lifelong Learning Institute (OLLI) at CSUMB is a dynamic community of Adults age 50 years and better interested in the sheer joy of learning. OLLI members participate in university-level educational experiences, CSUMB faculty research speaker series, exciting field trips, and “insider tours” of scientific, artistic, and cultural locales. OLLI at CSUMB is designed to be invigorating, but not pressuring. Some instructors will give reasonable (and often fun) homework assignments. There are no entrance exams, final exams, grades, or course credits.</p>
+<p><a href="#top">Back to Top</a></p>
+
+<a name="chartermember"></a>
+<h2>Do I have to be an OLLI charter member to participate in OLLI?</h2>
+<p>No. You may purchase OLLI classes individually. However:</p>
+<ul>
+	<li>$80 free tuition is included with the purchase of an OLLI charter membership. This almost covers the cost of membership.</li>
+	<li>Only OLLI members may attend the Faculty Research Speaker Series</li>
+	<li>Only OLLI members may attend OLLI social events. </li>
+	<li>Most OLLI bus tours are available only to OLLI members and their guests.</li>
+</ul>
+<p><a href="#top">Back to Top</a></p>
+-->

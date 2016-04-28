@@ -1,0 +1,71 @@
+<@Page masterPageFile="~/templates/store/full.tpl" title="Finalize Order">
+
+<cms:Content id="checkout_form" placeHolderId="ph_store_main">
+	<div align="center" class="cart-steps" style="border-bottom:1px solid #6aa2c1;">
+		<table cellspacing="0" cellpadding="0" border="0">
+			<tr>
+				<td align="center" valign="middle" class="cart-step" style="padding:10px 20px 30px 20px;">
+					<img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/i_shoppingcart.gif" width="16" height="16" border="0" /><br />
+					<span class="cart-step-active" style="font-weight:bold;color:#aec4d1;">1. Sign In</span></td>
+				<td align="center" valign="middle" class="cart-step" style="padding:10px 20px 30px 20px;">
+					<img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/i_shoppingcart.gif" width="16" height="16" border="0" /><br />
+					<span class="cart-step-inactive" style="font-weight:bold;color:#aec4d1;">2. Shipping &amp; Payment</span></td>
+				<td align="center" valign="middle" class="cart-step" style="padding:10px 20px 30px 20px;background:url(/assets/img/store/bg_cartstepselected.jpg) center 0px no-repeat;">
+					<img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/i_shoppingcart.gif" width="16" height="16" border="0" /><br />
+					<span class="cart-step-inactive" style="font-weight:bold;color:#2a4757;">3. Place Order</span></td>
+			</tr>
+		</table>
+	</div>
+	<h1>Review and Checkout</h1>
+	<!--<p>Your order is not complete until you click &quot;Finalize Order&quot; below.</p>-->
+	<form method="post" action="review.html">
+		<table cellspacing="0" cellpadding="6" border="0" width="100%" style="margin:20px 0;" class="cart">
+			<tr><th>Shipping</th><th>Billing</th></tr>
+			<tr>
+				<td width="50%" valign="top"><cms:Literal id="lbl_shipping" /></td>
+				<td width="50%" valign="top"><cms:Literal id="lbl_billing" /></td>
+			</tr>
+		</table>
+		
+		<table cellspacing="0" cellpadding="6" border="0" width="100%" class="cart">
+			<tr>
+				<th class="left" width="10%">Qty.</th>
+				<th width="70%">Name</th>
+				<th width="10%">Price</th>
+				<th class="right" width="10%">Total</th>
+			</tr>
+			<cms:DataList id="dl_cart_items">
+				<Template>
+					<ItemTemplate><![CDATA[
+						<tr>
+							<td class="cartrow"><Data field="quantity" /></td>
+							<td class="cartrow"><Data field="name" /></td>
+							<td class="cartrow" align="right"><Data field="price" /></td>
+							<td class="cartrow" align="right"><Data field="total_price" /></td>
+						</tr>
+					]]></ItemTemplate>
+				</Template>
+			</cms:DataList>
+			<tr>
+				<td colspan="3" align="right" class="carttally">Sub Total:</td>
+				<td align="right" class="carttally"><cms:Literal id="lbl_subtotal" /></td>
+			</tr>
+			<tr>
+				<td colspan="3" align="right" class="carttally">Tax:</td>
+				<td align="right" class="carttally"><cms:Literal id="lbl_tax" /></td>
+			</tr>
+			<tr>
+				<td colspan="3" align="right" class="carttally">Shipping &amp; Handling:</td>
+				<td align="right" class="carttally"><cms:Literal id="lbl_shipping_cost" /></td>
+			</tr>
+			<tr>
+				<td colspan="3" align="right" class="carttotal">Total:</td>
+				<td align="right" class="carttotal"><cms:Literal id="lbl_total" /></td>
+			</tr>
+		</table>
+		
+		<cms:PlaceHolder id="ph_payment" />
+		
+		<p><cms:Input type="submit" value="Finalize Order" /></p>
+	</form>
+</cms:Content>

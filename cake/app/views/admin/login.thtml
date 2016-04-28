@@ -1,0 +1,17 @@
+<h1>Admin Login</h1>
+<form method="post" action="<?php echo DIR_WS_HOME ?>admin/login">
+	<table border="0">
+		<tr>
+			<td>Username: </td>
+			<td><?php echo $html->input('User/username'); ?></td>
+		</tr>
+		<tr>
+			<td>Password: </td>
+			<td><?php echo $html->password('User/password'); ?></td>
+		</tr>
+		<tr>
+			<td>&nbsp;</td>
+			<td><input type="image" src="<?php echo DIR_WS_HOME ?>assets/i/b_login.png" width="63" height="26" border="0" /></td>
+		</tr>
+	</table>
+</form>

@@ -1,0 +1,47 @@
+<@Page templateId="admin-default" title="Shipping Carriers">
+<cms:Content placeHolderId="ph_admin_main">
+	<p style="color:red;"><strong>Note:</strong> This page is connected to programming code and should not be modified unless you know what you are doing.</p>
+	<cms:WrapOutput wrapClassId="actionbar">
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="carrieredit.html"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_upsadd.gif" align="absmiddle" /> Add Carrier</a></cms:WrapOutput>
+	</cms:WrapOutput>
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Shipping Carriers</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataList dataSource="ShippingOptionLogic::getAllShippingOptions()">
+				<Template>
+					<HeaderTemplate><![CDATA[
+						<table cellspacing="0" cellpadding="0" border="0" class="datagrid">
+						<tr>
+							<th>Name</th>
+							<th>Internal ID</th>
+							<th class="actions">Actions</th>
+						</tr>
+					]]></HeaderTemplate>
+					<ItemTemplate><![CDATA[
+						<tr>
+							<td><a href="carrieredit.html?id=<Data field="id"/>"><Data field="name"/></a></td>
+							<td width="100"><Data field="id"/></td>
+							<td width="250" class="actions">
+								<nobr><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_truck.gif" align="absmiddle" /> <a href="methods.html?optionid=<Data field="id"/>" class="action">Carrier Methods</a></nobr> |
+								<nobr><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_upsedit.gif" align="absmiddle" /> <a href="carrieredit.html?id=<Data field="id"/>" class="action">Edit Carrier</a></nobr>
+							</td>
+						</tr>
+					]]></ItemTemplate>
+					<ItemTemplate><![CDATA[
+						<tr>
+							<td class="altrow1"><a href="carrieredit.html?id=<Data field="id"/>"><Data field="name"/></a></td>
+							<td width="100" class="altrow1"><Data field="id"/></td>
+							<td width="250" class="altrow1 actions-altrow1">
+								<nobr><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_truck.gif" align="absmiddle" /> <a href="methods.html?optionid=<Data field="id"/>" class="action">Carrier Methods</a></nobr> |
+								<nobr><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_upsedit.gif" align="absmiddle" /> <a href="carrieredit.html?id=<Data field="id"/>" class="action">Edit Carrier</a></nobr>
+							</td>
+						</tr>
+					]]></ItemTemplate>
+					<FooterTemplate><![CDATA[</table>]]></FooterTemplate>
+				</Template>
+			</cms:DataList>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

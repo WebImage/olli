@@ -1,0 +1,117 @@
+<h1>Terms</h1>
+<?php
+if (isset($terms) && is_array($terms) && count($terms) > 0) {
+	?>
+	<table cellspacing="0" cellpadding="0" border="0" class="datagrid" width="100%">
+		<tr>
+			<th>Academic Year</th>
+			<th>Term</th>
+			<th>Start</th>
+			<th>End</th>
+			<th>Registration Start</th>
+			<th>Registration End</th>
+		</tr>
+	<?php
+	$count=0;
+	foreach ($terms as $term) {
+		$count++;
+		$class = ($count % 2 == 0) ? ' class="even"':'';
+		?>
+		<tr>
+			<td <?php echo $class ?>><?php echo $term['AcademicYear']['name'] ?></td>
+			<td <?php echo $class ?>><?php echo $term['Term']['name'] ?></td>
+			<td <?php echo $class ?>><?php echo date("m/d/Y", cwi_db_to_timestamp($term['Term']['term_start'])) ?></td>
+			<td <?php echo $class ?>><?php echo date("m/d/Y", cwi_db_to_timestamp($term['Term']['term_end'])) ?></td>
+			<td <?php echo $class ?>><?php echo date("m/d/Y", cwi_db_to_timestamp($term['Term']['registration_start'])) ?></td>
+			<td <?php echo $class ?>><?php echo date("m/d/Y", cwi_db_to_timestamp($term['Term']['registration_end'])) ?></td>
+		</tr>
+		<?php
+	}
+	?>
+	</table>
+	<?php
+} else {
+	?>
+	<p>There are not currently any terms available.</p>
+	<?php
+}
+?>
+<h2>Active Term</h2>
+<table cellspacing="0" cellpadding="0" border="0" class="datagrid" width="100%">
+	<tr>
+		<th>Academic Year</th>
+		<th>Term</th>
+		<th>Start</th>
+		<th>End</th>
+		<th>Registration Start</th>
+		<th>Registration End</th>
+	</tr>
+	<tr>
+		<td><?php echo $active_term['AcademicYear']['name'] ?></td>
+		<td><?php echo $active_term['Term']['name'] ?></td>
+		<td><?php echo date("m/d/Y", cwi_db_to_timestamp($active_term['Term']['term_start'])) ?></td>
+		<td><?php echo date("m/d/Y", cwi_db_to_timestamp($active_term['Term']['term_end'])) ?></td>
+		<td><?php echo date("m/d/Y", cwi_db_to_timestamp($active_term['Term']['registration_start'])) ?></td>
+		<td><?php echo date("m/d/Y", cwi_db_to_timestamp($active_term['Term']['registration_end'])) ?></td>
+	</tr>
+</table>
+<h2>Active Registration Term</h2>
+<table cellspacing="0" cellpadding="0" border="0" class="datagrid" width="100%">
+	<tr>
+		<th>Academic Year</th>
+		<th>Term</th>
+		<th>Start</th>
+		<th>End</th>
+		<th>Registration Start</th>
+		<th>Registration End</th>
+	</tr>
+	<tr>
+		<td><?php echo $registration_term['AcademicYear']['name'] ?></td>
+		<td><?php echo $registration_term['Term']['name'] ?></td>
+		<td><?php echo date("m/d/Y", cwi_db_to_timestamp($registration_term['Term']['term_start'])) ?></td>
+		<td><?php echo date("m/d/Y", cwi_db_to_timestamp($registration_term['Term']['term_end'])) ?></td>
+		<td><?php echo date("m/d/Y", cwi_db_to_timestamp($registration_term['Term']['registration_start'])) ?></td>
+		<td><?php echo date("m/d/Y", cwi_db_to_timestamp($registration_term['Term']['registration_end'])) ?></td>
+	</tr>
+</table>
+
+<h2>Next Active Term</h2>
+
+<table cellspacing="0" cellpadding="0" border="0" class="datagrid" width="100%">
+	<tr>
+		<th>Academic Year</th>
+		<th>Term</th>
+		<th>Start</th>
+		<th>End</th>
+		<th>Registration Start</th>
+		<th>Registration End</th>
+	</tr>
+	<tr>
+		<td><?php echo $next_active_term['AcademicYear']['name'] ?></td>
+		<td><?php echo $next_active_term['Term']['name'] ?></td>
+		<td><?php echo date("m/d/Y", cwi_db_to_timestamp($next_active_term['Term']['term_start'])) ?></td>
+		<td><?php echo date("m/d/Y", cwi_db_to_timestamp($next_active_term['Term']['term_end'])) ?></td>
+		<td><?php echo date("m/d/Y", cwi_db_to_timestamp($next_active_term['Term']['registration_start'])) ?></td>
+		<td><?php echo date("m/d/Y", cwi_db_to_timestamp($next_active_term['Term']['registration_end'])) ?></td>
+	</tr>
+</table>
+
+<h2>Next Active Registration Term</h2>
+<table cellspacing="0" cellpadding="0" border="0" class="datagrid" width="100%">
+	<tr>
+		<th>Academic Year</th>
+		<th>Term</th>
+		<th>Start</th>
+		<th>End</th>
+		<th>Registration Start</th>
+		<th>Registration End</th>
+	</tr>
+	<tr>
+		<td><?php echo $next_registration_term['AcademicYear']['name'] ?></td>
+		<td><?php echo $next_registration_term['Term']['name'] ?></td>
+		<td><?php echo date("m/d/Y", cwi_db_to_timestamp($next_registration_term['Term']['term_start'])) ?></td>
+		<td><?php echo date("m/d/Y", cwi_db_to_timestamp($next_registration_term['Term']['term_end'])) ?></td>
+		<td><?php echo date("m/d/Y", cwi_db_to_timestamp($next_registration_term['Term']['registration_start'])) ?></td>
+		<td><?php echo date("m/d/Y", cwi_db_to_timestamp($next_registration_term['Term']['registration_end'])) ?></td>
+	</tr>
+</table>

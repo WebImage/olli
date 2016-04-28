@@ -1,0 +1,5 @@
+<form method="post" action="<?php echo DIR_WS_HOME ?>admin/cart/view/">
+	<input type="hidden" name="member_type" value="Member" />
+	<input type="text" name="member_id" value="<?php echo cwi_get_param($this->params['form'], $member_id) ?>" />
+	<input type="submit" value="Get Cart" />	
+</form>

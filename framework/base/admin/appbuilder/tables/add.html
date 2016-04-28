@@ -1,0 +1,22 @@
+<@Page templateId="admin-default">
+<cms:Content placeHolderId="ph_admin_main">
+	<form method="post">
+		<table cellspacing="0" cellpadding="5" border="0">
+			<tr>
+				<td valign="top">Friendly Name: </td>
+				<td valign="top">
+					<cms:Input type="text" id="friendly_name" /> 
+					<em>(Plural, e.g. &quot;Customers&quot;)</em>
+				</td>
+			</tr>
+			<tr>
+				<td valign="top">Singular Name:</td>
+				<td valign="top">
+					<cms:Input type="text" id="instance_name" /> 
+					<em>(e.g. &quot;Customer&quot;)</em>
+				</td>
+			</tr>
+		</table>
+		<input type="submit" value="Save" />
+	</form>
+</cms:Content>

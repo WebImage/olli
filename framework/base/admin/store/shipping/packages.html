@@ -1,0 +1,42 @@
+<@Page templateId="admin-default" title="Shipping Packages">
+<cms:Content placeHolderId="ph_admin_main">
+	
+	<cms:WrapOutput wrapClassId="actionbar">
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="packageedit.html">Add New Package</a></cms:WrapOutput>
+	</cms:WrapOutput>
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Shipping Packages</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataList id="packageslist" dataSource="PackageLogic::getAllPackages()">
+				<Template>
+					<HeaderTemplate><![CDATA[
+						<table cellspacing="0" cellpadding="0" border="0" class="datagrid">
+						<tr>
+							<th width="90%">Name</th>
+							<th width="10%">Internal ID</th>
+							<th width="100" class="actions">Actions</th>
+						</tr>
+					]]></HeaderTemplate>
+					<ItemTemplate><![CDATA[
+						<tr>
+							<td><a href="packageedit.html?packageid=<Data field="id" />"><Data field="name" /></a></td>
+							<td><Data field="id" /></td>
+							<td class="actions"><nobr><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_box.gif" align="absmiddle" /> <a href="packageedit.html?packageid=<Data field="id" />">Edit</a></nobr></td>
+						</tr>
+					]]></ItemTemplate>
+					<ItemTemplate><![CDATA[
+						<tr>
+							<td class="altrow1"><a href="packageedit.html?packageid=<Data field="id" />"><Data field="name" /></a></td>
+							<td class="altrow1"><Data field="id" /></td>
+							<td class="altrow1 actions-altrow1"><nobr><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_box.gif" align="absmiddle" /> <a href="packageedit.html?packageid=<Data field="id" />">Edit</a></nobr></td>
+						</tr>
+					]]></ItemTemplate>
+					<FooterTemplate><![CDATA[</table>]]></FooterTemplate>
+				</Template>
+			</cms:DataList>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

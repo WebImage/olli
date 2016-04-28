@@ -1,0 +1,56 @@
+<h1>Confirm Purchase</h1>
+
+<p>You will now be taken to the payment page.</p>
+<p style="color:red;"><strong>Please note</strong> that payments may show up on your statement as &quot;Corporate Web Image&quot;.</p>
+
+<?php
+
+$ext_trans_id = $order_id;
+
+?>
+
+<form method="post" action="<?php echo UPAY_POST_LINK ?>">
+<input type="hidden" name="UPAY_SITE_ID" value="<?php echo UPAY_SITE_ID ?>" />
+<input type="hidden" name="EXT_TRANS_ID" VALUE="<?php echo $ext_trans_id ?>" />
+<input type="hidden" name="EXT_TRANS_ID_LABEL" VALUE="Order ID" />
+
+<input type="hidden" name="BILL_NAME" value="<?php echo $this->controller->user->getData('fname').$this->controller->user->getData('lname') ?>" />
+<input type="hidden" name="BILL_EMAIL_ADDRESS" value="<?php echo $this->controller->user->getData('email') ?>" />
+<input type="hidden" name="BILL_STREET1" value="<?php echo $this->controller->user->getData('addr1') ?>" />
+<input type="hidden" name="BILL_STREET2" value="<?php echo $this->controller->user->getData('addr2') ?>" />
+<input type="hidden" name="BILL_CITY" value="<?php echo $this->controller->user->getData('city') ?>" />
+<input type="hidden" name="BILL_STATE" value="<?php echo $this->controller->user->getData('state') ?>" />
+<input type="hidden" name="BILL_POSTAL_CODE" value="<?php echo $this->controller->user->getData('zip') ?>" />
+
+<input type="hidden" name="AMT" value="<?php echo number_format($this->controller->user->cart->getTotalPrice(), 2) ?>" />
+<input type="hidden" name="VALIDATION_KEY" value="<?php echo uPay_create_validation_key($ext_trans_id, $this->controller->user->cart->getTotalPrice()) ?>" />
+<input type="image" src="<?php echo DIR_WS_HOME ?>assets/i/b_continuewithpayment.png" width="170" height="26" border="0" />
+</form>
+
+<?php 
+/*
+<form action="https://www.paypal.com/us/cgi-bin/webscr" method="post">
+<input type="hidden" name="cmd" value="_cart" />
+<input type="hidden" name="business" value="@" />
+<input type="hidden" name="currency_code" value="USD" />
+<input type="hidden" name="upload" value="1" />
+
+<?php
+$items = $this->controller->user->cart->getCart();
+for ($i=0; $i< count($items); $i++) {
+	$pi = $i+1; // paypal index
+	?>
+	<input type="hidden" name="item_name_<?= $pi ?>" value="<?= $items[$i]->name ?>" />
+	<input type="hidden" name="amount_<?= $pi ?>" value="<?= number_format($items[$i]->price,2) ?>" />
+	<input type="hidden" name="quantity_<?= $pi ?>" value="<?= $items[$i]->quantity ?>" />
+	<?php
+}
+?>
+<!--
+<input type="hidden" name="tax" value="0.00" />
+<input type="hidden" name="invoice" value="" />
+-->
+<input type="hidden" name="return" value="http://www." />
+
+*/
+?>

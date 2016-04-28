@@ -1,0 +1,32 @@
+<@Page templateId="admin-default" title="Tax Management">
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:WrapOutput wrapClassId="actionbar">
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="regionedit.html">Add New Jurisdiction</a></cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="configure.html">Configure Taxes / Categories</a></cms:WrapOutput>
+	</cms:WrapOutput>
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Tax Jurisdictions</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataGrid id="taxlist" dataSource="TaxLogic::getAllRegions()" class="datagrid">
+				<Columns>
+					<Column headerText="&nbsp;" width="10"><![CDATA[
+						<a href="regionedit.html?regionid=<Data field="id" />" class="action"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_edit.gif" align="absmiddle" width="16" height="16" border="0" /></a></nobr>
+					]]></Column>
+					<Column headerText="Country"><![CDATA[<Data field="country_name" default="All Countries" />]]></Column>
+					<Column headerText="State"><![CDATA[<Data field="state_province_name" default="All States" />]]></Column>
+					<Column headerText="Zip Codes"><![CDATA[<Data field="zip" default="All Zips" />]]></Column>
+					<Column headerText="Internal ID" field="id" />
+					<Column headerText="Actions" headerClass="actions" class="actions" width="150"><![CDATA[
+						<nobr>
+							<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_coins.gif" align="absmiddle" /> <a href="taxvalues.html?regionid=<Data field="id" />">Edit Tax Values</a> | 
+							<a href="regiondelete.html?regionid=<Data field="id" />"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_delete.gif" align="absmiddle" /></a>
+						</nobr>
+					]]></Column>
+				</Columns>
+			</cms:DataGrid>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

@@ -1,0 +1,20 @@
+<@Page templateId="admin-default" title="Snapshot Manager">
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Snapshot Manager</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			The following steps will be automated:
+			<ol>
+				<li>Snapshot will be created.</li>
+				<li>System file entries will be updated in the database.</li>
+				<li>You will be prompted to proceed.</li>
+			</ol>
+			<!--
+			<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>busyanim/wait30trans.gif" alt="Waiting" width="30" height="30" border="0" align="absmiddle" /> Waiting for something.
+			-->
+			<p id="status_text">If you are seeing this message, jQuery may not be installed <noscript>or Javascript may not be enabled</noscript>.</p>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

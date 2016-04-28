@@ -1,0 +1,34 @@
+<@Page templateId="admin-default" title="Application Tables">
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:Literal id="lbl_breadcrumb" />
+	<!--
+	<div><div>
+		<a href="add.html?aid=<?php echo Page::get('aid') ?>" style="color:#333;">+ Add Table</a>
+	</div></div>
+	-->
+	<table cellspacing="0" cellpadding="0" border="0" width="100%">
+		<tr>
+			<td width="250" valign="top" style="background:url(/assets/admin/img/appbuilder/bg_explorebar.jpg) no-repeat;background-position:left top;">
+				<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>appbuilder/i_app_150x150.png" width="150" height="150" border="0" style="margin:10px;" />
+				<hr />
+				<a href="add.html?aid=<?php echo Page::get('aid') ?>" style="color:#333;">Add Table</a>
+			</td>
+			<td valign="top" style="border:1px solid #ccc;">
+				<cms:DataList id="dl_tables">
+					<Template>
+						<HeaderTemplate><![CDATA[<table cellspacing="5" cellpadding="10" border="0" width="100%">]]></HeaderTemplate>
+						<GroupItemTemplate itemsPerGroup="4"><![CDATA[<tr>%s</tr>]]></GroupItemTemplate>
+						<ItemTemplate><![CDATA[
+							<td align="center" onmouseover="this.style.backgroundColor='#e0e0e0';" onmouseout="this.style.backgroundColor='#fff';">
+								<a href="report.html?appid=<?php echo $app_id; ?>&table=<Data field="name" />"><img src="/assets/admin/img/appbuilder/i_table_120x90.gif" width="120" height="90" border="0" style="margin-bottom:5px;" /></a><br />
+								<a href="fields.html?aid=<?php echo Page::get('aid') ?>&table=<Data field="name" />" style="color:#333;"><Data field="friendly_name" format="strtoupper('%field')" /></a><br />
+							</td>
+						]]></ItemTemplate>
+						<EmptyItemTemplate><![CDATA[<td>&nbsp;</td>]]></EmptyItemTemplate>
+						<FooterTemplate><![CDATA[</table>]]></FooterTemplate>
+					</Template>
+				</cms:DataList>
+			</td>
+		</tr>
+	</table>
+</cms:Content>

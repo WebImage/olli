@@ -1,0 +1,19 @@
+<@Page templateId="admin-default" title="Packages" />
+<cms:Content placeHolderId="ph_admin_main">
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Packages</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataGrid id="dg_packages" class="datagrid">
+				<Columns>
+					<Column headerText="Package Name"><![CDATA[
+						<a href="edit.html?packageid=<Data field="id" />"><Data field="name" /></a>
+					]]></Column>
+					<Column headerText="Description" field="description" />
+				</Columns>
+			</cms:DataGrid>
+		</cms:WrapOutput>
+	</cms:WrapOutput>	
+</cms:Content>

@@ -1,0 +1,53 @@
+<@Page templateId="admin-default" title="Edit Package">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="packages.html"><img src="/assets/admin/img/icons/i_back.gif" align="absmiddle" /> Back to Packages</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+	
+	<form method="post" action="packageedit.html">
+	<cms:Input type="hidden" struct="package" structKey="id" />
+
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Edit Package Details</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			<table cellspacing="0" class="detaileditview">
+				<tr>
+					<td class="field divider-bottom"><label>Name:</label></td>
+					<td class="value divider-bottom">
+						<cms:Input type="text" struct="package" structKey="name" maxlength="20" />
+						<div class="description">Name this package according to your business needs.</div>
+					</td>
+				</tr>
+				<tr>
+					<td class="field divider-bottom"><label>Width:</label></td>
+					<td class="value divider-bottom">
+						<cms:Input type="text" struct="package" structKey="width" size="5" maxlength="10" />
+						<div class="description">Dimensions in inches.</div>
+					</td>
+				</tr>
+				<tr>
+					<td class="field divider-bottom"><label>Height:</label></td>
+					<td class="value divider-bottom">
+						<cms:Input type="text" struct="package" structKey="height" size="5" maxlength="10" />
+						<div class="description">Dimensions in inches.</div>
+					</td>
+				</tr>
+				<tr>
+					<td class="field"><label>Length:</label></td>
+					<td class="value">
+						<cms:Input type="text" struct="package" structKey="length" size="5" maxlength="10" />
+						<div class="description">Dimensions in inches.</div>
+					</td>
+				</tr>
+			</table>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<cms:Input type="submit" value="Save" class="save" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	</form>
+</cms:Content>

@@ -1,0 +1,31 @@
+<h1>Registered Courses</h1>
+<p><a href="<?php echo DIR_WS_HOME?>courses/">Find more classes.</a></p>
+<?php if (isset($courses) && is_array($courses) && count($courses) > 0) {
+	?>
+	<table cellspacing="0" cellpadding="0" border="0" width="100%" class="datagrid">
+		<tr>
+			<th>Course #</th>
+			<th>Course Name</th>
+			<th>Term</th>
+		</tr>
+		<?php
+		$count = 0;
+		foreach($courses as $course) { 
+			$count ++;
+			$class = ($count % 2 == 0) ? ' class="even"':'';
+			?>
+			<tr>
+			<td <?php echo $class ?>><?php echo $course['Course']['course_num'] ?></td>
+			<td <?php echo $class ?>><?php echo $course['Product']['name'] ?></td>
+			<td <?php echo $class ?>><nobr><?php echo $course['Term']['name'] ?> <?php echo $course['AcademicYear']['name'] ?></nobr></td>
+			</tr>
+			<?php
+		}
+		?>
+	</table>
+	<?php
+	
+?>
+<?php } else { ?>
+<p>You have not registered for any courses.</p>
+<?php } ?>

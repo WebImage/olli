@@ -1,0 +1,26 @@
+<@Page masterPageFile="~/templates/store/full.tpl">
+<cms:Content placeHolderId="ph_store_main">
+	<cms:Content id="payment_form">
+		<h1>Confirm Purchase</h1>
+	
+		<p>You will now be taken to the payment page.</p>
+		
+		<form method="post" action="<?php echo Page::get('UPAY_POST_LINK') ?>">
+		<cms:Input type="hidden" id="UPAY_SITE_ID" />
+		<cms:Input type="hidden" id="EXT_TRANS_ID" />
+		<cms:Input type="hidden" id="EXT_TRANS_ID_LABEL" />
+		
+		<cms:Input type="hidden" id="BILL_NAME" />
+		<cms:Input type="hidden" id="BILL_EMAIL_ADDRESS" />
+		<cms:Input type="hidden" id="BILL_STREET1" />
+		<cms:Input type="hidden" id="BILL_STREET2" />
+		<cms:Input type="hidden" id="BILL_CITY" />
+		<cms:Input type="hidden" id="BILL_STATE" />
+		<cms:Input type="hidden" id="BILL_POSTAL_CODE" />
+		
+		<cms:Input type="hidden" id="AMT" />
+		<cms:Input type="hidden" id="VALIDATION_KEY" />
+		<input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/b_continuewithpayment.png" border="0" />
+		</form>
+	</cms:Content>
+</cms:Content>

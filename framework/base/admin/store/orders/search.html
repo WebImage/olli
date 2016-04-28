@@ -1,0 +1,64 @@
+<@Page templateId="admin-default" title="Search Orders">
+
+<cms:Content placeHolderId="ph_admin_main">
+
+<table cellspacing="0" cellpadding="0" border="0" width="100%"><tr>
+<td valign="top" style="width:200px;padding-right:10px;">
+
+	<form method="get" action="search.html">
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Search</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			<p><span class="fieldname">Order #:</span><br />
+			<cms:Input type="text" id="o" /></p>
+
+
+			<table cellspacing="0" cellpadding="5" border="0"><tr>
+				<td valign="top">
+					<span class="fieldname">Low Price:</span><br />
+					<cms:Input type="text" id="price_low" size="5" />
+				</td>
+				<td valign="top">
+					<span class="fieldname">High Price:</span><br />
+					<cms:Input type="text" id="price_high" size="5" />
+				</td>
+			</tr></table>
+			
+			<p><span class="fieldname">Status:</span><br />
+			<cms:Select id="status" dataSource="OrderLogic::getOrderStatus()" textField="friendly_name" defaultText="-- Select --" /></p>
+			
+			<p><span class="fieldname">Email:</span><br />
+			<cms:Input type="text" id="k" /></p>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<cms:Input type="submit" value="Search" class="submit" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	</form>
+</td><td valign="top">
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Search Orders</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataGrid id="dl_order" class="datagrid">
+				<Columns rowClass=",altrow1">
+					<Column headerText="Order No."><![CDATA[
+						<nobr><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_applicationform.gif" align="absmiddle" /> <a href="detail.html?id=<Data field="id" />">#<Data field="display_id" /></a></nobr>
+					]]></Column>
+					<Column headerText="Order Date" field="created" />
+					<Column headerText="Billing Name" field="billing_name" />
+					<Column headerText="Shipping Name" field="shipping_name" />
+					<Column headerText="Email" field="email" />
+					<Column headerText="Total" field="total" />
+					<Column headerText="Status" field="order_status" />
+				</Columns>
+			</cms:DataGrid>
+			<cms:Paging id="pager" forControlId="dl_order" />
+			<cms:Literal id="order_information" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</td></tr></table>
+</cms:Content>

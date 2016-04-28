@@ -1,0 +1,90 @@
+<@Page templateId="admin-default" title="Debug Customer">
+<cms:Content placeHolderId="ph_admin_main">
+	<form method="get" action="index.html">
+		Membership ID: <cms:Input type="text" id="customerid" size="5" /> <input type="submit" value="Go" />
+	</form>
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Customer Addresses</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataGrid id="dg_addresses" class="datagrid">
+				<Columns>
+					<Column headerText="ID" field="id" />
+					<Column headerText="Customer ID" field="customer_id" />
+					<Column headerText="Name" field="name" />
+					<Column headerText="Address 1" field="address1" />
+					<Column headerText="Address 2" field="address2" />
+					<Column headerText="City, State, Country, Zip"><![CDATA[
+						<Data field="city" />, <Data field="state_province_abbrev" />, <Data field="country_iso_code_3" />, <Data field="zip" />
+					]]></Column>
+					<Column headerText="Phone" field="phone1" />
+				</Columns>
+			</cms:DataGrid>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Cart Payments</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataGrid id="dg_cart_payments" class="datagrid">
+				<Columns>			
+					<Column headerText="Charge" field="charge" />
+					<Column headerText="Customer ID" field="customer_id" />
+					<Column headerText="Customer Payment Method ID" field="customer_payment_method_id" />
+					<Column headerText="ID" field="id" />
+					<Column headerText="Order Payment ID" field="order_payment_id" />
+					<Column headerText="Order Payment Charge" field="order_payment_charge" />
+					<Column headerText="Order Payment Process" field="order_payment_status" />
+					<Column headerText="Billing Address ID" field="billing_address_id" />
+					<Column headerText="Card Exp." field="credit_card_expiration" />
+					<Column headerText="Card Name" field="credit_card_name" />
+					<Column headerText="Card Type" field="credit_card_type" />
+					<Column headerText="Payment Option ID" field="payment_option_id" />
+					<Column headerText="Billing Address1" field="billing_address1" />
+					<Column headerText="Billing Address2" field="billing_address2" />
+					<Column headerText="Billing City" field="billing_city" />
+					<Column headerText="Billing Phone" field="billing_phone1" />
+					<Column headerText="Billing Zip" field="billing_zip" />
+					<Column headerText="Billing Name" field="billing_name" />
+					<Column headerText="Billing Country" field="billing_country_iso_code_3" />
+					<Column headerText="Billing State Abbrev" field="billing_state_abbrev" />
+				</Columns>
+			</cms:DataGrid>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Cart Shipments</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataGrid id="dg_customer_cart_shipments" class="datagrid">
+				<Columns>
+					<Column headerText="UNKNOWN"><![CDATA[TEST]]></Column>
+				</Columns>
+			</cms:DataGrid>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Customer Payments</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataGrid id="dg_customer_payment_methods" class="datagrid">
+				<Columns>
+					<Column headerText="billing_address_id" field="billing_address_id" />
+					<Column headerText="credit_card_expiration" field="credit_card_expiration" />
+					<Column headerText="credit_card_name" field="credit_card_name" />
+					<Column headerText="credit_card_type" field="credit_card_type" />
+					<Column headerText="customer_id" field="customer_id" />
+					<Column headerText="id" field="id" />
+					<Column headerText="payment_option_id" field="payment_option_id" />
+				</Columns>
+			</cms:DataGrid>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

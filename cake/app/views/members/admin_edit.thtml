@@ -1,0 +1,274 @@
+<p><img src="<?php echo DIR_WS_HOME ?>assets/i/i_folderup.png" width="14" height="14" border="0" /> <a href="<?php echo DIR_WS_HOME ?>admin/members/"><strong>Back to User Management</strong></a></p>
+<h1>Edit User</h1>
+<form method="post" action="<?php echo DIR_WS_HOME ?>admin/members/edit/">
+<?php echo $html->hidden('Member/id') ?>
+
+<h2>General Information</h2>
+<div class="form-wrap">
+	<div class="form-section">
+		<table cellspacing="5" cellpadding="0" border="0">
+			<tr>
+				<td valign="top">
+					<table cellspacing="5" cellpadding="0" border="0">
+						<?php if (isset($this->data['Member']['id'])) { ?>
+						<tr>
+							<td>ID:</td>
+							<td><?php echo $this->data['Member']['id'] ?></td>
+						</tr>
+						<?php } ?>
+						<tr>
+							<td>First Name:</td>
+							<td><?php echo $html->input('Member/fname') ?></td>
+						</tr>
+						<tr>
+							<td>Middle Initial:</td>
+							<td><?php echo $html->input('Member/mname', array('size'=>1, 'maxlength'=>1)) ?></td>
+						</tr>
+						<tr>
+							<td>Last Name:</td>
+							<td><?php echo $html->input('Member/lname') ?></td>
+						</tr>
+						<tr>
+							<td>Gender:</td>
+							<td><?php echo $html->radio('Member/gender', array('M'=>'M', 'F'=>'F')); ?></td>
+						</tr>
+						
+						<tr>
+							<td>Age:</td>
+							<td><?php echo $html->input('Member/age', array('size'=>2, 'maxlength'=>3)) ?></td>
+						</tr>
+						<!--
+						<tr>
+							<td>Month of Birthday: </td>
+							<td>
+								<select name="data[Member][birth_month]">
+									<option value="1">January</option>
+									<option value="2">February</option>
+									<option value="3">March</option>
+									<option value="4">April</option>
+									<option value="5">May</option>
+									<option value="6">June</option>
+									<option value="7">July</option>
+									<option value="8">August</option>
+									<option value="9">September</option>
+									<option value="10">October</option>
+									<option value="11">November</option>
+									<option value="12">December</option>
+								</select>
+							</td>
+						</tr>
+						-->
+						<tr>
+							<td>Address:</td>
+							<td><?php echo $html->input('Member/addr1', array('size'=>30, 'maxlength'=>50)) ?></td>
+						</tr>
+						<tr>
+							<td>City, State Zip</td>
+							<td>
+								<?php echo $html->input('Member/city', array('size'=>15, 'maxlength'=>30)) ?>, 
+								<?php echo $html->input('Member/state', array('size'=>2, 'maxlength'=>3)) ?> 
+								<?php echo $html->input('Member/zip', array('size'=>5, 'maxlength'=>10)) ?>
+							</td>
+						</tr>
+						<tr>
+							<td>Phone:</td>
+							<td><?php echo $html->input('Member/phone1', array('size'=>15, 'maxlength'=>18)) ?> (ex. 123-456-7890)</td>
+						</tr>
+						<tr>
+							<td>Email:</td>
+							<td><?php echo $html->input('Member/email') ?></td>
+						</tr>
+					</table>
+				</td>
+				<td valign="top">
+					<div style="border:1px solid #ccc;padding:10px;background-color:#e1e1e1">
+						<strong>Administrative Notes:</strong> <em>(not visible to user)</em><br />
+						<?php echo $html->textarea('Member/admin_notes', array('style'=>'width:300px;height:100px;')) ?>
+					</div>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="form-section">
+		<h2>OLLI Login Settings</h2>
+		<table cellspacing="5" cellpadding="0" border="0">
+			<tr>
+				<td>Username:</td>
+				<td><?php echo $html->input('Member/username', array('size'=>20, 'maxlength'=>20)) ?></td>
+			</tr>
+			<tr>
+				<td valign="top"><br />Password:</td>
+				<td valign="top">
+					Password must be between 5-15 alphanumeric characters<br />
+					<?php echo $html->input('Member/password', array('size'=>15,'maxlength'=>15)) ?>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="form-section">
+		<h2>Advanced OLLI Settings</h2>
+		<p><em>Do not edit these settings unless you fully understand them.</em></p>
+		<table cellspacing="5" cellpadding="0" border="0">
+			<tr>
+				<td>Olli Member:</td>
+				<td><?php echo $html->radio('Member/olli_member', array('1'=>'Yes', '0'=>'No')) ?></td>
+			</tr>
+			<tr>
+				<td>Olli Active Member: (start and end date must be valid)</td>
+				<td><?php echo $html->radio('Member/olli_member_active', array('1'=>'Yes', '0'=>'No')) ?></td>
+			</tr>
+			<tr>
+				<td valign="top">Membership Start Date<br /><small>Format: yyyy/mm/dd hh:mm:ss</small></td>
+				<td valign="top"><?php echo $html->input('Member/olli_member_startdate') ?></td>
+			</tr>
+			<tr>
+				<td valign="top">Membership End Date<br /><small>Format: yyyy/mm/dd hh:mm:ss</small></td>
+				<td valign="top"><?php echo $html->input('Member/olli_member_enddate') ?></td>
+			</tr>
+		</table>
+	</div>
+</div>
+<p><input type="image" src="<?php echo DIR_WS_HOME ?>assets/i/b_submit.png" width="72" height="26" border="0" /></p>
+</form>
+
+<div class="form-wrap">
+	<div class="form-section">
+		<h2>Registered Courses</h2>
+		<form method="post" action="<?php echo DIR_WS_HOME ?>admin/members/addtoclass/" style="border:1px solid #d0d0d0;padding:10px;">
+		<input type="hidden" name="data[Term][id]" value="<?php echo $available_class_term['Term']['id'] ?>" />
+		<?php echo $html->hidden('Member/id') ?>
+		<strong>Add Class</strong> for: <?php echo $available_class_term['Term']['name'] . ' ' . $available_class_term['AcademicYear']['name']; ?><br />
+		<select name="data[Course][id]">
+		<?php foreach($available_classes as $class) { ?>
+			<option value="<?php echo $class['Course']['id'] ?>"><?php echo $class['Product']['name'] ?></option>
+		<?php } ?>
+		</select><br />
+		<p style="margin:5px 0;"><input type="image" src="<?php echo DIR_WS_HOME ?>assets/i/b_submit.png" width="72" height="26" border="0" /></p>
+		</form>
+		<table cellspacing="0" cellpadding="0" border="0" class="datagrid" width="100%">
+			<tr>
+				<th>Course #</th>
+				<th>Name</th>
+				<th>Day</th>
+			</tr>
+			<?php
+			if (isset($courses) && is_array($courses) && count($courses) > 0) {
+				$count=0;
+				foreach($courses as $course) {
+					$count++;
+					$class = ($count % 2) == 0 ? 'class="even"':'';
+				?>
+				<tr>
+					<td width="15%" valign="top" <?php echo $class ?>><?php echo $course['Course']['course_num'] ?></td>
+					<td width="55%" <?php echo $class ?>>
+						<a href="<?php echo DIR_WS_HOME ?>admin/courses/view/<?php echo $course['Course']['id'] ?>"><?php echo $course['Product']['name'] ?></a>
+						<?php
+						if (strlen($course['MembersCourses']['note']) > 0) {
+							?>
+							<br /><small>Note: <?php echo $course['MembersCourses']['note']; ?></small>
+							<?php
+						}
+						?>
+					</td>
+					<td width="30%" <?php echo $class ?>>
+						<?php echo $course['Term']['name'] ?> <?php echo $course['AcademicYear']['name'] ?><br />
+						<span style="color:#666;"><small><?php echo $course['Course']['day'] ?></small></span><br />
+						<a href="<?php echo DIR_WS_HOME ?>admin/members/dropclass/<?php echo $course['MembersCourses']['member_id'] ?>/<?php echo $course['MembersCourses']['course_id'] ?>/<?php echo $course['MembersCourses']['term_id'] ?>/" style="color:#ff0000;">Drop Class</a>
+					</td>
+				</tr>
+				<?php 
+				}
+			} else { ?>
+			<tr>
+				<td>No registered courses.</td>
+			</tr>
+			<?php } ?>
+		</table>
+	</div>
+	<div class="form-section">
+		<h2>Order History</h2>
+		<?php
+		$count = 0;
+		if (isset($line_items) && is_array($line_items) && count($line_items) > 0) {
+			?>
+			<table cellspacing="0" cellpadding="0" border="0" class="datagrid" width="100%">
+			<?php
+			$last_order_id = -1;
+			foreach($line_items as $item) {
+				$count ++;
+				$class = ($count % 2 == 0) ? ' class="even"':'';
+				if ($item['Order']['id'] != $last_order_id) { // New Order
+					$last_order_id = $item['Order']['id'];
+					?>
+					<tr>
+						<td colspan="4" style="background-color:#000;color:#fff;">
+							<strong>Order #<?php echo $item['Order']['id'] ?> <?php if ($item['Order']['status'] == 'C') echo ' (Closed)'; else if ($item['Order']['status'] == 'P') echo ' (Pending)'; ?></strong><br />
+							<span style="color:#e1e1e1"><?php echo date("F d, Y H:i:s", cwi_db_to_timestamp($item['Order']['create_date'])) ?></span>
+						</td>
+					</tr>
+					<tr>
+						<th>Name</th>
+						<th>Unit</th>
+						<th>Qty.</th>
+						<th>Total</th>
+					</tr>
+					<?php
+				}
+				?>
+				<tr>
+					<td><?php echo $item['Lineitem']['name'] ?> (Item ID: <?php echo $item['Lineitem']['item_id'] ?>)</td>
+					<td><?php echo $item['Lineitem']['price'] ?></td>
+					<td><?php echo $item['Lineitem']['quantity'] ?></td>
+					<td><?php echo $item['Lineitem']['total_price'] ?></td>
+				</tr>
+				<?php
+			}
+			?>
+			</table>
+			<?php
+		} else {
+			?>
+			<p>There are not currently any active order for this user.</p>
+			<?php
+		}
+		?>
+		
+	</div>
+	<?php if (isset($this->data['Member']['id'])) { ?>
+	<div class="form-section">
+		<h2>Current Shopping Cart</h2>
+		<p><a href="<?php echo DIR_WS_HOME ?>admin/cart/member/<?php echo $this->data['Member']['id'] ?>">Edit Current Cart</a></p>
+		<table cellspacing="0" cellpadding="0" border="0" class="datagrid" width="100%">
+			<tr>
+				<th>ID</th>
+				<th>Item ID</th>
+				<th>Name</th>
+				<th>Price</th>
+				<th>Qty</th>
+			</tr>
+		<?php
+		$count = 0;
+		if (isset($cart) && is_array($cart) && count($cart) > 0) {
+			foreach($cart as $item) {
+				$count ++;
+				$class = ($count % 2 == 0) ? ' class="even"':'';
+				?>
+				<tr>
+					<td <?php echo $class ?>><?php echo $item['Cart']['id'] ?></td>
+					<td <?php echo $class ?>><?php echo $item['Cart']['item_id'] ?></td>
+					<td <?php echo $class ?>><?php echo $item['Cart']['name'] ?></td>
+					<td <?php echo $class ?>><?php echo $item['Cart']['price'] ?></td>
+					<td <?php echo $class ?>><?php echo $item['Cart']['quantity'] ?></td>
+				</tr>
+				<?php
+			}
+		} else {
+			?>
+			<tr><td colspan="5">There are not currently any items in this user's shopping cart.</td></tr>
+			<?php
+		}
+		?>
+		</table>
+	</div>
+	<?php } ?>
+</div>

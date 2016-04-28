@@ -1,0 +1,54 @@
+<@Page templateId="admin-default" title="Store Management">
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Store Management</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			<a href="categories/index.html" class="section-option">
+				<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_folder.gif" align="absmiddle" /> <span class="name">CATEGORIES</span><br />
+				<span class="description">Edit store categories.</span>
+			</a>
+			<a href="products/index.html" class="section-option">
+				<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_page.gif" align="absmiddle" /> <span class="name">PRODUCTS</span><br />
+				<span class="description">View and edit store products.</span>
+			</a>
+			<a href="manufacturers/index.html" class="section-option">
+				<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_building.gif" align="absmiddle" /> <span class="name">MANUFACTURERS</span><br />
+				<span class="description">View and edit the manufacturers associated with your site's products.</span>
+			</a>
+			<a href="discounts/index.html" class="section-option">
+				<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_tagblue.gif" align="absmiddle" /> <span class="name">DISCOUNTS</span><br />
+				<span class="description">Create and edit discounts for your site.</span>
+			</a>
+			<a href="taxes/index.html" class="section-option">
+				<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_coins.gif" align="absmiddle" /> <span class="name">TAXES</span><br />
+				<span class="description">Edit regional tax settings for your site.</span>
+			</a>
+			<a href="shipping/" class="section-option">
+				<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_truck.gif" align="absmiddle" /> <span class="name">SHIPPING</span><br />
+				<span class="description">Manage shipping options</span>
+			</a>
+			<a href="shipping/carriers.html" class="section-option">
+				<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_ups.gif" align="absmiddle" /> <span class="name">SHIPPING CARRIERS</span><br />
+				<span class="description">Manage shipping carriers (system classes)</span>
+			</a>
+			<a href="shipping/methods.html" class="section-option">
+				<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_truck.gif" align="absmiddle" /> <span class="name">SHIPPING METHODS</span><br />
+				<span class="description">Manage shipping methods available to users on checkout.</span>
+			</a>
+			<a href="shipping/countries.html" class="section-option">
+				<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_world.gif" align="absmiddle" /> <span class="name">COUNTRIES</span><br />
+				<span class="description">View countries.</span>
+			</a>
+			<a href="shipping/warehouses.html" class="section-option">
+				<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_warehouse.gif" align="absmiddle" /> <span class="name">WAREHOUSES</span><br />
+				<span class="description">Manage the warehouses that you ship products from.</span>
+			</a>
+			<a href="shipping/packages.html" class="section-option">
+				<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_box.gif" align="absmiddle" /> <span class="name">PACKAGES</span><br />
+				<span class="description">Manage the packages that you use to ship products.</span>
+			</a>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

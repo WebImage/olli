@@ -1,0 +1,44 @@
+<h1>Confirm Purchase</h1>
+
+<p>You will now be taken to the payment page.</p>
+<p style="color:red;"><strong>Please note</strong> that payments may show up on your statement as &quot;Corporate Web Image&quot;.</p>
+
+<?php
+
+$ext_trans_id = $order_id;
+
+?>
+<form action="https://www.paypal.com/us/cgi-bin/webscr" method="post">
+<input type="hidden" name="cmd" value="_cart" />
+<input type="hidden" name="business" value="signups@corporatewebimage.com" />
+<input type="hidden" name="currency_code" value="USD" />
+<input type="hidden" name="upload" value="1" />
+
+
+<input type="hidden" name="first_name" value="<?php echo $this->controller->user->getData('fname') ?>" />
+<input type="hidden" name="last_name" value="<?php echo $this->controller->user->getData('lname') ?>" />
+<input type="hidden" name="address1" value="<?php echo $this->controller->user->getData('addr1') ?>" />
+<input type="hidden" name="address2" value="<?php echo $this->controller->user->getData('addr2') ?>" />
+<input type="hidden" name="city" value="<?php echo $this->controller->user->getData('city') ?>" />
+<input type="hidden" name="state" value="<?php echo $this->controller->user->getData('state') ?>" />
+<input type="hidden" name="zip" value="<?php echo $this->controller->user->getData('zip') ?>" />
+
+<?php
+$items = $this->controller->user->cart->getCart();
+
+for ($i=0; $i< count($items); $i++) {
+	$pi = $i+1; // paypal index
+	?>
+	<input type="hidden" name="item_name_<?= $pi ?>" value="<?= $items[$i]['Cart']['name'] ?>" />
+	<input type="hidden" name="amount_<?= $pi ?>" value="<?= number_format($items[$i]['Cart']['price'],2) ?>" />
+	<input type="hidden" name="quantity_<?= $pi ?>" value="<?= $items[$i]['Cart']['quantity'] ?>" />
+	<?php
+}
+?>
+<!--
+<input type="hidden" name="tax" value="0.00" />
+-->
+<input type="hidden" name="invoice" value="<?php echo $ext_trans_id ?>" />
+<input type="hidden" name="return" value="http://php.csumb.edu/olli/members/backfromupay" />
+<input type="hidden" name="notify_url"  value="http://php.csumb.edu/olli/upay/paypal" />
+<input type="image" src="<?php echo DIR_WS_HOME ?>assets/i/b_continuewithpayment.png" width="170" height="26" border="0" />

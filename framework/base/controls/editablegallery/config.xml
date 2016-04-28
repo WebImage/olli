@@ -1,0 +1,9 @@
+<config version="1.0">
+	<configurables>
+		<configurable var="categoryId" type="Auto" />
+		<configurable var="class" type="Input" label="CSS Class" helpText="The CSS class that will wrap this content module" />
+		<configurable var="imagesPerRow" type="Input" label="Images Per Row" helpText="Number of images per row" />
+		<configurable var="rowsPerPage" type="Input" label="Rows Per Page" helpText="Number of rows of images per page" />
+		<configurable var="maxImageWidth" type="Input" label="Max Image Width" helpText="Max pixels in width" />
+	</configurables>
+</config>

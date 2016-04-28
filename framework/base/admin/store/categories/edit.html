@@ -1,0 +1,112 @@
+<@Page templateId="admin-default">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="pageactions-action"><a href="index.html">Back to Categories</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+
+	<cms:WrapOutput wrapClassId="actionbar">
+		
+	<?php
+		if (!empty($category->id)) {
+		?>
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="detail.html?catid=<?php echo $category->id ?>">Detail</a></cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="products.html?catid=<?php echo Page::get('catid') ?>">Products</a></cms:WrapOutput>
+		<?php
+		}
+	?>
+	</cms:WrapOutput>
+	
+	<form method="post" action="edit.html">
+	<cms:Input type="hidden" struct="category" structKey="id" />
+
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Edit Category</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<table cellspacing="0" cellpadding="0" border="0" class="detaileditview-sidebyside" width="100%"><tr>
+				<td width="50%" valign="top" class="sidebyside-cell sidebyside-left spaceright">
+					<div class="section-body">
+						<table cellspacing="0" cellpadding="0" border="0" class="detaileditview" width="100%">
+						<tr>
+							<td class="field"><label>Language:</label></td>
+							<td class="value">All <span style="color:#999;font-style:italic;">(not currently configurable)</span></td>
+						</tr>
+						<tr>
+							<td class="field"><label>Name:</label></td>
+							<td class="value"><cms:Input type="text" struct="category" structKey="name" /></td>
+						</tr>
+						
+						<!--
+						<tr>
+							<td class="field" valign="top"><label>Discount:</label></td>
+							<td class="value">
+								<cms:Select defaultKey="0" defaultText="0% Off" /><br />
+								<div class="description">Selected discount will be applied to all products that belong to this category.</div>
+							</td>
+						</tr>
+					
+						<tr>
+							<td class="field">Is Inherited</td>
+							<td class="value"><cms:Input type="text" struct="category" structKey="is_inherited" size="5" /></td>
+						</tr>
+						<tr>
+							<td class="field">Items Per Page</td>
+							<td class="value"><cms:Input type="text" struct="category" structKey="items_per_page" size="5" /></td>
+						</tr>
+						<tr>
+							<td class="field">Page URL</td>
+							<td class="value"><cms:Input type="text" struct="category" structKey="page_url" size="30" /></td>
+						</tr>
+						<tr><td colspan="2"><hr /></td></tr>-->
+						
+						<!--
+						<tr>
+							<td class="field">Type ID</td>
+							<td class="value"><cms:Input type="text" struct="category" structKey="type_id" size="5" /></td>
+						</tr>-->
+						<tr>
+							<td class="field">Parent Category</td>
+							<td class="value"><cms:Select id="parent_category" struct="category" structKey="parent_id" defaultKey="0" defaultText="-- No Parent Category --" /></td>
+						</tr>
+			
+						<tr>
+							<td class="field">Category Available?</td>
+							<td>
+							<cms:Input type="checkbox" id="category_enable" struct="category" structKey="enable" value="1">Yes, Available</cms:Input>
+							<div class="description"><label for="category_enable">Is this category available for viewing?</label></div>
+							</td>
+						</tr>
+						</table>
+					</div>
+				</td>
+				<td width="50%" valign="top" class="sidebyside-cell sidebyside-right">
+					<div class="section-body">
+						<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+						<tr>
+							<td class="field divider-bottom" valign="top"><label>Attribute Class:</label></td>
+							<td class="value divider-bottom">
+								<cms:Select struct="category" structKey="meta_class_id" dataSource="MetaLogic::getAllNonSystemMetaClasses(1)" defaultKey="0" defaultText="-- No Class --" /><br />
+								<div class="description">Additional attributes appear on the Product Details page </div>
+							</td>
+						</tr>
+						<tr>
+							<td class="field"><label>Sorting Priority:</label></td>
+							<td class="value">
+								<cms:Input type="text" struct="category" structKey="sortorder" size="5" />
+								<div class="description">The preference this category is given when listed among other categories.  Lower number equals higher preference.</div>
+							</td>
+						</tr>
+						</table>
+					</div>
+				</td>
+			</tr></table>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<cms:Input type="submit" value="Save" class="save" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	</form>
+</cms:Content>

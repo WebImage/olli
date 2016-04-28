@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Upload Image</title>
+<link type="text/css" rel="stylesheet" href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_CSS') ?>assetmanager.css" />
+</head>
+<body>
+<div class="navtabs">
+	<ul>
+		<li><a href="<?php echo $home_url ?>"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_picture.gif" align="absmiddle" /> Assets</a></li>
+		<li><a href="<?php echo $category_url ?>"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_folder.gif" align="absmiddle" /> Categories</a></li>
+		<li class="active"><a href="<?php echo $upload_url ?>"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_picturesave.gif" align="absmiddle" /> Add New</a></li>
+	</ul>
+	<br style="clear:both;" />
+</div>
+
+<h1>Upload Asset</h1>
+<cms:Error />
+<form method="post" action="upload.html" enctype="multipart/form-data">
+	<?php echo CWI_STRING_UrlManipulator::makeHidden($base_url); ?>
+	<cms:Input type="hidden" id="id" struct="asset" />
+
+	<?php echo $show_image_html; ?>
+	
+	<p><label for="category_id">Category: </label><br />
+<cms:Select id="category_id" struct="asset" dataSource="AssetManagerLogic::getAllCategories()" defaultKey="" defaultText="-- No Category --" style="width:300px;" /></p>
+			
+<p><label for="caption">Caption: </label><br />
+<cms:Input type="text" struct="asset" id="caption" />
+
+<p><label for="assetupload">Upload File:</label><br />
+<cms:Input type="file" id="assetupload" style="width:300px;" /></p>
+<p><cms:Input type="submit" value="Save" /></p>
+	
+	
+</form>
+
+</body>
+</html>

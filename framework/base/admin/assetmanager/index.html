@@ -1,0 +1,79 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Asset Manager</title>
+<link type="text/css" rel="stylesheet" href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_CSS') ?>assetmanager.css" />
+<script type="text/javascript" href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_JS') ?>assetmanager.js"></script>
+<script type="text/javascript">
+function insertImage(asset_id, asset_src, asset_width, asset_height) {
+	<?php
+	if (strlen($callback) > 0) {
+		echo $callback;
+		?>
+		window.close();
+		<?php
+	} else {
+	?>
+	return false;
+	<?php
+	}
+	?>
+	/**
+	 In the future we'll add the ability to return an Asset object:
+	var asset_object = new Asset();
+	*/
+}
+function showInfo(obj_id) {
+	document.getElementById(obj_id).style.display='block';
+}
+function hideInfo(obj_id) {
+	document.getElementById(obj_id).style.display='none';
+}
+</script>
+</head>
+<body>
+<div class="navtabs">
+	<ul>
+		<li class="active"><a href="<?php echo $home_url ?>"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_picture.gif" align="absmiddle" /> Assets</a></li>
+		<li><a href="<?php echo $category_url ?>"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_folder.gif" align="absmiddle" /> Categories</a></li>
+		<li><a href="<?php echo $upload_url ?>"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_picturesave.gif" align="absmiddle" /> Add New</a></li>
+	</ul>
+	<br style="clear:both;" />
+</div>
+<h1>Assets</h1>
+<div style="border:2px solid #339911;background-color:#fff;padding:15px;">
+	<form method="get" action="index.html" class="search">
+		<?php echo CWI_STRING_UrlManipulator::makeHidden($base_url); ?>
+		Display: <cms:Select id="catid" dataSource="AssetManagerLogic::getCategories()" defaultKey="0" defaultText="-- All Categories --" />
+		<input type="submit" value="Filter" />
+	</form>
+	<cms:DataList id="dl_assets" class="datagrid" emptyTemplateWrapClassId="datagrid-noresults">
+		<Template>
+			<HeaderTemplate><![CDATA[<table cellspacing="0" cellpadding="0" border="0">]]></HeaderTemplate>
+			<GroupItemTemplate itemsPerGroup="4"><![CDATA[<tr>%s</tr>]]></GroupItemTemplate>
+			<ItemTemplate><![CDATA[
+				<td align="center" valign="top" onmouseover="this.style.backgroundColor='#fafafa';" onmouseout="this.style.backgroundColor='#fff'">
+					
+					<div class="thumbnail-image">
+						<a href="#" onclick="insertImage('<Data field="id" />', '<Data field="file_src" />', '<Data field="width" />', '<Data field="height" />');return false;" title="<Data field="original_file_name" />"><img src="<Data field="thumbnail_image" />" width="<Data field="thumbnail_width" />" border="0" alt="<Data field="original_file_name" />" class="preview" /></a>
+					</div>
+					<div class="thumbnail-info">
+						<Data field="display_file_name" /><br />
+						<Data field="dimensions" />
+						<a href="upload.html?assetid=<Data field="id" />"><img src="/assets/admin/img/icons/i_edit.gif" align="absmiddle" border="0" /></a> <a href="upload.html?assetid=<Data field="id" />">Edit</a>&nbsp;&nbsp;
+						<a href="index.html?delete=<Data field="id" />"><img src="/assets/admin/img/icons/i_delete.gif" align="absmiddle" border="0" /></a>
+					</div>
+				</div>
+				</td>
+			]]></ItemTemplate>
+			<EmptyItemTemplate><![CDATA[<td>&nbsp;</td>]]></EmptyItemTemplate>
+			<FooterTemplate><![CDATA[</table>]]></FooterTemplate>
+			<EmptyTemplate>There are not currently any assets available.</EmptyTemplate>
+		</Template>
+	</cms:DataList>
+	<br style="clear:both;" />
+	<cms:Paging id="paging_assets" forControlId="dl_assets"/>
+</div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<siteMap>
+	<siteMapNode url="/" title="Home">
+		<siteMapNode url="/admin/" title="Admin Dashboard">
+			<siteMapNode url="/admin/content/" title="Content" />
+			<siteMapNode url="/admin/metaclasses/" title="Meta Classes">
+				<siteMapNode url="/admin/metaclasses/classes/" title="Classes" />
+				<siteMapNode url="/admin/metaclasses/fields/" title="Fields" />
+			</siteMapNode>
+			<siteMapNode url="/admin/store/" title="Store Manager">
+				<siteMapNode url="/admin/store/categories/" title="Categories" />
+				<siteMapNode url="/admin/store/products/" title="Products">
+					<siteMapNode url="/admin/store/products/details.html" title="Details" />
+					<siteMapNode url="/admin/store/products/categories.html" title="Categories" />
+					<siteMapNode url="/admin/store/products/skus.html" title="Skus" />
+					<siteMapNode url="/admin/store/products/crossselling.html" title="Cross Selling" />
+					<siteMapNode url="/admin/store/products/accessories.html" title="Accessories" />
+					<siteMapNode url="/admin/store/products/pictures.html" title="Pictures" />
+					<siteMapNode url="/admin/store/products/downloads.html" title="Downloads" />
+					<siteMapNode url="/admin/store/products/reviews.html" title="Reviews" />
+				</siteMapNode>
+				<siteMapNode url="/admin/store/discounts/" title="Discounts" />
+				<siteMapNode url="/admin/orders/" title="New Orders">
+					<siteMapNode url="/admin/orders/detail.html" title="View Order Detail" />
+				</siteMapNode>
+				<siteMapNode url="/admin/store/taxes/" title="Taxes" />
+				<siteMapNode url="/admin/store/shipping/" title="Shipping">
+					<siteMapNode url="/admin/store/shipping/countries.html" title="Countries" />
+					<siteMapNode url="/admin/store/shipping/carriers.html" title="Shipping Carriers">
+						<siteMapNode url="/admin/store/shipping/carrieredit.html" title="Edit Carrier" />
+					</siteMapNode>
+					<siteMapNode url="/admin/store/shipping/warehouses.html" title="Warehouses">
+						<siteMapNode url="/admin/store/shipping/warehouseedit.html" title="Edit Warehouse" />
+					</siteMapNode>
+					<siteMapNode url="/admin/store/shipping/packages.html" title="Packages" />
+				</siteMapNode>
+				<siteMapNode url="/admin/store/manufacturers/" title="Manufacturers">
+					<siteMapNode url="/admin/store/manufacturers/edit.html" title="Edit Manufacturer" />
+				</siteMapNode>				
+			</siteMapNode>
+			<siteMapNode title="System">
+				<siteMapNode url="/admin/system/metaclasses/" title="Meta Classes">
+					<siteMapNode url="/admin/system/metaclasses/classes/" title="Classes">
+						<siteMapNode url="/admin/system/metaclasses/classes/edit.html" title="Edit Class" />
+					</siteMapNode>
+					<siteMapNode url="/admin/system/metaclasses/fields/" title="Fields">
+						<siteMapNode url="/admin/system/metaclasses/fields/edit.html" title="Edit Field" />
+					</siteMapNode>
+				</siteMapNode>
+				<siteMapNode url="/admin/system/controls/" title="Controls">
+					<siteMapNode url="/admin/system/controls/edit.html" title="Edit Control" />
+				</siteMapNode>
+				<siteMapNode url="/admin/system/templates/" title="Templates" />
+			</siteMapNode>
+			<siteMapNode url="/admin/pagecontrols/" title="Page Controls" />
+			<siteMapNode url="/admin/pages/" title="Pages" />
+			
+			<siteMapNode url="/admin/memberships/" title="Memberships">
+				<siteMapNode url="/admin/memberships/roles/" title="Roles">
+					<siteMapNode url="/admin/memberships/roles/permissions/" title="Permissions" />
+				</siteMapNode>
+			</siteMapNode>
+		</siteMapNode>
+	</siteMapNode>
+</siteMap>

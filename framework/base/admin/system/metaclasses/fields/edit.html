@@ -1,0 +1,48 @@
+<@Page templateId="admin-default" title="Meta Attribute">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="index.html"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Back to Fields</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+	<form method="post" action="edit.html">
+	<cms:Input type="hidden" struct="metafield" structKey="id" />
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Edit Meta Attribute</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+				<tr>
+					<td class="field divider-bottom"><label>Database Field:</label></td>
+					<td class="value divider-bottom"><cms:Input type="text" struct="metafield" structKey="name" /></td>
+				</tr>			
+				<tr>
+					<td class="field divider-bottom"><label>Friendly Name:</label></td>
+					<td class="value divider-bottom"><cms:Input type="text" struct="metafield" structKey="friendly_name" /></td>
+				</tr>
+				<tr>
+					<td class="field divider-bottom"><label>Description:</label></td>
+					<td class="value divider-bottom"><cms:Input type="textarea" struct="metafield" structKey="description" /></td>
+				</tr>
+				<tr>
+					<td class="field" valign="top"><label>Type:</label></td>
+					<td width="500" valign="top" class="value">
+						<cms:Select struct="metafield" structKey="data_type_id" dataSource="MetaLogic::getDataTypes()" />
+						<hr />
+						<cms:Input type="checkbox" struct="metafield" structKey="save_history" value="1">Save History</cms:Input>
+						<hr />
+						<cms:Input type="checkbox" struct="metafield" structKey="allow_nulls" value="1">Allow Nulls</cms:Input>
+						<hr />
+						<cms:Input type="checkbox" struct="metafield" structKey="allow_search" value="1">Allow Search</cms:Input>
+					</td>
+				</tr>
+			</table>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<cms:Input type="submit" value="Save" class="save" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	</form>
+	
+</cms:Content>

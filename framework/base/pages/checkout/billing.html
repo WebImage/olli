@@ -1,0 +1,105 @@
+<@Page masterPageFile="~/templates/store/full.tpl" title="Checkout - Billing">
+
+<cms:Content id="checkout_form" placeHolderId="ph_store_main">
+	<cms:Navigation navId="checkout" />
+	
+	<div align="center" class="cart-steps" style="border-bottom:1px solid #6aa2c1;">
+		<table cellspacing="0" cellpadding="0" border="0">
+			<tr>
+				<td align="center" valign="middle" class="cart-step" style="padding:10px 20px 30px 20px;">
+					<img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/i_shoppingcart.gif" width="16" height="16" border="0" /><br />
+					<span class="cart-step-active" style="font-weight:bold;color:#aec4d1;">1. Sign In</span></td>
+				<td align="center" valign="middle" class="cart-step" style="padding:10px 20px 30px 20px;background:url(/assets/img/store/bg_cartstepselected.jpg) center 0px no-repeat;">
+					<img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/i_shoppingcart.gif" width="16" height="16" border="0" /><br />
+					<span class="cart-step-inactive" style="font-weight:bold;color:#2a4757;">2. Shipping &amp; Payment</span></td>
+				<td align="center" valign="middle" class="cart-step" style="padding:10px 20px 30px 20px;">
+					<img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/i_shoppingcart.gif" width="16" height="16" border="0" /><br />
+					<span class="cart-step-inactive" style="font-weight:bold;color:#aec4d1;">3. Place Order</span></td>
+			</tr>
+		</table>
+	</div>
+	
+	<p><strong>Enter a new billing address.</strong><br />
+	When finished, click the &quot;Continue&quot; button.</p>
+	<style type="text/css">
+	.fieldgroupname { 
+		/*color:#336699;*/
+		color:#000;
+		font-weight:bold;
+		}
+	.fieldname {
+		color:#666;
+		font-size:10px;
+		}
+	.fieldgroup {
+		background-color:#ddeeff;
+		border:1px solid #ccddff;
+		margin-top:12px;
+		padding:8px;
+	}
+	</style>
+	<form method="post" action="billing.html">
+	<cms:Input type="hidden" struct="customeraddress" structKey="id" />
+	
+	<div class="fieldgroup">
+		<span class="fieldgroupname">Payment Info</span><br />
+		<table cellspacing="5" cellpadding="0" border="0">
+		<tr>
+			<td><label for="name">Billing Name:</label> <span style="color:red;">*</span></td>
+			<td><cms:Input type="text" id="name" struct="customeraddress" structKey="name" /> <span style="color:SlateGray">(example: John Smith)</span></td>
+		</tr>
+		<tr>
+			<td><label for="phone">Phone:</label> <span style="color:red;">*</span></td>
+			<td><cms:Input type="text" id="phone" struct="customeraddress" structKey="phone1" size="12" /></td>
+		</table>
+	</div>
+	<div class="fieldgroup">
+		<span class="fieldgroupname">Billing Address</span><br />
+		
+		<table cellspacing="5" cellpadding="0" border="0">
+		<tr>
+			<td colspan="2">
+				<cms:Input type="text" id="address1" struct="customeraddress" structKey="address1" size="30" maxlength="30" /><br />
+				<label class="fieldname" for="address1">Street Address 1</label><span style="color:red;">*</span>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2">
+				<cms:Input type="text" id="address2" struct="customeraddress" structKey="address2" size="30" maxlength="30" /><br />
+				<label class="fieldname" for="address2">Street Address 2</label></td>
+			</tr>
+		</tr>
+		</table>
+		
+		<table cellspacing="5" cellpadding="0" border="0">
+		<tr>
+			<td>
+				<cms:Input type="text" id="city" struct="customeraddress" structKey="city" /><br />
+				<label class="fieldname" for="city">City</label><span style="color:red;">*</span>
+			</td>
+			<td>
+				<cms:Select id="state" struct="customeraddress" structKey="state_province_id" dataSource="StateProvinceLogic::getStateProvinces()" defaultText="-- Select --" /><br />
+				<label class="fieldname" for="state">State / Province</label><span style="color:red;">*</span>
+			</td>
+			<td>
+				<cms:Input type="text" id="zip" struct="customeraddress" structKey="zip" size="5" maxlength="6" /><br />
+				<label class="fieldname" for="zip">Zip/Postal Code</label><span style="color:red;">*</span>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3">
+				<cms:Select id="country" struct="customeraddress" structKey="country_id" dataSource="CountryLogic::getCountries()" defaultText="-- Select --" /><br />
+				<label class="fieldname" for="country">Country</label><span style="color:red;">*</span>
+			</td>
+		</tr>
+		</table>
+	</div>
+	
+	<p><strong>Payment Method</strong></p>
+		
+	<cms:PlaceHolder id="ph_payment" class="fieldgroup" />
+	
+	<p><input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/b_continue.gif" /></p>
+	
+	</form>
+</cms:Content>

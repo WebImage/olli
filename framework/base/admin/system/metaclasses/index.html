@@ -1,0 +1,26 @@
+<@Page templateId="admin-default" title="Meta Class Manager">
+
+<cms:Content placeHolderId="ph_admin_main">
+	
+	<cms:WrapOutput wrapClassId="actionbar">
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="classes/index.html">Meta Classes</a></cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="fields/index.html">Meta Fields</a></cms:WrapOutput>
+	</cms:WrapOutput>
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Meta Class Manager</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			<a href="classes/index.html" class="section-option">
+				<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_bricks.gif" align="absmiddle" /> <span class="name">META CLASSES</span><br />
+				<span class="description">Meta classes are used to add additional functionality to base system objects, such as products, categories, skus, etc.</span>
+			</a>
+			
+			<a href="fields/index.html" class="section-option">
+				<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_plugin.gif" align="absmiddle" /> <span class="name">META FIELDS</span><br />
+				<span class="description">Meta fields are used to add additional fields to classes.</span>
+			</a>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

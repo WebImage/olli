@@ -1,0 +1,93 @@
+<@Page templateId="admin-default" title="Store - Products">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="pageactions-action"><a href="../index.html"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" border="0" /> Back to Store</a></cms:WrapOutput>
+</cms:Content>
+
+
+<cms:Content placeHolderId="ph_admin_main">
+
+<table cellspacing="0" cellpadding="0" border="0" width="100%"><tr>
+<td valign="top" style="width:200px;padding-right:7px;">
+
+	<form method="get" action="index.html">
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Search</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			<p><span class="fieldname">Title:</span><br />
+			<cms:Input type="text" id="q" /></p>
+
+			<p><span class="fieldname">Category:</span><br />
+			<cms:Select id="cbo_category" defaultKey="" defaultText="-- All Categories --" /></p>
+			<table cellspacing="0" cellpadding="5" border="0"><tr>
+				<td valign="top">
+					<span class="fieldname">Low Price:</span><br />
+					<cms:Input type="text" id="price_low" size="5" />
+				</td>
+				<td valign="top">
+					<span class="fieldname">High Price:</span><br />
+					<cms:Input type="text" id="price_high" size="5" />
+				</td>
+			</tr></table>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<cms:Input type="submit" value="Search" class="submit" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	</form>
+</td><td valign="top">
+	<cms:WrapOutput wrapClassId="actionbar">
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="edit.html"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_pageadd.gif" align="absmiddle" border="0" /> Add Product</a></cms:WrapOutput>
+	</cms:WrapOutput>
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Products</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<table cellspacing="0" cellspacing="0" class="datagrid">
+				<tr>
+					<th>Name</th>
+					<th>Price</th>
+					<th>Internal ID</th>
+					<th class="actions">Actions</th>
+				</tr>
+				<cms:DataList id="dl_products" wrapOutput="false">
+					<Template>
+						<ItemTemplate><![CDATA[
+							<tr>
+								<td><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_pageedit.gif" align="absmiddle" /> <a href="edit.html?prodid=<Data field="id" />"><Data field="name" default="No Name" /></a></td>
+								<td width="100">$<Data field="price" format="number_format('%field',2)" /></td>
+								<td width="80"><Data field="id" /></td>
+								<td width="80" class="actions"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_pageedit.gif" align="absmiddle" /> <a href="edit.html?prodid=<Data field="id" />" class="action">Edit</a></td>
+							</tr>
+						]]></ItemTemplate>
+						<ItemTemplate><![CDATA[
+							<tr>
+								<td class="altrow1"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_pageedit.gif" align="absmiddle" /> <a href="edit.html?prodid=<Data field="id" />"><Data field="name" /></a></td>
+								<td width="100" class="altrow1">$<Data field="price" format="number_format('%field',2)" /></td>
+								<td width="80" class="altrow1"><Data field="id" /></td>
+								<td width="80" class="altrow1 actions-altrow1"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_pageedit.gif" align="absmiddle" /> <a href="edit.html?prodid=<Data field="id" />" class="action">Edit</a></td>
+							</tr>
+						]]></ItemTemplate>
+						<EmptyTemplate><![CDATA[
+							<tr><td colspan="4">
+								<p>There are not any products that matched your search criteria.</p>
+							</td></tr>
+						]]></EmptyTemplate>
+					</Template>
+				</cms:DataList>
+			</table>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			<cms:Paging id="pager" forControlId="dl_products" />
+			<cms:Paging forControlId="dl_products">
+				<Template>
+					<LayoutTemplate><![CDATA[Total Results: <Data field="total_results"/><br />Page <Data field="current_page"/> of <Data field="total_pages"/>]]></LayoutTemplate>
+				</Template>
+			</cms:Paging>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</td></tr></table>
+</cms:Content>

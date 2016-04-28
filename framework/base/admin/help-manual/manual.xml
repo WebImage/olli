@@ -1,0 +1,401 @@
+<HelpManual version="alpha.1.0000">
+	<ChangeLog>
+		<addEntry date="2008-12-11" version="1.0.0000">Created original help manual document structure.</addEntry>
+	</ChangeLog>
+	<Section id="introduction" title="Introduction">
+		<Abstract />
+		<Body><![CDATA[
+			Welcome to AthenaWMS, the website management software that allows to manage just about every aspect of your website.
+			
+			What follows is a general guide for managing your website.  Your exact website configuration may vary slightly from those shown in this guide, but the general concepts will always apply.
+		]]></Body>
+		<Section id="login" title="Administration Login">
+			<Body><![CDATA[
+				You log into your website by appending &quot;/admin/&quot; to your website domain.  For example, if your website is www.YourDomain.com you would type http://www.YourDomain.com/admin/ into your browser.
+				<center><img src="/assets/admin/img/helpmanual/addressbarhome.gif" /></center>
+				
+				If you have not yet logged in, or have been logged out for inactivity, you will automatically be forwarded to the login page.
+				<center><img src="/assets/admin/img/helpmanual/addressbarlogin.gif" /></center>
+				
+				Enter the username and password that have been provided to you and click &quot;Login,&quot;
+				<center><img src="/assets/admin/img/helpmanual/loginbox.jpg" /></center>
+			]]></Body>
+		</Section>
+		<Section id="basics" title="Website Management Basics">
+			<Body><![CDATA[
+				Regardless of your website configuration, you will want to familiarize yourself with three key features:
+				<ol>
+					<li>Navigation</li>
+					<li>Asset Manager</li>
+					<li>Page Manager</li>
+				</ol>
+			]]></Body>
+			<Section id="navigation" title="Navigation">
+				<Body><![CDATA[
+				The navigation consists of three elements that are common to most admin pages: navigation tabs/buttons, a breadcrumb, and a page title.  Familiarize yourself with these options as they are your direct connection to managing your website.
+				<strong>Navigation Tabs</strong>
+				Each site will contain a slightly different set of tabs, depending on what features your website includes.
+				At the very least, your configuration will contain a menu titled &quot;Page Manager.&quot;
+				
+				<img src="/assets/admin/img/helpmanual/adminheaderoverview.jpg" />
+				
+				Mousing over any of the available menu options will drop down a list of any additional options specific to the navigation button/tab.
+				
+				<img src="/assets/admin/img/helpmanual/adminmenudropdown.jpg" />
+				]]></Body>
+			</Section>
+			<Section id="assetmanager" title="Asset Manager">
+				<Body><![CDATA[
+					The asset manager is a centrally controlled media repository.  It is used for storing images (i.e. GIFs, JPEGs, and PNGs), and in future version of AthenaWMS: video and Flash.
+					
+					Any time you are editing content that has images (standard articles, photo galleries, product and category images, etc.) you will likely be working directly or indirectly with the asset manager.  <!--The asset manager will be describe in further detail below.-->
+				]]></Body>
+			</Section>
+			<Section id="assetmanager" title="Page Manager">
+				<Body><![CDATA[
+				The page manager allows you to manage just about every page in your website.  The exceptions will vary depending on your configuration, but an example would be e-commerce category and product pages, which are managed by a separate store manager.  <!--The page manager will be described more detail below.-->
+				]]></Body>
+			</Section>
+		</Section>
+	</Section>
+	<Section id="assetmanager" title="Asset Manager">
+		<Body><![CDATA[
+			The asset manager allows you to centrally control media, such as images, video, and Flash.  
+			
+			For the most part you will not have to access the asset manager directly.  It will be called for you.  For example, if you are editing text on a web page and want to place an images within the body of the text, you will be able to click a button in the text editor that will call up the asset manager.  From the asset manager you will then be able to upload new media (i.e images), or select a previously uploaded image.
+		]]></Body>
+	</Section>
+	<Section id="pagemanager" title="Page Manager" enable="no">
+		<Body><![CDATA[
+		]]></Body>
+		<Section id="addpage" title="Creating a new page" enable="no">
+		</Section>
+		<Section id="editlive" title="Edit Live Site" enable="no">
+		</Section>
+		<Section id="assetmanager" title="Asset Manager" enable="no">
+		</Section>
+	</Section>
+	<Section id="ordermanager" title="Order Manager">
+		<Body><![CDATA[
+		As you would imagine, the order manager allows you to manage existing customer orders.
+		]]></Body>
+		<Section id="neworders" title="New Orders" enable="no">
+			<Body><![CDATA[
+			All new orders go immediately into a &quot;new order queue.&quot;  This ensures that new orders are never missed.
+			]]></Body>
+		</Section>
+		<Section id="ordersearch" title="Search Orders" enable="no">
+			<Body><![CDATA[
+			This screen allows you to search thru all orders that have been inputted into the system, no matter what stage they are in (new, processed, shipped, cancelled, etc.).
+			]]></Body>
+		</Section>
+		<Section id="orderprocess" title="Order Processing">
+			<Body><![CDATA[
+				Each website can be configured to include any number of order status types.
+				Out of the box, the WMS is designed to handle most scenarious.  These include:
+				<ol>
+					<li>Incomplete</li>
+					<li>New Order</li>
+					<li>Submitted</li>
+					<li>In Process</li>
+					<li>Cancelled</li>
+					<li>Rejected</li>
+					<li>Back Ordered</li>
+					<li>Partially Shipped</li>
+					<li>Shipped</li>
+				</ol>
+			]]></Body>
+			
+		</Section>
+	</Section>
+	<Section id="storemanager" title="Store Manager">
+		<Body><![CDATA[
+		Your store configuration will contain a number of options under the &quot;Store Manager&quot; menu.  You will find everything you need to edit all e-commerce aspects of your website here.
+		<center><img src="/assets/admin/img/helpmanual/storemanagermenu.jpg" /></center>
+		]]></Body>
+		<Section id="catalog" title="Catalog">
+			<Body><![CDATA[
+			Your store catalog is made up of a series of categories and products.  Categories can have sub categories, and products can be assigned to one or more of those categories.
+			]]></Body>
+			<Section id="categories" title="Categories">
+				<Body><![CDATA[
+					Categories are containers for products.  They are used to organize products and can even contain sub categories.
+					
+					<instruction-set>
+					<strong>To add, edit or view categories:</strong>
+					<ol>
+						<li>Mouse over the Store Manager menu.</li>
+						<li>Click Categories.</li>
+					</ol>
+					<center><img src="/assets/admin/img/helpmanual/storemanagermenucategories.jpg" /></center>
+					</instruction-set>
+					
+					You are now at the browse categories page.  From here you can view the list of existing categories or create new ones.
+					
+					<center><img src="/assets/admin/img/helpmanual/catalogcategorybrowse.jpg" /></center>
+					
+					<strong>To add a category:</strong>
+					<ol>
+						<li>Click <strong>Add Category</strong> in the category options menu bar.</li>
+					</ol>
+					
+					<strong>To edit an existing category:</strong>
+					<ol>
+						<li>Click the category name itself, or click the <strong>Edit</strong> link under the <strong>Actions</strong> column.</li>
+					</ol>
+				]]></Body>
+				<Section title="Editing a Category">
+					<Body><![CDATA[
+						From the browse category page, select to edit or add a new category.  This will bring you to the Edit Category page where you will be able to enter the various details about your category.
+						<center><img src="/assets/admin/img/helpmanual/catalogcategoryedit.jpg" /></center>
+						<strong>Editable Category Fields Defined:</strong>
+						<dl>
+							<dt>Language</dt>
+							<dd>Right now this is not configurable.  The ability to change this will be released in future versions of this software.</dd>
+							
+							<dt>Name</dt>
+							<dd>The name of the category as it will appear in the store.</dd>
+							
+							<dt>Attribute Class</dt>
+							<dd>An attribute class allows you to add additional features to a category based on predefined classes.  When in doubt select &quot;Category&quot; from the list.</dd>
+							
+							<dt>Parent Category</dt>
+							<dd>Defines how this category fits into the hierarchy of categories.  If you want this category to be a top level category, select &quot;No Parent Category.&quot;  Otherwise, select the category that this category should be placed under.
+							For example, if you sell different types of shirts (e.g. T-Shirts, Polo Shirts, etc.), then you would probably first create a category called &quot;Shirts.&quot;  You would set parent category to &quot;No Parent Category&quot; since this is the top level of the category structure you are creating.  Then you would create two more categories (1) T-Shirts, and (2) Polo Shirts, and would set each of their Parent Categories as &quot;Shirts,&quot; there by making them sub categories of &quot;Shirts.&quot;</dd>
+							
+							<dt>Sorting Order</dt>
+							<dd>Sets the sorting priority for this category (lower number = higher priority).  Categories with a lower number (closer to 1) are shown before categories with a higher numbers (lower priorities).</dd>
+							
+							<dt>Category Available</dt>
+							<dd>Sets whether this category should be shown in the store or not.  Checking this box ensures that the category is displayed.  Unchecking the box hides this category, including all sub-categories and products.</dd>
+						</dl>
+						
+						If you attempt to save your category and receive an error message such as the one shown below, simply correct the problem listed and click &quot;Save&quot; again.
+						<center><img src="/assets/admin/img/helpmanual/catalogcategoryerror.jpg" /></center>
+						
+						<strong>Additional Category Options</strong>
+						
+						If you are editing an existing category you will see two options in your category menu bar: (1) Back to Categories and (2) Detail
+						<center><img src="/assets/admin/img/helpmanual/catalogcategorybrowsemenu.jpg" /></center>
+						
+						This &quot;Detail&quot; button allows you to edit additional information, including:
+						<dl>
+							<dt>Description</dt>
+							<dd>The description that will appear on a category specific page.</dd>
+							
+							<dt>Meta Description</dt>
+							<dd>This is a brief description of the category page, generally used for search engine optimization.</dd>
+							
+							<dt>Meta Keywords</dt>
+							<dd>Keywords that describe the current category page, generally used for search engine optimization.</dd>
+							
+							<dt>Page Title</dt>
+							<dd>This is the title that will appear in the user's browser.</dd>
+							
+							<dd>Primary Image</dd>
+							<dd>The image that appears when the user is visiting the category specific page.</dd>
+							
+							<dt>Catalog Image</dt>
+							<dd>The image that appears when the user is browsing through a list of categories.</dd>
+						</dl>
+						
+						An example of the primary image and catalog image fields are shown here:
+						<center><img src="/assets/admin/img/helpmanual/catalogimages.jpg" /></center>
+						
+						To add an image to either one of these fields, simply click the &quot;Browse&quot; button.  Then browse to the location on your local hard drive where the image that you want to upload is stored.
+						
+						<strong>* Note: </strong> If you are creating a brand new category, you will not see this &quot;Detail&quot; button until you have saved the category.
+						
+					]]></Body>
+				</Section>
+			</Section>
+			<Section id="products" title="Products">
+				<Body><![CDATA[
+					<span style="color:red;"><strong>Important:</strong> In order for a product to appear on the site, it must fulfill the following criteria:
+					<ol>
+						<li>All General Info &amp; Product Specific Information must be filled in.</li>
+						<li>The product must be assigned to at least one (1) category.</li>
+						<li>The product must contain at least one SKU.</li>
+					</ol>
+					Failure to comply with any of the above requires will prevent a product from appearing on your site.</span>
+					
+					<strong>To add, edit or view products:</strong>
+					<ol>
+						<li>Mouse over the Store Manager menu.</li>
+						<li>Click Products.</li>
+					</ol>
+					<center><img src="/assets/admin/img/helpmanual/storemanagermenuproducts.jpg" /></center>
+					
+					You are now at the browse products page.  You will notice that it is very similar to the browse category layout.
+					<center><img src="/assets/admin/img/helpmanual/catalogproductbrowse.jpg" /></center>
+					
+					In addition to being able to add a product and edit an existing product like you do with the browse categories page, you now also have the ability to search for products using the product search bar (not pictured), or browsing thru pages of products if more than one page of products is being displayed for the current search.
+					
+					<strong>* Note: </strong> The default search parameters are setup to show all products.
+				]]></Body>
+				<Section id="editproduct" title="Editing a Product">
+					<Body><![CDATA[
+						As with the &quot;edit category&quot; page, the first screen of the edit process includes the general information about the product.  Additional screens specific to your site configuration can be found at the left.  At a minimum these options will include:
+						<ul>
+							<li>General Info</li>
+							<li>Product Specific</li>
+							<li>Categories</li>
+							<li>Skus</li>
+						</ul>
+						Your configuration may include additional screens.  Please see your account manager for use instructions.
+					</Body>
+					<Section id="editproduct" title="General Info">
+						<Body><![CDATA[
+							<strong>Editable Product Fields Defined:</strong>
+							<dl>
+								<dt>Language</dt>
+								<dd>Right now this is not configurable.  The ability to change this will be released in future versions of this software.</dd>
+								
+								<dt>Name</dt>
+								<dd>The name of the product as it will appear in the store.</dd>
+								
+								<dt>Attribute Class</dt>
+								<dd>An attribute class allows you to add additional features to a product based on predefined rules.  Generally you would want to leave this as &quot;Product&quot;
+								
+								<dt>Product Template</dt>
+								<dd>Controls how the product detail page will be laid out.</dd>
+								
+								<dt>Code</dt>
+								<dd>Allows you to assign a code to this product.  This field can contain anything you like, but should generally be unique across all products.</dd>
+								
+								<dt>Product Available</dt>
+								<dd>Sets whether this product should be shown in the store or not.  Unchecking the box hides this product.</dd>
+							</dl>
+						]]></Body>
+					</Section>
+					<Section id="productspecific" title="Product Specific">
+						<Body><![CDATA[
+							The fields that appear on this page are determined by the &quot;Attribute Class&quot; you selected on the &quot;General Info&quot; page.  If you selected &quot;Product&quot; as your attribute class (recommended), then you will likely see fields such as:
+							<ul>
+								<li>Description</li>
+								<li>Meta Description</li>
+								<li>Meta Keywords</li>
+								<li>Page Title</li>
+								<li>Primary Image</li>
+								<li>Catalog Image</li>
+							</ul>
+							These fields have the same meaning as they did for categories;
+						]]></Body>
+					</Section>
+					<Section id="categories" title="Assigning a Product to Categories" tocTitle="Assigning Categories">
+						<Body><![CDATA[
+						On the this page you will see a list of any categories this product is currently assigned to, as well as the option to add the product to a new category.  
+						<center><img src="/assets/admin/img/helpmanual/catalogproductcategories.jpg" /></center>
+						<strong>To add a new category:</strong>
+						<ol>
+							<li>Select a category from the drop down.</li>
+							<li>Click &quot;Add Category.&quot;</li>
+							<li>The page will be refreshed with your new category added.</li>
+						</ol>
+						<strong>* Note: </strong>When you select sub-category, the product is not automatically added to parent categories.  For example, if you have the top level category &quot;Shirts&quot; and a sub-category &quot;Polo Shirts&quot;, adding the product to &quot;Polo Shirts&quot; will not automatically add the product to &quot;Shirts.&quot;  The gives you complete control over how your products are placed.
+						<strong>To remove the product from a category:</strong>
+						<ol>
+							<li>Locate the category that you wish to delete.</li>
+							<li>Click &quot;Remove&quot; in the &quot;Actions&quot; column.</li>
+							<li>The page will be refreshed with your category removed.</li>
+						</ol>
+						]]></Body>
+					</Section>
+					<Section id="skus" title="Creating Product SKUs" tocTitle="Creating Skus">
+						<Body><![CDATA[
+						A SKU (stock keeping unit) is the heart of your catalog and shopping cart.  Put simply, a SKU is a specific variation of a product that you offer. 
+						
+						For example, let us say that you are selling a product called &quot;Plain T-Shirt&hat comes in three different sizes: Small, Medium, Large.  The first thing you would do is create a product called &quot;Plain T-Shirt.&quot;  You would then go to the SKUs section and add three different SKUs, one for Small, one for Medium, and one for Large.
+						In a slightly altered example, let us now say that you want to offer this same product in the same three sizes, but want to also offer it in two colors: black and white.   You would now have to create six SKUs, one for each possible combination (as follows):
+						<ul>
+							<li>Black, Small</li>
+							<li>Black, Medium</li>
+							<li>Black, Large</li>
+							<li>White, Small</li>
+							<li>White, Medium</li>
+							<li>White, Large</li>
+						</ul>
+						
+						<strong>* Note:</strong> You can calculate the total number of SKUs will need to create by multiplying the the number of choices for each variable (i.e. color, size, etc.).  For example, if you offer 3 colors and 2 sizes, as in the above example, you see that you need 3x2=6 total SKUs to cover the combinations.  In another example, if you want to offer the same product in 3 sizes, 2 colors, and a long-sleeve or short-sleeve variation, you would have 3 (colors) x 2 (colors) x 2 (sleeve variations) = 12 SKUs.
+						
+						<strong>General SKU fields explained:</strong>
+						<dl>
+							<dt>Name</dt>
+							<dd>The customer friendly name for this SKU combination.</dd>
+							
+							<dt>Stock-keeping Unit (SKU)</dt>
+							<dd>The SKU unique identifier.  This must be unique across all products/SKUs.</dd>
+							
+							<dt>Attribute Class</dt>
+							<dd>An attribute class allows you to add additional attributes to a SKU based on predefined rules.  For example, a t-shirt might belong to an &quot;Aparrel&quot; attribute class, which would allow you to specify additional attributes such as size and color.</dd>
+							
+							<dt>Price</dt>
+							<dd>The price that will appear in the online catalog (system wide, category, and SKU specific discounts may affect the final price of this SKU)</dd>
+							
+							<dt>Tax Category</dt>
+							<dd>Defines the tax rule that is applied to this SKU upon checkout.</dd>
+						</dl>
+						<strong>Shipping SKU fields explained:</strong>
+						<dl>
+							<dt>Item can be shipped</dt>
+							<dd>Defines whether or not this is a shippable item.  Generally this will remain checked, unless the product is some sort of service or membership.  If checked then the Weight, Shipping Package, and Warehouse are required.</dd>
+							
+							<dt>Weight</dt>
+							<dd>The weight of this item in pounds.  If you plan on using a shipping method that uses an items weight to calculate the shipping cost then you must specify this value here.  Failure to do so could allow a product to be shipped free of charge.</dd>
+							
+							<dt>Shipping Package</dt>
+							<dd>The shipping package that your shipping department uses to send this package in.  Generally this will be used by shipping carriers to calculate the dimension of the package being sent.</dd>
+							
+							<dt>Stock Quantity</dt>
+							<dd>The quantity currently in stock.  At the time of this writing, this field was not functional.</dd>
+							
+							<dt>Reserved Quantity</dt>
+							<dd>The amount of stock that should be reserved.  This item will be marked as out of stock when the stock dips below this level. At the time of this writing, this field was not functional.</dd>
+							
+							<dt>Reorder Min Qty.</dt>
+							<dd>The lowest level a stock quantity is allowed to go before an email alert is sent out warning of the low stock levels.  At the time of this writing, this field was not functional.</dd>
+							
+							<dt>Out of Stock Visible</dt>
+							<dd>Determines whether this item should be displayed on the site once it has gone out of stock.  At the time of this writing, this field was not functional.</dd>
+						</dl>
+						<strong>Other fields explained:</strong>
+						<dl>
+							<dt>Visible</dt>
+							<dd>Whether or not this SKU should be visible to customers.  At the time of this writing, this field was not functional.</dd>
+							
+							<dt>Sort Order</dt>
+							<dd>The priority in which this SKU option should be displayed.  A lower number indicates a higher priority (1 being the lowest).  At the time of this writing, this field was not functional.</dd>
+							
+							<dt><em>Other fields</em></dt>
+							<dd>Any other fields that are related to the selected attribute class will be shown here.  For example, if you select an &quot;Apparel&quot; class, you might see two additional fields for Size and Color.  If you are creating a brand new SKU, these additional options do not appear until you save the SKU for the first time.  Once you save the SKU the page will refresh and you will see the added options.</dd>
+						</dl>
+						]]></Body>
+					</Section>
+				</Section>
+			</Section>
+		</Section>
+		<Section id="manufactuers" title="Manufacturers" enable="no">
+		</Section>
+		<Section id="marketing" title="Marketing" enable="no">
+		
+			<Section id="discounts" title="Discounts" enable="no">
+			</Section>
+		</Section>
+		<Section id="shipping" title="Shipping" enable="no">
+			<Section id="shippingmethods" title="Shipping Methods" enable="no">
+			</Section>
+			<Section id="packages" title="Packages" enable="no">
+			</Section>
+			<Section id="shippingcarriers" title="Shipping Carriers" enable="no">
+			</Section>
+		</Section>
+		<Section id="countries" title="Countries" enable="no">
+		</Section>
+		<Section id="warehouses" title="Warehouses" enable="no">
+		</Section>
+		<Section id="charges" title="Charges" enable="no">
+			<Section id="taxes" title="Taxes" enable="no">
+			</Section>
+		</Section>
+	</Section>
+</HelpManual>

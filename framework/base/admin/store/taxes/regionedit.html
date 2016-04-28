@@ -1,0 +1,35 @@
+<@Page templateId="admin-default" title="Tax Regions">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="index.html">Back to Taxes</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+	<form method="post" action="regionedit.html">
+	<cms:Input type="hidden" struct="taxregion" structKey="id" />
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Region Details</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			<table cellspacing="0" class="detaileditview">
+				<tr>
+					<td class="field"><label>Country:</label></td>
+					<td class="value"><cms:Select struct="taxregion" structKey="country_id" dataSource="CountryLogic::getAllCountries()" defaultKey="0" defaultText="All Countries" /></td>
+				</tr>
+				<tr>
+					<td class="field"><label>State/Province:</label></td>
+					<td class="value"><cms:Select struct="taxregion" structKey="state_province_id" dataSource="StateProvinceLogic::getAllStateProvinces()" defaultKey="0" defaultText="All States/Provinces" /></td>
+				</tr>
+				<!--<tr>
+					<td class="field"><label>Zip/Postal Code:</label>:</td>
+					<td class="value"><cms:Input type="text" struct="taxregion" structKey="zip" /></td>
+				</tr>-->
+			</table>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<cms:Input type="submit" value="Save" class="save" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	</form>
+</cms:Content>

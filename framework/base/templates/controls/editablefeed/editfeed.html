@@ -1,0 +1,46 @@
+<div class="actionbar">
+	<a href="ChangeScreen(Categories)">Categories</a>
+	<a href="ChangeScreen(FeedItems)">Items</a>
+</div>
+
+<cms:Input type="hidden" struct="feed" id="id" />
+<table>
+	<tr>
+		<td valign="top">
+			<p><cms:Literal for="name">Name</cms:Literal><br />
+			<cms:Input type="text" struct="feed" id="name" size="40" maxlength="100" /></p>
+			
+			<p><cms:Literal for="short_name">Short Name</cms:Literal><br />
+			<cms:Input type="text" struct="feed" id="short_name" maxlength="20" /></p>
+			
+			<!--
+			<p><cms:Literal for="enable_comments">Enable Comments</cms:Literal><br />
+			<cms:Input type="radio" struct="feed" structKey="enable_comments" value="1" /> Yes<br />
+			<cms:Input type="radio" struct="feed" structKey="enable_comments" value="0" /> No</p>
+			
+			<p><cms:Literal for="enable_public_comments">Enable Public Comments</cms:Literal><br />
+			<cms:Input type="radio" struct="feed" structKey="enable_public_comments" value="1" /> Yes<br />
+			<cms:Input type="radio" struct="feed" structKey="enable_public_comments" value="0" /> No</p>-->
+		</td>
+		<td valign="top">
+			<p><cms:Literal for="default_category">Default Category</cms:Literal><br />
+			<cms:Select struct="feed" id="default_category" keyField="id" textField="name" defaultKey="0" defaultText="-- No Category --" dataSource="FeedLogic::getCategories()" /></p>
+			<!-- <p><cms:Literal for="max_comments">Max Comments</cms:Literal><br />
+			<cms:Input type="text" struct="feed" id="max_comments" size="3" /></p>
+			
+			<p><cms:Literal for="notify_email">Notify Email</cms:Literal><br />
+			<cms:Input type="text" struct="feed" id="notify_email" size="30" /></p>
+			
+			<p><cms:Literal for="notify_type">Notify Type</cms:Literal><br />
+			<cms:Input type="text" struct="feed" id="notify_type" /></p>
+			
+			<p><cms:Input type="checkbox" struct="feed" id="post_approval" value="1">Require approval for post</cms:Input></p>-->
+			
+			<p><cms:Literal for="type_id">Type ID</cms:Literal><br />
+			<cms:Select struct="feed" id="type_id" keyField="id" textField="name" defaultKey="0" defaultText="-- Content Type --" dataSource="FeedLogic::getTypes()" /></p>
+		</td>
+	</tr>
+</table>
+
+<p><cms:Literal for="description">Description</cms:Literal><br />
+<cms:Input type="textarea" struct="feed" id="description" style="width:500px;height:100px;" /></p>

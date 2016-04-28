@@ -1,0 +1,54 @@
+<@Page masterPageFile="~/templates/store/twocol.tpl">
+<cms:Content placeHolderId="ph_store_left">
+	<div class="" style="margin-left:5px;margin-top:10px;">
+		<div style="background:url(/assets/swd/img/store/bg_categories.gif) no-repeat top left;padding-left:10px;">
+			<!--<h2 style="background:url(/assets/swd/img/store/bg_categories.gif) no-repeat top right;margin:0;margin-left:7px;font-size:14px;padding:0;padding-top:6px;height:32px;color:#b4deff;;">Categories</h2>-->
+			<h2 style="background:url(/assets/swd/img/store/bg_categories.gif) no-repeat;background-position:top right;margin:0;padding:4px 0 0 0px;height:26px;color:#b4deff;;">Categories</h2>
+		</div>
+		<div style="border-left:3px solid #0c2a42;border-right:3px solid #0c2a42;border-bottom:3px solid #0c2a42;padding:1px 4px;">
+			<cms:DataList id="dl_category_list">
+				<Template>
+					<ItemTemplate><![CDATA[<p style="margin:0;margin-top:5px;margin-bottom:5px;padding:0;"><a href="<Data field="link" />" style="color:#666666;"><strong><Data field="name" /></strong></a></p>]]></ItemTemplate>
+				</Template>
+			</cms:DataList>
+		</div>
+	</div>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_store_main">
+	<div style="margin:20px 5px;">
+		<cms:Literal id="lbl_category_name" />
+		<div align="center">
+			<cms:DataList id="dl_categories">
+				<Template>
+					<HeaderTemplate><![CDATA[<table cellspacing="0" cellpadding="0" border="0" width="600" style="border-collapse:collapse;">]]></HeaderTemplate>
+					<GroupItemTemplate itemsPerGroup="3"><![CDATA[<tr>%s</tr>]]></GroupItemTemplate>
+					<ItemTemplate><![CDATA[
+					<td width="200" valign="top" valign="top" style="padding-bottom:20px">
+						<a href="<Data field="link" />"><Data field="image" /></a><br />
+						<a href="<Data field="link" />"><strong><Data field="name" /></strong></a>
+					</td>
+					]]></ItemTemplate>
+					<EmptyItemTemplate><![CDATA[<td>&nbsp;</td>]]></EmptyItemTemplate>
+					<FooterTemplate><![CDATA[</table>]]></FooterTemplate>
+				</Template>
+			</cms:DataList>
+			<cms:DataList id="dl_products">
+				<Template>
+					<HeaderTemplate><![CDATA[<table cellspacing="0" cellpadding="0" border="0" width="600">]]></HeaderTemplate>
+					<GroupItemTemplate itemsPerGroup="3"><![CDATA[<tr>%s</tr>]]></GroupItemTemplate>
+					<ItemTemplate><![CDATA[
+					<td width="200" valign="top" valign="top" style="padding-bottom:20px">
+						<a href="<Data field="link" />"><Data field="image" /></a><br />
+						<a href="<Data field="link" />"><strong><Data field="name" /></strong></a><br />
+						$<Data field="price" />
+					</td>
+					]]></ItemTemplate>
+					<EmptyItemTemplate><![CDATA[<td>&nbsp;</td>]]></EmptyItemTemplate>
+					<FooterTemplate><![CDATA[</table>]]></FooterTemplate>
+				</Template>
+			</cms:DataList>
+			<cms:Paging forControlId="dl_products" />
+		</div>
+	</div>
+</cms:Content>

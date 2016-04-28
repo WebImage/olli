@@ -1,0 +1,25 @@
+<@Page templateId="admin-default" title="Recent Orders" />
+
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">uPay Order Cross Check</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			<form method="post">
+			<cms:Input id="csv" type="textarea" style="width:600px;height:300px;" /><br />
+			<input type="submit" />
+			</form>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataGrid id="dg_orders" class="datagrid">
+				<Columns>
+					<Column headerText="Order ID" field="id" />
+					<Column headerText="Order Status" field="order_status" />
+					<Column headerText="uPay Status" field="upay_status" />
+					<Column headerText="Notes" field="upay_notes" />
+				</Columns>
+			</cms:DataGrid>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

@@ -1,0 +1,36 @@
+<h1>Curriculum Committee</h1>
+<p>The OLLI Curriculum Committee is chaired by an appointed member of the OLLI at CSUMB Advisory Committee. Members include advisory committee representatives and other members selected by the chairperson and approved by the OLLI Program Director. One member is designated as secretary.</p>
+<p><strong>Responsibilities:</strong></p>
+<ul>
+	<li>Develop policies that support development of OLLI curriculum. </li>
+	<li>Identify, develop, and revise any tools needed (guidelines for proposals, etc.) </li>
+	<li>Solicit and review proposals from potential faculty. </li>
+	<li>Provide publicity committee with appropriate course descriptions for brochures. </li>
+	<li>Develop and maintain a database of potential faculty. </li>
+	<li>Select course/program leaders. </li>
+	<li>Set schedule and location of programs each term</li>
+</ul>
+<p>If you are interested in the Curriculum committee please enter the following information so that we may contact you:</p>
+<form method="post" action="#">
+	<fieldset>
+		<legend>Curriculum Committee Application</legend>
+		<table cellspacing="0" cellpadding="5" border="0">
+			<tr>
+				<td>Name:</td>
+				<td><input type="text" /></td>
+			</tr>
+			<tr>
+				<td>Phone #:</td>
+				<td><input type="text" size="12" /></td>
+			</tr>
+			<tr>
+				<td>Email:</td>
+				<td><input type="text" size="30" /></td>
+			</tr>
+			<tr>
+				<td width="200" valign="top">Experience in curriculum development:</td>
+				<td><textarea cols="40" rows="10"></textarea></td>
+			</tr>
+		</table>
+	</fieldset>
+</form>

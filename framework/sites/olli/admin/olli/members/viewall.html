@@ -1,0 +1,73 @@
+<@Page templateId="admin-default" title="Registered Users">
+<cms:Content placeHolderId="ph_admin_main">
+	<!--<div align="center"><img src="http://chart.apis.google.com/chart?cht=p3&chd=t:20,50,30&chs=500x200&chl=Semster%20Member|Annual%20Member|Non%20Member&chco=2a5545" width="500" height="200" border="0" /></div>-->
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Browse Users</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<table cellspacing="0" cellpadding="0" border="0" id="results-table" class="datagrid">
+					<tr>
+						<th width="50">ID</th>
+						<th width="150">First Name</th>
+						<th width="150">Last Name</th>
+						<th>Age</th>
+						<th>Phone</th>
+						<th>Location</th>
+						<th>Username</th>
+						<th>Email</th>
+						<th>Actions</th>
+					</tr>
+					<tr>
+						<td class="filter">&nbsp;</td>
+						<td width="150" class="filter"><input type="text" id="search_first" style="border:1px solid #767676;background-color:#fff;padding:2px;" onkeyup="checkRunFilter()" onkeydown="checkRunFilter()" style="width:100px" /></td>
+						<td width="150" class="filter"><input type="text" id="search_last" style="border:1px solid #767676;background-color:#fff;padding:2px;" onkeyup="checkRunFilter()" onkeydown="checkRunFilter()" style="width:100px" /></td>
+						<td class="filter" colspan="4">&nbsp;</td>
+						<td class="filter"><input type="text" id="search_email" style="border:1px solid #767676;background-color:#fff;padding:2px;" onkeyup="checkRunFilter()" onkeydown="checkRunFilter()" style="width:100px" /></td>
+						<td class="filter">&nbsp;</td>
+					</tr>
+				</table>
+			<script type="text/javascript">
+				var timer0 = null;
+				var last_first_name_value = null;
+				var last_last_name_value = null;
+				var last_email_value = null;
+		
+				function checkRunFilter() {
+					if (timer0) clearTimeout(timer0);
+					timer0 = setTimeout('filterMembers()', 500);
+				}
+				function filterMembers() {
+					var search_first_name_value = jQuery('#search_first').attr('value');
+					var search_last_name_value = jQuery('#search_last').attr('value');
+					var search_email_value = jQuery('#search_email').attr('value');
+		
+					if (search_first_name_value != last_first_name_value || search_last_name_value != last_last_name_value || search_email_value != last_email_value) {
+						
+						last_first_name_value = search_first_name_value;
+						last_last_name_value = search_last_name_value;
+						last_email_value = search_email_value;
+						
+						display_message = '';
+										
+						jQuery('#results-table tr.data').remove();
+						
+						if (search_first_name_value.length == 0 && search_last_name_value.length == 0 && search_email_value.length == 0) {
+							jQuery('#results-table').append('<tr class="data"><td colspan="8">Please enter a first name and/or last name to begin searching...</td></tr>');
+						} else {
+							jQuery('#results-table').append('<tr class="data"><td colspan="8">Loading dynamic results...</td></tr>');
+							
+							jQuery.get('ajax_viewall.html?first='+search_first_name_value+'&last='+search_last_name_value+'&email='+search_email_value, function(content) {
+								jQuery('#results-table tr.data').remove();
+								jQuery('#results-table').append(content);
+							});
+						}
+					}
+				}
+				jQuery(document).ready(function(){
+					filterMembers();
+				});
+			</script>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

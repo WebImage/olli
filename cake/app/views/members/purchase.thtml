@@ -1,0 +1,106 @@
+<h1>Purchase OLLI Membership Form</h1>
+<p>The OLLI memberships and courses will be available starting July 31st.</p>
+<!--
+<?php 
+if (isset($this->params['url']['finish'])) {
+	?>
+	<p style="color:#cc0000;font-weight:bold;">You have been sent to this page because either you began signing up for an OLLI membership and did not finish, or because your OLLI membership has expired.</p>
+	<?php
+}
+?>
+<p>Congratulations on your decision to join OLLI. There are many OLLI charter member benefits <?php /* <link to become a member> */ ?>that you are sure to enjoy.</p>
+<hr />
+<form method="post" action="purchase">
+<?php echo $html->hidden('Member/olli_member_gift') ?>
+<h2>Membership Level</h2>
+<p><?php echo $html->radio('Purchase/membership_level', $membership_levels, '<br />') ?></p>
+
+
+<hr />
+<h2>General Information</h2>
+<table cellspacing="5" cellpadding="0" border="0" width="530">
+	<tr>
+		<td>First Name:</td>
+		<td><?php echo $html->input('Member/fname') ?></td>
+	</tr>
+	<tr>
+		<td>Middle Initial:</td>
+		<td><?php echo $html->input('Member/mname', array('size'=>1, 'maxlength'=>1)) ?></td>
+	</tr>
+	<tr>
+		<td>Last Name:</td>
+		<td><?php echo $html->input('Member/lname') ?></td>
+	</tr>
+	<tr>
+		<td>Gender:</td>
+		<td><?php echo $html->radio('Member/gender', array('M'=>'M', 'F'=>'F')); ?></td>
+	</tr>
+	
+	<tr>
+		<td>Age:</td>
+		<td><?php echo $html->input('Member/age', array('size'=>2, 'maxlength'=>3)) ?></td>
+	</tr>
+	<tr>
+		<td>Month of Birthday: </td>
+		<td>
+			<select name="data[Member][birth_month]">
+				<option value="1">January</option>
+				<option value="2">February</option>
+				<option value="3">March</option>
+				<option value="4">April</option>
+				<option value="5">May</option>
+				<option value="6">June</option>
+				<option value="7">July</option>
+				<option value="8">August</option>
+				<option value="9">September</option>
+				<option value="10">October</option>
+				<option value="11">November</option>
+				<option value="12">December</option>
+			</select>
+		</td>
+	</tr>
+	
+	<tr>
+		<td>Address:</td>
+		<td><?php echo $html->input('Member/addr1', array('size'=>30, 'maxlength'=>50)) ?></td>
+	</tr>
+	<tr>
+		<td>City, State Zip</td>
+		<td>
+			<?php echo $html->input('Member/city', array('size'=>15, 'maxlength'=>30)) ?>, 
+			<?php echo $html->input('Member/state', array('size'=>2, 'maxlength'=>3)) ?> 
+			<?php echo $html->input('Member/zip', array('size'=>5, 'maxlength'=>10)) ?>
+		</td>
+	</tr>
+	<tr>
+		<td>Phone:</td>
+		<td><?php echo $html->input('Member/phone1', array('size'=>15, 'maxlength'=>18)) ?> (ex. 123-456-7890)</td>
+	</tr>
+</table>
+<hr />
+<h2>Establish OLLI Login Settings</h2>
+<p><em>Your username and password will allow you to log back into your OLLI account in the future.</em></p>
+<table cellspacing="5" cellpadding="0" border="0" width="530">
+	<tr>
+		<td>Username:</td>
+		<td><?php echo $html->input('Member/username', array('size'=>15, 'maxlength'=>20)) ?></td>
+	</tr>
+	<tr>
+		<td>Email:</td>
+		<td><?php echo $html->input('Member/email', array('size'=>50, 'maxlength'=>255)) ?></td>
+	</tr>
+	<tr>
+		<td valign="top"><br />Password:</td>
+		<td valign="top">Password must be between 5-15 alphanumeric characters<br />
+		<?php echo $html->password('Member/password', array('size'=>15,'maxlength'=>15)) ?></td>
+	</tr>
+	<tr>
+		<td>Confirm Password:</td>
+		<td><?php echo $html->password('Member/confpass', array('size'=>15,'maxlength'=>15)) ?></td>
+	</tr>
+</table>
+
+<hr />
+<input type="image" src="<?php echo DIR_WS_HOME ?>assets/i/b_submit.png" width="72" height="26" border="0" />
+</form>
+-->

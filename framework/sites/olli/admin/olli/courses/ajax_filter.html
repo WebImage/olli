@@ -1,0 +1,18 @@
+<cms:DataList id="dg_courses" wrapOutput="">
+	<Template>
+		<ItemTemplate><![CDATA[
+			<tr class="data">
+				<td width="10"><Data field="id" /></td>
+				<td><a href="view.html?cid=<Data field="id" />"><Data field="name" default="&amp;lt;No Title&amp;gt;" /></a></td>
+				<td width="100"><a href="edit.html?cid=<Data field="id" />">Edit</a></td>
+			</tr>
+		]]></ItemTemplate>
+		<ItemTemplate><![CDATA[
+			<tr class="data altrow1">
+				<td width="10"><Data field="id" /></td>
+				<td><a href="view.html?cid=<Data field="id" />"><Data field="name" default="&amp;lt;No Title&amp;gt;" /></a></td>
+				<td width="100"><a href="edit.html?cid=<Data field="id" />">Edit</a></td>
+			</tr>
+		]]></ItemTemplate>
+	</Template>
+</cms:DataList>

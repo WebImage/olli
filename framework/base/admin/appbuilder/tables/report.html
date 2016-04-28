@@ -1,0 +1,20 @@
+<@Page templateId="admin-default">
+
+<cms:Content placeHolderId="ph_admin_main">
+	<style type="text/css">
+		#datagrid-container {
+			_width:1000px;
+			_overflow:auto;
+		}
+	</style>
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Data</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<div id="datagrid-container">
+				<cms:Literal id="datagrid" />
+			</div>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

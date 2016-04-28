@@ -1,0 +1,84 @@
+<@Page masterPageFile="~/templates/admin/store/products/edit.tpl" title="Edit Product">
+<cms:Content placeHolderId="ph_product_main">
+	<form method="post" action="edit.html">
+	<cms:Input type="hidden" id="prodid" />
+	<cms:Input type="hidden" struct="product" structKey="id" />
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Edit Product</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<table cellspacing="0" cellpadding="0" border="0" class="detaileditview-sidebyside" width="100%"><tr>
+			<td valign="top" class="sidebyside-cell sidebyside-left spaceright">
+				<div class="section-title">Product Details</div>
+				<div class="section-body">
+					<table cellspacing="0" cellpadding="0" border="0" class="detaileditview" width="100%">
+					<tr>
+						<td class="field divider-bottom"><label>Language:</label> </td>
+						<td class="value divider-bottom">All <span style="color:#999;font-style:italic;">(not currently configurable)</span></td>
+					</tr>
+					<tr>
+						<td class="field divider-bottom"><label>Name:</label> </td>
+						<td class="value divider-bottom"><cms:Input type="text" struct="product" structKey="name" /></td>
+					</tr>
+					<tr>
+						<td class="field"><label>Code:</label> </td>
+						<td class="value">
+							<cms:Input type="text" struct="product" structKey="code" />
+							<div class="description">Unique code associated with this product (optional).</div>
+						</td>
+					</tr>
+		
+					<!--
+					<tr>
+						<td class="field"><label>is_inherited:</label> </td>
+						<td class="value"><cms:Input type="text" struct="product" structKey="is_inherited" /></td>
+					</tr>
+					<tr><td colspan="2"><hr /></td></tr>
+					<tr>
+						<td class="field"><label>Description:</label> </td>
+						<td class="value"><cms:Input id="product_description" type="textarea" struct="product" structKey="description" enableEditor="true" /></td>
+					</tr>
+					-->
+					
+					</table>
+				</div>
+			</td><td valign="top" class="sidebyside-cell sidebyside-right">
+				<div class="section-title">Attributes</div>
+				<div class="section-body">
+					<table cellspacing="0" cellpadding="0" border="0" class="detaileditview" width="100%">
+						<tr>
+							<td class="field divider-bottom"><label>Attribute Class:</label> </td>
+							<td class="value divider-bottom">
+								<cms:Select struct="product" structKey="meta_class_id" dataSource="MetaLogic::getAllNonSystemMetaClasses(2)" defaultKey="0" defaultText="-- No Class --" />
+								<br />
+								<div class="description">Additional attributes appear on the Product Details page</div>
+							</td>
+						</tr>
+						<tr>
+							<td class="field divider-bottom"><label>Product Template:</label> </td>
+							<td class="value divider-bottom">
+								<cms:Select struct="product" structKey="template_id" id="cbo_templates" defaultKey="" defaultText="-- Select Template --" />
+							</td>
+						</tr>
+						<tr>
+							<td class="field"><label>Manufacturer:</label> </td>
+							<td class="value">
+								<cms:Select struct="product" structKey="manufacturer_id" dataSource="ManufacturerLogic::getAllManufacturers()" defaultKey="" defaultText="-- Select Manufacturer --" />
+							</td>
+						</tr>
+					</table>
+				</div>
+			</td></tr>
+			<tr><td colspan="2" class="">
+				<cms:Input type="checkbox" struct="product" structKey="enable" value="1">Product Available</cms:Input>
+			</td></tr>
+			</table>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<input type="submit" value="Save" class="save" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	</form>
+</cms:Content>

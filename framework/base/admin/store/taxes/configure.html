@@ -1,0 +1,80 @@
+<@Page templateId="admin-default" title="Tax Management">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="index.html"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Back to Tax Regions</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+	<form method="post" action="configure.html">
+		<cms:WrapOutput wrapClassId="panel">
+			<cms:WrapOutput wrapClassId="panel-header">
+				<cms:WrapOutput wrapClassId="panel-title">STEP 1. Taxes</cms:WrapOutput>
+			</cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel-body-content">
+				Name: <input type="text" name="tax" />
+				<input type="submit" value="Add Tax" />
+			</cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel-header2">
+				<cms:WrapOutput wrapClassId="panel-title">Tax Types</cms:WrapOutput>
+			</cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel-body">
+				<cms:DataList id="taxlist" dataSource="TaxLogic::getAllTaxes()" class="datagrid">
+					<Template>
+						<HeaderTemplate><![CDATA[
+							
+							<table cellspacing="0">
+							<tr>
+								<th>ID</th>
+								<th>Name</th>
+								<th>&nbsp;</th>
+							</tr>
+						]]></HeaderTemplate>
+						<ItemTemplate><![CDATA[
+							<tr>
+								<td width="10%"><Data field="id"/></td>
+								<td width="80%"><a href="taxedit.html?taxid=<Data field="id"/>"><Data field="name"/></a></td>
+								<td width="10%"><a href="taxedit.html?taxid=<Data field="id"/>">Edit</a></td>
+							</tr>
+						]]></ItemTemplate>
+						<FooterTemplate><![CDATA[</table>]]></FooterTemplate>
+					</Template>
+				</cms:DataList>
+			</cms:WrapOutput>
+		</cms:WrapOutput>
+		
+		<cms:WrapOutput wrapClassId="panel">
+			<cms:WrapOutput wrapClassId="panel-header">
+				<cms:WrapOutput wrapClassId="panel-title">STEP 2. Tax Categories (assigned to products)</cms:WrapOutput>
+			</cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel-body-content">
+				Name: <input type="text" name="taxcategory" />
+				<input type="submit" value="Add Category" /></p>
+			</cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel-header2">
+				<cms:WrapOutput wrapClassId="panel-title">Tax Categories</cms:WrapOutput>
+			</cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel-body">
+				<cms:DataList id="taxcategorylist" dataSource="TaxLogic::getAllTaxCategories()" class="datagrid">
+					<Template>
+						<HeaderTemplate><![CDATA[
+							<table cellspacing="0">
+							<tr>
+								<th>ID</th>
+								<th>Name</th>
+								<th>&nbsp;</th>
+							</tr>
+						]]></HeaderTemplate>
+						<ItemTemplate><![CDATA[
+							<tr>
+								<td width="10%"><Data field="id"/></td>
+								<td width="80%"><a href="taxcategoryedit.html?taxcategoryid=<Data field="id"/>"><Data field="name" /></a></td>
+								<td width="10%"><a href="taxcategoryedit.html?taxcategoryid=<Data field="id"/>">Edit</a></td>
+							</tr>
+						]]></ItemTemplate>
+						<FooterTemplate><![CDATA[</table>]]></FooterTemplate>
+					</Template>
+				</cms:DataList>
+			</cms:WrapOutput>
+		</cms:WrapOutput>
+	</form>
+</cms:Content>

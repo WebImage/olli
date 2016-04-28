@@ -1,0 +1,29 @@
+<cms:DataList id="dl_member_profiles" wrapOutput="">
+	<Template>
+
+		<ItemTemplate><![CDATA[
+			<tr class="data">
+				<td><Data field="membership_id" /></td>
+				<td>
+					<a href="view.html?membershipid=<Data field="membership_id" />"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_useredit.gif" width="16" height="16" border="0" /></a>
+					<a href="view.html?membershipid=<Data field="membership_id" />"><strong><Data field="fname" /></strong></a>
+				</td>
+				<td width="100"><a href="view.html?membershipid=<Data field="membership_id" />"><strong><Data field="lname" /></strong></a></td>
+				<td width="60"><Data field="age" /></td>
+				<td><Data field="phone1" format="normalize_student_phone_number('%field')" /></td>
+				<td><Data field="city" />, <Data field="state" /></td>
+				<td><Data field="username" /></td>
+				<td><a href="mailto:<Data field="email" />"><Data field="email" /></a></td>
+				<td width="200" class="actions">
+					<a href="view.html?membershipid=<Data field="membership_id" />">View Student</a> | 
+					<a href="orders/createnew.html?membershipid=<Data field="membership_id" />">Create Order</a>
+				</td>
+			</tr>
+		]]></ItemTemplate>
+		<EmptyItemTemplate><![CDATA[
+			<tr class="data">
+				<td colspan="9">There were not any results that matched your search.</td>
+			</tr>
+		]]></EmptyItemTemplate>
+	</Template>
+</cms:DataList>

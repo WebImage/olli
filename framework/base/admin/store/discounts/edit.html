@@ -1,0 +1,214 @@
+<@Page templateId="admin-default" title="Store - Discounts">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="index.html">Back to Discounts</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+	<form method="post" action="edit.html">
+	<cms:Input type="hidden" struct="discount" structKey="id" />
+	<cms:Input type="hidden" struct="discountrestriction" structKey="id" />
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Discount Details</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<table cellspacing="0" cellpadding="0" border="0" class="detaileditview-sidebyside" width="100%">
+				<tr><td class="sidebyside-cell sidebyside-full">
+					<div class="section-title">General Information</div>
+					<div class="section-body">
+						<table cellspacing="0" cellpadding="0" border="0" class="detaileditview" width="100%">
+							<tr>
+								<td width="170" class="field divider-bottom"><label>Name:</label> </td>
+								<td class="value divider-bottom"><cms:Input type="text" struct="discount" structKey="name" size="30" maxlength="30" /></td>
+							</tr>
+							<tr>
+								<td width="170" class="field divider-bottom"><label>Description:</label> </td>
+								<td class="value divider-bottom"><cms:Input type="text" struct="discount" structKey="description" size="50" maxlength="100%" /></td>
+							</tr>
+							<tr><td colspan="2" class="field2col"><cms:Input type="checkbox" struct="discount" structKey="enable" value="1">Discount Enabled</cms:Input></td></tr>
+						</table>
+					</div>
+				</td></tr>
+				<tr><td class="sidebyside-cell sidebyside-full">
+					<div class="section-title">STEP 1. Requirements</div>
+					<div class="section-body">
+						<table cellspacing="0" cellpadding="0" border="0" class="detaileditview" width="100%">
+							<tr>
+								<td width="170" class="field divider-bottom"><label>Requirement:</label></td>
+								<td class="value divider-bottom">
+									<select name="auto[discountrestriction][restriction_type_id]">
+										<?php
+										foreach($requirements as $id => $name) {
+											?>
+											<option value="<?php echo $id; ?>" <?php if (Page::getStructFieldValue('discountrestriction', 'restriction_type_id') == $id) echo ' selected="true"'; ?>><?php echo $name; ?></option>
+											<?php
+										}
+										?>
+									</select>
+								</td>
+							</tr>
+							<cms:PlaceHolder id="restriction_select_skus" wrapOutput="" visible="false">
+							<tr><td colspan="2">
+								Select SKU's the Discount should be assigned to.
+								<hr />
+								<a href="#">Select</a>
+								<hr />
+								[SKU#] - [$] - <a href="#">Remove</a>
+							</td></tr>
+							</cms:PlaceHolder>
+							<cms:PlaceHolder id="restriction_on_or_after_date" wrapOutput="" visible="false">
+							<tr><td>&nbsp;</td><td class="value divider-bottom">
+								on or after<br />
+								<cms:Input type="date" />
+							</td></tr>
+							</cms:PlaceHolder>
+							<cms:PlaceHolder id="restriction_within_days" wrapOutput="" visible="false">
+							<tr><td>&nbsp;</td><td class="value divider-bottom">
+								within <cms:Input type="text" size="5" /> days.
+							</td></tr>
+							</cms:PlaceHolder>
+							<cms:PlaceHolder id="restriction_customer_assigned" wrapOutput="" visible="false">
+							<tr><td colspan="2">
+								Select Customer
+							</td></tr>
+							</cms:PlaceHolder>
+							<cms:PlaceHolder id="restriction_category_assigned" wrapOutput="" visible="false">
+							<tr><td colspan="2">
+								Select Category(s)
+							</td></tr>
+							</cms:PlaceHolder>
+							<tr>
+								<td width="170" class="field divider-bottom"><label>Shopping Cart:</label></td>
+								<td class="value divider-bottom"><cms:Input type="text" struct="discountrestriction" structKey="min_items" size="6" /> or more (items in cart)</td>
+							</tr>
+							<tr>
+								<td width="170" class="field"><label>Minimum Order Total:</label></td>
+								<td class="value"><cms:Input type="text" struct="discountrestriction" structKey="min_order_total" size="6" /></td>
+							</tr>
+						</table>
+					</div>
+				</td></tr>
+				<tr><td class="sidebyside-cell sidebyside-full">
+					<div class="section-title">STEP 2. Discounts (Volume Discount)</div>
+					<div class="section-body">
+						<table cellspacing="0" cellpadding="0" border="0" class="detaileditview" width="100%">
+							<tr>
+								<td width="170" class="field divider-bottom"><label>Discount based on:</label></td>
+								<td class="value divider-bottom">
+									<select name="auto[discount][discount_type_id]">
+										<?php
+										foreach($discounts as $id => $name) {
+											?>
+											<option value="<?php echo $id; ?>" <?php if (Page::getStructFieldValue('discount', 'discount_type_id') == $id) echo ' selected="true"'; ?>><?php echo $name; ?></option>
+											<?php
+										}
+										?>
+									</select>
+								</td>
+							</tr>
+					
+							<cms:PlaceHolder id="discount_select_skus" wrapOutput="" visible="false">
+							
+							<tr><td colspan="2">
+								Select SKU's the Discount should be assigned to.
+								<hr />
+								<a href="#">Select</a>
+								<hr />
+								[SKU#] - [$] - <a href="#">Remove</a>
+							</td></tr>
+							</cms:PlaceHolder>
+					
+							<cms:PlaceHolder id="discount_category_assigned" wrapOutput="" visible="false">
+							
+							<tr><td colspan="2">
+								Select Category(s)
+							</td></tr>
+							</cms:PlaceHolder>
+					
+							<tr>
+								<td width="170" class="field divider-bottom"><label>Quantity:</label> </td>
+								<td class="value divider-bottom">
+									<cms:Input type="text" struct="discount" structKey="quantity" size="4" /> or more<br />
+									<div class="description">
+										To activate Quantity Discounts enter 2 or more.  If you enter 10, this discount will be applied to items when 10 or more (or until the other quantity discount found) are placed in the shopping cart.
+									</div>
+								</td>
+							</tr>
+							
+							<tr>
+								<td colspan="2">
+									<table><tr><td>
+										<input type="radio" name="fixed_or_percent" value="fixed" <?php if ($fixed_or_percent == 'fixed') echo ' checked="true"'; ?> />
+										Fixed Price: 
+										<cms:Input type="text" struct="discount" structKey="fixed_price" size="4" />
+									</td><td style="padding-left:30px;">
+										<input type="radio" name="fixed_or_percent" value="percentage" <?php if ($fixed_or_percent == 'percentage') echo ' checked="true"'; ?> />
+										Percentage: 
+										<cms:Input type="text" struct="discount" structKey="percentage" size="4" /> %
+									</td></tr></table>
+								</td>
+							</tr>
+						</table>
+					</div>
+				</td></tr>
+				<tr><td class="sidebyside-cell sidebyside-full">
+					<div class="section-title">STEP 3. Limitations</div>
+					<div class="section-body">
+						<table cellspacing="0" cellpadding="0" border="0" class="detaileditview" width="100%">
+							
+							<tr>
+								<td class="field divider-bottom"><label>Limitation:</label> </td>
+								<td class="value divider-bottom">
+									<select name="auto[discountrestriction][limit_type_id]">
+										<?php
+										foreach($limits as $id => $name) {
+											?>
+											<option value="<?php echo $id; ?>" <?php if (Page::getStructFieldValue('discountrestriction', 'limit_type_id') == $id) echo ' selected="true"'; ?>><?php echo $name; ?></option>
+											<?php
+										}
+										?>
+									</select>
+								</td>
+							</tr>
+							
+							<tr>
+								<td colspan="2">
+									<input type="checkbox" name="requirecoupon" value="1" <?php if (Page::get('requirecoupon') == 1) echo ' checked="true"'; ?> /> Require Coupon Code<br />
+									<div style="padding-left:20px;">
+										<cms:Input type="text" struct="discountrestriction" structKey="coupon_code" />
+									</div>
+								</td>
+							</tr>
+							
+							<tr>
+								<td class="field divider-bottom"><label>Start Date:</label> </td>
+								<td class="value divider-bottom"><cms:Input type="date" struct="discount" structKey="start_date" /></td>
+							</tr>
+							
+							<tr>
+								<td class="field divider-bottom"><label>Expiration Date:</label> </td>
+								<td class="value divider-bottom"><cms:Input type="date" struct="discount" structKey="end_date" /></td>
+							</tr>
+							
+							<!-- /////////////////////////////////////////////////////////// -->
+							<!--<tr>
+								<td class="field divider-bottom"><label>Discount Type Id:</label> </td>
+								<td class="value divider-bottom"><cms:Input type="text" struct="discount" structKey="discount_type_id" /></td>
+							</tr>-->
+							<tr>
+								<td class="field"><label>Shipping Method:</label> </td>
+								<td class="value"><cms:Input type="text" struct="discount" structKey="shipping_method_id" /></td>
+							</tr>
+						</table>
+					</div>
+				</td></tr>
+			</table>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<cms:Input type="submit" value="Save" class="save" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	</form>
+</cms:Content>

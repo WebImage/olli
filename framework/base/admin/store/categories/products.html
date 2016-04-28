@@ -1,0 +1,26 @@
+<@Page templateId="admin-default" title="Category Products">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="index.html"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Back to Categories</a></cms:WrapOutput>
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="edit.html?catid=<?php echo Page::get('catid') ?>"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Back to Details</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Products</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataGrid id="dl_products" class="datagrid">
+				<Columns>
+					<Column headerText="Name" field="name" />
+					<Column headerText="Price" field="price" width="100" />
+					<Column headerText="Internal ID" field="id" width="100" />
+				</Columns>
+			</cms:DataGrid>
+			<cms:Content id="content_noproducts" wrapClassId="datagrid-noresults" visible="false">
+				There are not currently any products in this category.
+			</cms:Content>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

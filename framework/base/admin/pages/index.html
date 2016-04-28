@@ -1,0 +1,35 @@
+<@Page templateId="admin-default" title="Page Manager">
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:WrapOutput wrapClassId="actionbar">
+		<cms:WrapOutput wrapClassId="actionbar-action"><a href="edit.html"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_pageadd.gif" align="absmiddle" /> Add Page</a></cms:WrapOutput>
+	</cms:WrapOutput>
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Pages</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataGrid id="dl_pages" class="datagrid">
+				<Columns>
+					<Column headerText="SEO" width="40"><![CDATA[
+						<a href="edit.html?pageid=<Data field="id" />" class="action" title="Edit page title / meta data"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_folderwrench.gif" align="absmiddle" width="16" height="16" /></a>
+						<Data field="info" />
+					]]></Column>
+					
+					<Column headerText="Page Title" field="title_link" />
+					<Column headerText="Sub Page" width="80" field="add_page" />
+					<Column headerText="URL" field="page_url" />
+					<Column headerText="Template"><![CDATA[
+						<a href="edit.html?pageid=<Data field="id" />" class="action" title="Edit page title / meta data"><Data field="template_name"/></a>
+					]]></Column>
+					<!--<Column headerText="Adv." headerClass="actions" class="actions" width="16"><![CDATA[
+						<nobr><a href="pagecontrols.html?pageid=<Data field="id" />" class="action" title="Advanced Users: Add controls manually"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_cog.gif" align="absmiddle" width="16" height="16" /></a></nobr>
+					]]></Column>-->
+				</Columns>
+			</cms:DataGrid>
+		</cms:WrapOutput>
+		
+	</cms:WrapOutput>
+	
+	
+	
+</cms:Content>

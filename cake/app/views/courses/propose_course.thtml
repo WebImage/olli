@@ -1,0 +1,66 @@
+<h1>Propose Course</h1>
+<p>The Osher Lifelong Learning Institute (OLLI) fosters a community of adult lifelong age 50 and better. OLLI programs are shaped by member interests and include study topics from the arts and literature, sciences and technology, history, religion, current events - and other topics suggested by members. The OLLI curriculum committee welcomes and reviews ideas for educational offerings that tend to be structured as:</p>
+<ul>
+	<li><p>A single lecture/discussion (1.5 - 2 hrs.)</p></li>
+	<li><p>A series of educational sessions (Meets 1/week for 1.5 - 2 hrs.)</p></li>
+	<li><p>Local Field Trip(s)</p></li>
+	<li><p>Bus Trip(s)</p></li>
+	<li><p>Travel Program</p></li>
+</ul>
+<p>If you are willing to share your skills/knowledge/experience in a particular area, the curriculum committee wants to hear from you. Tell us your ideas! A member of the committee or OLLI staff will be in touch with you within a week of receiving your proposal. <em>(Questions are always welcome at the OLLI office 831-582-5500.)</em></p>
+<p><em>* Field required.</em></p>
+<form method="post" action="proposeCourse">
+<div class="form-wrap">
+	<div class="form-section">
+		<p class="highlight-question">Please fill out your contact information so that we can contact you if we have any questions regarding your submission.</p>
+		<table cellspacing="10" cellpadding="0" border="0">
+			<tr>
+				<td align="right">Your Name:*</td>
+				<td><?php echo $html->input('Personal/contact') ?></td>
+			</tr>
+			<tr>
+				<td align="right">Address:</td>
+				<td><?php echo $html->input('Personal/address1', array('size'=>30)) ?></td>
+			</tr>
+			<tr>
+				<td align="right">City State, Zip:</td>
+				<td><?php echo $html->input('Personal/city', array('size'=>15)) ?> <?php echo $html->input('Personal/state', array('size'=>2, 'maxlength'=>3)) ?>, <?php echo $html->input('Personal/zip', array('size'=>5,'maxlength'=>10)) ?></td>
+			</tr>
+			<tr>
+				<td align="right">Phone:*</td>
+				<td><?php echo $html->input('Personal/phone', array('size'=>10, 'maxlength'=>18)) ?></td>
+			</tr>
+			<tr>
+				<td align="right">Email:*</td>
+				<td><?php echo $html->input('Personal/email', array('size'=>25)) ?></td>
+			</tr>
+		</table>
+	</div>
+	<div class="form-section">
+		<p class="highlight-question">Please briefly describe (2-3 sentence) what you would like to offer as an educational session:</p>
+		<?php echo $html->textarea('Course/description', array('cols'=>40, 'rows'=>6, 'class'=>'fullwidth')) ?>
+	</div>
+
+	<div class="form-section">
+		<p class="highlight-question">What is the structure of your educational session? ( e.g., # sessions, lecture, lecture &amp; discussion, hands-on instruction, field trip, bus trip, travel program):</p>
+		<?php echo $html->textarea('Course/structure', array('cols'=>40, 'rows'=>6, 'class'=>'fullwidth')) ?>
+	</div>
+	<div class="form-section">
+		<p class="highlight-question">Please tell us about your experience in the proposed topic area.</p>
+		<?php echo $html->textarea('Course/experience', array('cols'=>40, 'rows'=>6, 'class'=>'fullwidth')) ?>
+	</div>
+	<div class="form-section">
+		<p class="highlight-question">Are specific supplies, materials, facility rentals, and/or equipment needed? (Books, audio-visual equipment, conference room, classroom, art supplies, other)</p>
+		<?php echo $html->textarea('Course/equipment', array('cols'=>40, 'rows'=>5, 'class'=>'fullwidth')) ?>
+	</div>
+	<div class="form-section">
+		<p class="highlight-question">What is the maximum number of students that you would suggest for this offering?</p>
+		<?php echo $html->textarea('Course/maxstudents', array('cols'=>40, 'rows'=>2, 'class'=>'fullwidth')) ?>
+	</div>
+	<div class="form-section">
+		<p class="highlight-question">Please let us know what date(s) and time(s) you would prefer to deliver this class and let us know when you cannot deliver the class.</p>
+		<?php echo $html->textarea('Course/dates', array('cols'=>40, 'rows'=>2, 'class'=>'fullwidth')) ?>
+	</div>
+</div>
+<p align="center"><input type="image" src="<?php echo DIR_WS_HOME ?>assets/i/b_submit.png" width="72" height="26" border="0" /></p>
+</form>

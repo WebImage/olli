@@ -1,0 +1,62 @@
+<@Page templateId="admin-default" title="Order Builder">
+<cms:Content placeHolderId="ph_admin_main">
+
+<form method="post">
+<cms:WrapOutput wrapClassId="panel">
+	<cms:WrapOutput wrapClassId="panel-header">
+		<cms:WrapOutput wrapClassId="panel-title">Add Membership</cms:WrapOutput>
+	</cms:WrapOutput>
+	<cms:WrapOutput wrapClassId="panel-body-content">
+		
+		<input type="radio" name="member_type" value="" /> None<br />
+		<cms:DataList id="dl_member_types" wrapOutput="">
+			<Template>
+				<ItemTemplate><![CDATA[
+					<input type="radio" name="member_type" value="<Data field="sku_id" />" <Data field="selected" /> /> <Data field="name" /> (<Data field="price" />)
+					<input type="hidden" name="price_<Data field="sku_id" />" value="<Data field="price" />" />
+					<br />
+				]]></ItemTemplate>
+				<EmptyTemplate><![CDATA[
+				There are either not currently any memberships available, or this member is already a member.
+				]]></EmptyTemplate>
+			</Template>
+		</cms:DataList>
+	</cms:WrapOutput>
+</cms:WrapOutput>
+
+<cms:WrapOutput wrapClassId="panel">
+	<cms:WrapOutput wrapClassId="panel-header">
+		<cms:WrapOutput wrapClassId="panel-title">Add Course(s)</cms:WrapOutput>
+	</cms:WrapOutput>
+	<cms:WrapOutput wrapClassId="panel-body">
+		<cms:DataGrid id="dl_courses" class="datagrid">
+			<Columns rowClass=",altrow1">
+				<Column><![CDATA[
+					<input type="checkbox" name="courses[]" id="course_<Data field="sku_id" />" value="<Data field="sku_id" />" <Data field="selected" /> />
+				]]></Column>
+				<Column headerText="Name"><![CDATA[
+					<label for="course_<Data field="sku_id" />"><Data field="course_name" /> (<Data field="term_name" />)</label>
+				]]></Column>
+				<Column headerText="Price"><![CDATA[
+					$<Data field="price" />
+				]]></Column>
+				<Column headerText="Fee"><![CDATA[
+					$<Data field="fee" />
+				]]></Column>
+				<Column headerText="Customer Price"><![CDATA[
+					$<input type="text" name="price_<Data field="sku_id" />" value="<Data field="customer_price" />" size="5" />
+				]]></Column>
+				
+				<NoResults><![CDATA[
+					There are currently not any courses available.
+				]]></NoResults>
+			</Columns>
+		</cms:DataGrid>
+	</cms:WrapOutput>
+	<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+		<p style="color:#fff;"><strong>Note:</strong> The customer will not actually be billed when you click &quot;Create Order,&quot; however, an order record will be created.  If you selected a membership type, the user will become that member type instantaneously.  If you selected any courses, the user will be enrolled in those courses immediately.</p>
+		<p><input type="submit" value="Create Order" /></p>
+	</cms:WrapOutput>
+</cms:WrapOutput>
+</form>
+</cms:Content>

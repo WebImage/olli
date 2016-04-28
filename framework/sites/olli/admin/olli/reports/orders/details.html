@@ -1,0 +1,83 @@
+<@Page templateId="admin-default" title="Order Details">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="index.html">Back to Orders</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Order Summary</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<div style="overflow:auto;">
+				<table cellspacing="0" cellpadding="0" border="0" width="100%" class="order-summary">
+					<tr>
+						<td align="left" valign="middle" class="order-summary-cell">
+							<table cellspacing="0" cellpadding="0" border="0"><tr>
+								<td><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>store/cart.png" width="78" height="62" border="0" /></td>
+								<td>
+									<span class="label">Order #</span><br />
+									<span class="value"><nobr><cms:Literal id="order_id" /></nobr> <cms:Literal id="order_status" /></span><br />
+									<span class="desc">Internal system identifier.</span>
+								</td>
+							</tr></table>
+								
+						</td>
+						<td align="left" valign="middle" class="order-summary-cell-alt">
+							<table cellspacing="0" cellpadding="0" border="0"><tr>
+								<td><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>store/person.png" width="50" height="64" border="0" /></td>
+								<td>
+									<span class="label">Customer (Email)</span><br />
+									<span class="value"><a href="<cms:ConfigValue name="DIR_WS_ADMIN" />olli/members/view.html?membershipid=<cms:Literal id="lbl_customer_id" />"><cms:Literal id="email" /></a></span><br />
+									<span class="desc">User's email address.</span>
+								</td>
+							</tr></table>
+						</td>
+						<td align="left" valign="middle" class="order-summary-cell">
+							<table cellspacing="0" cellpadding="0" border="0"><tr>
+								<td><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>store/calendar.png" width="60" height="64" border="0" /></td>
+								<td>
+									<span class="label">Date Ordered</span><br />
+									<span class="value"><cms:Literal id="order_date" /></span><br />
+									<span clas="desc"><cms:Literal id="order_date_year" /></span>
+								</td>
+							</tr></table>
+						</td>
+						<td align="left" valign="middle" class="order-summary-cell-alt">
+							<table cellspacing="0" cellpadding="0" border="0"><tr>
+								<td><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>store/tag.png" width="58" height="34" border="0" /></td>
+								<td>
+									<span class="label">Order Total</span><br />
+									<span class="value">$<cms:Literal id="order_total" /></span><br />
+									<span class="desc">Total Order Cost.</span>
+								</td>
+							</tr></table>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Order Items</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataGrid id="dl_order_items" class="datagrid">
+				<Columns>
+					<Column headerText="Qty." field="quantity" width="50"/>
+					<Column headerText="Sku #" field="sku_code" width="100" />
+					<Column headerText="Product Name" field="product_name" />
+					<Column headerText="Sku/Option Name" field="sku_name" />
+					<Column headerText="Unit Price" field="price" width="100" />
+					<Column headerText="Discount" field="discount" width="100" />
+					<Column headerText="Total Price" field="total_price" width="100" />
+				</Columns>
+			</cms:DataGrid>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+		
+</cms:Content>

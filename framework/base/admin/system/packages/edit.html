@@ -1,0 +1,24 @@
+<@Page templateId="admin-default" title="Packages" />
+<cms:Content placeHolderId="ph_admin_main">
+	
+	<form method="post">
+	<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+		<tr>
+			<td class="field"><label>Name:</label> </td>
+			<td class="value"><cms:Input type="text" struct="syspackage" structKey="name" /></td>
+		</tr>
+		<tr>
+			<td class="field"><label>Description:</label> </td>
+			<td class="value"><cms:Input type="textarea" struct="syspackage" structKey="description" /></td>
+		</tr>
+		<tr>
+			<td class="field"><label>Files (one per line):</label> </td>
+			<td class="value"><cms:Input type="textarea" struct="syspackage" structKey="files" /></td>
+		</tr>
+		<tr>
+			<td class="field"><label>Version:</label> </td>
+			<td class="value"><cms:Input type="text" struct="syspackage" structKey="version" size="5" /></td>
+		</tr>
+	</table>
+	</form>
+</cms:Content>

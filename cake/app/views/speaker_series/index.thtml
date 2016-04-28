@@ -1,0 +1,24 @@
+<h1>The CSUMB Faculty Research Speaker Series</h1>
+<p><img src="<?php echo DIR_WS_HOME ?>assets/i/i_folderup.png" width="14" height="14" alt="Go Back" /> <a href="<?php echo DIR_WS_HOME ?>pages/education/index">Back to Education Home Page</a></p>
+<p><strong>Exclusively for OLLI charter members</strong></p>
+<p>The CSUMB faculty is comprised of renowned experts in a wide range of fields. Whether they are breaking new ground with archeological discoveries that reshape the way we view history, or mapping the previously unfathomable marine canyons of the Monterey Bay, CSUMB faculty members are at the leading edge of discovery and analysis.</p>
+<p>OLLI members meet once a month to hear the acclaimed CSUMB faculty share their research findings and insight on subjects ranging from world and local political events to recent developments in science and art. The fall speakers are highlighted below. This lecture series continues through the spring of 2008.</p>
+<ul>
+	<?php 
+	if (isset($speaker_series) && is_array($speaker_series) && count($speaker_series) > 0) { 
+		foreach($speaker_series as $speaker) {
+			?>
+			<li>
+				<p><a href="<?php echo DIR_WS_HOME ?>speakerSeries/details/<?php echo $speaker['SpeakerSeries']['id'] ?>"><?php echo $speaker['SpeakerSeries']['name'] ?></a>, <?php echo date('l F d, Y', mktime(0, 0, 0, substr($speaker['SpeakerSeries']['date'], 5, 2), substr($speaker['SpeakerSeries']['date'], 8, 2), substr($speaker['SpeakerSeries']['date'], 0, 4))) ?><br />
+				<?php echo $speaker['SpeakerSeries']['location'] ?><br />
+				[ <a href="<?php echo DIR_WS_HOME ?>speakerSeries/details/<?php echo $speaker['SpeakerSeries']['id'] ?>">Learn More</a> ]</p>
+			</li>
+			<?php
+		}
+	} else {
+		?>
+		<li>There are not currently any active series.</li>
+		<?php
+	}
+	?>
+</ul>

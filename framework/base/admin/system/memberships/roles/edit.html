@@ -1,0 +1,35 @@
+<@Page templateId="admin-default" title="Edit Role">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="index.html"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Back </a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+	<form method="post">
+		<cms:Input type="hidden" struct="role" structKey="id" />
+		<cms:WrapOutput wrapClassId="panel">
+			<cms:WrapOutput wrapClassId="panel-header">
+				<cms:WrapOutput wrapClassId="panel-title">Edit Role</cms:WrapOutput>
+			</cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel-body-content">
+				<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+					<tr>
+						<td class="field"><label>Role Name:</label> </td>
+						<td class="value"><cms:Input type="text" struct="role" structKey="name" /></td>
+					</tr>
+					<tr>
+						<td class="field"><label>Description:</label> </td>
+						<td class="value"><cms:Input type="textarea" struct="role" structKey="description" /></td>
+					</tr>
+					<tr>
+						<td class="field"><label>Start Page:</label> </td>
+						<td class="value"><cms:Input type="text" struct="role" structKey="start_page" /></td>
+					</tr>
+				</table>
+			</cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+				<cms:Input type="submit" value="Save" class="save" />
+			</cms:WrapOutput>
+		</cms:WrapOutput>
+	</form>
+</cms:Content>

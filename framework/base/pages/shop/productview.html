@@ -1,0 +1,52 @@
+<@Page masterPageFile="~/templates/default.tpl">
+<cms:Content placeHolderId="ph_main">
+	<?php
+
+	$mf_description = $product->getMetaField('description');
+	$description = $mf_description->getValue();
+	
+	$mf_primary_image = $product->getMetaField('primary_image');
+	$primary_image_id = $mf_primary_image->getValue();
+	$image_source = '';
+	$image_width = 0;
+	$image_height = 0;
+	
+	if (!empty($primary_image_id)) {
+		$primary_image = AssetManagerLogic::getAssetById($primary_image_id);
+		$image_source = $primary_image->file_src;
+		$image_width = $primary_image->width;
+		$image_height = $primary_image->height;
+		
+		$max_image_width = 300;
+		if ($image_width > $max_image_width) {
+			$image_height = ceil(($max_image_width/$image_width) * $image_height);
+			$image_width = $max_image_width;
+		}
+	}
+	
+	
+	?>
+	<h1><?php echo $product->getName() ?></h1>
+	<table cellspacing="0" cellpadding="0" border="0" width="100%">
+		<tr>
+			<td width="40%" valign="top" style="padding-right:20px;">
+				<img src="<?php echo $image_source ?>" width="<?php echo $image_width; ?>" height="<?php echo $image_height; ?>" border="0" />
+				<?php echo $description; ?>
+			</td>
+			<td width="60%" valign="top">
+				<div style="border:3px solid #0c2a42;padding:10px;margin-bottom:10px;margin-top:30px;">
+					<p><strong><cms:Literal id="lbl_price" />: </strong> $<?php echo $product->getPrice(); ?></p>
+					<!--<p><strong>Availability: </strong> Usually ships in 1 to 2 weeks.</p>-->
+				</div>
+				<div style="border:3px solid #0c2a42;padding:10px;margin-bottom:20px;">
+					<form method="post" action="/cart/" style="margin:0;">
+						<?php /* <input type="hidden" name="prodid" value="<?php echo $product->getId(); ?>" /> */ ?>
+						Quantity: <input type="text" name="qty" size="2" value="1" />
+						<?php echo $variation_html; ?>
+						<p><input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/b_addtocart.gif" alt="Add to Cart" /></p>
+					</form>
+				</div>
+			</td>
+		</tr>
+	</table>
+</cms:Content>

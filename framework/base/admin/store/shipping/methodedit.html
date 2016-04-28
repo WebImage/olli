@@ -1,0 +1,116 @@
+<@Page templateId="admin-default" title="Edit Shipping Method">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="methods.html">Back to Methods</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+
+	<form method="post" action="methodedit.html">
+	<cms:Input type="hidden" struct="shippingmethod" structKey="id"/>
+
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Edit Shipping Method</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+				<!--
+				<table cellspacing="0" cellpadding="0" border="0" class="datagrid">
+					<tr>
+						<th>Name</th>
+						<th>Friendly Name</th>
+						<th>Base Price</th>
+						<th>Shipping Option</th>
+					</tr>
+					<tr>
+						<td><cms:Input type="text" struct="shippingmethod" structKey="name"/></td>
+						<td><cms:Input type="text" struct="shippingmethod" structKey="friendly_name"/></td>
+						<td><cms:Input type="text" struct="shippingmethod" structKey="base_price" size="5" /></td>
+						<td><cms:Select dataSource="ShippingOptionLogic::getShippingOptions()" struct="shippingmethod" structKey="shipping_option_id" defaultText="-- Select Option --" /></td>
+					</tr>
+				</table>-->
+
+			
+				<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
+					<tr>
+						<td class="field divider-bottom"><label>Name:</label></td>
+						<td class="value divider-bottom">
+							<cms:Input type="text" struct="shippingmethod" structKey="name"/>
+							<div class="help-text">Internal system key/name, used for checkout instead of primary key.</div>
+						</td>
+					</tr>
+					<tr>
+						<td class="field divider-bottom"><label>Friendly Name:</label></td>
+						<td class="value divider-bottom">
+							<cms:Input type="text" struct="shippingmethod" structKey="friendly_name"/>
+							<div class="help-text">Name displayed during checkout.</div>
+						</td>
+					</tr>
+					<tr>
+						<td class="field divider-bottom"><label>Base Price:</label></td>
+						<td class="value divider-bottom">
+							<cms:Input type="text" struct="shippingmethod" structKey="base_price" size="5" />
+							<div class="help-text">Offset calculatd price (all carriers do not necessarily use this for calculation).</div>
+						</td>
+					</tr>
+			
+					<tr>
+						<td class="field"><label>Shipping Option:</label></td>
+						<td class="value">
+							<cms:Select dataSource="ShippingOptionLogic::getShippingOptions()" struct="shippingmethod" structKey="shipping_option_id" defaultText="-- Select Option --" />
+							<div class="help-text">The shipping option (internal/system) to associate this shipping option with.</div>
+						</td>
+					</tr>
+				</table>
+		</cms:WrapOutput>		
+
+		<?php
+		
+		if (!$is_new_method){
+		
+		?>
+		<cms:WrapOutput wrapClassId="panel-header2">
+			<cms:WrapOutput wrapClassId="panel-title">Method Parameters</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<table cellspacing="0" cellpadding="0" border="0" class="datagrid spacetop">
+				<tr>
+					<th>&nbsp;</th>
+					<th width="25%">Parameter</th>
+					<th width="75%">Value</th>
+				</tr>
+				<cms:DataList id="dl_method_params">
+					<Template>
+						<ItemTemplate><![CDATA[
+						<input type="hidden" name="parameters[]" value="<Data field="id" />" />
+						<input type="hidden" name="parameter_name_<Data field="id" />" value="<Data field="parameter" />" />
+						<tr>
+							<td><a href="methodedit.html?action=deleteparam&paramid=<Data field="id" />&id=<?php echo $shipping_method->id; ?>">Delete</a></td>
+							<td><Data field="parameter" /></td>
+							<td><input type="text" name="parameter_value_<Data field="id" />" value="<Data field="value" />" /></td>
+						</tr>
+						]]></ItemTemplate>
+					</Template>
+				</cms:DataList>
+				<tr>
+					<td>&nbsp;</td>
+					<td><input type="text" name="newparam" /></td>
+					<td>
+						<input type="text" name="newparamvalue" />
+						<input type="submit" value="Add" />
+					</td>
+				</tr>
+			</table>
+		</cms:WrapOutput>
+		<?php
+		
+		}
+		
+		?>
+
+		<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
+			<input type="submit" value="Save" class="save" />
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+	</form>
+</cms:Content>
