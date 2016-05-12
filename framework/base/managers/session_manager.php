@@ -5,7 +5,7 @@
 class SessionManager {
 	var $vars;
 	
-	function &getInstance() {
+	public static function &getInstance() {
 		static $instances;
 		if (!isset($instances[0])) {
 			$instances[0] = new SessionManager();
@@ -13,7 +13,7 @@ class SessionManager {
 		return $instances[0];
 	}
 	
-	function init() {
+	public static function init() {
 		session_start();
 		$session_manager = &SessionManager::getInstance();
 		foreach($_SESSION as $key=>$val) {
@@ -21,14 +21,14 @@ class SessionManager {
 		}
 	}
 	
-	function set($name, $value, $serialize=false) {
+	public static function set($name, $value, $serialize=false) {
 		// Prepare for $serialize later
 		$_SESSION[SessionManager::_appizeSessionVar($name)] = $value;
 		$session_manager = &SessionManager::getInstance();
 		$session_manager->vars[SessionManager::_appizeSessionVar($name)] = $value;
 	}
 	
-	function get($name, $default=false) {
+	public static function get($name, $default=false) {
 		$session_manager = &SessionManager::getInstance();
 				
 		if (isset($session_manager->vars[SessionManager::_appizeSessionVar($name)])) {
@@ -38,13 +38,13 @@ class SessionManager {
 		}
 	}
 	
-	function del($name) {
+	public static function del($name) {
 		unset($_SESSION[SessionManager::_appizeSessionVar($name)]);
 		$session_manager = &SessionManager::getInstance();
 		unset($session_manager->vars[SessionManager::_appizeSessionVar($name)]);
 	}
 	
-	function destroy() {
+	public static function destroy() {
 		session_start(); // Ensures that a session is in existence so that session_destroy does not throw an error
 		$_SESSION = array();
 		$session_manager = &SessionManager::getInstance();
@@ -52,11 +52,11 @@ class SessionManager {
 		session_destroy();
 	}
 	
-	function getId() {
+	public static function getId() {
 		return session_id();
 	}
 	
-	function _appizeSessionVar($name) {
+	public static function _appizeSessionVar($name) {
 		return 'st' . ConfigurationManager::get('SITE_ID') . $name;
 	}
 }

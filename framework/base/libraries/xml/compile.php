@@ -163,7 +163,7 @@ class CWI_XML_Compile {
 		}
 		return $i;
 	}
-	public function compile($xml, $options=null) { // Static
+	public static function compile($xml, $options=null) { // Static
 		$xml_traversal = new CWI_XML_Traversal();
 		$xml_process = new CWI_XML_Compile();
 		if (!is_object($options) || (is_object($options) && !is_a($options, 'CWI_XML_CompileOptionsStruct'))) $options = new CWI_XML_CompileOptionsStruct();

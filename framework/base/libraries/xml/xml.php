@@ -622,8 +622,7 @@ class CWI_XML_Tag {
 		$xml_tag .= '>';
 		return $xml_tag;
 	}
-	function parseTag($tag_text) { // Returns a new instance of CWI_XML_Tag
-
+	public static function parseTag($tag_text) { // Returns a new instance of CWI_XML_Tag
 		$inner_tag_start = 1;
 		$inner_tag_length = strlen($tag_text) - 2;
 

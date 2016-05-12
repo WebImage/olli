@@ -2,7 +2,7 @@
 
 class PathManager {
 	var $paths = array();
-	function &getInstance() {
+	public static function &getInstance() {
 		static $thisInstance;
 		if (!isset($thisInstance[0]))
 		{
@@ -16,16 +16,16 @@ class PathManager {
 		$_this->paths[$shortcut] = $path;
 	
 	}*/
-	function add($path) {
+	public static function add($path) {
 		$_this = &PathManager::getInstance();
 		array_push($_this->paths, $path);
 	}
-	function addFirst($path) {
+	public static function addFirst($path) {
 		$_this = &PathManager::getInstance();
 		array_unshift($_this->paths, $path);
 	}
 	
-	function translate($full_path) {
+	public static function translate($full_path) {
 		$_this = &PathManager::getInstance();
 		// Get any configuration values
 		if (preg_match_all('/%(.+?)%/', $full_path, $matches)) {
@@ -57,7 +57,7 @@ class PathManager {
 	 * Uses shortcut, e.g. ~/plugins/ to return all files within any paths, be they app, base, or custom paths
 	 * @param string The directory
 	 */
-	function getAllDirFiles($dir) {
+	public static function getAllDirFiles($dir) {
 		$file_stack = array();
 		
 		$check_paths = array();
@@ -87,34 +87,34 @@ class PathManager {
 		return $file_stack;
 	}
 	
-	function getAdminContentPath($path) {
+	public static function getAdminContentPath($path) {
 		$base = substr(ConfigurationManager::get('DIR_WS_ADMIN_CONTENT'), 0, strlen(ConfigurationManager::get('DIR_WS_ADMIN_CONTENT'))-1);
 		return $base . $path;
 	}
 	
-	function getPaths() {
+	public static function getPaths() {
 		$_this = &PathManager::getInstance();
 		return $_this->paths;
 	}
 	
-	function getPath() {
+	public static function getPath() {
 		$path_parts = parse_url($_SERVER['REQUEST_URI']);
 		return $path_parts['path'];
 	}
-	function getQueryString() {
+	public static function getQueryString() {
 		$path_parts = parse_url($_SERVER['REQUEST_URI']);
 		return (isset($path_parts['query']) ? $path_parts['query'] : '');
 		#return $_SERVER['QUERY_STRING'];		
 	}
 	
-	function getCurrentUrl() {
+	public static function getCurrentUrl() {
 		$path = PathManager::getPath();
 		$query = PathManager::getQueryString();
 		if (!empty($query)) $path .= '?' . $query;
 		return $path;
 	}
 	
-	function getNonSecureUrl($path=null) {
+	public static function getNonSecureUrl($path=null) {
 		if (is_null($path)) {
 			$path = PathManager::getCurrentUrl();
 		}
@@ -125,7 +125,7 @@ class PathManager {
 		return $path;
 	}
 	
-	function getSecureUrl($path=null) {
+	public static function getSecureUrl($path=null) {
 		if (is_null($path)) {
 			$path = PathManager::getCurrentUrl();
 		}

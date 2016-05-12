@@ -19,7 +19,7 @@ class FrameworkManager {
 	/**
 	 * Get Singleton
 	 */
-	function getInstance() { 
+	public static function getInstance() { 
 		static $instances;
 		if (!isset($instances[0])) {
 			$instances[0] = new FrameworkManager();
@@ -30,7 +30,7 @@ class FrameworkManager {
 	/**
 	 * Initialize
 	 */
-	function init() {
+	public static function init() {
 #echo __class__ . '->init() begin usage: ' . number_format(memory_get_usage()) . '<br />';
 		
 		// Base for all files
@@ -87,8 +87,8 @@ class FrameworkManager {
 
 #echo 'Basics file size: ' . number_format(strlen(file_get_contents('/var/www/vhosts/athenacms.com/framework/base/libraries/basics.php'))) . '<br />';
 #echo '<div style="margin-top:100px;">&nbsp;</div>';
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
+#ini_set('display_errors', 1);
+#error_reporting(E_ALL);
 		FrameworkManager::loadLibrary('controls');
 #echo __class__ . '->init() after controls usage: ' . number_format(memory_get_usage()) . '<br />';
 		FrameworkManager::loadManager('connection');
@@ -196,7 +196,7 @@ error_reporting(E_ALL);
 	 * @param string key The text value that is insert into the middle of the path, i.e. ~/libraries/{$key}.  If the value includes a directory slash, e.g. "/" then this will be converted to a plugin
 	 * @param string append The value to be appended to the end of the string
 	 */
-	function checkKeyForPaths($current_base, &$key) {
+	public static function checkKeyForPaths($current_base, &$key) {
 		// PLUGINS
 		$plugin = '';
 		$keys = explode('/', $key, 2);
@@ -215,14 +215,14 @@ error_reporting(E_ALL);
 		return $current_base;
 	}
 	
-	function checkForAdditionalPaths($current_base, &$key) {
+	public static function checkForAdditionalPaths($current_base, &$key) {
 
 	}
 	
 	/**
 	 * Loads a plugin - not yet implemented
 	 */
-	function loadPlugin($plugin_name) {
+	public static function loadPlugin($plugin_name) {
 		/**
 		 * 1. Check whether plugin has already been loaded
 		 * 2. If plugin has not already been loaded, load its config file
@@ -244,7 +244,7 @@ error_reporting(E_ALL);
 		
 		return true;
 	}
-	function loadLibrary($library_name) { // Static function
+	public static function loadLibrary($library_name) { // Static function
 		$file_base = FrameworkManager::checkKeyForPaths('/libraries/', $library_name);
 		$file_name = '~' . $file_base . $library_name . '.php';
 		if ($real_path = PathManager::translate($file_name)) {
@@ -254,7 +254,7 @@ error_reporting(E_ALL);
 			return false;
 		}
 	}
-	function loadManager($manager_name) { // Static function
+	public static function loadManager($manager_name) { // Static function
 		$file_base = FrameworkManager::checkKeyForPaths('/managers/', $manager_name);
 		$file_name = '~' . $file_base . $manager_name . '_manager.php';
 		if ($real_path = PathManager::translate($file_name)) {
@@ -264,7 +264,7 @@ error_reporting(E_ALL);
 			return false;
 		}
 	}
-	function loadLogic($logic_name) {
+	public static function loadLogic($logic_name) {
 		$file_base = FrameworkManager::checkKeyForPaths('/logic/', $logic_name);
 		$file_name = '~' . $file_base . $logic_name . '/' . $logic_name . '.php';
 		if ($real_path = PathManager::translate($file_name)) {
@@ -274,7 +274,7 @@ error_reporting(E_ALL);
 			return false;
 		}
 	}
-	function loadStruct($model_name) {
+	public static function loadStruct($model_name) {
 		$file_base = FrameworkManager::checkKeyForPaths('/data/', $model_name);
 		$file_name = '~' . $file_base . $model_name . '/' . $model_name . '_structure.php';
 		if ($real_path = PathManager::translate($file_name)) {
@@ -284,7 +284,7 @@ error_reporting(E_ALL);
 			return false;
 		}
 	}
-	function loadDAO($dao_name) {
+	public static function loadDAO($dao_name) {
 		$file_base = FrameworkManager::checkKeyForPaths('/data/', $dao_name);
 		$file_name = '~' . $file_base . $dao_name . '/' . $dao_name . '_dao.php';
 		if ($real_path = PathManager::translate($file_name)) {
@@ -295,7 +295,7 @@ error_reporting(E_ALL);
 		}
 	
 	}
-	function loadControl($control_name) {
+	public static function loadControl($control_name) {
 		$file_base = FrameworkManager::checkKeyForPaths('/controls/', $control_name);
 		$file_name = '~' . $file_base . $control_name . '/'. $control_name . '.php';
 		if ($real_path = PathManager::translate($file_name)) {
@@ -306,23 +306,22 @@ error_reporting(E_ALL);
 		}
 	}
 	
-	function getTime() {
+	public static function getTime() {
 		$time = microtime();
 		$time = explode(" ", $time);
 		$time = $time[1] + $time[0];
 		return $time;
 	}
 	
-	function isSiteInitialized() {
+	public static function isSiteInitialized() {
 		if (ConfigurationManager::get('SITE_ID')) return true; else return false;
 	}
 	
-	function _initializeSite() {
+	public static function _initializeSite() {
 		FrameworkManager::loadLogic('site');
 		
 		$domain = ConfigurationManager::get('DOMAIN');
 		if (substr($domain, 0, 4) == 'www.') $domain = substr($domain, 4);
-		
 		if (!$site = SiteLogic::getSiteByDomain($domain) ) die("We'll be right back!\n<!-- // Error: Unable to Initialize Site.  " . $domain . " was not found. // -->");
 		
 		// Site Values
@@ -350,7 +349,7 @@ error_reporting(E_ALL);
 	 * @param string $message The message to be stored to the log.
 	 * @return boolean Whether or not the message was stored.  Returns false if either the message is not within the system_log_level, or if the file cannot be written to
 	 */
-	function log($log_level, $message=null) {
+	public static function log($log_level, $message=null) {
 		$system_log_level = ConfigurationManager::get('LOG_LEVEL', LOGLEVEL_EMERGENCY);
 		$track_log_levels = array();
 		
@@ -403,7 +402,7 @@ error_reporting(E_ALL);
 	 * @param string $message
 	 * @return boolean Whether or not the message can be saved.  See FrameworkMananager::log()
 	 */
-	function debug($message) {
+	public static function debug($message) {
 		return FrameworkManager::log(LOGLEVEL_DEBUG, $message);
 	}
 }

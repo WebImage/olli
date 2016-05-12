@@ -2,26 +2,26 @@
 
 FrameworkManager::loadDAO('page');
 class PageLogic {
-	function getPageById($id) {
+	public static function getPageById($id) {
 		$page_dao = new PageDAO();
 		return $page_dao->getPageById($id);
 	}
-	function getPageByUrl($url) {
+	public static function getPageByUrl($url) {
 		$page_dao = new PageDAO();
 		return $page_dao->getPageByUrl($url);
 	}
 	
-	function getPageSectionsByParentId($parent_id) {
+	public static function getPageSectionsByParentId($parent_id) {
 		$page_dao = new PageDAO();
 		return $page_dao->getPageSectionsByParentId($parent_id);
 	}
 	
-	function getPagesByParentId($parent_id) {
+	public static function getPagesByParentId($parent_id) {
 		$page_dao = new PageDAO();
 		return $page_dao->getPagesByParentId($parent_id);
 	}
 	
-	function getFlatSectionHierarchy($parent_id=0, $level=1) {
+	public static function getFlatSectionHierarchy($parent_id=0, $level=1) {
 		$pages = PageLogic::getPageSectionsByParentId($parent_id);
 		
 		$results = new ResultSet();
@@ -48,7 +48,7 @@ class PageLogic {
 		return $results;
 	}
 	
-	function getFlatPageHierarchy($parent_id=0, $level=1) {
+	public static function getFlatPageHierarchy($parent_id=0, $level=1) {
 		$pages = PageLogic::getPagesByParentId($parent_id);
 
 		$results = new ResultSet();
@@ -73,18 +73,18 @@ class PageLogic {
 		return $results;
 	}
 	
-	function getSections() {
+	public static function getSections() {
 		$page_dao = new PageDAO();
 		return $page_dao->getSections();
 	}
 	
-	function getAllPages() {
+	public static function getAllPages() {
 		$page_dao = new PageDAO();
 		return $page_dao->loadAll();
 	}
 	
 
-	function save($page_struct) {
+	public static function save($page_struct) {
 		$page_dao = new PageDAO();
 		return $page_dao->save($page_struct);
 	}

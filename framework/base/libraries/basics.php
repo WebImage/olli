@@ -208,7 +208,7 @@ class Dictionary { // extends  IDictionary {
 }
 
 class Singleton {
-	function &getInstance ($class) {
+	public static function &getInstance ($class) {
 		static $instances = array();  // array of instance names
 	
 		if (!array_key_exists($class, $instances)) {
@@ -287,9 +287,9 @@ class ProviderManager {
 	var $m_providers = array(); // Array of ProviderCollection
 
 	
-	function &getInstance() { return Singleton::getInstance('ProviderManager'); }
+	public static function &getInstance() { return Singleton::getInstance('ProviderManager'); }
 	
-	function addProvider($name, $instantiated_class) {
+	public static function addProvider($name, $instantiated_class) {
 		/*
 		$_this = self::getInstance($this_class);
 
@@ -300,9 +300,9 @@ class ProviderManager {
 		echo '</pre>';
 		*/
 	}
-	function getProvider($provider_name=null) {}
-	function getProviders() { return $this->m_providers; }
-	function isStarted() {
+	public static function getProvider($provider_name=null) {}
+	public static function getProviders() { return $this->m_providers; }
+	public static function isStarted() {
 	}
 }
 
@@ -336,7 +336,7 @@ class Membership {
 	private static $isInitialized = false;
 	
 	// Common methods
-	function &getInstance() {
+	public static function &getInstance() {
 		$instance = Singleton::getInstance('Membership');
 		$instance->init();
 		return $instance;
@@ -350,7 +350,7 @@ class Membership {
 		}
 	}
 	
-	function addProvider($config) {
+	public static function addProvider($config) {
 		$_this = &Membership::getInstance();
 		$name = $config->get('name');
 		$_this->providers->set($name, new LazyProvider($config));
@@ -365,15 +365,15 @@ class Membership {
 		$_this->m_providers[$name] = $provider;
 	}
 	
-	function setDefaultProvider($provider) {
+	public static function setDefaultProvider($provider) {
 		$_this = &Membership::getInstance();
 		$_this->m_defaultProvider = $provider;
 	}
-	function getDefaultProvider() {
+	public static function getDefaultProvider() {
 		$_this = &Membership::getInstance();
 		return $_this->m_defaultProvider;
 	}
-	function getProvider($provider_name=null) {
+	public static function getProvider($provider_name=null) {
 		$_this = &Membership::getInstance();
 		if (is_null($provider_name)) $provider_name = Membership::getDefaultProvider(); 
 		
@@ -385,7 +385,7 @@ class Membership {
 		return false;
 	}
 	
-	function getProviders() {
+	public static function getProviders() {
 		$_this = &Membership::getInstance();
 		
 		$providers = $_this->providers->getAll();
@@ -397,59 +397,59 @@ class Membership {
 		
 		return $return;
 	}
-	function isStarted() {
+	public static function isStarted() {
 	}
 	
 	// Membership specific methods
-	function createUser($membership_struct=null) { // Creates a new user.
+	public static function createUser($membership_struct=null) { // Creates a new user.
 		$provider = Membership::getProvider();
 		return $provider->createUser($membership_struct);
 	}
-	function createUserAndLogin($membership_struct) {
+	public static function createUserAndLogin($membership_struct) {
 		$provider = Membership::getProvider();
 		return $provider->createUserAndLogin($membership_struct);
 	}
-	function deleteUser($membership_user_obj) { // Deletes a user.
+	public static function deleteUser($membership_user_obj) { // Deletes a user.
 		$provider = Membership::getProvider();
 		return $provider->deleteUser($membership_user_obj);
 	}
-	function updateUser($membership_membership_user_obj) { // Updates a user with new information.
+	public static function updateUser($membership_membership_user_obj) { // Updates a user with new information.
 		$provider = Membership::getProvider();
 		return $provider->updateUser($membership_membership_user_obj);
 	}
-	function getUser($user_id=null) { // Get user
+	public static function getUser($user_id=null) { // Get user
 		$provider = Membership::getProvider();
 		return $provider->getUser($user_id);
 	}
-	function getUsers($email_or_username) { // Returns a list of users.  OR Searches for users by username or e-mail address.
+	public static function getUsers($email_or_username) { // Returns a list of users.  OR Searches for users by username or e-mail address.
 		$provider = Membership::getProvider();
 		return $provider->getUsers($email_or_username);
 	}
-	function findUserByName($name) { // Finds a user by name or e-mail.
+	public static function findUserByName($name) { // Finds a user by name or e-mail.
 		$provider = Membership::getProvider();
 		return $provider->findUserByName($name);
 	}
-	function findUserByEmail($email) {
+	public static function findUserByEmail($email) {
 		$provider = Membership::getProvider();
 		return $provider->findUserByEmail($email);
 	}
-	function validateUser($email_or_username, $password) { // Validates (authenticates) a user.
+	public static function validateUser($email_or_username, $password) { // Validates (authenticates) a user.
 		$provider = Membership::getProvider();
 		return $provider->validateUser($email_or_username, $password);
 	}
-	function getUsersByOnline() { // Gets the number of users online
+	public static function getUsersByOnline() { // Gets the number of users online
 		$provider = Membership::getProvider();
 		return $provider->getUsersByOnline($email_or_username);
 	}
-	function logOut() { // Log user out
+	public static function logOut() { // Log user out
 		$provider = Membership::getProvider();
 		return $provider->logOut();
 	}
-	function getParameter($parameter, $user_id=null) {
+	public static function getParameter($parameter, $user_id=null) {
 		$provider = Membership::getProvider();
 		return $provider->getParameter($parameter, $user_id);
 	}
-	function setParameter($parameter, $value) {
+	public static function setParameter($parameter, $value) {
 		$provider = Membership::getProvider();
 		return $provider->setParameter($parameter, $value);
 	}
@@ -609,7 +609,7 @@ class Roles {
 		$_this->m_permissions[$permission] = new Permission($create, $read, $update, $delete);
 		*/
 	}
-	function &getInstance() { return Singleton::getInstance('Roles'); }
+	public static function &getInstance() { return Singleton::getInstance('Roles'); }
 	function init() {}
 	function addProvider($config) {
 		$_this = &Roles::getInstance();
@@ -623,11 +623,11 @@ class Roles {
 		$_this->m_providers[$name] = $provider;
 	}
 	
-	function setDefaultProvider($provider) {
+	public static function setDefaultProvider($provider) {
 		$_this = &Roles::getInstance();
 		$_this->m_defaultProvider = $provider;
 	}
-	function getDefaultProvider() {
+	public static function getDefaultProvider() {
 		$_this = &Roles::getInstance();
 		return $_this->m_defaultProvider;
 	}

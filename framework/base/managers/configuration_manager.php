@@ -12,7 +12,7 @@ class ConfigurationManager {
 	var $_locationRoles = array();
 	private $configRoot;
 	
-	function getConfig() {
+	public static function getConfig() {
 		$_this = &Singleton::getInstance('ConfigurationManager');
 		return $_this->configRoot;
 	}
@@ -22,7 +22,7 @@ class ConfigurationManager {
 	 * @access static
 	 * @return string
 	 */
-	function getValueFromString($string) {
+	public static function getValueFromString($string) {
 		if (is_string($string)) {
 			if (preg_match_all('/%(.+?)%/', $string, $matches)) {
 	
@@ -45,7 +45,7 @@ class ConfigurationManager {
 		return $string;
 	}
 	
-	function get($name) {
+	public static function get($name) {
 		$_this = &Singleton::getInstance('ConfigurationManager');
 		if (isset($_this->settings[$name])) {
 			$var_value = $_this->settings[$name];
@@ -74,7 +74,7 @@ class ConfigurationManager {
 		}
 	}
 	
-	function set($name, $value) {
+	public static function set($name, $value) {
 		$_this = &Singleton::getInstance('ConfigurationManager');
 		$_this->settings[$name] = $value;
 	}
@@ -82,7 +82,7 @@ class ConfigurationManager {
 	/**
 	 * Add a configuration object to the site
 	 */
-	function addConfigSettings($xml_config_obj) {
+	public static function addConfigSettings($xml_config_obj) {
 		$_this = &Singleton::getInstance('ConfigurationManager');
 		if (is_object($xml_config_obj) && is_a($xml_config_obj, 'CWI_XML_Traversal')) {
 
@@ -303,7 +303,7 @@ class ConfigurationManager {
 	 * @param string $config_xml_filepath The full file to the configuration file - usually ending in config.xml
 	 * @param string $xml_file_tag A xml_file_tag is an abbreviated way to identify a config file (<config><configFile file="/path/to/global_config.xml" tag="global" /></config>.  Additionally, the tag is also used for caching 
 	 */
-	function addConfigFile($config_xml_filepath, $xml_file_tag='NA') {		
+	public static function addConfigFile($config_xml_filepath, $xml_file_tag='NA') {		
 		$_this = &Singleton::getInstance('ConfigurationManager');
 
 		$configuration_file = $config_xml_filepath;

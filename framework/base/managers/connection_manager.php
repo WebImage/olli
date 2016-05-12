@@ -25,14 +25,14 @@ class ConnectionManager {
 	var $connections = array();
 	var $connection_configs = array();
 	
-	function &getInstance() {
+	public static function &getInstance() {
 		static $instance;
 		if (!isset($instance[0])) {
 			$instance[0] = new ConnectionManager();
 		}
 		return $instance[0];
 	}
-	function getConnection($connection_name='default') {
+	public static function getConnection($connection_name='default') {
 		$_this = &ConnectionManager::getInstance();
 
 		if (!isset($_this->connections[$connection_name]) && isset($_this->connection_configs[$connection_name])) {
@@ -45,7 +45,7 @@ class ConnectionManager {
 
 		return $_this->databases[$connection_name];
 	}
-	function addConnection($connection_name, $database_setting) {
+	public static function addConnection($connection_name, $database_setting) {
 		$_this = &ConnectionManager::getInstance();
 		
 		/**
@@ -57,7 +57,7 @@ class ConnectionManager {
 		return true;
 	}
 	
-	function _killConnection($connection_name) {
+	public static function _killConnection($connection_name) {
 		$_this = &ConnectionManager::getInstance();
 		if (isset($_this->connections[$connection_name])) {
 			mysql_close($_this->connections[$connection_name]);
@@ -69,7 +69,7 @@ class ConnectionManager {
 class DatabaseManager {
 	var $m_tables = array();
 	var $m_tablePrefix;
-	function &getInstance() {
+	public static function &getInstance() {
 		static $instance;
 		if (!isset($instance[0])) {
 			$instance[0] = new DatabaseManager();
@@ -106,7 +106,7 @@ class DatabaseManager {
 		return isset($_this->m_tables[$table_key]);
 	}
 	
-	function getTable($table_key) {
+	public static function getTable($table_key) {
 		$_this = &DatabaseManager::getInstance();
 		$table_name = null;
 		
