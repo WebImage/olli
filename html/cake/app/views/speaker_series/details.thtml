@@ -1,9 +1,0 @@
-<h1><?php echo $speaker['SpeakerSeries']['name'] ?></h1>
-<p><img src="<?php echo DIR_WS_HOME ?>assets/i/i_folderup.png" width="14" height="14" alt="Go Back" /> <a href="<?php echo DIR_WS_HOME ?>speakerSeries/">Back to Speaker Home Page</a></p>
-<p>
-<?php if (!empty($speaker['SpeakerSeries']['speaker'])) echo 'Speaker: ' . $speaker['SpeakerSeries']['speaker'] . '<br />'; ?>
-<?php if (!empty($speaker['SpeakerSeries']['date'])) echo date('l F d, Y', mktime(0, 0, 0, substr($speaker['SpeakerSeries']['date'],5,2), substr($speaker['SpeakerSeries']['date'],8,2),substr($speaker['SpeakerSeries']['date'],0,4))) . '<br />'; ?>
-<?php if (!empty($speaker['SpeakerSeries']['time'])) echo $speaker['SpeakerSeries']['time'] . '<br />'; ?>
-<?php if (!empty($speaker['SpeakerSeries']['location'])) echo $speaker['SpeakerSeries']['location'] . '<br />'; ?>
-</p>
-<p><?php echo $speaker['SpeakerSeries']['description'] ?></p>

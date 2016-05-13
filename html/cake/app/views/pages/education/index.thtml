@@ -1,4 +1,0 @@
-<h2>Enjoy OLLI at CSUMB enriching educational offerings:</h2>
-<p>The <a href="<?php echo DIR_WS_HOME ?>speakerSeries/">CSUMB Faculty Research Speaker Series</a>: OLLI members meet once a month to hear the acclaimed CSUMB faculty share their research findings and insight on subjects ranging from world and local political events to recent developments in science and art.</p>
-<p><a href="<?php echo DIR_WS_HOME ?>courses/">OLLI Educational Sessions</a>: Participate in university-level educational experiences, exciting field trips, and “insider tours” of scientific, artistic, and cultural locales.</p>
-<p><a href="<?php echo DIR_WS_HOME ?>courses/proposeCourse">Propose an OLLI Course</a>: Do you have an idea for an OLLI course? OLLI is a learning community and the peer-run curriculum committee would love to hear your sugesstions.</p>
