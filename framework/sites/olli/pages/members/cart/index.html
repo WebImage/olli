@@ -26,7 +26,7 @@
 							<td align="center" class="cartrow">
 							<input type="hidden" name="item_<Data field="item_index" />" value="<Data field="id" format="dechex(%field)" />" />
 							<input type="hidden" name="cur_qty_<Data field="item_index" />" value="<Data field="quantity" />" />
-							<input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/i_trash.gif" width="16" height="16" name="delete.<Data field="item_index" />" />
+							<input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/i_trash.gif" width="16" height="16" name="delete.<Data field="item_index" />" alt="Remove <Data field="display_name" format="htmlentities('%field')" />" />
 							<Data field="quantity_field" /></td>
 							<td class="cartrow"><Data field="display_name" /></td>
 							<td class="cartrow" align="right">$<Data field="sku_price" /></td>
@@ -36,7 +36,7 @@
 				</Template>
 			</cms:DataList>
 			<tr>
-				<td><input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/b_update.gif" name="action" value="Update Quantity" /></td>
+				<td><input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/b_update.gif" name="action" value="Update Quantity" alt="Update Quantity" /></td>
 				<td colspan="3"><hr /></td>
 			</tr>
 			<tr>
@@ -45,7 +45,7 @@
 			</tr>
 			<tr>
 				<td align="right" colspan="4">
-					<input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/b_checkout.gif" name="action" value="Proceed to Checkout" />
+					<input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/b_checkout.gif" name="action" value="Proceed to Checkout" alt="Proceed to Checkout" />
 				</td>
 			</tr>
 			</table>

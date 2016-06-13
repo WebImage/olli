@@ -21,7 +21,7 @@
 				#}
 				?>
 				<div class="left-nav-section">
-					<img src="<?php echo $img_path ?>tmpl/h_membersections.png" width="180" height="38" border="0" /><br />
+					<img src="<?php echo $img_path ?>tmpl/h_membersections.png" width="180" height="38" border="0" alt="Member Sections" /><br />
 					<div class="left-nav-section-content">
 						<div class="navlink"><img src="<?php echo $img_path ?>i_user.png" width="16" height="16" border="0" align="absmiddle" /> <a href="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>members/">Member Home</a></div>
 						<?php /* <div class="navlink"><img src="<?php echo $img_path ?>i_podium.png" width="17" height="16" border="0" align="absmiddle" /> <a href="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>speakerSeries/">Speaker Series</a></div> */ ?>
@@ -46,7 +46,7 @@
 				
 				<?php if (Page::getRequestedPath() != '/login.html') { ?>
 				<div class="left-nav-section">
-					<img src="<?php echo $img_path ?>tmpl/h_login.png" width="180" height="38" border="0" /><br />
+					<img src="<?php echo $img_path ?>tmpl/h_login.png" width="180" height="38" border="0" alt="Returning OLLI Members" /><br />
 					<div class="left-nav-section-content">
 						<cms:Login />
 						<a href="/members/forgotpassword.html">Forgot Password?</a>

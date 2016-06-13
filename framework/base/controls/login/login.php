@@ -38,10 +38,15 @@ class LoginControl extends WebControl {
 	}
 	
 	function prepareContent() {
+		static $n_instances = 0;
+		$n_instances++;
+		$id_user = sprintf('loginuser%d', $n_instances);
+		$id_pass = sprintf('loginpass%d', $n_instances);
+
 		$form_html = '<form method="post" action="' . $this->m_formAction . '">';
 		$form_html .= '<strong>'.$this->m_titleText .'</strong><br />';
-		$form_html .= $this->m_usernameText . '<input type="text" name="auto[membership][username]" value="' . Page::getStructFieldValue('membership', 'username') . '" /><br />';
-		$form_html .= $this->m_passwordText . '<input type="password" name="auto[membership][password]" value="' . Page::getStructFieldValue('membership', 'password') . '" /><br />';
+		$form_html .= '<label for="' . $id_user . '">' . $this->m_usernameText . '</label><input type="text" id="' . $id_user . '" name="auto[membership][username]" value="' . Page::getStructFieldValue('membership', 'username') . '" /><br />';
+		$form_html .= '<label for="' . $id_pass . '">' . $this->m_passwordText . '</label><input type="password" id="' . $id_pass .'" name="auto[membership][password]" value="' . Page::getStructFieldValue('membership', 'password') . '" /><br />';
 		if ($return_path = Page::get('returnpath')) {
 			$form_html .= '<input type="hidden" name="returnpath" value="' . $return_path . '" />';
 		}

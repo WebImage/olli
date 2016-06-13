@@ -17,24 +17,24 @@
 <div id="site">
 	<div id="header">
 		<div id="header-logos">
-			<div id="olli-logo"><img src="<?php echo $img_path ?>tmpl/logo_olli3.png" width="114" height="108" border="0" /></div>
-			<div id="csumb-logo"><a href="http://www.csumb.edu/" target="_blank"><img src="<?php echo $img_path ?>tmpl/logo_csumb2.png" width="156" height="45 border="0" /></a></div>
+			<div id="olli-logo"><img src="<?php echo $img_path ?>tmpl/logo_olli3.png" width="114" height="108" border="0" alt="Osher Lifelong Learning Institute Logo" /></div>
+			<div id="csumb-logo"><a href="http://www.csumb.edu/" target="_blank"><img src="<?php echo $img_path ?>tmpl/logo_csumb2.png" width="156" height="45 border="0" alt="CSUMB Logo" /></a></div>
 		</div>
 		<div id="nav">
 			<ul>
-				<li><cms:Link href="~/"><img src="<?php echo $img_path ?>tmpl/nav/b_home.png" width="69" height="30" alt="Home Button" border="0" /></cms:Link></li>
-				<li><cms:Link href="~/courses/" ><img src="<?php echo $img_path ?>tmpl/nav/b_courseschedule.png" width="148" height="30" alt="Education Button" border="0" /></cms:Link></li>
-				<li><cms:Link href="~/about/more-info.html"><img src="<?php echo $img_path ?>tmpl/nav/b_moreinfo.png" width="101" height="30" alt="More Info Button" border="0" /></cms:Link></li>
-				<li><cms:Link href="~/news/"><img src="<?php echo $img_path ?>tmpl/nav/b_ollinews.png" width="100" height="30" alt="News Button" border="0" /></cms:Link></li>
-				<li><cms:Link href="~/volunteers/"><img src="<?php echo $img_path ?>tmpl/nav/b_volunteers.png" width="159" height="30" alt="Volunteers &amp; Donors Button" border="0" /></cms:Link></li>
-				<li><cms:Link href="~/about/directions.html"><img src="<?php echo $img_path ?>tmpl/nav/b_directions.png" width="99" height="30" alt="Directions Button" border="0" /></cms:Link></li>
-				<li><cms:Link href="~/about/contact.html"><img src="<?php echo $img_path ?>tmpl/nav/b_contact.png" width="98" height="30" alt="Contact Button" border="0" /></cms:Link></li>
+				<li><cms:Link href="~/"><img src="<?php echo $img_path ?>tmpl/nav/b_home.png" width="69" height="30" alt="Home" border="0" /></cms:Link></li>
+				<li><cms:Link href="~/courses/" ><img src="<?php echo $img_path ?>tmpl/nav/b_courseschedule.png" width="148" height="30" alt="Education" border="0" /></cms:Link></li>
+				<li><cms:Link href="~/about/more-info.html"><img src="<?php echo $img_path ?>tmpl/nav/b_moreinfo.png" width="101" height="30" alt="More Info" border="0" /></cms:Link></li>
+				<li><cms:Link href="~/news/"><img src="<?php echo $img_path ?>tmpl/nav/b_ollinews.png" width="100" height="30" alt="News" border="0" /></cms:Link></li>
+				<li><cms:Link href="~/volunteers/"><img src="<?php echo $img_path ?>tmpl/nav/b_volunteers.png" width="159" height="30" alt="Volunteers &amp; Donors" border="0" /></cms:Link></li>
+				<li><cms:Link href="~/about/directions.html"><img src="<?php echo $img_path ?>tmpl/nav/b_directions.png" width="99" height="30" alt="Directions" border="0" /></cms:Link></li>
+				<li><cms:Link href="~/about/contact.html"><img src="<?php echo $img_path ?>tmpl/nav/b_contact.png" width="98" height="30" alt="Contact" border="0" /></cms:Link></li>
 			</ul>
 		</div>
 	</div>
 	<div id="body">
 		<div align="right" style="margin-right:10px;">
-			<a href="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>members/cart/"><img src="<?php echo $img_path ?>tmpl/b_viewshoppingcart.png" width="179" height="39" border="0" /></a>
+			<a href="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>members/cart/"><img src="<?php echo $img_path ?>tmpl/b_viewshoppingcart.png" width="179" height="39" border="0" alt="View Shopping Cart" /></a>
 		</div>
 		<cms:PlaceHolder id="ph_shell_main" />
 		
