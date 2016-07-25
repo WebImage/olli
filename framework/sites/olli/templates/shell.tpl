@@ -17,8 +17,8 @@
 <div id="site">
 	<div id="header">
 		<div id="header-logos">
-			<div id="olli-logo"><img src="<?php echo $img_path ?>tmpl/logo_olli3.png" width="114" height="108" border="0" alt="Osher Lifelong Learning Institute Logo" /></div>
-			<div id="csumb-logo"><a href="http://www.csumb.edu/" target="_blank"><img src="<?php echo $img_path ?>tmpl/logo_csumb2.png" width="156" height="45 border="0" alt="CSUMB Logo" /></a></div>
+			<div id="olli-logo"><a href="<cms:ConfigValue name="DIR_WS_HOME" />"><img src="<?php echo $img_path ?>tmpl/logo_olli3.png" width="114" height="108" border="0" alt="Osher Lifelong Learning Institute Logo" /></a></div>
+			<div id="csumb-logo"><a href="http://www.csumb.edu/" target="_blank"><img src="<?php echo $img_path ?>tmpl/logo_csumb3.png" border="0" alt="CSUMB Logo" /></a></div>
 		</div>
 		<div id="nav">
 			<ul>
