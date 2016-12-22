@@ -59,7 +59,8 @@ if (!ErrorManager::anyDisplayErrors()) {
 	$filter_start = date('Y-m-d H:i:s', mktime(0, 0, 0, $start_month, $start_day, $start_year));
 	$filter_end = date('Y-m-d H:i:s', mktime(23, 59, 59, $end_month, $end_day, $end_year));
 
-	$rs_donations = DonationLogic::getDonations($filter_start, $filter_end);//, Page::get('p', 1), 1);
+	#$rs_donations = DonationLogic::getDonations($filter_start, $filter_end);//, Page::get('p', 1), 1);
+	$rs_donations = DonationLogic::getDonations($filter_start, $filter_end, 1, 1000000);
 
 	$dg_donations = Page::getControlById('dg_donations');
 	$dg_donations->setData($rs_donations);
