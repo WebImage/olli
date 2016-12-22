@@ -27,8 +27,16 @@ while ($ref_type = Page::get('ref' . $index . 'type1')) {
 	$value = Page::get('ref' . $index . 'val1');
 	
 	$debug .= $ref_type . ' = ' . $value . "\n";
-	
-	if ($ref_type == 'UB_ORDER_ID') {
+		
+	if ($ref_type == 'HIR2_ORDER_ID') {
+
+		$debug .= "FOUND\n";
+		
+		$order_id = $value;
+		break;
+		
+
+	} else if ($ref_type == 'UB_ORDER_ID') {
 		
 		$debug .= "FOUND\n";
 		

@@ -36,8 +36,12 @@ if ($payment_option = PaymentManager::getPaymentOptionFromFileKey('cashnet')) {
 	$reference_fields[] = array('ZIP_G',		$payment->billing_zip);
 	$reference_fields[] = array('STATE_G',		$payment->billing_state_abbrev);
 	$reference_fields[] = array('EMAIL_G',		$order_struct->email);
-	$reference_fields[] = array('UB_ORDER_ID',	$order_id);
-	$reference_fields[] = array('UB_CART_ID',	'OLLI');
+	
+	$reference_fields[] = array('HIR2_ORDER_ID',	$order_id);
+	$reference_fields[] = array('HIR2_CART_ID',	'OLLI');
+	
+	#$reference_fields[] = array('UB_ORDER_ID',	$order_id);
+	#$reference_fields[] = array('UB_CART_ID',	'OLLI');
 	
 	for ($i=0; $i < count($reference_fields); $i++) {
 		
