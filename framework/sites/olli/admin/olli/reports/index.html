@@ -21,7 +21,14 @@
 							<cms:Literal id="member_nonmember_chart" /><br>
 							<strong>Total Users: <cms:Literal id="lbl_total_users" /></strong><br />
 							<em>Based on students that actually registered for courses.</em><br />
-							<a href="index.html?termid=<?php echo $term_id; ?>&export=1"><span style="font-size:1.8em;">Export List</span></a>
+							<a href="index.html?termid=<?php echo $term_id; ?>&export=studentreport"><span style="font-size:1.8em;">Export Member List</span></a>
+						</div>
+				</cms:WrapOutput>
+
+				<cms:WrapOutput wrapClassId="panel-body-content">
+						<div align="center">
+							<cms:Literal id="avg_courses_chart" /><br>
+							<a href="index.html?termid=<?php echo $term_id; ?>&export=avgcourses"><span style="font-size:1.8em;">Export Summary</span></a>
 						</div>
 				</cms:WrapOutput>
 
@@ -30,8 +37,8 @@
 						<Columns rowClass=",altrow1">
 							<Column headerText="Membership Type" field="member_type" />
 							<Column headerText="# Students" field="num_students" />
-							<Column headerText="# Courses" field="num_students" />
-							<Column headerText="Course / Student" field="avg" />
+							<Column headerText="# Courses" field="num_courses" />
+							<Column headerText="Courses / Student" field="avg" />
 						</Columns>
 					</cms:DataGrid>
 				</cms:WrapOutput>
@@ -39,12 +46,14 @@
 				<cms:WrapOutput wrapClassId="panel-body">
 						<cms:DataGrid id="dg_members" class="datagrid">
 							<Columns rowClass=",altrow1">
-								<Column headerText="Membership ID" field="membership_id" width="100" />
+								<Column headerText="Membership ID" width="100"><![CDATA[
+									<a href="../members/view.html?membershipid=<Data field="membership_id" />"><Data field="membership_id" /></a>
+								]]></Column>
 								<Column headerText="Member"><![CDATA[
 									<a href="../members/view.html?membershipid=<Data field="membership_id" />"><Data field="name" /></a>
 								]]></Column>
 								<Column headerText="Type" field="membership_type" />
-								<Column headerText="Enrolled Courses" field="courses" width="100" />
+								<Column headerText="Enrolled Courses" field="num_courses" width="100" />
 							</Columns>
 						</cms:DataGrid>
 				</cms:WrapOutput>
