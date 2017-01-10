@@ -8,7 +8,7 @@ ob_end_clean();
 
 $debug = '';
 
-mail('rjones@corporatewebimage.com', 'OLLI Debug ' . date('Y-m-d H:i:s'), $output);
+#mail('rjones@corporatewebimage.com', 'OLLI Debug ' . date('Y-m-d H:i:s'), $output);
 
 FrameworkManager::loadLibrary('store');
 FrameworkManager::loadLogic('paymentoption');
@@ -103,6 +103,6 @@ $log_file = ConfigurationManager::get('DIR_FS_TMP') . 'orderdump.log';
 #$fp = fopen($log_file, 'a+');
 #fwrite($fp, "DATE: " . date("Y-m-d H:i:s") . "\r\n" . $debug . "\r\n-------------------------------------------------------------\r\n");
 #fclose($fp);
-mail('rjones@corporatewebimage.com', 'OLLI Order Debug', $debug);
+#mail('rjones@corporatewebimage.com', 'OLLI Order Debug', $debug);
 
 Page::redirect('/checkout/ollithankyou.html');

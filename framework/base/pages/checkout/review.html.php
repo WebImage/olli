@@ -70,7 +70,7 @@ if ($order = OrderHelper::getFromCart($error_message)) {
 			if ($order->processPayments()) {
 				$order_struct = $order->getOrderStruct();
 				
-				mail('rjones@corporatewebimage.com', 'Order Confirmation for Order #' . $order_struct->id . ' (rjones)', 'Order completed at ' . date('Y-m-d H:i:s') . '.  Should also be sent to: ' . $order_struct->email);
+				#mail('rjones@corporatewebimage.com', 'Order Confirmation for Order #' . $order_struct->id . ' (rjones)', 'Order completed at ' . date('Y-m-d H:i:s') . '.  Should also be sent to: ' . $order_struct->email);
 				$customer->emptyCart();
 				
 				Page::redirect('thankyou.html');
