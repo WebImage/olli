@@ -24,6 +24,18 @@
 							<a href="index.html?termid=<?php echo $term_id; ?>&export=1"><span style="font-size:1.8em;">Export List</span></a>
 						</div>
 				</cms:WrapOutput>
+
+				<cms:WrapOutput wrapClassId="panel-body">
+					<cms:DataGrid id="dg_summary" class="datagrid">
+						<Columns rowClass=",altrow1">
+							<Column headerText="Membership Type" field="member_type" />
+							<Column headerText="# Students" field="num_students" />
+							<Column headerText="# Courses" field="num_students" />
+							<Column headerText="Course / Student" field="avg" />
+						</Columns>
+					</cms:DataGrid>
+				</cms:WrapOutput>
+
 				<cms:WrapOutput wrapClassId="panel-body">
 						<cms:DataGrid id="dg_members" class="datagrid">
 							<Columns rowClass=",altrow1">

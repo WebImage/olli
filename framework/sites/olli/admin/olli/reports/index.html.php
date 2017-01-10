@@ -1,4 +1,5 @@
 <?php
+define('MEMBER_TYPE_STANDARD', 'Standard');
 
 // Get required logic
 FrameworkManager::loadLogic('term');
@@ -63,11 +64,6 @@ $query_members = $dao->selectQuery($sql_select);
 
 $term_members = array();
 
-// Initial member type statistics
-$member_type_stats = array(
-	'Standard' => 0
-);
-
 $duplicate_ids = array(); // Keep track of duplicate memberships so that we can display a warning
 
 while ($member = $query_members->getNext()) {
@@ -94,10 +90,7 @@ while ($member = $query_members->getNext()) {
 		$term_members[$member->membership_id]->email		= $member->email;
 		$term_members[$member->membership_id]->courses		= 0;
 		
-		$rs_term_members->add($term_members[$member->membership_id]);
-		
-		if (!isset($member_type_stats[$member->sku_name])) $member_type_stats[$member->sku_name] = 0;
-		$member_type_stats[$member->sku_name] ++;
+		$rs_term_members->add($term_members[$member->membership_id]);	
 	}
 }
 if (count($duplicate_ids)> 0) ErrorManager::addError('The following membership ids appear to have duplicate memberships for this term: ' . implode(', ', $duplicate_ids) . '.  For the sake of this report, only the original record is kept.');
@@ -126,10 +119,9 @@ while ($user = $query_users->getNext()) {
 	if (isset($term_members[$user->member_id])) {
 		$term_members[$user->member_id]->courses ++;
 	} else {
-		$member_type_stats['Standard'] ++;
 		$term_members[$user->member_id] = new stdClass();
 		$term_members[$user->member_id]->membership_id		= $user->member_id;
-		$term_members[$user->member_id]->membership_type	= 'Standard';
+		$term_members[$user->member_id]->membership_type	= MEMBER_TYPE_STANDARD;
 		$term_members[$user->member_id]->email			= $user->email;
 		$term_members[$user->member_id]->name			= $user->fname . ' ' . $user->lname;
 		$term_members[$user->member_id]->courses		= 1;
@@ -147,36 +139,59 @@ while ($user = $query_users->getNext()) {
 	}
 }
 
-if (!empty($filter)) {
-	$temp_term_members = new ResultSet();
-	$member_type_stats = array('Standard' => 0); // Recount stats
+/**
+ * Calculate stats
+ **/
+$temp_term_members = new ResultSet();
+$member_type_stats = array(MEMBER_TYPE_STANDARD => array('num_students' => 0, 'num_courses' => 0, 'avg_courses_per_student' => 'N/A'));
 	
-	while ($member = $rs_term_members->getNext()) {
-		if (!isset($member_type_stats[$member->membership_type])) {
-			$member_type_stats[$member->membership_type] = 0;
-		}
-		
-		// Apply the appropriate filter
-		if (
-		    ($filter == 'active' && $member->courses > 0)  ||
-		    ($filter == 'inactive' && $member->courses == 0)
-		) {
-			$temp_term_members->add($member);
-			$member_type_stats[$member->membership_type] ++;
-		}
+while ($member = $rs_term_members->getNext()) {
+	if ( ! isset($member_type_stats[$member->membership_type])) {
+		$member_type_stats[$member->membership_type] = array(
+			'num_students' => 0,
+			'num_courses' => 0,
+			'avg_courses_per_student' => 'N/A'
+		);
 	}
-	$rs_term_members = $temp_term_members;
+	
+	// Apply the appropriate filter
+	if (
+		empty($filter) ||
+		($filter == 'active' && $member->courses > 0)  ||
+		($filter == 'inactive' && $member->courses == 0)
+	) {
+		$temp_term_members->add($member);
+
+		$stats = &$member_type_stats[$member->membership_type];
+		$num_students = &$stats['num_students'];
+		$num_courses = &$stats['num_courses'];
+		$avg = &$stats['avg_courses_per_student'];
+		$num_students ++;
+		$num_courses += $member->courses;
+		$avg = round($num_courses / $num_students, 2);
+	}
 }
 
+$rs_term_members = $temp_term_members;
 
-// Setup Chart Data for Members vs. Non-Members
 $chart_data_array = array();
 $chart_label_array = array();
 
-foreach($member_type_stats as $member_type=>$total_members) {
-	array_push($chart_label_array, $member_type . ' (' . $total_members . ')');
-	array_push($chart_data_array, $total_members);
+$rs_stats = new ResultSet();
+
+foreach($member_type_stats as $member_type=>$stats) {
+	array_push($chart_label_array, $member_type . ' (' . $stats['num_students'] . ')');
+	array_push($chart_data_array, $stats['num_students']);
+	
+	$stat = new stdClass;
+	$stat->member_type = $member_type;
+	$stat->num_students = $stats['num_students'];
+	$stat->num_courses = $stats['num_courses'];
+	$stat->avg = $stats['avg_courses_per_student'];
+	$rs_stats->add($stat);
 }
+$ctl_summary = Page::getControlById('dg_summary');
+if ($ctl_summary) $ctl_summary->setData($rs_stats);
 
 $chart_data = implode(',', $chart_data_array);
 $chart_labels = implode('|', $chart_label_array);
