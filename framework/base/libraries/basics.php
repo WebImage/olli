@@ -301,7 +301,7 @@ class ProviderManager {
 		*/
 	}
 	public static function getProvider($provider_name=null) {}
-	public static function getProviders() { return $this->m_providers; }
+	public static function getProviders() { return static::getInstance()->m_providers; }
 	public static function isStarted() {
 	}
 }
