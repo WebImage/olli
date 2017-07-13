@@ -3,61 +3,61 @@
 FrameworkManager::loadDAO('term');
 class TermLogic {
 
-	function getAllTerms() {
+	public static function getAllTerms() {
 		$term_dao = new TermDAO();
 		return $term_dao->loadAll();
 	}
 	
-	function getTermsByAcademicYear($academic_year) {
+	public static function getTermsByAcademicYear($academic_year) {
 		$term_dao = new TermDAO();
 		return $term_dao->getTermsByAcademicYear($academic_year);
 	}
 	
-	function getTermById($id) {
+	public static function getTermById($id) {
 		$term_dao = new TermDAO();
 		return $term_dao->load($id);
 	}
 	
-	function save($term_struct) {
+	public static function save($term_struct) {
 		$term_dao = new TermDAO();
 		return $term_dao->save($term_struct);
 	}
 	
-	function delete($term_id) {
+	public static function delete($term_id) {
 		$term_dao = new TermDAO();
 		return $term_dao->delete($term_id);
 	}
 	
-	function getCurrentAndPreviousRegistrationTerms() {
+	public static function getCurrentAndPreviousRegistrationTerms() {
 		$term_dao = new TermDAO();
 		return $term_dao->getCurrentAndPreviousRegistrationTerms();
 	}
 	
-	function getActiveTerm() {
+	public static function getActiveTerm() {
 		$term_dao = new TermDAO();
 		return $term_dao->getActiveTerm();
 	}
-	function getActiveRegistrationTerm() {
+	public static function getActiveRegistrationTerm() {
 		$term_dao = new TermDAO();
 		return $term_dao->getActiveRegistrationTerm();
 	}
 	
-	function getNextActiveTerm() {
+	public static function getNextActiveTerm() {
 		$term_dao = new TermDAO();
 		return $term_dao->getNextActiveTerm();
 	}
 	
-	function getNextActiveTermInAcademicYear() {
+	public static function getNextActiveTermInAcademicYear() {
 		$term_dao = new TermDAO();
 		return $term_dao->getNextActiveTermInAcademicYear();
 	}
 	
-	function getNextActiveRegistrationTerm() {
+	public static function getNextActiveRegistrationTerm() {
 		$term_dao = new TermDAO();
 		return $term_dao->getNextActiveRegistrationTerm();
 	}
 	
-	function getNextNActiveRegistrationTerms($num_terms) {
+	public static function getNextNActiveRegistrationTerms($num_terms) {
 		if (is_numeric($num_terms)) {
 			$term_dao = new TermDAO();
 			return $term_dao->getNextNActiveRegistrationTerms($num_terms);
@@ -66,10 +66,8 @@ class TermLogic {
 		}
 	}
 	
-	function getRemainingActiveRegistrationTerms() {
+	public static function getRemainingActiveRegistrationTerms() {
 		$term_dao = new TermDAO();
 		return $term_dao->getRemainingActiveRegistrationTerms();
 	}
 }
-
-?>

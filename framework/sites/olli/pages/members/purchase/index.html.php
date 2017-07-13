@@ -22,12 +22,22 @@ if ($membership->getUser()) { // If the person is already signed in, there's no 
 	$account_message->setText('<p>Already have an account?  <a href="' . ConfigurationManager::get('DIR_WS_HOME') . 'login.html?returnpath=' . urlencode(ConfigurationManager::get('DIR_WS_HOME') . 'members/purchase/') .'">Login here first.</a></p>');
 }
 
+FrameworkManager::loadLogic('course');
+FrameworkManager::loadLogic('term');
+
+$course_sku_id = Page::get('course');
+$course_sku = null;
+if (is_numeric($course_sku_id)) {
+    $term = TermLogic::getActiveRegistrationTerm();
+    $course_sku = CourseSkuLogic::getCourseSkuByObjectId($course_sku_id);
+    if ($course_sku->term_id != $term->id) ErrorManager::addError('You cannot register for a course that is not part of the current registration term');
+}
 /**
  * Retrieve the membership types that are available for purchase today
  */
 $member_types = MemberSkuLogic::getAvailableMemberTypes();
 
-if ($member_types->getCount() == 0) {
+if ($member_types->getCount() == 0 || ErrorManager::anyDisplayErrors()) {
 	// If there are not currently any membership types available for purchase (e.g. between semesters), hide controls and display friendly message.
 	$membership_levels->visible(false);
 	$membership_nolevels->visible(true);
@@ -157,14 +167,23 @@ if ($member_types->getCount() == 0) {
 			} else {
 				ErrorManager::addError('There is an error with the membership you selected.  Please contact support.');
 			}
-			
+
+			$home_path = ConfigurationManager::get('DIR_WS_HOME');
+			$next_step_url = $home_path . 'members/cart/';
+            /**
+             * If the user was trying to register for a course,
+             * then they should be redirected to the "add course" script,
+             * which then forwards them to the cart
+             */
+			if (null !== $course_sku) $next_step_url = $home_path . 'courses/add.html?option=' . $course_sku_id;
+
 			if ($membership->getUser()) { // Already a user and logged in
 				#MemberProfileLogic::save($member_profile);
-				Page::redirect(ConfigurationManager::get('DIR_WS_HOME') . 'members/cart/');
+				Page::redirect($next_step_url);
 			} else {
 				if ($membership = Membership::createUserAndLogin($membership_struct)) {
 					MemberProfileLogic::save($member_profile);
-					Page::redirect(ConfigurationManager::get('DIR_WS_HOME') . 'members/cart/');
+					Page::redirect($next_step_url);
 				} else {
 					ErrorManager::addError('Unable to create account. Please contact support.');
 				}

@@ -10,6 +10,8 @@
 <head>
 <!--<title>Osher Lifelong Learning Institute</title>-->
 <?php Page::addStylesheetToTop($css_path . 'default.css'); ?>
+<?php Page::addScript('/assets/olli/js/jquery-3.2.1.min.js'); ?>
+<?php Page::addScript('/assets/olli/js/global.js'); ?>
 <?php echo Page::renderHeader(true); ?>
 </head>
 

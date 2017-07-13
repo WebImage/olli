@@ -2,7 +2,17 @@
 
 class MemberSkuShoppingCartItem extends ShoppingCartItem {
 	function canChangeQuantity() { return false; }
-	
+
+	function canDelete() {
+	    $cart = $this->getShoppingCart();
+	    $items = $cart->getCartItems();
+	    $has_course = false;
+        foreach($items as $item) {
+            if (is_a($item, 'CourseSkuShoppingCartItem')) $has_course = true;
+        }
+        return !$has_course;
+    }
+
 	function getDisplayName() {
 		$product = $this->getProduct();
 		$name = '';

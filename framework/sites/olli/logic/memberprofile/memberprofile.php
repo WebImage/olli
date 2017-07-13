@@ -2,33 +2,33 @@
 
 FrameworkManager::loadDAO('memberprofile');
 class MemberProfileLogic {
-	function getMemberProfiles() {
+	public static function getMemberProfiles() {
 		$member_profile_dao = new MemberProfileDAO();
 		$query = $member_profile_dao->getMemberProfiles();
 		return $member_profile_dao->getMemberProfiles();
 	}
-	function getRecentMemberProfiles($num_to_retrieve=20) {
+	public static function getRecentMemberProfiles($num_to_retrieve=20) {
 		if (!is_numeric($num_to_retrieve)) $num_to_retrieve = 20;
 		$member_profile_dao = new MemberProfileDAO();
 		return $member_profile_dao->getMemberProfiles($num_to_retrieve);
 	}
 	
-	function getMemberProfilesByFirstNameAndLastName($first_name, $last_name) {
+	public static function getMemberProfilesByFirstNameAndLastName($first_name, $last_name) {
 		$member_profile_dao = new MemberProfileDAO();
 		return $member_profile_dao->getMemberProfilesByFirstNameAndLastName($first_name, $last_name);
 	}
 		
-	function getMemberProfileById($id) {
+	public static function getMemberProfileById($id) {
 		$member_profile_dao = new MemberProfileDAO();
 		return $member_profile_dao->load($id);
 	}
 	
-	function getMemberProfileByMembershipId($membership_id) {
+	public static function getMemberProfileByMembershipId($membership_id) {
 		$member_profile_dao = new MemberProfileDAO();
 		return $member_profile_dao->getMemberProfileByMembershipId($membership_id);
 	}
 	
-	function save($member_profile_struct) {
+	public static function save($member_profile_struct) {
 		/**
 		 * Check if membership_id is defined but no id.
 		 * Member profiles have a 1:1 relationship with memberships, 
@@ -50,5 +50,3 @@ class MemberProfileLogic {
 		return $member_profile_dao->save($member_profile_struct);
 	}
 }
-
-?>

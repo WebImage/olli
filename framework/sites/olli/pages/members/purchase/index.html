@@ -1,18 +1,33 @@
 <@Page masterPageFile="~/templates/default.tpl">
 <cms:Content placeHolderId="ph_main">
-	<h1>Purchase OLLI Membership Form</h1>
+
+	<?php if (isset($course_sku)): ?>
+	<div class="info-box">
+		<h3>New Enrollment Step</h3>
+		Enrollment in <strong><?php echo htmlentities($course_sku->course_name); ?></strong> requires an OLLI membership.
+	</div>
+	<?php endif; ?>
+
+
+	<h1>Purchase OLLI Membership</h1>
 	<cms:Content id="membership_nolevels" visible="false">
 		<p>There are not currently any memberships available.  Please check back, as new memberships will be released shortly.</p>
 	</cms:Content>
 	<cms:Content id="membership_levels">
+
 		<p>Congratulations on your decision to join OLLI. There are many OLLI charter member benefits that you are sure to enjoy.</p>
 		
 		<cms:Literal id="account_message" />
 
 		<hr />
 		<form method="post" action="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>members/purchase/">
-		
-			<cms:Input type="hidden" value="0" id="member_gift" /><h2>Membership Level</h2>
+
+			<?php if (isset($course_sku)): ?>
+			<cms:Input type="hidden" id="course" />
+			<?php endif; ?>
+			<cms:Input type="hidden" value="0" id="member_gift" />
+
+			<h2>Membership Level</h2>
 				<cms:DataList id="dl_membership_levels">
 					<Template>
 						<ItemTemplate><![CDATA[

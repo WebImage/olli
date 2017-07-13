@@ -40,7 +40,7 @@ class ShoppingCart {
 		
 	}
 	
-	function &getCartItems() {
+	function &getCartItems() { // MemberSkuShoppingCartItem
 		return $this->_cartItems;
 	}
 	
@@ -169,6 +169,7 @@ class ShoppingCartItem {
 		$this->setProduct( new Product($product) );
 	}*/
 	function canChangeQuantity() { return true; }
+	function canDelete() { return true; }
 	
 	function getId() { return $this->_id; }
 	function getDisplayName() {
@@ -184,7 +185,10 @@ class ShoppingCartItem {
 		}
 		return $name;
 	}
-	
+
+    /**
+     * @return ShoppingCart
+     */
 	function getShoppingCart() { // Gets reference to parent shopping cart object
 		return $this->_shoppingCart;
 	}

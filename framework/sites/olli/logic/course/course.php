@@ -20,7 +20,7 @@ class CourseSkuStruct {
 }
 
 class CourseDAO extends DataAccessObject {
-	var $updateFields = array('code', 'created', 'created_by', 'description', 'enable', 'id', 'is_inherited', 'manufacturer_id', 'meta_class_id', 'extendable_id', 'name', 'template_id', 'updated', 'updated_by', 'table_name', 'price');
+	var $updateFields = array('code', 'created', 'created_by', 'description', 'enable', 'is_inherited', 'manufacturer_id', 'meta_class_id', 'extendable_id', 'name', 'template_id', 'updated', 'updated_by', 'table_name', 'price');
 	var $modelName = 'CourseStruct';
 	function CourseDAO() {
 		$this->tableName = DatabaseManager::getTable('courses');
@@ -68,11 +68,16 @@ class ProductCourseDAO extends DataAccessObject {
 	}
 }
 class CourseSkuDAO extends DataAccessObject {
-	var $updateFields  = array('created', 'created_by', 'day_info', 'exclude_free', 'facilitator', 'fee', 'free_member_tuition', 'free_member_fee', 'id', 'location', 'object_id', 'term_id', 'updated', 'updated_by');
+	var $updateFields  = array('created', 'created_by', 'day_info', 'exclude_free', 'facilitator', 'fee', 'free_member_tuition', 'free_member_fee', 'location', 'object_id', 'term_id', 'updated', 'updated_by');
 	var $modelName = 'CourseSkuStruct';
 	function CourseSkuDAO() {
 		$this->tableName = DatabaseManager::getTable('skus_courses');
 	}
+
+    /**
+     * @param $object_id
+     * @return bool|CourseSkuStruct
+     */
 	function getCourseSkuByObjectId($object_id) {
 		$sql_select = "
 			SELECT
@@ -104,8 +109,10 @@ class CourseSkuDAO extends DataAccessObject {
 				LEFT JOIN `" . $this->tableName . "` skus_courses ON skus_courses.object_id = skus.id
 				LEFT JOIN `" . DatabaseManager::getTable('terms') . "` terms ON terms.id = skus_courses.term_id
 			WHERE skus.product_id = '" . $course_id . "'";
+
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
+
 	function getTermById($id) {
 		$sql_select = "
 			SELECT
@@ -152,11 +159,11 @@ class CourseSkuDAO extends DataAccessObject {
 	}	
 }
 class CourseSkuLogic {
-	function getCourseSkuByObjectId($object_id) {
+	public static function getCourseSkuByObjectId($object_id) {
 		$course_sku_dao = new CourseSkuDAO();
 		return $course_sku_dao->getCourseSkuByObjectId($object_id);
 	}
-	function save($course_sku_struct) {
+    public static function save($course_sku_struct) {
 		$course_sku_dao = new CourseSkuDAO();
 		return $course_sku_dao->save($course_sku_struct);
 	}
@@ -166,12 +173,12 @@ class CourseLogic {
 	/**
 	 * Get all enabled courses
 	 */
-	function getCourses() {
+	public static function getCourses() {
 		$course_dao = new CourseDAO();
 		return $course_dao->getCourses();
 	}
 	
-	function searchCoursesByIdAndName($id, $name) {
+	public static function searchCoursesByIdAndName($id, $name) {
 		$course_dao = new CourseDAO();
 		return $course_dao->getCourses($id, $name);
 	}
@@ -179,7 +186,7 @@ class CourseLogic {
 	/**
 	 * Get a course by a specific ID
 	 */
-	function getCourseById($course_id) {
+	public static function getCourseById($course_id) {
 		$course_dao = new CourseDAO();
 		return $course_dao->getCourseById($course_id);
 	}
@@ -188,7 +195,7 @@ class CourseLogic {
 	 * Get all enabled courses that are part of the active registration period.  If there is not na active registration period then return false;
 	 * @return ResultSet
 	 */
-	function getActiveRegistrationCourses() {
+	public static function getActiveRegistrationCourses() {
 		FrameworkManager::loadLogic('term');
 		if (!$active_term = TermLogic::getActiveRegistrationTerm()) {
 			/**
@@ -206,7 +213,7 @@ class CourseLogic {
 	/**
 	 * Get courses by specific term id
 	 */
-	function getCoursesByTermId($term_id) {
+	public static function getCoursesByTermId($term_id) {
 		$course_sku_dao = new CourseSkuDAO();
 		return $course_sku_dao->getCoursesByTermId($term_id);
 	}
@@ -214,7 +221,7 @@ class CourseLogic {
 	/**
 	 * Get the all of the available semesters for a course
 	 */
-	function getTermsByCourseId($course_id) {
+	public static function getTermsByCourseId($course_id) {
 		$course_sku_dao = new CourseSkuDAO();
 		return $course_sku_dao->getTermsByCourseId($course_id);
 	}
@@ -222,18 +229,18 @@ class CourseLogic {
 	/**
 	 * Get a Term by it's ID
 	 */
-	function getTermById($id) {
+	public static function getTermById($id) {
 		$course_sku_dao = new CourseSkuDAO();
 		return $course_sku_dao->getTermById($id);
 	}
 	/**
 	 * Save a Course/Product
 	 */
-	function save($course_struct) {
+	public static function save($course_struct) {
 		// Save Main Product Information
 		$course_dao = new CourseDAO();
 		$course_struct = $course_dao->save($course_struct);
-		
+
 		// Save Course Specific Product Information
 		$product_course_struct = new ProductCourseStruct();
 		$product_course_struct->id = $course_struct->product_course_id;
@@ -255,7 +262,7 @@ class CourseLogic {
 	 * @param int $course_term_id The specific course/term that we are checking
 	 * @return boolean Whether or not student is already actively enrolled
 	 */
-	function isMemberInCourse($member_id, $course_term_id) {
+	public static function isMemberInCourse($member_id, $course_term_id) {
 		FrameworkManager::loadDAO('coursemember');
 		$course_member_dao = new CourseMemberDAO();
 		if ($active_enrollments = $course_member_dao->getActiveMemberInCourse($member_id, $course_term_id)) {
@@ -263,7 +270,6 @@ class CourseLogic {
 		} else return false;
 		
 	}
-	
 	/**
 	 * Add a member to a specific course/term
 	 * @param $member_id int The membership_id of the member to be added
@@ -272,7 +278,7 @@ class CourseLogic {
 	 * @registration_date string A date in the format YYYY-MM-DD, normally this should be left null.  When null, the current date is automatically filled in.  This would only be overridden if a manually entry were being made for this student.
 	 * @return boolean Returns true if the student was added to the course, or false if the user was already in the class
 	 */
-	function addMemberToCourse($member_id, $course_term_id, $order_sku_id, $note=null, $registration_date=null) {
+	public static function addMemberToCourse($member_id, $course_term_id, $order_sku_id, $note=null, $registration_date=null) {
 		FrameworkManager::loadDAO('coursemember');
 		FrameworkManager::loadStruct('coursemember');
 		if (empty($registration_date)) $registration_date = date('Y-m-d');
@@ -296,12 +302,14 @@ class CourseLogic {
 		} else return false;
 		
 	}
-	
-	function getCourseSkuBySkuId($sku_id) {
+
+    /**
+     * @param $sku_id
+     * @return
+     */
+	public static function getCourseSkuBySkuId($sku_id) {
 		$course_sku_dao = new CourseSkuDAO();
 		return $course_sku_dao->getCourseSkuBySkuId($sku_id);
 	}
 	
 }
-
-?>

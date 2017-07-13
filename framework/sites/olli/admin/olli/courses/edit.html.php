@@ -7,19 +7,22 @@ $course = Page::getStruct('course');
 
 if (Page::isPostBack()) {
 	$course->enable = Page::get('course_enabled', 0);
-	
+
 	if (empty($course->name)) ErrorManager::addError('Please enter a name for the course to be added.');
 	if (empty($course->description)) ErrorManager::addError('Please add a description for this course.');
 	
 	if (!ErrorManager::anyDisplayErrors()) {
 		$new = empty($course->id);
-		
+
 		$meta_class = MetaLogic::getMetaClassByName('CourseProduct');
 		$course->meta_class_id = $meta_class->id;
-		
+
 		$course = CourseLogic::save($course);
+
+        $messages = DebugDBManager::getMessages();print_r($messages);
+
 		if ($new) {
-			Page::redirect('view.html?cid=' . $course->id);
+			Page::redirect('view.html?new=true&cid=' . $course->id);
 		} else {
 			Page::redirect('index.html');
 		}
