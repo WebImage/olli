@@ -3,6 +3,14 @@
 FrameworkManager::loadDAO('term');
 class TermLogic {
 
+    public static function getToday() {
+        $today = date('Y-m-d H:i:s');
+        if (Roles::isUserInRole('AdmBase')) {
+            $override_today = SessionManager::get('overridetoday');
+            if (!empty($override_today)) $today = $override_today;
+        }
+        return $today;
+    }
 	public static function getAllTerms() {
 		$term_dao = new TermDAO();
 		return $term_dao->loadAll();
@@ -30,37 +38,37 @@ class TermLogic {
 	
 	public static function getCurrentAndPreviousRegistrationTerms() {
 		$term_dao = new TermDAO();
-		return $term_dao->getCurrentAndPreviousRegistrationTerms();
+		return $term_dao->getCurrentAndPreviousRegistrationTerms(static::getToday());
 	}
 	
 	public static function getActiveTerm() {
 		$term_dao = new TermDAO();
-		return $term_dao->getActiveTerm();
+		return $term_dao->getActiveTerm(static::getToday());
 	}
 	public static function getActiveRegistrationTerm() {
 		$term_dao = new TermDAO();
-		return $term_dao->getActiveRegistrationTerm();
+		return $term_dao->getActiveRegistrationTerm(static::getToday());
 	}
 	
 	public static function getNextActiveTerm() {
 		$term_dao = new TermDAO();
-		return $term_dao->getNextActiveTerm();
+		return $term_dao->getNextActiveTerm(static::getToday());
 	}
 	
 	public static function getNextActiveTermInAcademicYear() {
 		$term_dao = new TermDAO();
-		return $term_dao->getNextActiveTermInAcademicYear();
+		return $term_dao->getNextActiveTermInAcademicYear(static::getToday());
 	}
 	
 	public static function getNextActiveRegistrationTerm() {
 		$term_dao = new TermDAO();
-		return $term_dao->getNextActiveRegistrationTerm();
+		return $term_dao->getNextActiveRegistrationTerm(static::getToday());
 	}
 	
 	public static function getNextNActiveRegistrationTerms($num_terms) {
 		if (is_numeric($num_terms)) {
 			$term_dao = new TermDAO();
-			return $term_dao->getNextNActiveRegistrationTerms($num_terms);
+			return $term_dao->getNextNActiveRegistrationTerms($num_terms, static::getToday());
 		} else {
 			return new ResultSet();
 		}
@@ -68,6 +76,6 @@ class TermLogic {
 	
 	public static function getRemainingActiveRegistrationTerms() {
 		$term_dao = new TermDAO();
-		return $term_dao->getRemainingActiveRegistrationTerms();
+		return $term_dao->getRemainingActiveRegistrationTerms(static::getToday());
 	}
 }

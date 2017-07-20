@@ -18,13 +18,27 @@ class TermDAO extends DataAccessObject {
 	function TermDAO() {
 		$this->tableName = DatabaseManager::getTable('terms');
 	}
-	
+
+    /**
+     * Returns $today value, if formatted properly, or defaults to today
+     * @param string $today yyyy-mm-dd hh:ii:ss
+     * @return string DateTime
+     */
+	private function getToday($today=null) {
+	    if (null !== $today && preg_match('/[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}/', $today)) {
+	        return $today;
+        }
+
+	    return date('Y-m-d H:i:s');
+    }
+
 	function getTermsByAcademicYear($academic_year) {
 		$sql_select = "
 			SELECT *
 			FROM `" . $this->tableName . "`
 			WHERE enable = 1 AND academic_year = '" . $this->safeString($academic_year) . "'
 			ORDER BY term_start";
+
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
 	
@@ -36,43 +50,52 @@ class TermDAO extends DataAccessObject {
 		return $this->findAll('Term.enable = 1 AND AcademicYear.enable = 1 AND AcademicYear.id='.$academic_year_id, null, 'Term.term_start');
 	}
 	*/
-	function getActiveTerm() {
+    /**
+     * @param string $today In format yyyy-mm-dd hh:ii:ss
+     */
+	function getActiveTerm($today=null) {
+	    $today = $this->getToday($today);
 		$sql_select = "
 			SELECT *
 			FROM `" . $this->tableName . "`
 			WHERE 
 				enable = 1 AND
-				term_start <= '" . date('Y-m-d H:i:s') . "' AND
-				term_end >= '" . date('Y-m-d H:i:s') . "'";
+				term_start <= '" . $today . "' AND
+				term_end >= '" . $today . "'";
 		$query = $this->selectQuery($sql_select, $this->modelName);
+
 		return $query->getAt(0);
 	}
 	
-	function getCurrentAndPreviousRegistrationTerms() {
+	function getCurrentAndPreviousRegistrationTerms($today=null) {
+	    $today = $this->getToday($today);
 		$sql_select = "
 			SELECT *
 			FROM `" . $this->tableName . "`
 			WHERE 
 				enable = 1 AND
-				registration_start <= '" . date('Y-m-d H:i:s') . "'";
+				registration_start <= '" . $today . "'";
+
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
 	
-	function getActiveRegistrationTerm() {
+	function getActiveRegistrationTerm($today=null) {
+        $today = $this->getToday($today);
 		$sql_select = "
 			SELECT *
 			FROM `" . $this->tableName . "`
 			WHERE 
 				enable = 1 AND
-				registration_start <= '" . date('Y-m-d H:i:s') . "' AND
-				registration_end >= '" . date('Y-m-d H:i:s') . "'";
+				registration_start <= '" . $today . "' AND
+				registration_end >= '" . $today . "'";
 
 		$query = $this->selectQuery($sql_select, $this->modelName);
+
 		return $query->getAt(0);
 	}
 	
-	function getNextActiveTerm() {
-		if ($active = $this->getActiveTerm()) {
+	function getNextActiveTerm($today=null) {
+		if ($active = $this->getActiveTerm($today)) {
 			$sql_select = "
 				SELECT *
 				FROM `" . $this->tableName . "`
@@ -80,12 +103,15 @@ class TermDAO extends DataAccessObject {
 					enable = 1 AND 
 					term_start >= '" . $active->term_end. "'";
 			$query = $this->selectQuery($sql_select, $this->modelName);
+
 			return $query->getAt(0);
-		} else return false;
+		}
+
+		return false;
 	}
 	
-	function getNextActiveTermInAcademicYear() {
-		if ($active = $this->getActiveTerm()) {
+	function getNextActiveTermInAcademicYear($today=null) {
+		if ($active = $this->getActiveTerm($today)) {
 			$active_end = $active->term_end;
 			$academic_year = $active->academic_year;
 			$sql_select = "
@@ -96,37 +122,42 @@ class TermDAO extends DataAccessObject {
 					term_start >= '" . $active_end . "' AND
 					academic_year = '" . $academic_year . "'";
 			$query = $this->selectQuery($sql_select, $this->modelName);
+
 			return $query->getAt(0);
-		} else return false;
+		}
+		return false;
 	}
 	
-	function getNextActiveRegistrationTerm() {
+	function getNextActiveRegistrationTerm($today=null) {
+        $today = $this->getToday($today);
 		$sql_select = "
 			SELECT *
 			FROM `" . $this->tableName . "`
 			WHERE 
 				enable = 1 AND
-				registration_start >= '" . date('Y-m-d H:i:s') . "'
+				registration_start >= '" . $today . "'
 			ORDER BY registration_start";
 		$query = $this->selectQuery($sql_select, $this->modelName);
 		return $query->getAt(0);
 	}
 
-	function getNextNActiveRegistrationTerms($num_terms) {
+	function getNextNActiveRegistrationTerms($num_terms, $today=null) {
+	    $today = $this->getToday($today);
 		$sql_select = "
 			SELECT *
 			FROM `" . $this->tableName . "`
 			WHERE
 				enable = 1 AND 
-				registration_end >= '" . date('Y-m-d') . "'
+				registration_end >= '" . $today . "'
 			ORDER BY registration_start
 			LIMIT 0, " . $num_terms;
+
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
 	
-	function getRemainingActiveRegistrationTerms() {
+	function getRemainingActiveRegistrationTerms($today=null) {
 		$rs_terms = new ResultSet();
-		if ($active = $this->getActiveRegistrationTerm()) {
+		if ($active = $this->getActiveRegistrationTerm($today)) {
 			$active_start = $active->term_start;
 			$academic_year = $active->academic_year;
 
@@ -143,5 +174,3 @@ class TermDAO extends DataAccessObject {
 	}
 	
 }
-
-?>
