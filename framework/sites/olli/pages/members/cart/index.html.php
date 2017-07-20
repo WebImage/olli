@@ -89,7 +89,7 @@ foreach($items as $item) {
 		$cart_item->quantity_field	= $cart_item->quantity . '<input type="hidden" name="qty_' . $item_index . '" value="' . $cart_item->quantity . '" />';
 	}
 	$cart_item->product_name	= $product->getName();
-	$cart_item->display_name	= $item->getDisplayName();
+	$cart_item->display_name	= str_replace("'", "\'", $item->getDisplayName());
 	$cart_item->sku_id		= $sku->getId();
 	$cart_item->sku_name		= $sku->getName();
 	$cart_item->sku_price		= number_format( $item->getUnitPrice(), 2);
