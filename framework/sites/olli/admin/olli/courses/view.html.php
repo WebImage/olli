@@ -6,6 +6,8 @@ FrameworkManager::loadLogic('term');
 $active_term = TermLogic::getActiveRegistrationTerm();
 $next_active_term = TermLogic::getNextActiveRegistrationTerm();
 
+$is_new = (Page::get('new') == 'true');
+
 if ($course_id = Page::get('cid')) {
 	$course = CourseLogic::getCourseById($course_id);
 } else {
@@ -28,6 +30,8 @@ $lbl_course_desc = &Page::getControlById('lbl_course_desc');
 $lbl_course_desc->setText( nl2br(htmlentities($course->description)) );
 
 $terms = CourseLogic::getTermsByCourseId($course_id);
+
+if ($is_new && $terms->getCount() == 0) Page::redirect('editterm.html?new=true&cid=' . $course_id);
 
 while ($term = $terms->getNext()) {
 	$term->term_status_icon = '&nbsp;';

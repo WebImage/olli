@@ -65,17 +65,17 @@ function searchProducts() {
 			return false;
 		}
 	}
-	function save($product_struct) {
+	public static function save($product_struct) {
 		$product_dao = new ProductDAO();
 		return $product_dao->save($product_struct);
 	}
 	
-	function getAllProducts() {
+	public static function getAllProducts() {
 		$product_dao = new ProductDAO();
 		return $product_dao->loadAll();
 	}
 	
-	function addProductToCategory($product_id, $category_id) {
+	public static function addProductToCategory($product_id, $category_id) {
 		FrameworkManager::loadDAO('categorization');
 		$categorization_struct = new CategorizationStruct();
 		$categorization_struct->category_id = $category_id;
@@ -86,12 +86,12 @@ function searchProducts() {
 		$categorization_dao->save($categorization_struct);
 	}
 	
-	function removeProductFromCategory($product_id, $category_id) {
+	public static function removeProductFromCategory($product_id, $category_id) {
 		$product_dao = new ProductDAO();
 		$product_dao->removeProductFromCategory($product_id, $category_id);
 	}
 	
-	function getProductCategoriesByProductId($product_id) {
+	public static function getProductCategoriesByProductId($product_id) {
 		$product_dao = new ProductDAO();
 		return $product_dao->getProductCategoriesByProductId($product_id);
 	}
@@ -99,31 +99,31 @@ function searchProducts() {
 	//
 	// Sku
 	//
-	function getSkusByProductId($product_id, $include_invisible=false) {
+	public static function getSkusByProductId($product_id, $include_invisible=false) {
 		FrameworkManager::loadDAO('sku');
 		$sku_dao = new SkuDAO();
 		return $sku_dao->getSkusByProductId($product_id, $include_invisible);
 	}
 	
-	function saveSku($sku_struct) {
+	public static function saveSku($sku_struct) {
 		FrameworkManager::loadDAO('sku');
 		$sku_dao = new SkuDAO();
 		return $sku_dao->save($sku_struct);
 	}
 	
-	function getSkuById($sku_id) {
+	public static function getSkuById($sku_id) {
 		FrameworkManager::loadDAO('sku');
 		$sku_dao = new SkuDAO();
 		return $sku_dao->load($sku_id);
 	}
 	
-	function getSkuBySku($sku) {
+	public static function getSkuBySku($sku) {
 		FrameworkManager::loadDAO('sku');
 		$sku_dao = new SkuDAO();
 		return $sku_dao->getSkuBySku($sku);
 	}
 	
-	function getSkuBaseById($sku_id) {
+	public static function getSkuBaseById($sku_id) {
 		$sku = ProductLogic::getSkuById($sku_id);
 		//$sku_base = new ProductBase($sku);
 		$sku_base = new SkuBase($sku);
@@ -134,7 +134,7 @@ function searchProducts() {
 		return $sku_base;
 	}
 	
-	function searchByStringSimple($search=null, $price_low=0, $price_high=0, $language_id=null, $page=1, $recs_per_page=10, $show_hidden=false, $sort=null, $category_id=null, $include_prod_wo_skus=false) {
+	public static function searchByStringSimple($search=null, $price_low=0, $price_high=0, $language_id=null, $page=1, $recs_per_page=10, $show_hidden=false, $sort=null, $category_id=null, $include_prod_wo_skus=false) {
 		$product_type; // Int
 		$price_filter; // 
 	
@@ -236,7 +236,7 @@ function searchProducts() {
 		
 		return $query_products;
 	}
-	function searchProducts() {
+	public static function searchProducts() {
 		$product_dao = new ProductDAO();
 		$products = $product_dao->searchProducts();
 

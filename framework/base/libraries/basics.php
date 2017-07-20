@@ -301,7 +301,7 @@ class ProviderManager {
 		*/
 	}
 	public static function getProvider($provider_name=null) {}
-	public static function getProviders() { return $this->m_providers; }
+	public static function getProviders() { return static::getInstance()->m_providers; }
 	public static function isStarted() {
 	}
 }
@@ -601,7 +601,7 @@ class Roles {
 	//var $m_permissions = array();
 	
 	// Common methods
-	function addPermissionSet($permission, $create, $read, $update, $delete) {
+	public static function addPermissionSet($permission, $create, $read, $update, $delete) {
 		$provider = Roles::getProvider();
 		$provider->addPermissionSet($permission, $create, $read, $update, $delete);
 		/*
@@ -611,7 +611,7 @@ class Roles {
 	}
 	public static function &getInstance() { return Singleton::getInstance('Roles'); }
 	function init() {}
-	function addProvider($config) {
+    public static function addProvider($config) {
 		$_this = &Roles::getInstance();
 		$name = $config->get('name');
 		$class_name = $config->get('className');
@@ -631,14 +631,14 @@ class Roles {
 		$_this = &Roles::getInstance();
 		return $_this->m_defaultProvider;
 	}
-	function getProvider($provider_name=null) {
+    public static function getProvider($provider_name=null) {
 		$_this = &Roles::getInstance();
 		if (is_null($provider_name)) $provider_name = Roles::getDefaultProvider(); 
 		if (!isset($_this->m_providers[$provider_name])) return false;
 		return $_this->m_providers[$provider_name];
 	}
-	
-	function getProviders() {
+
+    public static function getProviders() {
 		$_this = &Roles::getInstance();
 		return $_this->m_providers;
 	}
@@ -651,64 +651,64 @@ class Roles {
 		$provider = Roles::getProvider();
 		return $provider->createUser();
 	}*/
-	function addUserToRole($user=null, $role=null, $is_primary=false) {
+    public static function addUserToRole($user=null, $role=null, $is_primary=false) {
 		$provider = Roles::getProvider();
 		return $provider->addUserToRole($user, $role, $is_primary);
 	}
-	function createRole() {
+    public static function createRole() {
 		$provider = Roles::getProvider();
 		return $provider->createRole();
 	}
-	function deleteRole() {
+    public static function deleteRole() {
 		$provider = Roles::getProvider();
 		return $provider->deleteRole();
 	}
-	function findUsersInRole() {
+    public static function findUsersInRole() {
 		$provider = Roles::getProvider();
 		return $provider->findUsersInRole();
 	}
-	function getAllRoles() {
+    public static function getAllRoles() {
 		$provider = Roles::getProvider();
 		return $provider->getAllRoles();
 	}
-	function getRolesForUser($membership_user=null) {
+    public static function getRolesForUser($membership_user=null) {
 		$provider = Roles::getProvider();
 		return $provider->getRolesForUser($membership_user);
 	}
-	function getUsersInRole() {
+    public static function getUsersInRole() {
 		$provider = Roles::getProvider();
 		return $provider->getUsersInRole();
 	}
-	function isUserInRole($role_name, $user_id=null) {
+    public static function isUserInRole($role_name, $user_id=null) {
 		$provider = Roles::getProvider();
 		return $provider->isUserInRole($role_name, $user_id);
 	}
-	function removeUserFromRole($role_name, $membership_user=null) {
+    public static function removeUserFromRole($role_name, $membership_user=null) {
 		$provider = Roles::getProvider();
 		return $provider->removeUserFromRole($role_name, $membership_user);
 	}
-	function roleExists() {
+    public static function roleExists() {
 		$provider = Roles::getProvider();
 		return $provider->roleExists();
 	}
-	
-	function canCreate($permission) {
+
+    public static function canCreate($permission) {
 		$provider = Roles::getProvider();
 		return $provider->canCreate($permission);
 	}
-	function canRead($permission) {
+    public static function canRead($permission) {
 		$provider = Roles::getProvider();
 		return $provider->canRead($permission);
 	}
-	function canUpdate($permission) {
+    public static function canUpdate($permission) {
 		$provider = Roles::getProvider();
 		return $provider->canUpdate($permission);
 	}
-	function canDelete($permission) {
+    public static function canDelete($permission) {
 		$provider = Roles::getProvider();
 		return $provider->canDelete($permission);
 	}
-	function getStartPage($membership_user=null) {
+    public static function getStartPage($membership_user=null) {
 		$provider = Roles::getProvider();
 		return $provider->getStartPage($membership_user);
 	}

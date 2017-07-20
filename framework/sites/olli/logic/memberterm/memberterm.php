@@ -2,16 +2,16 @@
 
 FrameworkManager::loadDAO('memberterm');
 class MemberTermLogic {
-	function getAllMemberTerms() {
+	public static function getAllMemberTerms() {
 		$member_term_dao = new MemberTermDAO();
-		return $members_term_dao->loadAll();
+		return $member_term_dao->loadAll();
 	}
-	function save($member_term_struct) {
+	public static function save($member_term_struct) {
 		$member_term_dao = new MemberTermDAO();
 		return $member_term_dao->save($member_term_struct);
 	}
 	
-	function getMemberInTerm($membership_id, $term_id) {
+	public static function getMemberInTerm($membership_id, $term_id) {
 		FrameworkManager::loadDAO('memberterm');
 		$member_term_dao = new MemberTermDAO();
 		$query = $member_term_dao->getMemberInTerm($membership_id, $term_id);
@@ -25,7 +25,7 @@ class MemberTermLogic {
 	 * @param int $term_id The term that we are checking
 	 * @return boolean Whether or not student is already actively enrolled
 	 */
-	function isMemberInTerm($member_id, $term_id) {
+	public static function isMemberInTerm($member_id, $term_id) {
 		FrameworkManager::loadDAO('memberterm');
 		$member_term_dao = new MemberTermDAO();
 		if ($active_enrollments = $member_term_dao->getMemberInTerm($member_id, $term_id)) {
@@ -43,7 +43,7 @@ class MemberTermLogic {
 	 * @note string Any notes to be added and viewed from the admin later
 	 * @return boolean Whether or not the member was added to the term.  Return false if the member is already in the term
 	 */
-	function addMemberToTerm($membership_id, $term_id, $order_sku_id=null, $note=null) {
+	public static function addMemberToTerm($membership_id, $term_id, $order_sku_id=null, $note=null) {
 		if (!MemberTermLogic::isMemberInTerm($membership_id, $term_id)) {
 			FrameworkManager::loadStruct('memberterm');
 
@@ -69,15 +69,42 @@ class MemberTermLogic {
 	/**
 	 *
 	 */
-	function getMemberTermsByOrderSkuId($order_sku_id) {
+	public static function getMemberTermsByOrderSkuId($order_sku_id) {
 		$member_term_dao = new MemberTermDAO();
 		return $member_term_dao->getMemberTermsByOrderSkuId($order_sku_id);
 	}
 	
-	function getMemberTermsByMembershipId($membership_id) {
+	public static function getMemberTermsByMembershipId($membership_id) {
 		$member_term_dao = new MemberTermDAO();
 		return $member_term_dao->getMemberTermsByMembershipId($membership_id);
 	}
-}
 
-?>
+	public static function isMemberOrMembershipInCart(SqlCartMembershipProvider $provider, $term_id) {
+	    $can_enroll = false;
+        /**
+         * User must be a registered member or have a membership in their cart
+         */
+
+
+
+        if ($provider->getUser() &&
+            ($member_term_struct = MemberTermLogic::getMemberInTerm($provider->getUser()->getId(), $term_id))
+            ) {
+            $can_enroll = true;
+        } else {
+            // Get all cart items in the cart
+            $cart_items = $provider->getCart()->getCartItems();
+
+            foreach($cart_items as $cart_item) {
+                $product = $cart_item->getProduct();
+                // Check if the sku belongs to the product MEMBERSHIP
+                if ($product->getCode() == 'MEMBERSHIP') {
+                    $can_enroll = true;
+                    break;
+                }
+            }
+        }
+
+        return $can_enroll;
+    }
+}

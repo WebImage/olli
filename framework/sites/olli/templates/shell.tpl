@@ -4,18 +4,40 @@
 	
 	$css_path = ConfigurationManager::get('DIR_WS_ASSETS_CSS');
 	if (Page::isSecure()) $css_path = str_replace('http://', 'https://', $css_path);
+
+	$today = SessionManager::get('overridetoday', date('m/d/Y'));
+	$display_today = date('m/d/Y', strtotime($today));
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <!--<title>Osher Lifelong Learning Institute</title>-->
 <?php Page::addStylesheetToTop($css_path . 'default.css'); ?>
+    <?php if (Roles::isUserInRole('AdmBase')): ?>
+        <?php Page::addStylesheetToTop('/assets/olli/js/jquery/jquery-ui.min.css'); ?>
+        <?php Page::addStylesheetToTop('/assets/olli/js/jquery/jquery-ui.theme.css'); ?>
+        <?php Page::addScript('/assets/olli/js/jquery/jquery-3.2.1.min.js'); ?>
+        <?php Page::addScript('/assets/olli/js/jquery/jquery-ui.min.js'); ?>
+    <?php endif; ?>
+<?php Page::addScript('/assets/olli/js/global.js'); ?>
 <?php echo Page::renderHeader(true); ?>
 </head>
 
 <body>
 <div id="site">
-	<div id="header">
+    <?php if (Roles::isUserInRole('AdmBase')): ?>
+        <form method="get">
+            Override current date: <input type="text" id="overridetoday" name="overridetoday" value="<?php echo $display_today; ?>" size="10" />
+            <input type="submit" value="Update" />
+            <script type="text/javascript">
+                $(document).ready(function() {
+                    $('#overridetoday').datepicker();
+                });
+            </script>
+        </form>
+    <?php endif; ?>
+
+    <div id="header">
 		<div id="header-logos">
 			<div id="olli-logo"><a href="<cms:ConfigValue name="DIR_WS_HOME" />"><img src="<?php echo $img_path ?>tmpl/logo_olli3.png" width="114" height="108" border="0" alt="Osher Lifelong Learning Institute Logo" /></a></div>
 			<div id="csumb-logo"><a href="http://www.csumb.edu/" target="_blank"><img src="<?php echo $img_path ?>tmpl/logo_csumb3.png" border="0" alt="CSUMB Logo" /></a></div>

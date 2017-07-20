@@ -1,5 +1,5 @@
 <?php
-
+FrameworkManager::loadLibrary('string.helper');
 /**
  * Created 7/7/2009 by Robert Jones II 
  * Copyright (c) 2009 Corporate Web Image, Inc.
@@ -11,7 +11,7 @@ class CourseControl extends WebControl {
 	
 	function prepareContent() {
 		FrameworkManager::loadLogic('course');
-		
+
 		$courses = CourseLogic::getActiveRegistrationCourses();
 
 		if ($courses->getCount() == 0) {
@@ -21,10 +21,8 @@ class CourseControl extends WebControl {
 			FrameworkManager::loadControl('datalist');
 
 			while ($course = $courses->getNext()) {
-				$url_friendly_course_name = strtolower(preg_replace('/[^a-z]+/i', '-', $course->course_name));
-				if (substr($url_friendly_course_name, 0, 1) == '-') $url_friendly_course_name = substr($url_friendly_course_name, 1);
-				if (substr($url_friendly_course_name, -1) == '-') $url_friendly_course_name = substr($url_friendly_course_name, 0, -1);
-				$course->course_details_link = ConfigurationManager::get('DIR_WS_HOME') . 'courses/view/' . $url_friendly_course_name . '-' . $course->sku_id . '.html';
+			    $course_key = CWI_STRING_Helper::strToMachineKey($course->course_name);
+				$course->course_details_link = ConfigurationManager::get('DIR_WS_HOME') . 'courses/view/' . $course_key . '-' . $course->sku_id . '.html';
 				$courses->setAt($courses->getCurrentIndex(), $course);
 			}
 			

@@ -3,73 +3,79 @@
 FrameworkManager::loadDAO('term');
 class TermLogic {
 
-	function getAllTerms() {
+    public static function getToday() {
+        $today = date('Y-m-d H:i:s');
+        if (Roles::isUserInRole('AdmBase')) {
+            $override_today = SessionManager::get('overridetoday');
+            if (!empty($override_today)) $today = $override_today;
+        }
+        return $today;
+    }
+	public static function getAllTerms() {
 		$term_dao = new TermDAO();
 		return $term_dao->loadAll();
 	}
 	
-	function getTermsByAcademicYear($academic_year) {
+	public static function getTermsByAcademicYear($academic_year) {
 		$term_dao = new TermDAO();
 		return $term_dao->getTermsByAcademicYear($academic_year);
 	}
 	
-	function getTermById($id) {
+	public static function getTermById($id) {
 		$term_dao = new TermDAO();
 		return $term_dao->load($id);
 	}
 	
-	function save($term_struct) {
+	public static function save($term_struct) {
 		$term_dao = new TermDAO();
 		return $term_dao->save($term_struct);
 	}
 	
-	function delete($term_id) {
+	public static function delete($term_id) {
 		$term_dao = new TermDAO();
 		return $term_dao->delete($term_id);
 	}
 	
-	function getCurrentAndPreviousRegistrationTerms() {
+	public static function getCurrentAndPreviousRegistrationTerms() {
 		$term_dao = new TermDAO();
-		return $term_dao->getCurrentAndPreviousRegistrationTerms();
+		return $term_dao->getCurrentAndPreviousRegistrationTerms(static::getToday());
 	}
 	
-	function getActiveTerm() {
+	public static function getActiveTerm() {
 		$term_dao = new TermDAO();
-		return $term_dao->getActiveTerm();
+		return $term_dao->getActiveTerm(static::getToday());
 	}
-	function getActiveRegistrationTerm() {
+	public static function getActiveRegistrationTerm() {
 		$term_dao = new TermDAO();
-		return $term_dao->getActiveRegistrationTerm();
-	}
-	
-	function getNextActiveTerm() {
-		$term_dao = new TermDAO();
-		return $term_dao->getNextActiveTerm();
+		return $term_dao->getActiveRegistrationTerm(static::getToday());
 	}
 	
-	function getNextActiveTermInAcademicYear() {
+	public static function getNextActiveTerm() {
 		$term_dao = new TermDAO();
-		return $term_dao->getNextActiveTermInAcademicYear();
+		return $term_dao->getNextActiveTerm(static::getToday());
 	}
 	
-	function getNextActiveRegistrationTerm() {
+	public static function getNextActiveTermInAcademicYear() {
 		$term_dao = new TermDAO();
-		return $term_dao->getNextActiveRegistrationTerm();
+		return $term_dao->getNextActiveTermInAcademicYear(static::getToday());
 	}
 	
-	function getNextNActiveRegistrationTerms($num_terms) {
+	public static function getNextActiveRegistrationTerm() {
+		$term_dao = new TermDAO();
+		return $term_dao->getNextActiveRegistrationTerm(static::getToday());
+	}
+	
+	public static function getNextNActiveRegistrationTerms($num_terms) {
 		if (is_numeric($num_terms)) {
 			$term_dao = new TermDAO();
-			return $term_dao->getNextNActiveRegistrationTerms($num_terms);
+			return $term_dao->getNextNActiveRegistrationTerms($num_terms, static::getToday());
 		} else {
 			return new ResultSet();
 		}
 	}
 	
-	function getRemainingActiveRegistrationTerms() {
+	public static function getRemainingActiveRegistrationTerms() {
 		$term_dao = new TermDAO();
-		return $term_dao->getRemainingActiveRegistrationTerms();
+		return $term_dao->getRemainingActiveRegistrationTerms(static::getToday());
 	}
 }
-
-?>

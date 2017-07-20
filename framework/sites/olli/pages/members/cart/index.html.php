@@ -5,6 +5,7 @@ $user = Membership::getUser();
 Page::addStyleSheet(ConfigurationManager::get('DIR_WS_ASSETS_CSS') . 'store/checkout.css');
 
 // Get User
+/** @var SqlCartMembershipProvider $customer */
 $customer = Membership::getProvider();
 
 /* ############################## */;
@@ -43,7 +44,18 @@ if (Page::isPostBack() && Page::get('checkout')) {
 				$item_id	= hexdec($item_id);
 				$cur_qty	= Page::get('cur_qty_' . $i);
 				$qty		= Page::get('qty_' . $i);
-				if (Page::get('delete_' . $i . '_x')) $qty = 0;
+				if (Page::get('delete_' . $i . '_x')) {
+				    $item = null;
+                    /** @var ShoppingCartItem $item */
+                    foreach($customer->getCart()->getCartItems() as $cart_item) {
+                        if ($item_id == $cart_item->getId()) $item = $cart_item;
+                    }
+				    if ($item !== null && $item->canDelete()) {
+                        $qty = 0;
+                    } else {
+                        $quantity_changed = true; // keep user on this page
+                    }
+                }
 				if ($qty != $cur_qty) { // Quantity has been updated
 					$customer->updateCartItemById($item_id, $qty);
 					$quantity_changed = true;
@@ -52,7 +64,9 @@ if (Page::isPostBack() && Page::get('checkout')) {
 		}
 		
 		// Only move forward if items have NOT been updated, otherwise we'll stay on this page.
-		if (!$quantity_changed) {
+		if ($quantity_changed) {
+		    Page::redirect('/members/cart/');
+        } else {
 			$checkout_url = ConfigurationManager::get('DIR_WS_HOME') . 'checkout/';
 			if (strtolower(ConfigurationManager::get('STORE_USE_SECURE_CHECKOUT')) != 'false') {
 				$checkout_url = PathManager::getSecureUrl( $checkout_url );
@@ -73,8 +87,10 @@ $lbl_sub_total->setText( number_format( $shopping_cart->getSubTotal(), 2 ) );
 $items		= $shopping_cart->getCartItems();
 $cart_items	= new Collection();
 $item_index	= 0;
-
+$img_dir = ConfigurationManager::get('DIR_WS_ASSETS_IMG');
+/** @var ShoppingCartItem $item */
 foreach($items as $item) {
+
 	$item_index ++;
 	$product			= $item->getProduct();
 	$sku				= $item->getSku();
@@ -83,6 +99,13 @@ foreach($items as $item) {
 	$cart_item->item_index		= $item_index;
 	$cart_item->id			= $item->getId();
 	$cart_item->quantity		= $item->getQuantity();
+
+	if ($item->canDelete()) {
+        $cart_item->delete_button = '<input type="image" src="' . $img_dir . 'store/i_trash.gif" width="16" height="16" name="delete.' . $item_index . '" alt="Remove ' . htmlentities($item->getDisplayName()) . '" />';
+    } else {
+        $cart_item->delete_button = '<div style="display:inline-block;width:16px;height:16px;"></div>';
+    }
+
 	if ($item->canChangeQuantity()) {
 		$cart_item->quantity_field	= '<input type="text" name="qty_' . $item_index . '" value="' . $cart_item->quantity . '" size="3" maxlength="4" />';
 	} else {
@@ -116,4 +139,3 @@ if ($cart_items->getCount() > 0) {
 	$content_cart_items_noresults->visible(true);
 	$content_cart_items->visible(false);
 }
-?>

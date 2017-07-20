@@ -11,7 +11,8 @@ if (empty($course_id)) Page::redirect('index.html');
 
 $sku_struct = Page::getStruct('sku');
 $course_sku_struct = Page::getStruct('coursesku');
-	
+$is_new = (Page::get('new') == 'true');
+
 if (Page::isPostBack()) {
 
 	if (empty($course_sku_struct->term_id)) ErrorManager::addError('Please select a term for this course.');
@@ -55,9 +56,6 @@ if (Page::isPostBack()) {
 	}
 }
 
-Page::setStruct('sku', $sku_struct);
-Page::setStruct('coursesku', $course_sku_struct);
-
 $course_struct = CourseLogic::getCourseById($course_id);
 Page::setTitle(Page::getTitle() . ' for ' . $course_struct->name);
 
@@ -87,8 +85,16 @@ while ($term = $terms->getNext()) {
 $cbo_skus_course_term_id = &Page::getControlById('skus_course_term_id');
 $cbo_skus_course_term_id->setData($rs_terms);
 
+if ($is_new) {
+    NotificationManager::addMessage('Add a term for this course');
 
-// 
-/*
-*/
-?>
+    $term = TermLogic::getActiveRegistrationTerm();
+    if (!$term) $term = TermLogic::getNextActiveRegistrationTerm();
+
+    if ($term) {
+        $course_sku_struct->term_id = $term->id;
+    }
+}
+
+Page::setStruct('sku', $sku_struct);
+Page::setStruct('coursesku', $course_sku_struct);

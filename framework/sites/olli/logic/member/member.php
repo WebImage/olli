@@ -51,7 +51,7 @@ class MemberSkuDAO extends DataAccessObject {
 	}
 }
 class MemberSkuLogic {
-	function getMembershipProductId() {
+	public static function getMembershipProductId() {
 		FrameworkManager::loadLogic('product');
 		
 		if ($product_membership = ProductLogic::getProductByCode('MEMBERSHIP')) {
@@ -69,11 +69,11 @@ class MemberSkuLogic {
 		return false;
 	}
 	
-	function getMemberSkuByObjectId($object_id) {
+	public static function getMemberSkuByObjectId($object_id) {
 		$member_sku_dao = new MemberSkuDAO();
 		return $member_sku_dao->getMemberSkuByObjectId($object_id);
 	}
-	function getMemberSkus() {
+	public static function getMemberSkus() {
 		
 		if ($product_id = MemberSkuLogic::getMembershipProductId()) {
 			
@@ -83,17 +83,17 @@ class MemberSkuLogic {
 		
 		return new ResultSet();
 	}
-	function getAvailableMemberTypes() {
+	public static function getAvailableMemberTypes() {
 		FrameworkManager::loadLogic('term');
 		
 		$rs_member_types = new ResultSet();
 		
 		// Get all available membership types
 		$member_skus = MemberSkuLogic::getMemberSkus();
-		
+
 		// get all remaining registration terms for the current academic year 
 		$terms = TermLogic::getRemainingActiveRegistrationTerms();
-		
+
 		while ($member_sku = $member_skus->getNext()) {
 			$num_terms = $member_sku->num_terms;
 			if ($num_terms <= $terms->getCount()) {
@@ -103,10 +103,8 @@ class MemberSkuLogic {
 		
 		return $rs_member_types;
 	}
-	function save($member_sku_struct) {
+	public static function save($member_sku_struct) {
 		$member_sku_dao = new MemberSkuDAO();
 		return $member_sku_dao->save($member_sku_struct);
 	}
 }
-
-?>
