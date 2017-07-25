@@ -12,13 +12,13 @@ body, td {
 	}
 h1 { 
 	color:#5c8aab;
-	font-size:2rem;
+	font-size:18px;
 	}
 h2, h3 {
 	color:#5c8aab;
 	}
-h2 { font-size:1.5rem; }
-h3 { font-size:1.2rem; }
+h2 { font-size:15px; }
+h3 { font-size:12px; }
 fieldset {
 	border:1px solid #5c8aab;
 	/*color:#5c8aab;*/
