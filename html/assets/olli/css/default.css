@@ -36,6 +36,11 @@ fieldset legend {
 	height:180px;
 	width:800px;
 	}
+.header-10year {
+	background-image:url('../img/tmpl/headers/bg_10YearLogo1.jpg')!important;
+}
+.header-custom #header-logos #olli-logo { display:none; }
+.header-custom #header-logos #csumb-logo { display:none; }
 #header-logos { height:150px; }
 #header-logos #olli-logo { float:left; margin-left:32px; margin-top:7px; }
 #header-logos #csumb-logo { 
