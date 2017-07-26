@@ -31,16 +31,13 @@ fieldset legend {
 .codenote { color:#006600; }
 #site { width:800px;padding:0 25px;margin:0 auto;background:url(../img/tmpl/bg_sides.jpg) no-repeat;; }
 #header {
-	background:url(../img/tmpl/headers/stones_poppies.jpg) no-repeat;
+	/*background:url('../img/tmpl/headers/bg_10YearLogo1.jpg') no-repeat;*/
 	border-bottom:1px solid #aec5cf;
 	height:180px;
 	width:800px;
 	}
-.header-10year {
-	background-image:url('../img/tmpl/headers/bg_10YearLogo1.jpg')!important;
-}
-.header-custom #header-logos #olli-logo { display:none; }
-.header-custom #header-logos #csumb-logo { display:none; }
+/*.header-custom #header-logos #olli-logo { display:none; }*/
+/*.header-custom #header-logos #csumb-logo { display:none; }*/
 #header-logos { height:150px; }
 #header-logos #olli-logo { float:left; margin-left:32px; margin-top:7px; }
 #header-logos #csumb-logo { 
