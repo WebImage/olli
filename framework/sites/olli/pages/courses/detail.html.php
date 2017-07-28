@@ -12,6 +12,7 @@ if ($message = Page::get('message')) {
 }
 $course_sku_id = Page::get('course');
 $has_membership = false;
+$require_membership = true;
 $is_enrolled = false;
 
 /** @var SqlCartMembershipProvider $customer */
@@ -58,6 +59,7 @@ if ($active_term = TermLogic::getActiveRegistrationTerm()) {
             $lbl_course_facilitator = &Page::getControlById('course_facilitator');
             $lbl_course_facilitator->setText(htmlOrTextFormat($course_sku_struct->facilitator));
 
+            if (intval($course_sku_struct->fee) == 0 && intval($course_sku_struct->price) == 0) $require_membership = false;
             Page::set('option', $course_sku_id);
         }
     }

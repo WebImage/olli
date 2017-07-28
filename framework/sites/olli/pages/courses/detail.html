@@ -4,8 +4,8 @@
 	<p><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>i_folderup.png" width="14" height="14" alt="Go Back" /> <a href="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>courses/">View All Courses</a></p>
 
 	<h1><cms:Literal id="course_name" /></h1>
-
-	<?php if (!$has_membership): ?>
+	
+	<?php if ($require_membership && !$has_membership): ?>
 	<div class="membership-required"><strong>Please Note:</strong><br />
 		A membership is required to enroll in this course.<br />
 		<a href="/members/purchase/">View membership options</a>
@@ -36,7 +36,7 @@
 				<?php if ($is_enrolled): ?>
 				<p><img type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>b_alreadyregistered.png" width="177" height="28" border="0" alt="Already Registered" /></p>
 				<?php else: ?>
-					<?php if ($has_membership): ?>
+					<?php if (!$require_membership || $has_membership): ?>
 						<form method="post" action="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>courses/add.html">
 							<cms:Input type="hidden" id="option" />
 							<p><input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>b_registermyself.png" width="152" height="28" border="0" alt="Register Myself" /></p>
