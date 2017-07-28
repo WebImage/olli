@@ -79,7 +79,7 @@ switch ($form_mode) {
 
 This is an automated message sent to you because you recently requested to reset your password on the Osher Lifelong Learning Institute website.  Please click the link below to reset your password:
 
-http://' . ConfigurationManager::get('DOMAIN') . ConfigurationManager::get('DIR_WS_HOME') . 'members/forgotpassword.html?confemail=' . $email . '&verify=' . $login_key . '
+http://' . ConfigurationManager::get('DOMAIN') . ConfigurationManager::get('DIR_WS_HOME') . 'members/forgotpassword.html?confemail=' . urlencode($email) . '&verify=' . urlencode($login_key) . '
 
 Please DO NOT RESPOND to this automated message as it is not a manned account.';
 
