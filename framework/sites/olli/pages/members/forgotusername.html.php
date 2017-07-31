@@ -12,7 +12,6 @@ $verify		= Page::get('verify'); // Retrieve form only
 $ctl_retrieve_username = Page::getControlById('retrieveusername');
 $ctl_email_sent = Page::getControlById('emailsent');
 
-$ctl_retrieve_username->visible(false);
 $ctl_email_sent->visible(false);
 
 if (Page::isPostBack()) {
