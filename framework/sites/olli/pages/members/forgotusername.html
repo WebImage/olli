@@ -1,0 +1,15 @@
+<@Page masterPageFile="~/templates/default.tpl">
+<cms:Content id="retrieveusername" placeHolderId="ph_main">
+    <h1>Retrieve Lost Username</h1>
+
+    <form method="post">
+        <cms:Literal id="lbl_message" />
+        <p>Enter the email address you signed up with.</p>
+        <p><label for="email">Email Address: </label><cms:Input type="text" id="email" size="40" /></p>
+        <input type="submit" value="Send Username Reminder" />
+    </form>
+</cms:Content>
+<cms:Content id="emailsent" placeHolderId="ph_main">
+    <h1>Retrieve Lost Username</h1>
+    <p>An email has been sent to the address you provided.  If you do not recieve an email in the next few minutes, be sure to check your spam filters.</p>
+</cms:Content>

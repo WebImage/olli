@@ -43,13 +43,13 @@
 			<div align="center">
 			
 				<div class="left-nav-section"><a href="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>members/about/"><img src="<?php echo $img_path ?>tmpl/b_becomemember.jpg" width="180" height="54" border="0" alt="Become an OLLI Member" /></a></div>
-				
-				<?php if (Page::getRequestedPath() != '/login.html') { ?>
+				<?php if (substr(PathManager::getCurrentUrl(), 0, 11) != '/login.html') { ?>
 				<div class="left-nav-section">
 					<img src="<?php echo $img_path ?>tmpl/h_login.png" width="180" height="38" border="0" alt="Returning OLLI Members" /><br />
 					<div class="left-nav-section-content">
 						<cms:Login />
-						<a href="/members/forgotpassword.html">Forgot Password?</a>
+                        <a href="/members/forgotusername.html">Forgot Username?</a><br />
+                        <a href="/members/forgotpassword.html">Forgot Password?</a>
 					</div>
 				</div>
 				<?php } ?>
