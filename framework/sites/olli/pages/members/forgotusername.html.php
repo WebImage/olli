@@ -63,7 +63,7 @@ if (Page::isPostBack()) {
             $body .= PHP_EOL;
             $body .= 'Please DO NOT RESPOND to this automated message as it is not monitored.' . PHP_EOL;
 
-            mail($email, 'OLLI Password Reset', $body, 'From:noreply@'. ConfigurationManager::get('DOMAIN'));
+            mail($email, 'OLLI Username Reminder', $body, 'From:noreply@'. ConfigurationManager::get('DOMAIN'));
             $ctl_email_sent->visible(true);
             $ctl_retrieve_username->visible(false);
         }
