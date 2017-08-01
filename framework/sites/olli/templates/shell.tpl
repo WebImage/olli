@@ -26,15 +26,18 @@
 <body>
 <div id="site">
     <?php if (Roles::isUserInRole('AdmBase')): ?>
-        <form method="get">
-            Override current date: <input type="text" id="overridetoday" name="overridetoday" value="<?php echo $display_today; ?>" size="10" />
-            <input type="submit" value="Update" />
-            <script type="text/javascript">
-                $(document).ready(function() {
-                    $('#overridetoday').datepicker();
-                });
-            </script>
-        </form>
+        <div style="padding:5px;">
+            <div style="float:right"><a href="/admin/">Back to Admin</a></div>
+            <form method="get">
+                Override current date: <input type="text" id="overridetoday" name="overridetoday" value="<?php echo $display_today; ?>" size="10" />
+                <input type="submit" value="Update" />
+                <script type="text/javascript">
+                    $(document).ready(function() {
+                        $('#overridetoday').datepicker();
+                    });
+                </script>
+            </form>
+        </div>
     <?php endif; ?>
 
     <div id="header">
