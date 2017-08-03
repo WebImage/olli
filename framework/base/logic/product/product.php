@@ -7,7 +7,7 @@ FrameworkManager::loadLibrary('store');
 FrameworkManager::loadDAO('product');
 
 class ProductLogic {
-	function getProductById($product_id) {
+	public static function getProductById($product_id) {
 		$product_dao = new ProductDAO();
 		$product = $product_dao->getProductById($product_id);
 

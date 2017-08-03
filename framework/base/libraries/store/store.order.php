@@ -359,7 +359,7 @@ class OrderSku {
 }
 
 class OrderSkuFactory {
-	function createOrderSku($order, $order_item) {
+    public static function createOrderSku($order, $order_item) {
 		FrameworkManager::loadLogic('product');
 
 		$sku_base = ProductLogic::getSkuBaseById($order_item['order_item_struct']->sku_id);
@@ -392,7 +392,7 @@ class OrderSkuFactory {
 
 class OrderHelper {
 
-	function getFromCart(&$message, $skip_payment_check=false) {
+	public static function getFromCart(&$message, $skip_payment_check=false) {
 
 		FrameworkManager::loadStruct('store');
 
@@ -789,8 +789,8 @@ class OrderHelper {
 
 		return $order;
 	}
-	
-	function getFromOrderId($order_id) {
+
+    public static function getFromOrderId($order_id) {
 		FrameworkManager::loadLogic('order');
 		
 		if (!$order_struct = OrderLogic::getOrderById($order_id)) return false;
@@ -849,8 +849,8 @@ class OrderHelper {
 
 		return $order;
 	}
-	
-	function getFormattedIdFromStruct($order_struct) {
+
+    public static function getFormattedIdFromStruct($order_struct) {
 		$order_id = '';
 		if (is_object($order_struct)) {
 			if (isset($order_struct->id)) {

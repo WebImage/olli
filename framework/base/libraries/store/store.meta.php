@@ -42,13 +42,13 @@ class ObjectMetaField {
 }
 
 class MetaHelper {
-	function getMetaClassById($meta_class_id) {
+	public static function getMetaClassById($meta_class_id) {
 		FrameworkManager::loadDAO('metaclass');
 		$meta_class_dao = new MetaClassDAO();
 		return $meta_class_dao->load($meta_class_id);
 	}
-	
-	function getMetaFields($meta_class_id, $meta_object_id) {
+
+    public static function getMetaFields($meta_class_id, $meta_object_id) {
 		FrameworkManager::loadDAO('metafield');
 		$meta_class_by_id = MetaHelper::getMetaClassById($meta_class_id);
 
@@ -77,7 +77,7 @@ class MetaHelper {
 	 * Extends an object based on a ExtendableObjectBase object
 	 * 
 	 */
-	function extend($meta_class_id, $meta_object_id, &$object_base) {
+    public static function extend($meta_class_id, $meta_object_id, &$object_base) {
 
 		if (!empty($meta_class_id)) {
 			/**
@@ -130,8 +130,8 @@ class MetaHelper {
 		}
 		return $object_base;
 	}
-	
-	function saveMetaObject($extendable_object_base) {
+
+    public static function saveMetaObject($extendable_object_base) {
 		if (is_object($extendable_object_base) && is_a($extendable_object_base, 'ExtendableObjectBase')) {
 			$meta_fields = $extendable_object_base->getMetaFields();
 			$update_fields = array();
@@ -172,7 +172,7 @@ class MetaHelper {
 	/**
 	 * Takes object base and builds forms; also sets meta object values to match submitted form data.
 	 */
-	function getFormHtml(&$extendable_object_base) {
+    public static function getFormHtml(&$extendable_object_base) {
 		FrameworkManager::loadLogic('assetmanager');
 		FrameworkManager::loadDAO('asset');
 		
