@@ -43,10 +43,11 @@ class MemberSkuDAO extends DataAccessObject {
 		$sql_select = "
 			SELECT
 				skus_members.*,
-				skus.code, skus.enable, skus.name, skus.price, skus.product_id, skus.id AS sku_id
+				skus.code, skus.enable, skus.name, skus.price, skus.product_id, skus.id AS sku_id, skus.sortorder
 			FROM `" . $this->tableName . "` skus_members
 				INNER JOIN `" . DatabaseManager::getTable('skus') . "` skus ON skus.id = skus_members.object_id
-			WHERE skus.product_id = '" . $this->safeString($product_id) . "'";
+			WHERE skus.product_id = '" . $this->safeString($product_id) . "'
+			ORDER BY skus.enable DESC, skus.sortorder, skus.name";
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
 }
