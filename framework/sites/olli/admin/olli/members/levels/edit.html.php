@@ -17,7 +17,7 @@ if (Page::isPostBack()) {
 	// Check sku general
 	if (empty($sku->name)) ErrorManager::addError('Please enter a name for this membership type.');
 	
-	if (empty($sku->price)) ErrorManager::addError('Please enter a price for this membership type.');
+	if (strlen(trim($sku->price)) == 0) ErrorManager::addError('Please enter a price for this membership type.');
 	else if (preg_match('/[^0-9\.]+/', $sku->price)) ErrorManager::addError('Price must be a valid number.');
 	else {
 		$sku->price = number_format($sku->price, 2); // Reformat

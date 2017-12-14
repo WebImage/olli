@@ -16,6 +16,8 @@ while ($member_level = $rs_member_levels->getNext()) {
 	} else {
 		$member_level->multi_year = 'Yes';
 	}
+
+	$member_level->display_price = $member_level->price == 0 ? 'Free' : '$'.number_format($member_level->price, 2);
 	$rs_member_levels->setAt( $rs_member_levels->getCurrentIndex(), $member_level);
 }
 

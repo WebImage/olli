@@ -17,8 +17,9 @@
 					]]></Column>
 					<Column headerText="Courses/Term" field="num_free_courses" width="100" align="center" />
 					<Column headerText="Terms" field="num_terms" width="100" align="center" />
-					<Column headerText="Price" field="price" format="'$' . number_format('%field', 2)" width="100" align="right" />
+					<Column headerText="Price" field="display_price" width="100" align="right" />
 					<Column headerText="Multi-Year" field="multi_year" width="100" align="center" />
+					<Column headerText="Order" field="sortorder" width="100" align="right" />
 					<Column headerText="Actions" class="actions" width="100"><![CDATA[
 						<a href="edit.html?skuid=<Data field="object_id" />">Edit</a>
 					]]></Column>

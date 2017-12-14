@@ -52,6 +52,8 @@ if ($member_types->getCount() == 0 || ErrorManager::anyDisplayErrors()) {
 			} else {
 				$member_type->selected = '';
 			}
+			$member_type->display_price = $member_type->price == 0 ? 'Free' : '$'.number_format($member_type->price, 2);
+
 			$rs_member_types->add($member_type);
 		}
 	}
