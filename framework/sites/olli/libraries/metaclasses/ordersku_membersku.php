@@ -173,7 +173,7 @@ This message is automatically generated, please DO NOT reply.
 Sincerely,
 
 - The Osher Lifelong Learning Staff';
-					mail($message_to, $message_subject, $message_body, 'From:system@olli.csumb.edu');
+					#mail($message_to, $message_subject, $message_body, 'From:system@olli.csumb.edu');
 				}
 				
 				// Handle gift membership purchases messages
@@ -189,7 +189,7 @@ Sincerely,
 					if (!empty($message_terms)) $admin_gift_message .= 'For the following semesters:' . "\r\n" . $message_terms;
 					$admin_gift_message .= "\r\n";
 					$admin_gift_message .= 'Review the order at http://olli.csumb.edu/admin/olli/reports/orders/details.html?orderid=' . $order->getId();
-					mail(ConfigurationManager::get('EMAIL_GIFT_MEMBERSHIP_NOTIFICATION'), 'Gift Membership Purchased', $admin_gift_message);
+					#mail(ConfigurationManager::get('EMAIL_GIFT_MEMBERSHIP_NOTIFICATION'), 'Gift Membership Purchased', $admin_gift_message);
 					
 					if ($gift_delivery_method == 'email' && !empty($gift_email)) {
 						
@@ -228,7 +228,7 @@ Call 831.582.5500 or visit csumb.edu/olli to get started today!
 Sincerely,
 
 The Osher Lifelong Learning Institute at CSU Monterey Bay';
-						mail($gift_email, 'OLLI@CSUMB Gift Certificate Delivery', $gift_message);
+						#mail($gift_email, 'OLLI@CSUMB Gift Certificate Delivery', $gift_message);
 
 					}
 				}

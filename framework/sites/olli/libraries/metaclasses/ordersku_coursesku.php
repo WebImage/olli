@@ -99,7 +99,7 @@ Semester: ' . $sku_base->getName() . '
 Sincerely,
 
 - The Osher Lifelong Learning Staff';
-					mail($message_to, $message_subject, $message_body, 'From:system@olli.csumb.edu');
+					#mail($message_to, $message_subject, $message_body, 'From:system@olli.csumb.edu');
 					
 				}
 				//case 'complete':
