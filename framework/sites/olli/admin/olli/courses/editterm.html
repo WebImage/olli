@@ -5,7 +5,17 @@
 </cms:Content>
 
 <cms:Content placeHolderId="ph_admin_main">
-
+    <script type="text/javascript">
+        function checkShowDisableRegistration(obj) {
+            var showDisableRegistration = $(obj).is(':checked');
+            $disableRegion = jQuery('#disable_registration_region');
+            if (showDisableRegistration) $disableRegion.show();
+            else $disableRegion.hide();
+        }
+        jQuery(document).ready(function() {
+            checkShowDisableRegistration(document.getElementById('sku_enable'));
+        });
+    </script>
 	<style type="text/css">
 		textarea.semester-description-edit {
 			width:400px;
@@ -41,7 +51,13 @@
 									</tr>
 									<tr>
 										<td width="100" class="field divider-bottom">Enable: </td>
-										<td class="value divider-bottom"><cms:Input type="checkbox" value="1" struct="sku" structKey="enable" /></td>
+										<td class="value divider-bottom">
+                                            <cms:Input type="checkbox" value="1" id="sku_enable" struct="sku" structKey="enable" onchange="checkShowDisableRegistration(this);" /><br />
+                                            <div id="disable_registration_region">
+                                                Disable Registration:
+                                                <cms:Input type="checkbox" value="1" struct="coursesku" structKey="disable_registration" />
+                                            </div>
+                                        </td>
 									</tr>
 									<tr>
 										<td width="100" class="field divider-bottom">Tuition: </td>

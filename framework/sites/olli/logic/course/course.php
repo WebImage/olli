@@ -11,7 +11,7 @@ class ProductCourseStruct {
 }
 #FrameworkManager::loadStruct('sku');
 class CourseSkuStruct {
-	var $created, $created_by, $day_info, $exclude_free, $facilitator, $fee, $free_member_tuition, $free_member_fee, $id, $location, $object_id, $term_id, $updated, $updated_by;
+	var $created, $created_by, $day_info, $exclude_free, $disable_registration, $facilitator, $fee, $free_member_tuition, $free_member_fee, $id, $location, $object_id, $term_id, $updated, $updated_by;
 	// Optional
 	var $code, $name, $price, $product_id, $sku_id; // Sku
 	var $term_name; // Terms
@@ -68,7 +68,7 @@ class ProductCourseDAO extends DataAccessObject {
 	}
 }
 class CourseSkuDAO extends DataAccessObject {
-	var $updateFields  = array('created', 'created_by', 'day_info', 'exclude_free', 'facilitator', 'fee', 'free_member_tuition', 'free_member_fee', 'location', 'object_id', 'term_id', 'updated', 'updated_by');
+	var $updateFields  = array('created', 'created_by', 'day_info', 'disable_registration', 'exclude_free', 'facilitator', 'fee', 'free_member_tuition', 'free_member_fee', 'location', 'object_id', 'term_id', 'updated', 'updated_by');
 	var $modelName = 'CourseSkuStruct';
 	function CourseSkuDAO() {
 		$this->tableName = DatabaseManager::getTable('skus_courses');

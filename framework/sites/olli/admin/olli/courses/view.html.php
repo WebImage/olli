@@ -33,16 +33,22 @@ $terms = CourseLogic::getTermsByCourseId($course_id);
 
 if ($is_new && $terms->getCount() == 0) Page::redirect('editterm.html?new=true&cid=' . $course_id);
 
+/** @var CourseSkuStruct $term */
 while ($term = $terms->getNext()) {
 	$term->term_status_icon = '&nbsp;';
 	$term->display_name = $term->academic_year . ' - ' . $term->term_name;
-	
-	if ($active_term && $term->term_id == $active_term->id) {
-		$term->term_status_icon = '<img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'icons/i_asterisk_orange.gif" width="16" height="16" border="0" alt="This semester is currently active for registration" />';
-		$term->display_name = '<strong>' . $term->display_name . '</strong> - Available now for registration.';
-	} else if ($next_active_term && $term->term_id == $next_active_term->id) {
-		$term->term_status_icon = '<img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'icons/i_paperclip.gif" width="16" height="16" border="0" alt="This semester will be available during the next registration period." />';
-		$term->display_name = '<strong>' . $term->display_name . '</strong> - Available ' . database_format_date('F d, Y', $next_active_term->registration_start) . ' for registration.';
+
+	if ($term->disable_registration == 1) {
+		$term->term_status_icon = 'N/A';
+		$term->display_name = '<span style="color:#c00;"><span style="text-decoration:line-through;">' . $term->display_name . '</span> <strong>(Registration Disabled)</strong></span>';
+	} else {
+		if ($active_term && $term->term_id == $active_term->id) {
+			$term->term_status_icon = '<img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'icons/i_asterisk_orange.gif" width="16" height="16" border="0" alt="This semester is currently active for registration" />';
+			$term->display_name = '<strong>' . $term->display_name . '</strong> - Available now for registration.';
+		} else if ($next_active_term && $term->term_id == $next_active_term->id) {
+			$term->term_status_icon = '<img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'icons/i_paperclip.gif" width="16" height="16" border="0" alt="This semester will be available during the next registration period." />';
+			$term->display_name = '<strong>' . $term->display_name . '</strong> - Available ' . database_format_date('F d, Y', $next_active_term->registration_start) . ' for registration.';
+		}
 	}
 	
 	$terms->setAt($terms->getCurrentIndex(), $term);

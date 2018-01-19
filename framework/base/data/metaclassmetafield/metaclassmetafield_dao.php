@@ -36,14 +36,16 @@ class MetaClassMetaFieldDAO extends DataAccessObject {
 		// Only delete non-system meta fields
 		$sql_delete = "DELETE FROM " . $this->tableName . " WHERE meta_class_id = '" . $meta_class_id . "' AND
 				(
-					(SELECT system_meta_class_id FROM " . DatabaseManager::getTable('meta_fields') . " WHERE id = meta_classes_meta_fields.meta_field_id) = 0
+					(SELECT system_meta_class_id FROM " . DatabaseManager::getTable('meta_fields') . " WHERE id = " . $this->tableName . ".meta_field_id) = 0
 				)";
 		$this->commandQuery($sql_delete);
 	}
 	
 	function saveMetaClassMetaField($meta_class_meta_field_struct) {
+		$sortorder = is_numeric($meta_class_meta_field_struct->sortorder) ? $meta_class_meta_field_struct->sortorder : 0;
 		$sql_insert = "INSERT INTO  " . $this->tableName . " (meta_class_id, meta_field_id, sortorder) 
-		VALUES ('" . $meta_class_meta_field_struct->meta_class_id . "', '" . $meta_class_meta_field_struct->meta_field_id . "', '" . $meta_class_meta_field_struct->sortorder . "')";
+		VALUES ('" . $meta_class_meta_field_struct->meta_class_id . "', '" . $meta_class_meta_field_struct->meta_field_id . "', " . $sortorder  . ")";
+
 		$this->commandQuery($sql_insert);
 	}
 }
