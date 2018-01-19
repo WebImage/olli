@@ -8,28 +8,28 @@ FrameworkManager::loadControl('pagecontrol');
 
 class PageControlLogic {
 
-	function getAllPageControls() {
+	public static function getAllPageControls() {
 		$page_control = new PageControlDAO();
 		return $page_control->loadAll();
 	}
 	
-	function getNextSortOrder($page_id, $placeholder) {
+	public static function getNextSortOrder($page_id, $placeholder) {
 		$page_control = new PageControlDAO();
 		return $page_control->getNextSortOrder($page_id, $placeholder);
 	}
 	
-	function getControlsByPageId($page_id) {
+	public static function getControlsByPageId($page_id) {
 		$show_drafts = false;
 		$page_controls = new PageControlDAO();
 		if (Page::isAdminRequest()) $show_drafts = true;
 		return $page_controls->getControlsByPageId($page_id, $show_drafts);
 	}
-	function getPageControlById($page_control_id) {
+	public static function getPageControlById($page_control_id) {
 		$page_control = new PageControlDAO();
 		return $page_control->getPageControlById($page_control_id);
 	}
 	
-	function getFavoritePageControls() {
+	public static function getFavoritePageControls() {
 		$page_control_dao = new PageControlDAO();
 		return $page_control_dao->getFavoritePageControls();
 	}
@@ -37,9 +37,9 @@ class PageControlLogic {
 	/**
 	 * Returns an array of fields that should be mirrored for controls that mirror other controls
 	 */
-	function _getMirroredFields() { return array('config', 'control_id', 'class_name', 'control_src'); }
+	public static function _getMirroredFields() { return array('config', 'control_id', 'class_name', 'control_src'); }
 	
-	function buildControlByPageControlId($page_control_struct) { // Can be database id "page_control->id" or object from PageControlLogic::getPageControlById();
+	public static function buildControlByPageControlId($page_control_struct) { // Can be database id "page_control->id" or object from PageControlLogic::getPageControlById();
 		if (!is_object($page_control_struct)) { // Assume PageControl->id
 			$page_control_struct = PageControlLogic::getPageControlById($page_control_struct);
 		}
@@ -82,7 +82,7 @@ class PageControlLogic {
 		}
 	}
 	
-	function buildNewControl($page_control_struct) {
+	public static function buildNewControl($page_control_struct) {
 		FrameworkManager::loadLogic('control');
 		$control_struct = ControlLogic::getControlById($page_control_struct->control_id);
 		$page_control_struct->class_name = $control_struct->class_name;
@@ -90,7 +90,7 @@ class PageControlLogic {
 		return PageControlLogic::buildControlByPageControlId($page_control_struct);
 	}
 	
-	function save($page_control_struct) {
+	public static function save($page_control_struct) {
 		$page_control = new PageControlDAO();
 		$primary_key = $page_control->primaryKey;
 		
@@ -122,7 +122,7 @@ class PageControlLogic {
 		return $page_control->save($page_control_struct);
 	}
 	
-	function moveUp($page_control_id) {
+	public static function moveUp($page_control_id) {
 		$page_control_dao = new PageControlDAO();
 		$page_control = $page_control_dao->load($page_control_id);
 		if ($page_control->sortorder > 1) { // Only move up if not the first position
@@ -140,7 +140,7 @@ class PageControlLogic {
 		}
 	}
 	
-	function moveDown($page_control_id) {
+	public static function moveDown($page_control_id) {
 		$page_control_dao = new PageControlDAO();
 		$page_control = $page_control_dao->load($page_control_id);
 		$max_sortorder = PageControlLogic::getNextSortOrder($page_control->page_id, $page_control->placeholder) - 1;
@@ -158,7 +158,7 @@ class PageControlLogic {
 		}
 	}
 	
-	function delete($page_control_id) { // Integer primary key
+	public static function delete($page_control_id) { // Integer primary key
 		$page_control = new PageControlDAO();
 		$page_control->delete($page_control_id);
 	}

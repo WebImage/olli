@@ -8,42 +8,42 @@ FrameworkManager::loadDAO('pvtfieldtype');
 
 class PvtTableLogic {
 	// Pivot Apps
-	function getAllApps() {
+	public static function getAllApps() {
 		$app_dao = new PvtAppDAO();
 		return $app_dao->loadAll();
 	}
-	function getAppById($id) {
+	public static function getAppById($id) {
 		$app_dao = new PvtAppDAO();
 		return $app_dao->load($id);
 	}
-	function saveApp($pvt_app_struct) {
+	public static function saveApp($pvt_app_struct) {
 		$app_dao = new PvtAppDAO();
 		return $app_dao->save($pvt_app_struct);
 	}
 	
 	// Pivot Tables
-	function _generateNameFromLabel($friendly_name) {
+	public static function _generateNameFromLabel($friendly_name) {
 		$name = preg_replace('/[^0-9a-z ]+/', '', strtolower($friendly_name));
 		$name = preg_replace('/ {2,}/', ' ', $name);
 		$name = str_replace(' ', '_', $name);
 		return $name;
 	}
 	
-	function getAllTables() {
+	public static function getAllTables() {
 		$table_dao = new PvtTableDAO();
 		return $table_dao->loadAll();
 	}
-	function getTablesByAppId($app_id) {
+	public static function getTablesByAppId($app_id) {
 		$table_dao = new PvtTableDAO();
 		return $table_dao->getTablesByAppId($app_id);
 	}
-	function getTableByName($table_name) {
+	public static function getTableByName($table_name) {
 		$table_dao = new PvtTableDAO();
 		return $table_dao->load($table_name);
 	}
 	
 	// Create a real database table
-	function _createPhysicalTable($table_name) {
+	public static function _createPhysicalTable($table_name) {
 		$dao = new DataAccessObject();
 		$sql_command = "
 			CREATE TABLE `" . $table_name . "` (
@@ -64,7 +64,7 @@ class PvtTableLogic {
 		return $dao->commandQuery($sql_command);
 	}
 	
-	function _createBuiltInTableField($table, $column_name, $column_label, $field_type) {
+	public static function _createBuiltInTableField($table, $column_name, $column_label, $field_type) {
 		$table_field_struct = new PvtTableFieldStruct();
 		$table_field_struct->table	= $table;
 		$table_field_struct->name	= $column_name;
@@ -78,7 +78,7 @@ class PvtTableLogic {
 		$table_field_dao->save($table_field_struct);
 	}
 	
-	function saveTable($pvt_table_struct) {
+	public static function saveTable($pvt_table_struct) {
 		$table_dao = new PvtTableDAO();
 		$is_new_table = $table_dao->isNewRecord($pvt_table_struct);
 		
@@ -94,21 +94,21 @@ class PvtTableLogic {
 	}
 	
 	// Pivot Table Fields
-	function getAllTableFields() {
+	public static function getAllTableFields() {
 		$field_dao = new PvtTableFieldDAO();
 		return $field_dao->loadAll();
 	}
-	function getTableFieldsByTable($table) {
+	public static function getTableFieldsByTable($table) {
 		$field_dao = new PvtTableFieldDAO();
 		$field_dao->setCacheResults(false);
 		return $field_dao->getTableFieldsByTable($table);
 	}
-	function getTableFieldByTableField($table, $field) {
+	public static function getTableFieldByTableField($table, $field) {
 		$field_dao = new PvtTableFieldDAO();
 		return $field_dao->getTableFieldByTableField($table, $field);
 	}
 	
-	function resortTableFields($table) {
+	public static function resortTableFields($table) {
 		$fields = PvtTableLogic::getTableFieldsByTable($table);
 		$sortorder = 0;
 		while ($field = $fields->getNext()) {
@@ -118,13 +118,13 @@ class PvtTableLogic {
 		}
 	}
 	
-	function getNextTableFieldSortOrder($table) {
+	public static function getNextTableFieldSortOrder($table) {
 		$field_dao = new PvtTableFieldDAO();
 		$sortorder = $field_dao->getNextTableFieldSortOrder($table);
 		return $sortorder;
 	}
 	
-	function _createPhysicalTableColumn($table, $column_name, $column_definition) {
+	public static function _createPhysicalTableColumn($table, $column_name, $column_definition) {
 		$field_dao = new DataAccessObject();
 		$add_after = '';
 		
@@ -145,7 +145,7 @@ class PvtTableLogic {
 		$field_dao->commandQuery('ALTER TABLE ' . $table . ' ADD COLUMN `' . $column_name . '` ' . $column_definition . $add_after);
 	}
 
-	function saveTableField($pvt_table_field_struct) {
+	public static function saveTableField($pvt_table_field_struct) {
 		$field_dao = new PvtTableFieldDAO();
 		
 		$new_field = $field_dao->isNewRecord($pvt_table_field_struct);
@@ -176,37 +176,37 @@ class PvtTableLogic {
 	}
 	
 	// Pivot Field Types
-	function getFieldTypes() {
+	public static function getFieldTypes() {
 		$pvt_field_type_dao = new PvtFieldTypeDAO();
 		return $pvt_field_type_dao->getFieldTypes();
 	}
-	function getFieldTypeByKey($key) {
+	public static function getFieldTypeByKey($key) {
 		$pvt_field_type_dao = new PvtFieldTypeDAO();
 		return $pvt_field_type_dao->load($key);
 	}
-	function saveFieldType($pvt_field_type_struct) {
+	public static function saveFieldType($pvt_field_type_struct) {
 		$pvt_field_type_dao = new PvtFieldTypeDAO();
 		return $pvt_field_type_dao->save($pvt_field_type_struct);
 	}
 	
 	// Table Relationship
-	function getAllTableRelationships() {
+	public static function getAllTableRelationships() {
 		$pvt_table_relationship_dao = new PvtTableRelationshipDAO();
 		return $pvt_table_relationship_dao->loadAll();
 	}
 
-	function getTableRelationshipsByTable($table, $table2=null) {
+	public static function getTableRelationshipsByTable($table, $table2=null) {
 		$pvt_table_relationship_dao = new PvtTableRelationshipDAO();
 		return $pvt_table_relationship_dao->getTableRelationshipsByTable($table, $table2);
 	}
 	
-	function isExistingTableRelationship($table1, $table2) {
+	public static function isExistingTableRelationship($table1, $table2) {
 		$pvt_table_relationship_dao = new PvtTableRelationshipDAO();
 		$current_relationships = $pvt_table_relationship_dao->getTableRelationshipsByTable($table1, $table2);
 		return ( $current_relationships->getCount() > 0);
 	}
 	
-	function saveTableRelationship($pvt_table_relationship_struct) {
+	public static function saveTableRelationship($pvt_table_relationship_struct) {
 		$pvt_table_relationship_dao = new PvtTableRelationshipDAO();
 		if (PvtTableLogic::isExistingTableRelationship($pvt_table_relationship_struct->table1, $pvt_table_relationship_struct->table2)) {
 			return false;
@@ -215,7 +215,7 @@ class PvtTableLogic {
 		}
 	}
 
-	function createRelationship($table1, $table2, $relationship_type) {
+	public static function createRelationship($table1, $table2, $relationship_type) {
 		if (empty($table1) || empty($table2) || empty($relationship_type)) return false;
 		
 		$pvt_table_relationship_dao = new PvtTableRelationshipDAO();
@@ -259,7 +259,7 @@ class PvtTableLogic {
 		}
 		return false;
 	}
-	function removeRelationship($table1, $table2) {
+	public static function removeRelationship($table1, $table2) {
 	}
 
 }

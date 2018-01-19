@@ -4,28 +4,28 @@ FrameworkManager::loadDAO('pageparameter');
 
 class PageParameterLogic {
 
-	function getPageParameterById($id) {
+	public static function getPageParameterById($id) {
 		$parameter_dao = new PageParameterDAO();
 		return $parameter_dao->load($id);
 	}
 	
-	function getPageParametersByPageId($page_id) {
+	public static function getPageParametersByPageId($page_id) {
 		$parameter_dao = new PageParameterDAO();
 		return $parameter_dao->getPageParametersByPageId($page_id);
 		
 	}
 	
-	function getAllPageParameters() {
+	public static function getAllPageParameters() {
 		$parameter_dao = new PageParameterDAO();
 		return $parameter_dao->loadAll();
 	}
 	
-	function save($parameter_struct) {
+	public static function save($parameter_struct) {
 		$parameter_dao = new PageParameterDAO();
 		return $parameter_dao->save($parameter_struct);
 	}
 	
-	function delete($param_id) {
+	public static function delete($param_id) {
 		$parameter_dao = new PageParameterDAO();
 		return $parameter_dao->delete($param_id);
 	}

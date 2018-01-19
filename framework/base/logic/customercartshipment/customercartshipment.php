@@ -5,7 +5,7 @@ FrameworkManager::loadDAO('customercartshipment');
 class CustomerCartShipmentLogic {
 	
 	// Delete all CartShipments and CartAddresses associated with $customer_id
-	function deleteAllByCustomerId($customer_id) {
+	public static function deleteAllByCustomerId($customer_id) {
 		
 		$shipment_dao = new CustomerCartShipmentDAO();
 		$shipments = $shipment_dao->getShipmentsByCustomerId($customer_id);
@@ -19,7 +19,7 @@ class CustomerCartShipmentLogic {
 		
 	}
 	
-	function createSingleShipment($customer_id, $shipping_address_id, $shipping_method_id, $shopping_cart_items=array()) {
+	public static function createSingleShipment($customer_id, $shipping_address_id, $shipping_method_id, $shopping_cart_items=array()) {
 		FrameworkManager::loadDAO('cartaddress');
 		FrameworkManager::loadStruct('cartaddress');
 		
@@ -69,7 +69,7 @@ class CustomerCartShipmentLogic {
 		}
 	}
 	
-	function createMockSingleShipmentFromCustomerAddress($customer_id, $customer_address, $shipping_method_id, $shopping_cart_items=array()) {
+	public static function createMockSingleShipmentFromCustomerAddress($customer_id, $customer_address, $shipping_method_id, $shopping_cart_items=array()) {
 
 		$customer_cart_shipment_dao = new CustomerCartShipmentDAO();
 
@@ -101,35 +101,35 @@ class CustomerCartShipmentLogic {
 		}
 	}
 	
-	function getShipmentsByCustomerId($customer_id) {
+	public static function getShipmentsByCustomerId($customer_id) {
 		$shipment_dao = new CustomerCartShipmentDAO();
 		return $shipment_dao->getShipmentsByCustomerId($customer_id);
 	}
 	
-	function getCartShipmentItemsByCustomerCartShipmentId($customer_cart_shipment_id) {
+	public static function getCartShipmentItemsByCustomerCartShipmentId($customer_cart_shipment_id) {
 		FrameworkManager::loadDAO('cartaddress');
 		$cart_address = new CartAddressDAO();
 		return $cart_address->getCartShipmentItemsByCustomerCartShipmentId($customer_cart_shipment_id);
 	}
 	
 	// CartAddress
-	function getCartAddressesByCustomerCartShipmentId($customer_cart_shipment_id) {
+	public static function getCartAddressesByCustomerCartShipmentId($customer_cart_shipment_id) {
 		FrameworkManager::loadDAO('cartaddress');
 		$cart_address = new CartAddressDAO();
 		return $cart_address->getCartAddressesByCustomerCartShipmentId($customer_cart_shipment_id);
 	}
 	
-	function getCartAddressesByCartId($cart_id) {
+	public static function getCartAddressesByCartId($cart_id) {
 		FrameworkManager::loadDAO('cartaddress');
 		$cart_address = new CartAddressDAO();
 		return $cart_address->getCartAddressesByCartId($cart_id);
 	}
-	function saveCartAddress($cart_address_struct) {
+	public static function saveCartAddress($cart_address_struct) {
 		FrameworkManager::loadDAO('cartaddress');
 		$cart_address = new CartAddressDAO();
 		return $cart_address->save($cart_address_struct);
 	}
-	function deleteCartAddressByCartId($cart_id) {
+	public static function deleteCartAddressByCartId($cart_id) {
 		FrameworkManager::loadDAO('cartaddress');
 		$cart_address = new CartAddressDAO();
 		return $cart_address->deleteAddressesByCartId($cart_id);

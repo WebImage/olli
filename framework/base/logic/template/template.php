@@ -4,35 +4,35 @@ FrameworkManager::loadDAO('template');
 
 class TemplateLogic {
 	
-	function getTemplateById($template_id) {
+	public static function getTemplateById($template_id) {
 		$template_dao = new TemplateDAO();
 		return $template_dao->load($template_id);
 	}
 	
-	function getTemplates($type) {
+	public static function getTemplates($type) {
 		$template_dao = new TemplateDAO();
 		return $template_dao->getTemplates($type);
 	}
 	
-#	function getTemplatesAvailableTemplatesByType($type) {
+#	public static function getTemplatesAvailableTemplatesByType($type) {
 #	}
 	
-	function getAllTemplates(){
+	public static function getAllTemplates(){
 		$template_dao = new TemplateDAO();
 		return $template_dao->getAllTemplates();
 	}
 	
-	function save($template_struct) {
+	public static function save($template_struct) {
 		$template_dao = new TemplateDAO();
 		return $template_dao->save($template_struct);
 	}
 	
-	function getObjectTemplatesByTypeAndObjectId($type, $object_id, $object_tag=null) {
+	public static function getObjectTemplatesByTypeAndObjectId($type, $object_id, $object_tag=null) {
 		$template_dao = new TemplateDAO();
 		return $template_dao->getObjectTemplatesByTypeAndObjectId($type, $object_id, $object_tag);
 	}
 	
-	function getBestTemplateByObjectTypeAndObjectId($type, $object_id, $object_tag=null, $locale=null, $profile_id=null) {
+	public static function getBestTemplateByObjectTypeAndObjectId($type, $object_id, $object_tag=null, $locale=null, $profile_id=null) {
 		#if (is_null($locale)) $locale = LocaleManager::getCurrentLocale();
 		#if (is_null($profile_id)) $profile_id = ProfileManager::getCurrentProfileId();
 		$templates = TemplateLogic::getObjectTemplatesByTypeAndObjectId($type, $object_id, $object_tag);
@@ -104,7 +104,7 @@ class TemplateLogic {
 	 * /templates/admin/default.tpl
 	 *
 	 */
-	function getAdminTemplates($template) {//, $locale=null, $profile_id=null) {
+	public static function getAdminTemplates($template) {//, $locale=null, $profile_id=null) {
 		$template_keys = array();
 		$locale_combos = array();
 		$template_base = $template;

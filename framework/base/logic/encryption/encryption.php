@@ -2,12 +2,12 @@
 
 class EncryptionLogic {
 	/*
-	function encrypt($string) {
+	public static function encrypt($string) {
 		return md5($string);
 		return $string;
 	}
 	
-	function decrypt($string) {
+	public static function decrypt($string) {
 		return $string;
 	}
 	*/
@@ -16,7 +16,7 @@ class EncryptionLogic {
 	 * Encrypts text using the supplied key
 	 * @return string Encrypted text
 	 */
-	function encryptWithKey($key, $normal_text) {
+	public static function encryptWithKey($key, $normal_text) {
 		// Get initialization vector size
 		$iv_size = mcrypt_get_iv_size(MCRYPT_RIJNDAEL_256, MCRYPT_MODE_ECB);
 		
@@ -39,7 +39,7 @@ class EncryptionLogic {
 	 * Decrypts encrytped text using the supplied key
 	 * @return string Decrypted text
 	 */
-	function decryptWithKey($key, $enc_text) {
+	public static function decryptWithKey($key, $enc_text) {
 		$enc_text = base64_decode($enc_text);
 		// Get initialization vector size
 		$iv_size = mcrypt_get_iv_size(MCRYPT_RIJNDAEL_256, MCRYPT_MODE_ECB);

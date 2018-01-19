@@ -6,7 +6,7 @@
 
 class RemoteRequestLogic {
 
-	function getSimpleResponse($url, $post_fields=array(), $post_method="GET") {
+	public static function getSimpleResponse($url, $post_fields=array(), $post_method="GET") {
 		#$url = '';
 		if (strtoupper($post_method) == 'GET') {
 			/* Build Query String */
@@ -39,7 +39,7 @@ class RemoteRequestLogic {
 		return $response;
 	}
 	
-	function getXmlResponse($url, $post_fields=array(), $post_method="GET") {
+	public static function getXmlResponse($url, $post_fields=array(), $post_method="GET") {
 		FrameworkManager::loadLibrary('xml.compile');
 		if ($simple_response = RemoteRequestLogic::getSimpleResponse($url, $post_fields, $post_method)) {
 			try {

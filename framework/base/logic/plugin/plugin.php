@@ -7,12 +7,12 @@ class PluginLogic {
 	/**
 	 *
 	 */
-	function getPlugins() {
+	public static function getPlugins() {
 		FrameworkManager::loadDAO('plugin');
 		$dao_plugin = new PluginDAO();
 		return $dao_plugin->getPlugins();
 	}
-	function getInstalledPlugins() {
+	public static function getInstalledPlugins() {
 		// Load Plugin Requisites
 		FrameworkManager::loadDAO('plugin');
 		
@@ -22,7 +22,7 @@ class PluginLogic {
 		// Retrieve plugins
 		return $dao_plugin->getAllPlugins();
 	}
-	function getInstalledPluginByName($name) {
+	public static function getInstalledPluginByName($name) {
 		// Load Plugin Requisites
 		FrameworkManager::loadDAO('plugin');
 		
@@ -31,7 +31,7 @@ class PluginLogic {
 		// Retrieve plugins
 		return $dao_plugin->getPluginByName($name);
 	}
-	function getNotInstalledPlugins() {
+	public static function getNotInstalledPlugins() {
 		FrameworkManager::loadDAO('plugin');
 		FrameworkManager::loadStruct('plugin');
 		
@@ -76,13 +76,13 @@ class PluginLogic {
 		}
 		return $rs_plugins;
 	}
-	function save($plugin_struct) {
+	public static function save($plugin_struct) {
 		FrameworkManager::loadDAO('plugin');
 		$dao_plugin = new PluginDAO();
 		if (!PluginLogic::getInstalledPluginByName($plugin_struct->name)) $dao_plugin->setForceInsert(true); // Does not already exist, create it
 		return $dao_plugin->save($plugin_struct);
 	}
-	function installPluginByName($plugin_name) {
+	public static function installPluginByName($plugin_name) {
 		FrameworkManager::loadStruct('plugin');
 		$plugin_path = ConfigurationManager::get('DIR_FS_PLUGINS') . $plugin_name . '/';
 		$config_path = $plugin_path . 'config/plugin.xml';

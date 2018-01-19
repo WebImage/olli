@@ -4,16 +4,16 @@ FrameworkManager::loadDAO('stateprovince');
 
 class StateProvinceLogic {
 
-	function getStateProvinceById($id) {
+	public static function getStateProvinceById($id) {
 		$state_dao = new StateProvinceDAO();
 		return $state_dao->load($id);
 	}
 	
-	function getStateProvinces() {
+	public static function getStateProvinces() {
 		$state_dao = new StateProvinceDAO();
 		return $state_dao->getStateProvinces();
 	}
-	function getAllStateProvinces() {
+	public static function getAllStateProvinces() {
 		$state_dao = new StateProvinceDAO();
 		return $state_dao->getAllStateProvinces();
 	}

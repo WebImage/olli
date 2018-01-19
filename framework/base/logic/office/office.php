@@ -1,7 +1,7 @@
 <?php
 FrameworkManager::loadDAO('office');
 class OfficeLogic {
-	function getOfficeById($office_id) {
+	public static function getOfficeById($office_id) {
 		$office_dao = new OfficeDAO();
 		return $office_dao->getOfficeById($office_id);
 	}
@@ -10,7 +10,7 @@ class OfficeLogic {
                 return $office_dao->getAllWarehouses();
         }
 	
-	function save($office_struct) {
+	public static function save($office_struct) {
                 $office_dao = new OfficeDAO();
                 return $office_dao->save($office_struct);
 	}

@@ -5,7 +5,7 @@ class CustomerPaymentMethodLogic {
 	/**
 	 * Returns a CustomerPaymentMethodStruct with the first customer payment method that has not been used in an order
 	 */
-	function getOverwritableCustomerPaymentMethod($customer_id) {
+	public static function getOverwritableCustomerPaymentMethod($customer_id) {
 		$customer_payment_method_dao = new CustomerPaymentMethodDAO();
 		$customer_payment_methods = $customer_payment_method_dao->getOverwritableCustomerPaymentMethods($customer_id);
 		#FrameworkManager::debug('There are ' . $customer_payment_methods->getCount() . ' overwritable payment methods for ' . $customer_id);
@@ -15,7 +15,7 @@ class CustomerPaymentMethodLogic {
 	/**
 	 * Returns all payment methods associated with a customer
 	 */
-	function getCustomerPaymentMethodsByCustomerId($customer_id) {
+	public static function getCustomerPaymentMethodsByCustomerId($customer_id) {
 		$customer_payment_method_dao = new CustomerPaymentMethodDAO();
 		return $customer_payment_method_dao->getCustomerPaymentMethodsByCustomerId($customer_id);
 	}
@@ -23,7 +23,7 @@ class CustomerPaymentMethodLogic {
 	/**
 	 * Create a new payment method
 	 */	
-	function createPaymentMethod($customer_id, $payment_struct) {
+	public static function createPaymentMethod($customer_id, $payment_struct) {
 		/**
 		 * Setup payment method structure
 		 */
@@ -65,7 +65,7 @@ class CustomerPaymentMethodLogic {
 		return $method_dao->save($cart_payment_method_struct);
 	}
 	
-	function lockPaymentStruct($payment_struct) {
+	public static function lockPaymentStruct($payment_struct) {
 		// Retrieve encryption key
 		$default_enc_key = ConfigurationManager::get('ENCKEY');
 		
@@ -124,7 +124,7 @@ class CustomerPaymentMethodLogic {
 		return $payment_struct;
 	}
 	
-	function unlockPaymentStruct($payment_struct) {
+	public static function unlockPaymentStruct($payment_struct) {
 		$default_enc_key = ConfigurationManager::get('ENCKEY');
 		$append_enc_key = $payment_struct->customer_id . $default_enc_key;
 		if (strlen($payment_struct->bank_account_number) > 0) { $payment_struct->bank_account_number = trim(EncryptionLogic::decryptWithKey('ban' . $append_enc_key, $payment_struct->bank_account_number)); }
@@ -136,9 +136,9 @@ class CustomerPaymentMethodLogic {
 		return $payment_struct;
 	}
 	
-	function unlockAndSummarizePaymentStruct($payment_struct) { return CustomerPaymentMethodLogic::summarizePaymentStruct( CustomerPaymentMethodLogic::unlockPaymentStruct($payment_struct) ); }
+	public static function unlockAndSummarizePaymentStruct($payment_struct) { return CustomerPaymentMethodLogic::summarizePaymentStruct( CustomerPaymentMethodLogic::unlockPaymentStruct($payment_struct) ); }
 	
-	function summarizePaymentStruct($payment_struct) {
+	public static function summarizePaymentStruct($payment_struct) {
 		if (strlen($payment_struct->bank_account_number) > 4) $payment_struct->bank_account_number = str_repeat('x', strlen($payment_struct->bank_account_number) - 4) . substr($payment_struct->bank_account_number, -4);
 		if (strlen($payment_struct->bank_account_type) > 0) $payment_struct->bank_account_type = str_repeat('x', strlen($payment_struct->bank_account_type) - 4) . substr($payment_struct->bank_account_type, -4);
 		if (strlen($payment_struct->bank_routing_number) > 0) $payment_struct->bank_routing_number = str_repeat('x', strlen($payment_struct->bank_routing_number) - 4) . substr($payment_struct->bank_routing_number, -4);

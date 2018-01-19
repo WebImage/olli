@@ -2,11 +2,11 @@
 
 FrameworkManager::loadDAO('calendar');
 class CalendarLogic {
-	function getAllCalendars() {
+	public static function getAllCalendars() {
 		$calendar_dao = new CalendarDAO();
 		return $calendar_dao->loadAll();
 	}
-	function getCalendarById($id) {
+	public static function getCalendarById($id) {
 		$calendar_dao = new CalendarDAO();
 		return $calendar_dao->loadById($id);
 	}

@@ -4,17 +4,17 @@ FrameworkManager::loadDAO('customeraddress');
 
 class CustomerAddressLogic {
 
-	function getCustomerAddressById($id) {
+	public static function getCustomerAddressById($id) {
 		$address_dao = new CustomerAddressDAO();
 		return $address_dao->getById($id);
 	}
 	
-	function getCustomerAddressesByCustomerId($customer_id) {
+	public static function getCustomerAddressesByCustomerId($customer_id) {
 		$address_dao = new CustomerAddressDAO();
 		return $address_dao->getCustomerAddressesByCustomerId($customer_id);
 	}
 
-	function save($customer_address_struct) {
+	public static function save($customer_address_struct) {
 		$address_dao = new CustomerAddressDAO();
 		
 		// Prevent users from saving an address record that they do not currently own

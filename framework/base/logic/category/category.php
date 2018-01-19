@@ -4,12 +4,12 @@ FrameworkManager::loadLibrary('store');
 FrameworkManager::loadDAO('category');
 
 class CategoryLogic {
-	function getCategoryById($category_id) {
+	public static function getCategoryById($category_id) {
 		$category_dao = new CategoryDAO();
 		return $category_dao->load($category_id);
 	}
 	
-	function getCategoryBaseById($category_id) {
+	public static function getCategoryBaseById($category_id) {
 		$category = CategoryLogic::getCategoryById($category_id);
 		if (!empty($category)) {
 			$category_base = new CategoryBase($category);
@@ -20,35 +20,35 @@ class CategoryLogic {
 			return new CategoryBase();
 		}
 	}
-	function save($category_struct) {
+	public static function save($category_struct) {
 		$category_dao = new CategoryDAO();
 		return $category_dao->save($category_struct);
 	}
 	
-	function getAllCategories() {
+	public static function getAllCategories() {
 		$category_dao = new CategoryDAO();
 		return $category_dao->loadAll();
 	}
 	
-	function _getAllCategoriesExcept($category_id_array=array()) { // Not currently used anywhere except CategoryLogic::getCategoriesExceptId
+	public static function _getAllCategoriesExcept($category_id_array=array()) { // Not currently used anywhere except CategoryLogic::getCategoriesExceptId
 		$category_dao = new CategoryDAO();
 		return $category_dao->getAllExcept($category_id_array);
 	}
 	
-	function getAllCategoriesExceptId($category_id) {
+	public static function getAllCategoriesExceptId($category_id) {
 		return CategoryLogic::_getAllCategoriesExcept(array($category_id));
 	}
 	
-	function getCategories() {
+	public static function getCategories() {
 		$category_dao = new CategoryDAO();
 		return $category_dao->getCategories();
 	}
 	
-	function getCategoriesByParentId($category_id) {
+	public static function getCategoriesByParentId($category_id) {
 		$category_dao = new CategoryDAO();
 		return $category_dao->getCategoriesByParentId($category_id);
 	}
-	function getAllCategoriesByParentId($category_id) {
+	public static function getAllCategoriesByParentId($category_id) {
 		$category_dao = new CategoryDAO();
 		return $category_dao->getAllCategoriesByParentId($category_id);
 	}

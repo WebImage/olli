@@ -2,20 +2,20 @@
 
 FrameworkManager::loadDAO('control');
 class ControlLogic {
-	function getControlById($control_id) {
+	public static function getControlById($control_id) {
 		$control_dao = new ControlDAO();
 		return $control_dao->load($control_id);
 	}
-	function getAllControls() {
+	public static function getAllControls() {
 		$control_dao = new ControlDAO();
 		return $control_dao->getAllControls();
 	}
-	function save($control_struct) {
+	public static function save($control_struct) {
 		$control_dao = new ControlDAO();
 		return $control_dao->save($control_struct);
 	}
 	
-	function getCompiledControl($control_file) {
+	public static function getCompiledControl($control_file) {
 		// Load required libraries
 		FrameworkManager::loadLibrary('xml.compile');
 		
@@ -36,7 +36,7 @@ class ControlLogic {
 		return $control_object;
 	}
 	// Loads, compiles, and returns the text of a control file (ending in .html).  Automatically checks if a .html.php file exists for processing
-	function getCompiledControlContents($control_file) {
+	public static function getCompiledControlContents($control_file) {
 		$control_object = ControlLogic::getCompiledControl($control_file);
 		
 		$output = '';

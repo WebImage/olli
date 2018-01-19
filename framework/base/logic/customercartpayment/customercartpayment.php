@@ -9,17 +9,17 @@ FrameworkManager::loadStruct('customerpaymentmethod');
 		
 class CustomerCartPaymentLogic {
 	
-	function save($customer_cart_payment_struct) {
+	public static function save($customer_cart_payment_struct) {
 		$customer_cart_payment_dao = new CustomerCartPaymentDAO();
 		return $customer_cart_payment_dao->save($customer_cart_payment_struct);
 	}
 	
-	function getCartPaymentById($id) {
+	public static function getCartPaymentById($id) {
 		$customer_cart_payment_dao = new CustomerCartPaymentDAO();
 		return $customer_cart_payment_dao->load($id);
 	}
 	
-	function createSinglePaymentExecution($customer_id, $payment_struct, $charge) {
+	public static function createSinglePaymentExecution($customer_id, $payment_struct, $charge) {
 		FrameworkManager::debug('CustomerCartPaymentLogic::createSinglePaymentExecution(' . $customer_id . ', {payment_struct}, ' . $charge . ')');
 
 		// CustomerCartPaymentDAO
@@ -47,7 +47,7 @@ foreach(array('charge', 'customer_id', 'customer_payment_method_id', 'id') as $s
 		return false;
 	}
 	
-	function getCartPaymentsByCustomerId($customer_id) {
+	public static function getCartPaymentsByCustomerId($customer_id) {
 		FrameworkManager::loadLogic('encryption');
 		
 		// Return payments holder
@@ -60,7 +60,7 @@ foreach(array('charge', 'customer_id', 'customer_payment_method_id', 'id') as $s
 		return $cart_payments;
 	}
 	
-	function getUnusedCartPaymentsByCustomerId($customer_id) {
+	public static function getUnusedCartPaymentsByCustomerId($customer_id) {
 		FrameworkManager::loadLogic('encryption');
 		
 		// Return payments holder
