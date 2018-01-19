@@ -11,6 +11,7 @@ $debug = '';
 #mail('rjones@corporatewebimage.com', 'OLLI Debug ' . date('Y-m-d H:i:s'), $output);
 
 FrameworkManager::loadLibrary('store');
+FrameworkManager::loadLibrary('mail');
 FrameworkManager::loadLogic('paymentoption');
 FrameworkManager::loadLogic('order');
 
@@ -72,7 +73,17 @@ if ($response_message == 'success' && $order_id != 0) {
 			
 			$customer = Membership::getProvider();
 			$customer->emptyCart();
-			
+
+			$html_email = OrderHelper::getConfirmationHtmlEmail($order);
+
+			$mail = new MailMessage();
+			$mail->setFrom('no-reply@olli.csumb.edu');
+			$mail->setSubject('OLLI Order #' . $order->getId() . ' confirmation');
+			$mail->addRecipient($order->getEmail());
+			$mail->setHtmlBody($html_email);
+			$mail->send();
+
+
 		} else {
 			
 			$debug .= 'Status Invalid? order_status_key = ' . $order_status_key . '; Order Total: ' . number_format($order_struct->total, 2) . ' == ' . number_format($pmt_amt, 2) . "\n";

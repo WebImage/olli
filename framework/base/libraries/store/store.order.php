@@ -790,6 +790,10 @@ class OrderHelper {
 		return $order;
 	}
 
+	/**
+	 * @param $order_id
+	 * @return bool|Order
+	 */
     public static function getFromOrderId($order_id) {
 		FrameworkManager::loadLogic('order');
 		
@@ -865,6 +869,44 @@ class OrderHelper {
 		}
 		return $order_id;
 
+	}
+
+	public static function getConfirmationHtmlEmail(Order $order) {
+			$html = '';
+			$html .= '<html><body bgcolor="#e1e1e1" style="background-color:#e1e1e1;font-family: sans-serif; font-size: 12pt;">';
+			$html .= '<div style="width:600px;padding:20px;background-color:#fff;margin: 0 auto;">';
+			$html .= '<p><a href="http://olli.csumb.edu/"><img src="http://olli.csumb.edu/assets/olli/img/store/emailheaderlogo.jpg" width="600" height="136" border="0" /></a></p>';
+			$html .= '<h1 style="font-family: sans-serif; font-size:14pt;">Purchase Confirmation</h1>';
+			$html .= '<p>Thank you for your order</p>';
+			$html .= '<table cellpadding="2" cellspacing="0" border="0" width="560" bgcolor="#ffffff">';
+			$html .= '<tr>';
+			$html .= '<th>Item</th>';
+			$html .= '<th>Unit Price</th>';
+			$html .= '<th>Quantity</th>';
+			$html .= '<th>Total</th>';
+			$html .= '</tr>';
+			/** @var OrderSkuStruct $item */
+			foreach($order->getOrderItems() as $item) {
+				$html .= '<tr>';
+				$html .= '<td>' . htmlentities($item['order_item_struct']->product_name) . ' - ' . htmlentities($item['order_item_struct']->sku_name) . '</td>';
+				$html .= '<td align="right">$' . number_format($item['order_item_struct']->price, 2) . '</td>';
+				$html .= '<td align="center">' . $item['order_item_struct']->quantity . '</td>';
+				$html .= '<td align="right">$' . number_format($item['order_item_struct']->total_price, 2) . '</td>';
+				$html .= '</tr>';
+			}
+			$html .= '<tr>';
+			$html .= '<td colspan="3" align="right"><b>Total:</b></td>';
+			$html .= '<td align="right">$' . number_format($order->getTotal(), 2) . '</td>';
+			$html .= '</tr>';
+			$html .= '</table>';
+
+			$html .= '<p>Order Date: ' . date('m/d/Y', strtotime($order->getCreated())) . '<br />';
+			$html .= 'Order Number: ' . $order->getId() . '</p>';
+
+			$html .= '</div>';
+			$html .= '</body></html>';
+
+			return $html;
 	}
 }
 
