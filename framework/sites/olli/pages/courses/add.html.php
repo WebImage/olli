@@ -24,7 +24,7 @@ if ($sku = ProductLogic::getSkuById($sku_id)) {
 	$return_url = ConfigurationManager::get('DIR_WS_HOME') . 'courses/view/' . $course_key . '-' . $sku->id . '.html';
 
 	$membership_required = (intval($course_sku->fee) > 0 || intval($course->price) > 0);
-	$is_considered_member = MemberTermLogic::isMemberOrMembershipInCart($customer);
+	$is_considered_member = MemberTermLogic::isMemberOrMembershipInCart($customer, $course_sku->term_id);
 
 	if (!$membership_required || $is_considered_member) {
         $customer->addCartItem($sku, $quantity, $message, $merge_item);

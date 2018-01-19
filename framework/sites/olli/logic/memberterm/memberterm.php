@@ -84,12 +84,14 @@ class MemberTermLogic {
         /**
          * User must be a registered member or have a membership in their cart
          */
+        $user = $provider->getUser();
+        if (!$user) {
+        	return false;
+        }
 
+		$member_term_struct = MemberTermLogic::getMemberInTerm($provider->getUser()->getId(), $term_id);
 
-
-        if ($provider->getUser() &&
-            ($member_term_struct = MemberTermLogic::getMemberInTerm($provider->getUser()->getId(), $term_id))
-            ) {
+        if ($provider->getUser() && $member_term_struct) {
             $can_enroll = true;
         } else {
             // Get all cart items in the cart
