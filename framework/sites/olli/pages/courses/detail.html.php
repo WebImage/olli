@@ -14,6 +14,7 @@ $course_sku_id = Page::get('course');
 $has_membership = false;
 $require_membership = true;
 $is_enrolled = false;
+$is_registration_disabled = false;
 
 /** @var SqlCartMembershipProvider $customer */
 $customer = Membership::getProvider();
@@ -22,7 +23,6 @@ $customer = Membership::getProvider();
 $t_member_types = MemberSkuLogic::getAvailableMemberTypes();
 $member_types = new ResultSet();
 while ($type = $t_member_types->getNext()) if ($type->enable == 1) $member_types->add($type);
-
 
 if ($active_term = TermLogic::getActiveRegistrationTerm()) {
 
@@ -33,9 +33,14 @@ if ($active_term = TermLogic::getActiveRegistrationTerm()) {
     if ($course_sku_struct = CourseLogic::getTermById($course_sku_id)) {
         if ($course_sku_struct->term_id != $active_term->id) Page::redirect(ConfigurationManager::get('DIR_WS_HOME') . 'courses/');
 
+        $is_registration_disabled = ($course_sku_struct->disable_registration == 1);
+
         if ($course_struct = CourseLogic::getCourseById($course_sku_struct->product_id)) {
+        	$course_name = $course_struct->name;
+        	if ($is_registration_disabled) $course_name .= ' <span style="color:#c00;">(Closed)</span>';
+
             $lbl_course_name = &Page::getControlById('course_name');
-            $lbl_course_name->setText($course_struct->name);
+            $lbl_course_name->setText($course_name);
 
             $lbl_course_description = &Page::getControlById('course_description');
             $lbl_course_description->setText('<p>' . nl2br($course_struct->description) . '</p>');

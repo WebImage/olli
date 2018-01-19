@@ -3,6 +3,10 @@
 <cms:Content placeHolderId="ph_main">
 	<p><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>i_folderup.png" width="14" height="14" alt="Go Back" /> <a href="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>courses/">View All Courses</a></p>
 
+    <?php if ($is_registration_disabled): ?>
+        <p><span style="color: #c00;">We apologize, but registration for this course is currently closed.  Please check back.  Spots may become available from time to time.</span></p>
+    <?php endif; ?>
+
 	<h1><cms:Literal id="course_name" /></h1>
 	
 	<?php if ($require_membership && !$has_membership): ?>
@@ -36,21 +40,26 @@
 				<?php if ($is_enrolled): ?>
 				<p><img type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>b_alreadyregistered.png" width="177" height="28" border="0" alt="Already Registered" /></p>
 				<?php else: ?>
-					<?php if (!$require_membership || $has_membership): ?>
-						<form method="post" action="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>courses/add.html">
-							<cms:Input type="hidden" id="option" />
-							<p><input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>b_registermyself.png" width="152" height="28" border="0" alt="Register Myself" /></p>
-						</form>
-					<?php else: ?>
-						<p><a href="/members/purchase/?course=<?php echo $course_sku_id; ?>"><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>b_registermyself.png" width="152" height="28" border="0" alt="Register Myself" /></a></p>
-					<?php endif; ?>
-
+                    <?php if ($is_registration_disabled): ?>
+                        <p>Registration Closed</p>
+                    <?php else: ?>
+                        <?php if (!$require_membership || $has_membership): ?>
+                            <form method="post" action="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>courses/add.html">
+                                <cms:Input type="hidden" id="option" />
+                                <p><input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>b_registermyself.png" width="152" height="28" border="0" alt="Register Myself" /></p>
+                            </form>
+                        <?php else: ?>
+                            <p><a href="/members/purchase/?course=<?php echo $course_sku_id; ?>"><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>b_registermyself.png" width="152" height="28" border="0" alt="Register Myself" /></a></p>
+                        <?php endif; ?>
+                    <?php endif; ?>
 				<?php endif; ?>
 
-				<form method="post" action="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>courses/addguest.html">
-					<cms:Input type="hidden" id="option" />
-					<p><input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>b_registerguest.png" width="150" height="28" border="0" alt="Register Guest" /></p>
-				</form>
+                <?php if (!$is_registration_disabled): ?>
+                    <form method="post" action="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>courses/addguest.html">
+                        <cms:Input type="hidden" id="option" />
+                        <p><input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>b_registerguest.png" width="150" height="28" border="0" alt="Register Guest" /></p>
+                    </form>
+                <?php endif; ?>
 			</td>
 		</tr>
 	</table>

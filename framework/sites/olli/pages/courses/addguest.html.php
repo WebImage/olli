@@ -11,6 +11,7 @@ if ($active_term = TermLogic::getActiveRegistrationTerm()) {
 	
 	if ($course_sku_struct = CourseLogic::getTermById($course_sku_id)) {
 		if ($course_sku_struct->term_id != $active_term->id) Page::redirect(ConfigurationManager::get('DIR_WS_HOME') . 'courses/');
+		if ($course_sku_struct->disable_registration == 1) Page::redirect(ConfigurationManager::get('DIR_WS_HOME') . 'courses/?registrationdisabled=true');
 		
 		if ($course_struct = CourseLogic::getCourseById($course_sku_struct->product_id)) {
 			if ($course_name = Page::getControlById('course_name')) {
@@ -19,7 +20,6 @@ if ($active_term = TermLogic::getActiveRegistrationTerm()) {
 		} else Page::redirect( ConfigurationManager::get('DIR_WS_HOME') );
 	} else Page::redirect( ConfigurationManager::get('DIR_WS_HOME') );
 } else Page::redirect( ConfigurationManager::get('DIR_WS_HOME') );
-
 
 $first_name	= Page::get('first');
 $last_name	= Page::get('last');

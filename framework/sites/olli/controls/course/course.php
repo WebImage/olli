@@ -23,9 +23,15 @@ class CourseControl extends WebControl {
 			while ($course = $courses->getNext()) {
 			    $course_key = CWI_STRING_Helper::strToMachineKey($course->course_name);
 				$course->course_details_link = ConfigurationManager::get('DIR_WS_HOME') . 'courses/view/' . $course_key . '-' . $course->sku_id . '.html';
+				$course->display_course_name = $course->course_name;
+
+				if ($course->disable_registration == 1) {
+					$course->display_course_name .= ' <span style="color: #c00;">(Closed)</span>';
+				}
+
 				$courses->setAt($courses->getCurrentIndex(), $course);
 			}
-			
+
 			$dl = new DataListControl();
 			
 			#$dl->setHeaderTemplate('<table cellspacing="0" cellpadding="0" border="0" width="100%">');
@@ -46,11 +52,11 @@ class CourseControl extends WebControl {
 			');
 			*/
 			$dl->addItemTemplateByHtml('
-				<p class="class-listing"><a href="<Data field="course_details_link" />"><Data field="course_name" /></a><br />
+				<p class="class-listing"><a href="<Data field="course_details_link" />"><Data field="display_course_name" /></a><br />
 				<Data field="day_info" /></p>
 			');
 			$dl->addItemTemplateByHtml('
-				<p class="class-listing-alt"><a href="<Data field="course_details_link" />"><Data field="course_name" /></a><br />
+				<p class="class-listing-alt"><a href="<Data field="course_details_link" />"><Data field="display_course_name" /></a><br />
 				<Data field="day_info" /></p>
 			');
 			#$dl->setFooterTemplate('</table>');

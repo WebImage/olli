@@ -26,7 +26,10 @@ if ($sku = ProductLogic::getSkuById($sku_id)) {
 	$membership_required = (intval($course_sku->fee) > 0 || intval($course->price) > 0);
 	$is_considered_member = MemberTermLogic::isMemberOrMembershipInCart($customer, $course_sku->term_id);
 
-	if (!$membership_required || $is_considered_member) {
+	if ($course_sku->disable_registration == 1) {
+		$return_url = CWI_STRING_UrlManipulator::appendUrl($return_url, 'message', 'Registration for this course has been disabled');
+		Page::redirect($return_url);
+	} else if (!$membership_required || $is_considered_member) {
         $customer->addCartItem($sku, $quantity, $message, $merge_item);
         Page::redirect(ConfigurationManager::get('DIR_WS_HOME') . 'members/cart/');
     } else {
