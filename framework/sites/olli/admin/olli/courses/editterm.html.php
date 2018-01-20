@@ -40,6 +40,7 @@ if (Page::isPostBack()) {
 	if (!ErrorManager::anyDisplayErrors()) {
 		$sku_struct = SkuLogic::save($sku_struct);
 		$course_sku_struct->object_id = $sku_struct->id;
+		$course_sku_struct->disable_registration = ($course_sku_struct->disable_registration == 1) ? $course_sku_struct->disable_registration : 0;
 		$course_sku_struct->exclude_free = ($course_sku_struct->exclude_free == 1) ? $course_sku_struct->exclude_free : 0;
 		$course_sku_struct->free_member_tuition = ($course_sku_struct->free_member_tuition == 1) ? $course_sku_struct->free_member_tuition : 0;
 		$course_sku_struct->free_member_fee = ($course_sku_struct->free_member_fee == 1) ? $course_sku_struct->free_member_fee : 0;		
