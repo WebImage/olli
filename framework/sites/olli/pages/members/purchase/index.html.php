@@ -94,6 +94,11 @@ if ($member_types->getCount() == 0 || ErrorManager::anyDisplayErrors()) {
 		
 		// Only need to check profile if the current user is not already a user
 		if (!$membership->getUser()) {
+
+			$agree_terms = (Page::get('agree_terms') == 'true');
+
+			if (!$agree_terms) ErrorManager::addError('You must agree to the Terms and Conditions in order to continue');
+
 			// Member profile struct
 			$member_profile = new MemberProfileStruct();
 			
@@ -200,6 +205,16 @@ if ($member_types->getCount() == 0 || ErrorManager::anyDisplayErrors()) {
 			} else {
 				if ($membership = Membership::createUserAndLogin($membership_struct)) {
 					MemberProfileLogic::save($member_profile);
+
+					/**
+					 * Record Terms and Conditions agreement
+					 */
+					$first_agree_terms = Membership::getParameter('first_agree_terms');
+					if (!$first_agree_terms) {
+						Membership::setParameter('first_agree_terms', date('Y-m-d H:i:s'));
+					}
+					Membership::setParameter('agree_terms', date('Y-m-d H:i:s'));
+
 					Page::redirect($next_step_url);
 				} else {
 					ErrorManager::addError('Unable to create account. Please contact support.');
