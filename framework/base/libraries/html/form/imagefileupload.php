@@ -2,7 +2,7 @@
 
 FrameworkManager::loadLibrary('html.form.fileupload');
 
-class ImageFileUpload extends CWI_HTML_FORM_FileUpload {}
+class ImageFileUpload extends CWI_HTML_FORM_ImageFileUpload {}
 class CWI_HTML_FORM_ImageFileUpload extends CWI_HTML_FORM_FileUpload {
 	var $m_width, $m_height;
 	function populateInfo() {

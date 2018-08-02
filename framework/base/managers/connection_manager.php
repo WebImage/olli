@@ -36,14 +36,15 @@ class ConnectionManager {
 		$_this = &ConnectionManager::getInstance();
 
 		if (!isset($_this->connections[$connection_name]) && isset($_this->connection_configs[$connection_name])) {
-			$_this->connections[$connection_name] = mysql_connect(
+			$_this->connections[$connection_name] = mysqli_connect(
 				$_this->connection_configs[$connection_name]->host,
 				$_this->connection_configs[$connection_name]->username,
-				$_this->connection_configs[$connection_name]->password);
-			$_this->databases[$connection_name] = mysql_select_db($_this->connection_configs[$connection_name]->database, $_this->connections[$connection_name]);
+				$_this->connection_configs[$connection_name]->password,
+				$_this->connection_configs[$connection_name]->database
+			);
 		}
 
-		return $_this->databases[$connection_name];
+		return $_this->connections[$connection_name];
 	}
 	public static function addConnection($connection_name, $database_setting) {
 		$_this = &ConnectionManager::getInstance();
@@ -60,7 +61,7 @@ class ConnectionManager {
 	public static function _killConnection($connection_name) {
 		$_this = &ConnectionManager::getInstance();
 		if (isset($_this->connections[$connection_name])) {
-			mysql_close($_this->connections[$connection_name]);
+			mysqli_close($_this->connections[$connection_name]);
 			unset($_this->connections[$connection_name]);
 		}
 	}
@@ -159,5 +160,3 @@ class DatabaseManager {
 	}
 	*/
 }
-
-?>

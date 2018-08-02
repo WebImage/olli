@@ -212,7 +212,7 @@ class Singleton {
 		static $instances = array();  // array of instance names
 	
 		if (!array_key_exists($class, $instances)) {
-			$instances[$class] =& new $class;
+			$instances[$class] = new $class;
 		}
 		$instance =& $instances[$class];
 		
@@ -257,8 +257,15 @@ class ProviderBase {
 
 class ProviderCollection extends Dictionary {}
 class ProviderDictionary extends Dictionary {}
-class LazyProviderDictionary extends ProviderDictionary { 
-	public function set($key, LazyProvider $lazy_provider) { parent::set($key, $lazy_provider); }
+class LazyProviderDictionary extends ProviderDictionary {
+	public function set($key, $lazy_provider)
+	{
+		$this->_set($key, $lazy_provider);
+	}
+	private function _set($key, LazyProvider $lazy_provider)
+	{
+		parent::set($key, $lazy_provider);
+	}
 }
 /**
  * Used as a quick fix for implementing lazy initialization of providers
@@ -737,7 +744,7 @@ class RoleProvider extends ProviderBase {
 	var $m_roles = array();
 	
 	//function applicationName() {}
-	function addUserToRole() {}
+	function addUserToRole($role, $user_obj=null, $is_primary=false){}
 	function createRole() {}
 	function deleteRole() {}
 	function findUsersInRole() {}
