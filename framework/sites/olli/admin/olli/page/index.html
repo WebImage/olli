@@ -1,0 +1,17 @@
+<@Page templateId="admin-default" title="Page Components">
+
+<cms:Content placeHolderId="ph_admin_main">
+
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Page Header</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+			<form method="post" enctype="multipart/form-data">
+				<p><strong>Note:</strong> the image must be a JPG with a size of <?php echo $required_dimensions; ?></p>
+				<p>Header image: <input type="file" name="header"/></p>
+				<p><input type="submit" value="Upload"></p>
+			</form>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

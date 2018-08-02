@@ -1,4 +1,9 @@
 <siteMap>
+	<siteMapNode title="Pages">
+		<siteMapNode title="Page Elements">
+			<siteMapNode title="Page Header" url="%DIR_WS_ADMIN%olli/page/" />
+		</siteMapNode>
+	</siteMapNode>
 	<siteMapNode title="Programs">
 		<siteMapNode title="Programs">
 			<siteMapNode title="Courses (Current)" url="%DIR_WS_ADMIN%olli/courses/" description="Add and edit courses" />
