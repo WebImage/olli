@@ -179,7 +179,7 @@ class DataAccessObject {
 				
 				// Populate primary key, but only if this is not a forced inserted record
 				if (!$this->isForceInsert() && !empty($primary_key)) {
-					$structure_object->$primary_key = mysql_insert_id();
+					$structure_object->$primary_key = mysqli_insert_id(ConnectionManager::getConnection());
 				}
 
 			} else { // UPDATE QUERY
@@ -282,21 +282,21 @@ class DataAccessObject {
 		if ($this->_paginate) { //if (!is_null($paginate)) {
 			$sql_total_results = preg_replace("/SELECT.*FROM/ms", "SELECT COUNT(*) AS total_results FROM", $sql);
 
-			$total_results_query = mysql_query($sql_total_results);
-			$total_results_obj = mysql_fetch_object($total_results_query);
+			$total_results_query = mysqli_query(ConnectionManager::getConnection(), $sql_total_results);
+			$total_results_obj = mysqli_fetch_object($total_results_query);
 			$result_set->setTotalResults($total_results_obj->total_results);
 			$result_set->setCurrentPage($this->_currentPage);
 			$result_set->setResultsPerPage($this->_resultsPerPage);
 			$sql .= ' LIMIT ' . ($this->_currentPage * $this->_resultsPerPage - $this->_resultsPerPage) . ', ' . $this->_resultsPerPage;
 		}
 		
-		if ($query = mysql_query($sql)) {
+		if ($query = mysqli_query(ConnectionManager::getConnection(), $sql)) {
 			$field_names = array();
-			for ($columns=0; $columns < mysql_num_fields($query); $columns++) {
-				$field_names[] = mysql_field_name($query, $columns);
+			for ($columns=0; $columns < mysqli_num_fields($query); $columns++) {
+				$field_names[] = mysqli_fetch_field_direct($query, $columns)->name;
 			}
 
-			while($result = mysql_fetch_row($query)) {
+			while ($result = mysqli_fetch_row($query)) {
 				$row = new $cast_as_class();
 				for($f=0; $f < count($field_names); $f++) {
 					$field_name = $field_names[$f];
@@ -308,7 +308,7 @@ class DataAccessObject {
 			$GLOBALS[$query_key] = $result_set;
 			
 		} else {
-			//echo 'MySql: ' . mysql_error() . '<br />';
+			//echo 'MySql: ' . mysqli_error(ConnectionManager::getConnection()) . '<br />';
 		}
 				
 		$end_query_time = FrameworkManager::getTime();
@@ -330,8 +330,8 @@ class DataAccessObject {
 		
 		$start_query_time = FrameworkManager::getTime();
 		$db = ConnectionManager::getConnection();
-		if (!@mysql_query($query)) {
-			$this->addError(mysql_error());
+		if (!@mysqli_query($db, $query)) {
+			$this->addError(mysqli_error($db));
 			return false;
 		}
 
@@ -407,7 +407,8 @@ class DataAccessObject {
 		if (get_magic_quotes_gpc()) {
 			$return_string = stripslashes($return_string);
 		}
-		$return_string = mysql_real_escape_string($return_string);
+		$return_string = mysqli_real_escape_string($db, $return_string);
+
 		return $return_string;
 	}
 	
@@ -427,19 +428,17 @@ class DataAccessObject {
 		$sql_select = "SHOW TABLES";
 		$rs_results = new ResultSet();
 		
-		if ($query = mysql_query($sql_select)) {
+		if ($query = mysqli_query(ConnectionManager::getConnection(), $sql_select)) {
 			$field_names = array();
-			
-			if (mysql_num_fields($query) == 1) {
 
-				while($fetch_row = mysql_fetch_row($query)) {
+			if (mysqli_num_fields($query)) {
+
+				while($fetch_row = mysqli_fetch_row($query)) {
 					$result = new stdClass();
 					$result->name = $fetch_row[0];
 					$rs_results->add($result);
 				}
-
 			}
-			
 		}
 		
 		return $rs_results;

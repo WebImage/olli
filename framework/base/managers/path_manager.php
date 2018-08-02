@@ -7,26 +7,26 @@ class PathManager {
 		if (!isset($thisInstance[0]))
 		{
 			$thisInstance = array();
-			$thisInstance[0] = &new PathManager();
+			$thisInstance[0] = new PathManager();
 		}
 		return $thisInstance[0];
 	}
 	/*function add($shortcut, $path) {
-		$_this = &PathManager::getInstance();
+		$_this = PathManager::getInstance();
 		$_this->paths[$shortcut] = $path;
 	
 	}*/
 	public static function add($path) {
-		$_this = &PathManager::getInstance();
+		$_this = PathManager::getInstance();
 		array_push($_this->paths, $path);
 	}
 	public static function addFirst($path) {
-		$_this = &PathManager::getInstance();
+		$_this = PathManager::getInstance();
 		array_unshift($_this->paths, $path);
 	}
 	
 	public static function translate($full_path) {
-		$_this = &PathManager::getInstance();
+		$_this = PathManager::getInstance();
 		// Get any configuration values
 		if (preg_match_all('/%(.+?)%/', $full_path, $matches)) {
 			if (isset($matches[1])) {
@@ -93,7 +93,7 @@ class PathManager {
 	}
 	
 	public static function getPaths() {
-		$_this = &PathManager::getInstance();
+		$_this = PathManager::getInstance();
 		return $_this->paths;
 	}
 	

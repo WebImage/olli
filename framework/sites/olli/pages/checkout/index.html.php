@@ -98,5 +98,3 @@ if (Page::isPostBack()) {
 		}
 	}
 }
-
-?>
