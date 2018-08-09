@@ -52,11 +52,13 @@
 									<tr>
 										<td width="100" class="field divider-bottom">Enable: </td>
 										<td class="value divider-bottom">
-                                            <cms:Input type="checkbox" value="1" id="sku_enable" struct="sku" structKey="enable" onchange="checkShowDisableRegistration(this);" /><br />
+                                            <label><cms:Input type="checkbox" value="1" id="sku_enable" struct="sku" structKey="enable" onchange="checkShowDisableRegistration(this);" /> Enable</label><br>
                                             <div id="disable_registration_region">
-                                                Disable Registration:
-                                                <cms:Input type="checkbox" value="1" struct="coursesku" structKey="disable_registration" />
+                                                <label><cms:Input type="checkbox" value="1" struct="coursesku" structKey="disable_registration" /> Disable Registration</label>
                                             </div>
+
+                                            <label><nobr><cms:Input type="checkbox" value="1" struct="coursesku" structKey="auto_waitlist" /> Auto-Waitlist - Waitlist automatically displays when enrollment is at capacity</nobr></label><br>
+                                            <label><nobr><cms:Input type="checkbox" value="1" struct="coursesku" structKey="using_waitlist" /> Use Waitlist - Force use of waitless, even if capacity has not been met</nobr></label><br>
                                         </td>
 									</tr>
 									<tr>

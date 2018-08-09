@@ -6,7 +6,7 @@
 #class UrlManipulator {}
 class CWI_STRING_UrlManipulator { #extends UrlManipulator { // Kept UrlManipulator for backwards compatability... if nothing breaks then UrlManipulator should be removed
 
-	function _parseUrl($url_query) { // Temporarily private in case we need to modify the way this works
+	protected static function _parseUrl($url_query) { // Temporarily private in case we need to modify the way this works
 		$url_parts = new stdClass();
 		
 		$base_url	= '';
@@ -30,14 +30,14 @@ class CWI_STRING_UrlManipulator { #extends UrlManipulator { // Kept UrlManipulat
 		return $url_parts;
 	}
 	
-	function replaceBaseUrl($url_query, $new_base_url) {
+	public static function replaceBaseUrl($url_query, $new_base_url) {
 		$url_parts = CWI_STRING_UrlManipulator::_parseUrl($url_query);
 		$new_url = $new_base_url;
 		if (!empty($url_parts->query)) $new_url .='?' . $url_parts->query;
 		return $new_url;
 	}
-	
-	function appendUrl($url_query, $append_name, $append_value) {
+
+	public static function appendUrl($url_query, $append_name, $append_value) {
 		
 		$url_parts	= CWI_STRING_UrlManipulator::_parseUrl($url_query);
 		
@@ -73,7 +73,7 @@ class CWI_STRING_UrlManipulator { #extends UrlManipulator { // Kept UrlManipulat
 	}
 	
 	// Takes a URL string and converts the query string to hidden fields 
-	function makeHidden($url_query) {
+	public static function makeHidden($url_query) {
 		
 		$url_parts	= CWI_STRING_UrlManipulator::_parseUrl($url_query);
 		$base_url	= $url_parts->base_url;
@@ -97,5 +97,3 @@ class CWI_STRING_UrlManipulator { #extends UrlManipulator { // Kept UrlManipulat
 		return $hidden_html;
 	}
 }
-
-?>

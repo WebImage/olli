@@ -1,6 +1,7 @@
 <?php
 
 FrameworkManager::loadLogic('course');
+FrameworkManager::loadLogic('coursemember');
 FrameworkManager::loadLogic('term');
 
 $active_term = TermLogic::getActiveRegistrationTerm();
@@ -54,8 +55,15 @@ while ($term = $terms->getNext()) {
 	$terms->setAt($terms->getCurrentIndex(), $term);
 }
 
+$course_term_ids = array_map(function(CourseSkuStruct $course) {
+	return $course->object_id;
+}, $terms->getAll());
+$enrollment_lookup = CourseMemberLogic::createNumRegistrantsLookupForCourseSkuIds($course_term_ids);
+
+while ($term = $terms->getNext()) {
+	$term->num_enrolled = $enrollment_lookup->get($term->object_id);
+	if (!$term->num_enrolled) $term->num_enrolled = 0;
+}
+
 $dl_terms = &Page::getControlById('dl_terms');
 $dl_terms->setData($terms);
-#Page::setStruct('course', $course);
-
-?>

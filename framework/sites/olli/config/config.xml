@@ -17,7 +17,8 @@
 			<add name="skus_members" value="skus_members" />
 			<add name="speaker_series" value="speaker_series" />
 			<add name="terms" value="terms" />
-			
+			<add name="course_waitlist" value="course_waitlist" />
+
 			<add name="student_tracking" value="student_tracking" />
 		</tables>
 	</database>

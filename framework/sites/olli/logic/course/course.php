@@ -11,9 +11,9 @@ class ProductCourseStruct {
 }
 #FrameworkManager::loadStruct('sku');
 class CourseSkuStruct {
-	var $created, $created_by, $day_info, $exclude_free, $disable_registration, $facilitator, $fee, $free_member_tuition, $free_member_fee, $id, $location, $object_id, $term_id, $updated, $updated_by;
+	var $auto_waitlist, $created, $created_by, $day_info, $exclude_free, $disable_registration, $facilitator, $fee, $free_member_tuition, $free_member_fee, $id, $location, $object_id, $term_id, $updated, $updated_by, $using_waitlist;
 	// Optional
-	var $code, $name, $price, $product_id, $sku_id; // Sku
+	var $code, $name, $price, $product_id, $sku_id, $stock_qty; // Sku
 	var $term_name; // Terms
 	var $academic_year; // AcademicYear
 	var $course_code, $course_created, $course_created_by, $course_description, $course_enable, $course_id, $course_name, $course_updated, $course_updated_by; // Course
@@ -22,7 +22,7 @@ class CourseSkuStruct {
 class CourseDAO extends DataAccessObject {
 	var $updateFields = array('code', 'created', 'created_by', 'description', 'enable', 'is_inherited', 'manufacturer_id', 'meta_class_id', 'extendable_id', 'name', 'template_id', 'updated', 'updated_by', 'table_name', 'price');
 	var $modelName = 'CourseStruct';
-	function CourseDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('courses');
 	}
 	
@@ -63,14 +63,14 @@ class CourseDAO extends DataAccessObject {
 class ProductCourseDAO extends DataAccessObject {
 	var $updateFields = array('object_id');
 	var $modelName = 'ProductCourseStruct';
-	function ProductCourseDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('products_courses');
 	}
 }
 class CourseSkuDAO extends DataAccessObject {
-	var $updateFields  = array('created', 'created_by', 'day_info', 'disable_registration', 'exclude_free', 'facilitator', 'fee', 'free_member_tuition', 'free_member_fee', 'location', 'object_id', 'term_id', 'updated', 'updated_by');
+	var $updateFields  = array('auto_waitlist', 'created', 'created_by', 'day_info', 'disable_registration', 'exclude_free', 'facilitator', 'fee', 'free_member_tuition', 'free_member_fee', 'location', 'object_id', 'term_id', 'updated', 'updated_by', 'using_waitlist');
 	var $modelName = 'CourseSkuStruct';
-	function CourseSkuDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('skus_courses');
 	}
 
@@ -125,6 +125,7 @@ class CourseSkuDAO extends DataAccessObject {
 			WHERE skus.id = '" . $id . "'";
 		
 		$query = $this->selectQuery($sql_select, $this->modelName);
+
 		return $query->getAt(0);
 	}
 	function getTerms($course_id) {

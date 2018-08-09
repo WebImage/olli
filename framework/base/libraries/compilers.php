@@ -18,7 +18,7 @@ FrameworkManager::loadControl('literal');
 
 class CompileControl {
 	var $count = 1;
-	function &getGenericControlId() {
+	public static function &getGenericControlId() {
 		static $count;
 		if (!isset($count[0])) {
 			$count = array();
@@ -27,14 +27,14 @@ class CompileControl {
 		$count[0]++;
 		return $count[0];
 	}
-	
-	function _loopCompile($text, $options=array(), $start, $object, $prepend_ids='') {
+
+	public static function _loopCompile($text, $options=array(), $start, $object, $prepend_ids='') {
 		$new_object = CompileControl::compile($text, $options, $start, $object, $prepend_ids);
 		return $new_object;
 	}
 	
 	// Shortcut for calling compile() with prepended IDs
-	function compilePrepend($text, $prepend_ids) {
+	public static function compilePrepend($text, $prepend_ids) {
 		return CompileControl::compile($text, array(), 0, null, $prepend_ids);
 	}
 	
@@ -42,7 +42,7 @@ class CompileControl {
 	 * OPTIONS:
 	 * 	build_for_page = true|false     Used for getInitCode
 	 */
-	function compile($text, $options=array(), $start=0, $object=null, $prepend_ids='') {
+	public static function compile($text, $options=array(), $start=0, $object=null, $prepend_ids='') {
 		if (!isset($options['build_for_page'])) $options['build_for_page'] = true;
 		$text_length = strlen($text);
 		if (is_null($object)) {
@@ -294,5 +294,3 @@ class CompileControl {
 		return $object;
 	}
 }
-
-?>

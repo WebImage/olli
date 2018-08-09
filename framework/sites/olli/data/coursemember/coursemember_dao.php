@@ -15,11 +15,11 @@ FrameworkManager::loadStruct('coursemember');
 class CourseMemberDAO extends DataAccessObject {
 	var $modelName = 'CourseMemberStruct';
 	var $updateFields = array('course_term_id','dropped','member_id','note','order_sku_id','register_date','term_id');
-	function CourseMemberDAO() {
+	public function __construct() {
 		$this->tableName = DatabaseManager::getTable('courses_members');
 	}
 	
-	function getActiveMemberInCourse($member_id, $course_term_id) {
+	public function getActiveMemberInCourse($member_id, $course_term_id) {
 		$sql_select = "
 			SELECT * 
 			FROM `" . $this->tableName . "`
@@ -30,7 +30,7 @@ class CourseMemberDAO extends DataAccessObject {
 		return $this->selectQuery($sql_select, $this->modelName);	
 	}
 	
-	function getCoursesByMembershipId($membership_id, $include_dropped=false) {
+	public function getCoursesByMembershipId($membership_id, $include_dropped=false) {
 		$sql_select = "
 			SELECT 
 				course_members.* ,
@@ -55,7 +55,7 @@ class CourseMemberDAO extends DataAccessObject {
 	 * Returns courses that a member is registered for in a specific term.
 	 * Does not include courses that the student has been dropped from.
 	 */
-	function getCoursesForMemberByTermId($member_id, $term_id) {
+	public function getCoursesForMemberByTermId($member_id, $term_id) {
 
 		$sql_select = "
 			SELECT 
@@ -76,7 +76,7 @@ class CourseMemberDAO extends DataAccessObject {
 		
 	}
 	
-	function getCourseMembersByCourseSkuId($course_sku_id) {
+	public function getCourseMembersByCourseSkuId($course_sku_id) {
 		$sql_select = "
 			SELECT 
 				courses_members.*,
@@ -95,10 +95,33 @@ class CourseMemberDAO extends DataAccessObject {
 			WHERE courses_members.dropped = 0 AND courses_members.course_term_id = '" . $this->safeString($course_sku_id) . "'";
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
+
+	public function getNumCourseMembersRegisteredForCourseSkuIds(array $course_term_id, $include_dropped=false) {
+
+		$ids = array_map(
+			function($id) {
+				return "'" . $this->safeString($id) . "'";
+			},
+			$course_term_id
+		);
+
+		$sql = "SELECT course_term_id, COUNT(course_term_id) as total
+			FROM `" . $this->tableName . "` course_members
+			WHERE course_term_id IN (" . implode(',', $ids) . ")";
+
+		if (!$include_dropped) {
+			$sql .= " AND dropped != 1";
+		}
+
+		$sql .= " GROUP BY course_term_id";
+
+		return $this->selectQuery($sql);
+	}
+
 	/**
 	 *
 	 */
-	function dropMembershipFromCourse($membership_id, $course_term_id, $note=null) {
+	public function dropMembershipFromCourse($membership_id, $course_term_id, $note=null) {
 		$sql_command = "
 			UPDATE `" . DatabaseManager::getTable('courses_members') . "`
 			SET 

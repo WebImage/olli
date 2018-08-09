@@ -64,7 +64,7 @@
 						<tr>
 							<th width="16">&nbsp;</th>
 							<th>Semester</th>
-							<th width="100">Class Size</th>
+							<th width="100">Enrollment</th>
 							<th width="100">Tuition</th>
 							<th width="100">Fees</th>
 							<th width="100">Reports</th>
@@ -76,9 +76,9 @@
 									<tr>
 										<td width="16"><Data field="term_status_icon"/></td>
 										<td valign="top"><a href="editterm.html?cid=<?php echo Page::get('cid') ?>&t=<Data field="object_id" />"><Data field="display_name" /></a></td>
-										<td align="center" valign="top"><Data field="stock_qty" /></td>
+										<td align="center" valign="top"><Data field="num_enrolled" /> of <Data field="stock_qty" /></td>
 										<td align="right" valign="top">$<Data field="price" format="number_format('%field', 2)" /></td>
-										<td align="right" valign="top">$<Data field="fees" format="number_format('%field', 2)" /></td>
+										<td align="right" valign="top">$<Data field="fee" format="number_format('%field', 2)" /></td>
 										<td width="100" align="center"><a href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>olli/reports/courses/?t=<Data field="sku_id" />"><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>i_course.png" border="0" align="absmiddle" /></a> <a href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>olli/reports/courses/?t=<Data field="sku_id" />">Enrollment</a></td>
 										<td valign="top" class="actions"><a href="editterm.html?cid=<?php echo Page::get('cid') ?>&t=<Data field="object_id" />">Edit</a></td>
 									</tr>

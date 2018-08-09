@@ -24,7 +24,9 @@
 					<tr>
 						<th width="17">&nbsp;</th>
                         <th>Course Name</th>
-                        <th nowrap="nowrap">Product / Sku ID</th>
+<!--                        <th nowrap="nowrap">Product / Sku ID</th>-->
+                        <th>Enrollment</th>
+                        <th>Waitlist</th>
 						<th>Reports</th>
 <!--						<th>Actions</th>-->
 					</tr>
@@ -32,8 +34,19 @@
 				<ItemTemplate><![CDATA[
 					<tr>
 						<td width="17"><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>i_course.png" width="17" height="16" border="0" /></td>
-                        <td width="100%"><a href="view.html?cid=<Data field="product_id" />"><Data field="display_course_name" default="&amp;lt;No Title&amp;gt;" /></a></td>
-                        <td width="25"><Data field="product_id" /> / <Data field="sku_id" /></td>
+                        <td width="100%">
+                            <a href="view.html?cid=<Data field="product_id" />"><Data field="display_course_name" default="&amp;lt;No Title&amp;gt;" /></a>
+                        </td>
+<!--                        <td width="25"><Data field="product_id" /> / <Data field="sku_id" /></td>-->
+                        <td align="center" width="50">
+                            <Data field="num_enrolled" /> of <Data field="stock_qty" />
+                            <div style="position:relative;height: 3px;">
+                                <div style="background-color: #000; position: absolute; width: 100%; top: 1px;overflow:hidden; height: 1px;"></div>
+                                <div style="background-color: #0c0; position: absolute; width: <Data field="chart_enrollment_level" />%; height: 3px;"></div>
+                            </div>
+                            <Data field="enrollment_level"/>%
+                        </td>
+						<td width="100" align="center"><a href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>olli/courses/waitlist.html?t=<Data field="sku_id" />"><Data field="waitlist_text" /></a></td>
 						<td width="100" align="center"><a href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>olli/reports/courses/?t=<Data field="sku_id" />"><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>i_course.png" width="17" height="16" border="0" /></a> <a href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>olli/reports/courses/?t=<Data field="sku_id" />">Enrollment</a></td>
 <!--						<td width="60" align="center" class="actions"><a href="edit.html?cid=<Data field="product_id" />">Edit</a></td>-->
 					</tr>
@@ -42,8 +55,17 @@
 					<tr>
 						<td width="17" class="altrow1"><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>i_course.png" width="17" height="16" border="0" /></td>
                         <td width="100%" class="altrow1"><a href="view.html?cid=<Data field="product_id" />"><Data field="display_course_name" default="&amp;lt;No Title&amp;gt;" /></a></td>
-                        <td width="25" class="altrow1"><Data field="product_id" /> / <Data field="sku_id" /></td>
-						<td width="100" align="center" class="altrow1"><a href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>olli/reports/courses/?t=<Data field="sku_id" />"><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>i_course.png" width="17" height="16" border="0" /></a> <a href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>olli/reports/courses/?t=<Data field="sku_id" />">Enrollment</a></td>
+<!--                        <td width="25" class="altrow1"><Data field="product_id" /> / <Data field="sku_id" /></td>-->
+                        <td align="center" width="50">
+                            <Data field="num_enrolled" /> of <Data field="stock_qty" />
+                            <div style="position:relative;height: 3px;">
+                                <div style="background-color: #000; position: absolute; width: 100%; top: 1px;overflow:hidden; height: 1px;"></div>
+                                <div style="background-color: #0c0; position: absolute; width: <Data field="chart_enrollment_level" />%; height: 3px;"></div>
+                            </div>
+                            <Data field="enrollment_level"/>%
+                        </td>
+                        <td width="100" align="center" class="altrow1"><a href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>olli/courses/waitlist.html?t=<Data field="sku_id" />"><Data field="waitlist_text" /></a></td>
+                        <td width="100" align="center" class="altrow1"><a href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>olli/reports/courses/?t=<Data field="sku_id" />"><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>i_course.png" width="17" height="16" border="0" /></a> <a href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>olli/reports/courses/?t=<Data field="sku_id" />">Enrollment</a></td>
 <!--						<td width="60" align="center" class="actions-altrow1"><a href="edit.html?cid=<Data field="product_id" />">Edit</a></td>-->
 					</tr>
 				]]></ItemTemplate>

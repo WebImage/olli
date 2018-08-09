@@ -174,7 +174,7 @@ class DictionaryField {
 class DictionaryFieldCollection extends Collection {}
 class Dictionary { // extends  IDictionary {
 	private $lst = array();
-	function Dictionary($init_array=null) { // Must be an associative array
+	function __construct($init_array=null) { // Must be an associative array
 		$this->mergeDictionary($init_array);
 	}
 	function set($key, $value) {
@@ -485,7 +485,7 @@ class MembershipUser {
 	
 	//var $m_providerName;
 	
-	function MembershipUser($approved, $approved_by, $comment, $created, $created_by, $email, $enable, $failed_login_attempts, $id, $last_activity, $last_login, $last_password_changed, $login_key, $password, $password_answer, $password_question, $site_id, $username, $visitor_id) {
+	function __construct($approved, $approved_by, $comment, $created, $created_by, $email, $enable, $failed_login_attempts, $id, $last_activity, $last_login, $last_password_changed, $login_key, $password, $password_answer, $password_question, $site_id, $username, $visitor_id) {
 		$this->m_approved		= $approved;
 		$this->m_approvedBy		= $approved_by;
 		$this->m_comment		= $comment;

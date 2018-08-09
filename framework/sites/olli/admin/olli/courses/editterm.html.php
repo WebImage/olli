@@ -44,7 +44,14 @@ if (Page::isPostBack()) {
 		$course_sku_struct->exclude_free = ($course_sku_struct->exclude_free == 1) ? $course_sku_struct->exclude_free : 0;
 		$course_sku_struct->free_member_tuition = ($course_sku_struct->free_member_tuition == 1) ? $course_sku_struct->free_member_tuition : 0;
 		$course_sku_struct->free_member_fee = ($course_sku_struct->free_member_fee == 1) ? $course_sku_struct->free_member_fee : 0;		
-		$course_sku_struct = CourseSkuLogic::save($course_sku_struct);	
+
+		$course_sku_struct->auto_waitlist = ($course_sku_struct->auto_waitlist == 1) ? $course_sku_struct->auto_waitlist : 0;
+		$course_sku_struct->using_waitlist = ($course_sku_struct->using_waitlist == 1) ? $course_sku_struct->using_waitlist : 0;
+
+		$course_sku_struct = CourseSkuLogic::save($course_sku_struct);
+		$dao = new DataAccessObject();
+		$errors = $dao->getErrors();
+
 		Page::redirect('view.html?cid=' . $course_id);
 	}
 	

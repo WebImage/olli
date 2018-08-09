@@ -42,12 +42,12 @@ class CWI_PAGE_Theme {
 class CWI_MANAGER_ThemeManager {
 	static private $managedThemes;
 	static private $activated = false; // Tracks whether any functionality has been used
-	public function isActive($true_false=null) {
+	public static function isActive($true_false=null) {
 		if (is_null($true_false)) return CWI_MANAGER_ThemeManager::$activated; // Getter
 		else CWI_MANAGER_ThemeManager::$activated = $true_false;
 	}
 	
-	private function getTheme($theme_id) {
+	private static function getTheme($theme_id) {
 		if (empty($theme_id)) return false;
 		CWI_MANAGER_ThemeManager::isActive(true);
 		$managed_themes = CWI_MANAGER_ThemeManager::$managedThemes;
@@ -97,7 +97,7 @@ class CWI_MANAGER_ThemeManager {
 			return $theme;
 		}
 	}
-	public function getTemplate($theme_id, $template_id) {
+	public static function getTemplate($theme_id, $template_id) {
 		if ($theme = CWI_MANAGER_ThemeManager::getTheme($theme_id)) {
 			if ($template = $theme->getTemplate($template_id)) {
 				return $template;
@@ -111,11 +111,9 @@ class CWI_MANAGER_ThemeManager {
 		}
 	}
 	
-	static public function getWrapClassById($theme, $wrap_class_id) {
+	public static function getWrapClassById($theme, $wrap_class_id) {
 		if ($theme = CWI_MANAGER_ThemeManager::getTheme($theme)) {
 			return $theme->getWrapClass($wrap_class_id);
 		} else return false;
 	}
 }
-
-?>

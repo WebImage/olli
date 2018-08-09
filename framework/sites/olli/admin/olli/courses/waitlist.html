@@ -1,0 +1,29 @@
+<@Page templateId="admin-default" title="View Course">
+
+<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
+	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="view.html?cid=<?php echo $course_sku->product_id; ?>"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Back to Course</a></cms:WrapOutput>
+</cms:Content>
+
+<cms:Content placeHolderId="ph_admin_main">
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title"><cms:Literal id="lbl_course_name" /></cms:WrapOutput>
+			<cms:WrapOutput wrapClassId="panel-description">Manage terms for this course.</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body">
+			<cms:DataGrid id="dg_waitlist" class="datagrid">
+				<Columns>
+					<Column headerText="Added"><![CDATA[
+						<Data field="created" format="date('F, d Y H:ia', strtotime('%field'))"/>
+						]]></Column>
+					<Column headerText="Name" field="name"/>
+					<Column headerText="Phone" field="phone"/>
+					<Column headerText="Email" field="email"/>
+					<NoResults><![CDATA[
+						<div class="panel-body-content">There are not currently any students on this waitlist.</div>
+					]]></NoResults>
+				</Columns>
+			</cms:DataGrid>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>
