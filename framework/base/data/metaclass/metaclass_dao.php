@@ -16,7 +16,7 @@ class MetaClassDAO extends DataAccessObject {
 	var $primaryKey = 'id';
 	var $updateFields = array('created', 'created_by', 'description', 'friendly_name', 'name', 'parent_id', 'primary_key', 'table_name', 'updated', 'updated_by');
 	
-	function MetaClassDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('meta_classes');
 	}
 	

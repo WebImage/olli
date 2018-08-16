@@ -15,7 +15,7 @@ class CountryDAO extends DataAccessObject {
 	var $modelName = 'CountryStruct';
 	var $primaryKey = 'id';
 	var $updateFields = array('created', 'created_by', 'enable', 'iso_code_2', 'iso_code_3', 'name', 'sortorder', 'updated', 'updated_by');
-	function CountryDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('countries');
 	}
 	function getCountries() {

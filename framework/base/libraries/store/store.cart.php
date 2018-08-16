@@ -17,8 +17,6 @@ class ShoppingCart {
 	 */
 	var $_sub_total;
 	
-	function ShoppingCart() {}
-	
 	function addCartItem($shopping_cart_item) {
 		$shopping_cart_item->setShoppingCart($this);
 		$this->_cartItems[] = $shopping_cart_item;
@@ -157,17 +155,6 @@ class ShoppingCartItem {
 	var $_parameters = array();
 	/*var $_addresses = array();*/
 	
-	/*
-	function ShoppingCartItem($cart_struct) {
-		FrameworkManager::loadLogic('discount');
-		$this->setQuantity($cart_struct->quantity);
-		FrameworkManager::loadLogic('product');
-		$sku = ProductLogic::getSkuById($cart_struct->sku_id);
-		$product = ProductLogic::getProductById($sku->product_id);
-		$this->setId($cart_struct->id);
-		$this->setSku( new Sku($sku) );
-		$this->setProduct( new Product($product) );
-	}*/
 	function canChangeQuantity() { return true; }
 	function canDelete() { return true; }
 	
@@ -283,7 +270,7 @@ class ShoppingCartItem {
 class _CartShipment {
 	var $_address;
 	var $_packages = array();
-	function _CartShipment($cart_address_struct) {
+	function __construct($cart_address_struct) {
 		$this->_address = $cart_address_struct;
 	}
 	function addPackage($sku, $quantity, $cart_item_index) {
@@ -308,7 +295,7 @@ class _CartPackage {
 	var $_cartItemIndex;
 	var $_sku; // Sku Object
 	var $_quantity;
-	function _CartPackage($sku, $quantity, $cart_item_index) {
+	function __construct($sku, $quantity, $cart_item_index) {
 		$this->_cartItemIndex = $cart_item_index;
 		$this->_sku = $sku;
 		$this->_quantity = $quantity;
@@ -331,7 +318,7 @@ class _CartShipmentWrapper { // Wrapper for CustomerCartShipmentStruct to store 
 	var $_customerCartShipmentStruct;
 	var $_cartItemAddresses = array();
 	
-	function _CartShipmentWrapper($customer_cart_shipment_struct) {
+	function __construct($customer_cart_shipment_struct) {
 		$this->setCustomerCartShipmentStruct($customer_cart_shipment_struct);
 	}
 	function setCustomerCartShipmentStruct($customer_cart_shipment_struct) {
@@ -401,7 +388,7 @@ class _CartItemAddressWrapper { // Wrapper for CartAddressStruct to store additi
 	var $_cartItemIndex;
 	var $_sku;
 	
-	function _CartItemAddressWrapper($cart_address_struct, $sku, $cart_item_index=null) {
+	function __construct($cart_address_struct, $sku, $cart_item_index=null) {
 		$this->setCartItemIndex($cart_item_index);
 		$this->setCartAddressStruct($cart_address_struct);
 		$this->setSku($sku);
@@ -458,7 +445,7 @@ class CartShipmentFacilitator {
 	
 	var $_isInitialized = false;
 	
-	function CartShipmentFacilitator($customer_id, $cart) {
+	function __construct($customer_id, $cart) {
 		$this->setCustomerId($customer_id);
 		$this->setCart($cart);
 		$this->setCartItems($cart->getCartItems());

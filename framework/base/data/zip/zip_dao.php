@@ -10,7 +10,7 @@
 class ZipDAO extends DataAccessObject {
 	var $modelName = 'ZipStruct';
 	
-	function ZipDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('zips');
 	}
 	

@@ -15,7 +15,7 @@ class RestrictionSkuDAO extends DataAccessobject {
 	var $modelName = 'RestrictionSkuStruct';
 	var $updateFields = array('created', 'created_by', 'discount_restriction_id', 'sku_id', 'updated', 'updated_by');
 	
-	function RestrictionSkuDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('restrictions_skus');
 	}
 	

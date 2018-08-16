@@ -14,7 +14,7 @@ FrameworkManager::loadStruct('store');
 class TaxDAO extends DataAccessObject {
 	var $modelName = 'TaxStruct';
 	var $updateFields = array('created', 'created_by', 'name', 'updated', 'updated_by');
-	function TaxDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('taxes');
 	}
 	

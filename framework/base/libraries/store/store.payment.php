@@ -1,74 +1,7 @@
 <?php
 
 // Payment Structure
-/*
-class PaymentInfo {
-	var $_authorizationCode;
-	var $_bankAccountName;
-	var $_bankAccountNumber;
-	var $_bankAccountType;
-	var $_bankName;
-	var $_bankRoutingNumber;
-	var $_billingAddressId;
-	var $_checkNumber;
-	var $_confirmationCode;
-	var $_creditCardCsc;
-	var $_creditCardExpiration;
-	var $_creditCardName;
-	var $_creditCardNumber;
-	var $_creditCardType;
-	var $_licenseDob;
-	var $_licenseNumber;
-	var $_licenseState;
-	var $_paymentOptionId;
-	var $_textResponse;
-	
-	function PaymentInfo($payment_info_struct=null) {
-		if (!is_null($payment_info_struct)) {
-		}
-	}
-	
-	function getAuthorizationCode() { return $this->_authorizationCode; }
-	function getBankAccountName() { return $this->_bankAccountName; }
-	function getBankAccountNumber() { return $this->_bankAccountNumber; }
-	function getBankAccountType() { return $this->_bankAccountType; }
-	function getBankName() { return $this->_bankName; }
-	function getBankRoutingNumber() { return $this->_bankRoutingNumber; }
-	function getBillingAddressId() { return $this->_billingAddressId; }
-	function getCheckNumber() { return $this->_checkNumber; }
-	function getConfirmationCode() { return $this->_confirmationCode; }
-	function getCreditCardCsc() { return $this->_creditCardCsc; }
-	function getCreditCardExpiration() { return $this->_creditCardExpiration; }
-	function getCreditCardName() { return $this->_creditCardName; }
-	function getCreditCardNumber() { return $this->_creditCardNumber; }
-	function getCreditCardType() { return $this->_creditCardType; }
-	function getLicenseDob() { return $this->_licenseDob; }
-	function getLicenseNumber() { return $this->_licenseNumber; }
-	function getLicenseState() { return $this->_licenseState; }
-	function getPaymentOptionId() { return $this->_paymentOptionId; }
-	function getTextResponse() { return $this->_textResponse; }
-	
-	function setAuthorizationCode($authorization_code) { $this->_authorizationCode = $authorization_code; }
-	function setBankAccountName($bank_account_name) { $this->_bankAccountName = $bank_account_name; }
-	function setBankAccountNumber($bank_account_number) { $this->_bankAccountNumber = $bank_account_number; }
-	function setBankAccountType($bank_account_type) { $this->_bankAccountType = $bank_account_type; }
-	function setBankName($bank_name) { $this->_bankName = $bank_name; }
-	function setBankRoutingNumber($bank_routing_number) { $this->_bankRoutingNumber = $bank_routing_number; }
-	function setBillingAddressId($billing_address_id) { $this->_billingAddressId = $billing_address_id; }
-	function setCheckNumber($check_number) { $this->_checkNumber = $check_number; }
-	function setConfirmationCode($confirmation_code) { $this->_confirmationCode = $confirmation_code; }
-	function setCreditCardCsc($credit_card_csc) { $this->_creditCardCsc = $credit_card_csc; }
-	function setCreditCardExpiration($credit_card_expiration) { $this->_creditCardExpiration = $credit_card_expiration; }
-	function setCreditCardName($credit_card_name) { $this->_creditCardName = $credit_card_name; }
-	function setCreditCardNumber($credit_card_number) { $this->_creditCardNumber = $credit_card_number; }
-	function setCreditCardType($credit_card_type) { $this->_creditCardType = $credit_card_type; }
-	function setLicenseDob($license_dob) { $this->_licenseDob = $license_dob; }
-	function setLicenseNumber($license_number) { $this->_licenseNumber = $license_number; }
-	function setLicenseState($license_state) { $this->_licenseState = $license_state; }
-	function setPaymentOptionId($payment_option_id) { $this->_paymentOptionId = $payment_option_id; }
-	function setTextResponse($text_response) { $this->_textResponse = $text_response; }
-}
-*/
+
 class IPaymentOption {
 	var $_errors = array();
 	var $_order;
@@ -226,7 +159,7 @@ class PaymentOption {
 	var $_payment; // OrderPayment
 	var $_params; // Dictionary
 	
-	function PaymentOption() {
+	function __construct() {
 		// Load required database structure
 		FrameworkManager::loadStruct('orderpayment');
 		

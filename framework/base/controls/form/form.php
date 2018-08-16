@@ -7,7 +7,7 @@ class FormControl extends WebControl {
 	#var $renderOnRoot = false;
 	#var $elements = array();
 	private $formFieldContainer;
-	function FormControl($init_array=array()) {
+	function __construct($init_array=array()) {
 		WebControl::WebControl($init_array);
 		$this->formFieldContainer = new FormElementContainer();
 		$this->formFieldContainer->setOption('labelPosition', LABEL_POS_TABLE);

@@ -32,7 +32,7 @@ class LoginControl extends WebControl {
 	// Form Info
 	var $m_formAction		= null;
 
-	function LoginControl($init_array=array()) {
+	function __construct($init_array=array()) {
 		if (empty($this->m_formAction)) $this->m_formAction = ConfigurationManager::get('DIR_WS_HOME') . 'login.html';
 		WebControl::WebControl($init_array);
 	}

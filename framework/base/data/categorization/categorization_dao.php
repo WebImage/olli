@@ -15,7 +15,7 @@ class CategorizationDAO extends DataAccessObject {
 	var $modelName = 'Categorization';
 	var $primaryKey = 'id';
 	var $updateFields = array('category_id', 'created', 'created_by', 'object_id', 'object_type_id', 'updated', 'updated_by');
-	function CategorizationDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('categorization');
 	}
 }

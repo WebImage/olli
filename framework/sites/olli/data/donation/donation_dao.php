@@ -6,7 +6,7 @@ class DonationDAO extends DataAccessObject {
 	var $updateFields = array('amount', 'comments', 'created', 'created_by', 'is_anonymous', 'is_corporation', 'tribute_name', 'tribute_type', 'tribute_description', 'updated', 'updated_by');
 	var $primaryKey = 'order_sku_id';
 	var $modelName = 'DonationStruct';
-	function DonationDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('donations');
 	}
 	

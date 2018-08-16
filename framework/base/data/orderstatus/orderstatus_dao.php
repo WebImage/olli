@@ -15,7 +15,7 @@ class OrderStatusDAO extends DataAccessObject {
 	var $modelName = 'OrderStatusStruct';
 	var $updateFields = array('created', 'created_by', 'enable', 'friendly_name', 'key', 'sortorder', 'updated', 'updated_by');
 	
-	function OrderStatusDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('order_status');
 	}
 	

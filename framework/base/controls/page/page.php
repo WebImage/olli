@@ -8,7 +8,7 @@ class PageControl extends WebControl {
 	var $post_init_code = array();
 	var $attach_init_code = array();
 	var $render_code = array();
-	function PageControl($init_array=array()) {
+	function __construct($init_array=array()) {
 		WebControl::WebControl($init_array);
 	}
 	function loadPlaceHolderContent($page_id) {}

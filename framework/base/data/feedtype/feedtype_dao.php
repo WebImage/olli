@@ -15,7 +15,7 @@ class FeedTypeDAO extends DataAccessObject {
 	var $primaryKey = 'id';
 	var $modelName = 'FeedTypeStruct';
 	var $updateFields = array('created', 'created_by', 'name', 'updated', 'updated_by');
-	function FeedTypeDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('feed_types');
 	}
 	

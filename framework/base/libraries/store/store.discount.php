@@ -15,7 +15,7 @@ class Discount {
 	var $_site_id;
 	var $_start_date;
 
-	function Discount($discount_struct) {
+	function __construct($discount_struct) {
 		$this->setDescription($discount_struct->description);
 		$this->setDiscountTypeId($discount_struct->discount_type_id);
 		$this->setEnable($discount_struct->enable);

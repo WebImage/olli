@@ -15,7 +15,7 @@ class ShippingPackageDAO extends DataAccessObject {
 	var $modelName = 'ShippingPackageStruct';
 	var $updateFields = array('created', 'created_by', 'package_id', 'package_name', 'shipping_option_id', 'updated', 'updated_by');
 	
-	function ShippingPackageDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('shipping_packages');
 	}
 	

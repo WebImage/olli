@@ -15,7 +15,7 @@ class DiscountRestrictionDAO extends DataAccessObject {
 	var $modelName = 'DiscountRestrictionStruct';
 	var $updateFields = array('coupon_code', 'created', 'created_by', 'discount_id', 'limit_number', 'limit_type_id', 'min_items', 'min_order_total', 'purchase_date', 'restriction_type_id', 'updated', 'updated_by', 'within_days');
 	
-	function DiscountRestrictionDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('discount_restrictions');
 	}
 	

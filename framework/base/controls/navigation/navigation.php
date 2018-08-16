@@ -16,7 +16,7 @@ class NavigationControl extends WebControl {
 	var $m_includeRoot = false;
 	var $m_levelsToInclude = 1;
 	
-	function NavigationControl($init_array=array()) {
+	function __construct($init_array=array()) {
 		WebControl::WebControl($init_array);
 	}
 	

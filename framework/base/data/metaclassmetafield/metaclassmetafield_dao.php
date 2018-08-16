@@ -13,7 +13,7 @@ FrameworkManager::loadStruct('metaclassmetafield');
 
 class MetaClassMetaFieldDAO extends DataAccessObject {
 	var $modelName = 'MetaClassMetaFieldStruct';
-	function MetaClassMetaFieldDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('meta_classes_meta_fields');
 	}
 	function getMetaFieldsByMetaClassId($meta_class_id, $include_system_fields=true) {

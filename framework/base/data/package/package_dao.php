@@ -15,7 +15,7 @@ class PackageDAO extends DataAccessObject {
 	var $modelName = 'PackageStruct';
 	var $updateFields = array('created', 'created_by', 'height', 'length', 'name', 'updated', 'updated_by', 'width');
 	
-	function PackageDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('packages');
 	}
 	

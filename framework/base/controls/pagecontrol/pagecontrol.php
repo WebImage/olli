@@ -43,7 +43,7 @@ class PageControlControl extends WebControl {
 	var $m_config = array();
 	var $m_configPosted = false;
 	
-	function PageControlControl($init_obj) {
+	function __construct($init_obj) {
 		WebControl::WebControl();
 		
 		$this->m_config = Control::ParseConfigString($init_obj->config);

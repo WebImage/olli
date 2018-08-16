@@ -18,7 +18,7 @@ class CartDAO extends DataAccessObject {
 	var $modelName = 'CartStruct';
 	var $updateFields = array('created', 'created_by', 'customer_id', 'quantity', 'session_key', 'sku_id', 'updated', 'updated_by');
 	
-	function CartDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('cart');
 	}
 	

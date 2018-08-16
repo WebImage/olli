@@ -5,7 +5,7 @@ FrameworkManager::loadControl('html');
 class LinkControl extends WebControl {
 	var $m_wrapOutput = '<a%s>%s</a>';
 	var $m_href;
-	function LinkControl($init=array()) {
+	function __construct($init=array()) {
 		WebControl::WebControl($init);
 		$this->addPassThru('href');
 		

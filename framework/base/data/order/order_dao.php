@@ -16,7 +16,7 @@ class OrderDAO extends DataAccessObject {
 	//var $updateFields = array('affiliate_id', 'affiliate_percent', 'authorization_code', 'bank_account_name', 'bank_account_number', 'bank_account_type', 'bank_name', 'bank_routing_number', 'billing_address_id', 'check_number', 'completed', 'confirmation_code', 'created', 'created_by', 'credit_card_csc', 'credit_card_expiration', 'credit_card_name', 'credit_card_number', 'credit_card_type', 'currency_id', 'customer_discount', 'customer_id', 'email', 'license_number', 'license_state', 'license_dob', 'order_authorization_code', 'order_status_id', 'payment_type', 'shipping_cost', 'site_id', 'tax', 'total', 'updated', 'updated_by');
 	var $updateFields = array('affiliate_id', 'affiliate_percent', 'completed', 'created', 'created_by', 'customer_discount', 'customer_id', 'email', 'order_authorization_code', 'order_status_id', 'shipping_cost', 'shipping_method_id', 'shipping_type', 'site_id', 'tax', 'total', 'updated', 'updated_by');
 
-	function OrderDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('orders');
 	}
 	

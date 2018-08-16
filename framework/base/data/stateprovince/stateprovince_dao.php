@@ -15,7 +15,7 @@ class StateProvinceDAO extends DataAccessObject {
 	var $modelName = 'StateProvinceStruct';
 	var $updateFields = array('abbrev', 'country_id', 'created', 'created_by', 'enable', 'name', 'updated', 'updated_by');
 	
-	function StateProvinceDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('state_provinces');
 	}
 	

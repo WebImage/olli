@@ -15,7 +15,7 @@ class ProductDAO extends DataAccessObject {
 	var $modelName = 'ProductStruct';
 	var $primaryKey = 'id';
 	var $updateFields = array('code', 'created', 'created_by', 'description', 'enable', 'is_inherited', 'manufacturer_id', 'meta_class_id', 'extendable_id', 'name', 'template_id', 'updated', 'updated_by');
-	function ProductDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('products');
 	}
 	

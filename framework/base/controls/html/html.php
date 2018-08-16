@@ -12,7 +12,7 @@ class HtmlControl extends WebControl {
 	var $m_struct; // Associate control to a specific data structure at /data/[m_struct]/[m_struct]_strucutre.php
 	var $m_structKey; // Use only when "id"s might conflict on the page
 
-	function HtmlControl($init=array()) {
+	function __construct($init=array()) {
 		WebControl::WebControl($init);
 		$this->addPassThru('name');
 	}

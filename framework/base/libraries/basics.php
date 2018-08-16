@@ -228,22 +228,7 @@ class ProviderConfiguration extends Dictionary {}
 class ProviderBase {
 	private $name; // String
 	private $config; // ProviderDictionary
-	
-	/**
-	 * Not needed for implementation:
-	 *
-	 *	var $m_name; // Name this provider will be referenced by
-	 *	var $m_classFile; // Physical location of class file
-	 *	var $m_className; // Class name
-	 *	var $m_applicationName; // The application this provider is associated with
-	 *
-	 *	function ProviderBase($name, $class_file, $class_name, $application_name) {
-	 *		$this->m_name = $name;
-	 *		$this->m_classFile = PathManager::translate($class_file);
-	 *		$this->m_className = $class_name;
-	 *		$this->m_applicationName = $application_name;
-	 *	}
-	 */
+
 	function init($name, $config=null) {
 		$this->name = $name;
 		if (is_null($config) || (is_object($config) && is_a($config, 'ProviderDictionary'))) $config = new ProviderDictionary();
@@ -723,7 +708,7 @@ class Roles {
 class Permission {
 	var $m_create, $m_read, $m_update, $m_delete; // Permissions
 	
-	function Permission($create, $read, $update, $delete) {
+	function __construct($create, $read, $update, $delete) {
 		$this->m_create = $create;
 		$this->m_read = $read;
 		$this->m_update = $update;

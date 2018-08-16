@@ -15,7 +15,7 @@ class FeedCategoryDAO extends DataAccessObject {
 	var $primaryKey = 'id';
 	var $modelName = 'FeedCategoryStruct';
 	var $updateFields = array('created', 'created_by', 'description', 'name', 'feed', 'updated', 'updated_by');
-	function FeedCategoryDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('feed_categories');
 	}
 	

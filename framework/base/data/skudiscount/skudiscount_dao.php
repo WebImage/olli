@@ -15,7 +15,7 @@ class SkuDiscountDAO extends DataAccessObject {
 	var $modelName = 'SkuDiscountStruct';
 	var $updateFields = array('created', 'created_by', 'discount_id', 'sku_id', 'updated', 'updated_by');
 	
-	function SkuDiscountDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('skus_discounts');
 	}
 	

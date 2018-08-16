@@ -15,7 +15,7 @@ class ShippingMethodParameterDAO extends DataAccessObject {
 	var $modelName = 'ShippingMethodParameterStruct';
 	var $updateFields = array('created', 'created_by', 'parameter', 'shipping_method_id', 'updated', 'updated_by', 'value');
 	
-	function ShippingMethodParameterDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('shipping_method_parameters');
 	}
 	

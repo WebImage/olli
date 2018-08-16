@@ -78,7 +78,7 @@ $dl_category_list->setData($data_child_categories);
 
 /*class CategoryView {
 	var $_categoryId;
-	function CategoryView($id) {
+	function __construct($id) {
 		$this->_categoryId = $id;
 	}
 	

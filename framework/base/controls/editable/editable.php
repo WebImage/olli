@@ -36,7 +36,7 @@ class EditableControl extends DataWebControl {
 	var $m_config = array();
 	var $m_configChanged = false;
 	
-	function EditableControl($init=array()) {
+	function __construct($init=array()) {
 		DataWebControl::DataWebControl($init);
 		
 		if (strlen($this->getId()) == 0) {

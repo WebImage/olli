@@ -15,7 +15,7 @@ class ManufacturerDAO extends DataAccessObject {
 	var $modelName = 'ManufacturerStruct';
 	var $updateFields = array('created', 'created_by', 'image', 'name', 'updated', 'updated_by', 'website');
 	
-	function ManufacturerDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('manufacturers');
 	}
 	

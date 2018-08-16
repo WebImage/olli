@@ -15,7 +15,7 @@ class DiscountDAO extends DataAccessObject {
 	var $modelName = 'DiscountStruct';
 	var $updateFields = array('created', 'created_by', 'description', 'discount_type_id', 'enable', 'end_date', 'fixed_price', 'name', 'percentage', 'quantity', 'shipping_method_id', 'start_date', 'updated', 'updated_by');
 
-	function DiscountDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('discounts');
 	}
 	

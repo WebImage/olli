@@ -15,7 +15,7 @@ class SiteDAO extends DataAccessObject {
 	var $modelName = 'SiteStruct';
 	var $updateFields = array('company_id', 'created', 'created_by', 'domain', 'environment', 'is_remote', 'key', 'name', 'updated', 'updated_by');
 	
-	function SiteDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('sites');
 	}
 	function getAllSites() {

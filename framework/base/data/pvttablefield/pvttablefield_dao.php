@@ -16,7 +16,7 @@ class PvtTableFieldDAO extends DataAccessObject {
 	var $updateFields = array('choice_type', 'choices', 'config', 'default_value', 'field_type', 'is_builtin', 'label', 'required', 'sortorder');
 	var $primaryKey = array('name', 'table');
 	
-	function PvtTableFieldDAO() { $this->tableName = DatabaseManager::getTable('pvt_table_fields'); }
+	function __construct() { $this->tableName = DatabaseManager::getTable('pvt_table_fields'); }
 	
 	function getTableFieldByTableField($table, $field_name) {
 		$sql_select = "

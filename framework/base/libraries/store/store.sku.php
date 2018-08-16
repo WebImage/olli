@@ -31,7 +31,7 @@ class SkuBase extends ExtendableObjectBase {
 	var $_warehouseId;
 	var $_weight;
 
-	function SkuBase($sku_struct=null) {
+	function __construct($sku_struct=null) {
 		if (!is_null($sku_struct)) {
 			$this->setCode($sku_struct->code);
 			$this->setCreated($sku_struct->created);
@@ -392,7 +392,7 @@ class Sku {
 	var $_warehouseId;
 	var $_weight;
 	
-	function Sku($sku_struct=null) {
+	function __construct($sku_struct=null) {
 		$this->setCode($sku_struct->code);
 		$this->setCreated($sku_struct->created);
 		$this->setCreatedBy($sku_struct->created_by);

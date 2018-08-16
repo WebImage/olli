@@ -16,7 +16,7 @@ class MemberTermDAO extends DataAccessObject {
 	var $modelName = 'MemberTermStruct';
 	var $updateFields = array('created', 'created_by', 'note', 'order_sku_id', 'updated', 'updated_by');
 	var $primaryKey = array('membership_id', 'term_id');
-	function MemberTermDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('members_terms');
 	}
 	

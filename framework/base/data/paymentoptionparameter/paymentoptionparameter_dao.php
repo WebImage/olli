@@ -15,7 +15,7 @@ class PaymentOptionParameterDAO extends DataAccessObject {
 	var $modelName = 'PaymentOptionParameterStruct';
 	var $updateFields = array('created', 'created_by', 'payment_option_id', 'parameter', 'updated', 'updated_by', 'value');
 
-	function PaymentOptionParameterDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('payment_option_parameters');
 	}
 	

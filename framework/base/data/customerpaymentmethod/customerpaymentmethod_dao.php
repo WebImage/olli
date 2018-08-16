@@ -15,7 +15,7 @@ class CustomerPaymentMethodDAO extends DataAccessObject {
 	var $modelName = 'CustomerPaymentMethodStruct';
 	var $updateFields = array('bank_account_name', 'bank_account_number', 'bank_account_type', 'bank_name', 'bank_routing_number', 'billing_address_id', 'check_number', 'created', 'created_by', 'credit_card_csc', 'credit_card_expiration', 'credit_card_name', 'credit_card_number', 'credit_card_type', 'customer_discount', 'customer_id', 'license_number', 'license_state', 'license_dob', 'payment_option_id', 'updated', 'updated_by');
 	
-	function CustomerPaymentMethodDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('customer_payment_methods');
 	}
 	

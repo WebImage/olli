@@ -2,7 +2,7 @@
 
 class EditableMediaControl extends EditableControl {
 	var $m_windowMode = 'Standalone';
-	function EditableMediaControl($init=array()) {
+	function __construct($init=array()) {
 		EditableControl::EditableControl($init);
 	}	
 }

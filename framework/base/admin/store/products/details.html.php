@@ -14,7 +14,7 @@ class ProductView {
 	var $_pictures;
 	var $_downloads;
 	
-	function ProductView($product) {
+	function __construct($product) {
 	}
 }
 <cms:ProductView>

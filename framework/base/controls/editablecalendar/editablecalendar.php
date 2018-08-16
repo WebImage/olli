@@ -7,7 +7,7 @@ class EditableCalendarControl extends EditableControl {
 	var $m_numOfMonths;
 	var $m_startMonth;
 	
-	function EditableCalendarControl($init_array=array()) {
+	function __construct($init_array=array()) {
 		EditableControl::EditableControl($init_array);
 	}
 

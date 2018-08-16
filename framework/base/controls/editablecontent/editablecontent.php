@@ -16,7 +16,7 @@ class EditableContentControl extends EditableControl {
 	 */
 	var $m_headerFormat = 'h1'; 
 	
-	function EditableContentControl($init=array()) {
+	function __construct($init=array()) {
 		EditableControl::EditableControl($init);
 	}
 

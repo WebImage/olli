@@ -88,7 +88,7 @@ class ProductView {
 	var $_pictures;
 	var $_downloads;
 	
-	function ProductView($product_base) {
+	function __construct($product_base) {
 	}
 }
 

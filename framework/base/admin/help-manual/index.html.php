@@ -15,7 +15,7 @@ class HelpEntry {
 	var $sectionId;
 	var $sections = array(); // Array of HelpEntry
 	var $depth = 0;
-	function HelpEntry($title, $toc_title, $section_id, $body, $sections, $depth=0) {
+	function __construct($title, $toc_title, $section_id, $body, $sections, $depth=0) {
 		$this->title = $title;
 		$this->tocTitle = $toc_title;
 		$this->sectionId = $section_id;

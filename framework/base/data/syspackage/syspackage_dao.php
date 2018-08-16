@@ -15,7 +15,7 @@ FrameworkManager::loadStruct('syspackage');
 class SysPackageDAO extends DataAccessObject {
 	var $modelName = 'SysPackageStruct';
 	var $updateFields = array('description', 'enable', 'files', 'name', 'version');
-	function SysPackageDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('sys_packages');
 	}
 	

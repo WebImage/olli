@@ -20,14 +20,14 @@ FrameworkManager::loadStruct('store'); // Needed for Order & OrderHelper
 
 class _OrderShipment {
 	var $_orderShipmentStruct;
-	function _OrderShipment($order_shipment_struct) {
+	function __construct($order_shipment_struct) {
 		$this->_orderShipmentStruct = $order_shipment_struct;
 	}
 }
 
 class _OrderSkuShipment {
 	var $_orderSkuShipmentStruct;
-	function _OrderSkuShipment($order_sku_shipment_struct) {
+	function __construct($order_sku_shipment_struct) {
 		$this->_orderSkuShipmentStruct = $order_sku_shipment_struct;
 	}
 }
@@ -40,7 +40,7 @@ class Order {
 	var $_orderDiscounts = array();
 	var $_errors = array();
 	
-	function Order($order_struct=null) {
+	function __construct($order_struct=null) {
 		if (is_null($order_struct)) {
 			$order_struct = new OrderStruct();
 		}

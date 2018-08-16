@@ -15,7 +15,7 @@ class OrderSkuShipmentDAO extends DataAccessObject {
 	var $modelName = 'OrderSkuShipmentStruct';
 	var $updateFields = array('created', 'created_by', 'order_shipment_id', 'order_sku_id', 'quantity', 'shipped', 'updated', 'updated_by');
 	
-	function OrderSkuShipmentDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('order_sku_shipments');
 	}
 	

@@ -12,7 +12,7 @@ class OrderPaymentDAO extends DataAccessObject {
 	var $modelName = 'PaymentStruct';
 	var $updateFields = array('authorization_code', 'charge', 'created', 'created_by', 'customer_payment_method_id', 'order_id', 'status', 'updated', 'updated_by');
 	
-	function OrderPaymentDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('order_payments');
 	}
 	

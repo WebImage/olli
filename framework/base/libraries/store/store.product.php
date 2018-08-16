@@ -16,7 +16,7 @@ class ProductBase extends ExtendableObjectBase {
 	
 	// Lowest sku price from sku table
 	var $_skuPrice;
-	function ProductBase($product_struct=null) {
+	function __construct($product_struct=null) {
 		if (!is_null($product_struct) && is_object($product_struct)) {
 			$this->setCode($product_struct->code);
 			$this->setCreated($product_struct->created);
@@ -214,7 +214,7 @@ class ProductBase extends ExtendableObjectBase {
 }
 
 class Product {
-	function Product($product_struct=null) {
+	function __construct($product_struct=null) {
 		$this->setCode($product_struct->code);
 		$this->setCreated($product_struct->created);
 		$this->setCreatedBy($product_struct->created_by);

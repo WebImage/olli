@@ -15,7 +15,7 @@ FrameworkManager::loadStruct('speaker');
 class SpeakerDAO extends DataAccessObject {
 	var $modelName = 'SpeakerStruct';
 	var $updateFields = array('created','created_by','date','description','enable','location','name','speaker','time','updated','updated_by');
-	function SpeakerDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('speaker_series');
 	}
 	function getSpeakers() {

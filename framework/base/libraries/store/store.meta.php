@@ -23,7 +23,7 @@ class ObjectMetaField {
 	var $m_fieldId;
 	var $m_value;
 	var $m_primaryKeyValue; // Actual primary key (id) of extended/meta class table
-	function ObjectMetaField($meta_object_owner, $meta_field, $value) {
+	function __construct($meta_object_owner, $meta_field, $value) {
 		$this->m_owner = $meta_object_owner;
 		$this->m_field = $meta_field;
 		$this->m_fieldId = $meta_field->id;
@@ -321,7 +321,7 @@ class ExtendableObjectBase {
 	var $_id; // MetaObjectId;
 	var $_metaFields = array(); // MetaFieldCollection
 	
-	function ExtendableObjectBase($meta_class_id, $meta_object_id) {
+	function __construct($meta_class_id, $meta_object_id) {
 		$this->setMetaClassId($meta_class_id);
 		$this->setId($meta_object_id);
 	}

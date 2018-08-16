@@ -16,7 +16,7 @@ class AcademicYearDAO extends DataAccessObject {
 	var $modelName = 'AcademicYearStruct';
 	var $updateFields = array('enable');
 	var $primaryKey = 'name';
-	function AcademicYearDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('academic_years');
 	}
 	

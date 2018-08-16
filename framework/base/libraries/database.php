@@ -475,7 +475,7 @@ class DAOSearch {
 	var $_currentPage = 1;
 	var $_resultsPerPage;
 	
-	function DAOSearch($table_key, $current_page=null, $results_per_page=null) {
+	function __construct($table_key, $current_page=null, $results_per_page=null) {
 		$this->setTableKey($table_key);
 		$this->setCurrentPage($current_page);
 		$this->setResultsPerPage($results_per_page);
@@ -613,7 +613,7 @@ class DAOSearchFieldNotNull extends DAOSearchFieldWithOperator { function getQue
 
 class DAOSearchFieldWildcard extends DAOSearchField {
 	var $_value, $_wildcard;
-	function DAOSearchFieldWildcard($table_key, $field_key, $value, $wildcard=false) {
+	function __construct($table_key, $field_key, $value, $wildcard=false) {
 		parent::__construct($table_key, $field_key, $value);
 		$this->isWildcard($wildcard);
 	}

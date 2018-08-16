@@ -14,7 +14,7 @@ FrameworkManager::loadStruct('pvtapp');
 class PvtAppDAO extends DataAccessObject {
 	var $modelName = 'PvtAppStruct';
 	var $updateFields = array('name');
-	function PvtAppDAO() { $this->tableName = DatabaseManager::getTable('pvt_apps'); }
+	function __construct() { $this->tableName = DatabaseManager::getTable('pvt_apps'); }
 }
 
 ?>

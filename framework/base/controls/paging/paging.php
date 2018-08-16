@@ -62,7 +62,7 @@ class PagingControl extends WebControl {
 	
 	var $m_forControlId; // Use specified page control for result set
 	
-	function PagingControl($init_array=array()) {
+	function __construct($init_array=array()) {
 		WebControl::WebControl($init_array);
 	}
 	

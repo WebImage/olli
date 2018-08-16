@@ -16,7 +16,7 @@ class PvtFieldTypeDAO extends DataAccessObject {
 	var $modelName = 'PvtFieldTypeStruct';
 	var $updateFields = array('created','created_by', 'data_field_class', 'element_class', 'name','sortorder','updated','updated_by','visible');
 	var $primaryKey = 'key';
-	function PvtFieldTypeDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('pvt_field_types');
 	}
 	function getFieldTypes() {

@@ -16,7 +16,7 @@ class CustomerCartPaymentDAO extends DataAccessObject {
 	var $modelName = 'CustomerCartPaymentStruct';
 	var $updateFields = array('charge', 'created', 'created_by', 'customer_id', 'customer_payment_method_id', 'order_payment_id', 'updated', 'updated_by');
 	
-	function CustomerCartPaymentDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('customer_cart_payments');
 	}
 	

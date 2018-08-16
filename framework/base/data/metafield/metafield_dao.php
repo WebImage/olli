@@ -15,7 +15,7 @@ class MetaFieldDAO extends DataAccessObject {
 	var $primaryKey = 'id';
 	var $modelName = 'MetaFieldStruct';
 	var $updateFields = array('allow_nulls', 'allow_search', 'created', 'created_by', 'data_type_id', 'description', 'friendly_name', 'length', 'name', 'save_history', 'store_id', 'system_meta_class_id', 'updated', 'updated_by');
-	function MetaFieldDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('meta_fields');
 	}
 	

@@ -15,7 +15,7 @@ class OrderShipmentDAO extends DataAccessObject {
 	var $modelName = 'OrderShipmentStruct';
 	var $updateFields = array('charge', 'created', 'created_by', 'customer_address_id', 'id', 'order_id', 'shipping_cost', 'shipment_date', 'shipment_details', 'shipping_method_id', 'shipment_status_id', 'tax', 'tracking_number', 'updated', 'updated_by');
 
-	function OrderShipmentDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('order_shipments');
 	}
 	function getOrderShipmentsByOrderId($order_id) {

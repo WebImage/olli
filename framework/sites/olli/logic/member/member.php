@@ -26,7 +26,7 @@ class MemberSkuStruct {
 class MemberSkuDAO extends DataAccessObject {
 	var $updateFields  = array('created', 'created_by', 'id', 'num_free_courses', 'num_terms', 'object_id', 'role', 'terms_same_year', 'updated', 'updated_by');
 	var $modelName = 'MemberSkuStruct';
-	function MemberSkuDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('skus_members');
 	}
 	function getMemberSkuByObjectId($object_id) {

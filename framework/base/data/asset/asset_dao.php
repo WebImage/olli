@@ -31,7 +31,7 @@ class AssetDAO extends DataAccessObject {
 
 	var $updateFields = array('caption', 'created', 'created_by', 'asset_type_id', 'category_id', 'config', 'description', 'display_date', 'file_src', 'height', 'manageable', 'options', 'original_file_name', 'type_id', 'width', 'updated', 'updated_by');
 	
-	function AssetDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('assets');
 	}
 	

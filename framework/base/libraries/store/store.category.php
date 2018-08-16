@@ -16,7 +16,7 @@ class CategoryBase extends ExtendableObjectBase {
 	var $_updated;
 	var $_updated_by;
 
-	function CategoryBase($category_struct=null) {
+	function __construct($category_struct=null) {
 		if (!is_null($category_struct)) {
 			$this->setCreated($category_struct->created);
 			$this->setCreatedBy($category_struct->created_by);

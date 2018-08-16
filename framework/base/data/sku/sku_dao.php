@@ -16,7 +16,7 @@ class SkuDAO extends DataAccessObject {
 	var $primaryKey = 'id';
 	var $updateFields = array('code', 'created', 'created_by', 'cycle_length', 'cycle_mode', 'currency_id', 'description', 'enable', 'extendable_id', 'license_agreement_id', 'max_cycles_count', 'meta_class_id', 'name', 'out_of_stock_visible', 'package_id', 'price', 'product_id', 'reorder_min_qty', 'reserve_qty', 'ship_enabled', 'sku_template_id', 'sku_type', 'sn_package_id', 'sortorder', 'stock_qty', 'tax_category_id', 'updated', 'updated_by', 'visible', 'warehouse_id', 'weight');
 	
-	function SkuDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('skus');
 	}
 	

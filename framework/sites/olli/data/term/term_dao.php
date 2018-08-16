@@ -15,7 +15,7 @@ FrameworkManager::loadStruct('term');
 class TermDAO extends DataAccessObject {
 	var $modelName = 'TermStruct';
 	var $updateFields = array('academic_year','enable','name','registration_start','registration_end','term_start','term_end');
-	function TermDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('terms');
 	}
 

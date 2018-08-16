@@ -9,7 +9,7 @@ class IShipmentDelivery {
 class ShipmentDelivery extends IShipmentDelivery { // using extend since we can't use implements
 	var $_methodName;
 	var $_serviceSpeed;
-	function ShipmentDelivery($method_name, $service_speed=null) {
+	function __construct($method_name, $service_speed=null) {
 		$this->setMethodName($method_name);
 		if (!is_null($service_speed)) $this->setServiceSpeed($service_speed);
 	}
@@ -53,7 +53,7 @@ class IShippingGateway {
 class ShippingMethodIdentifier extends IShipmentDelivery {// using extend since we can't use implements
 	var $_methodName;
 	var $_serviceSpeed;
-	function ShippingMethodIdentifier($method_name, $service_speed=null) {
+	function __construct($method_name, $service_speed=null) {
 		$this->_methodName = $method_name;
 		$this->_serviceSpeed = $service_speed;
 	}
@@ -73,7 +73,7 @@ class ShippingPackageOption {
 	//var $_currencyCode; // String
 	var $_price; // Decimal
 	var $_name; // String
-	function ShippingPackageOption($shipping_method_identifier, $name, $price) { //, $currency_code=null) {
+	function __construct($shipping_method_identifier, $name, $price) { //, $currency_code=null) {
 		$this->_id		= $shipping_method_identifier;
 		$this->_name		= $name;
 		$this->_price		= $price;
@@ -91,7 +91,7 @@ class ShippingOption {
 	var $_name;
 	var $_price;
 	
-	function ShippingOption($shipping_method_name, $friendly_name, $price) {
+	function __construct($shipping_method_name, $friendly_name, $price) {
 		$this->_id	= $shipping_method_name;
 		$this->_name	= $friendly_name;
 		$this->_price	= $price;
@@ -169,5 +169,3 @@ class ShippingManager {
 		return $available_options;
 	}
 }
-
-?>

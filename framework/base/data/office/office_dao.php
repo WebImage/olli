@@ -15,7 +15,7 @@ class OfficeDAO extends DataAccessObject {
 	var $modelName = 'OfficeStruct';
 	var $primaryKey = 'id';
 	var $updateFields = array('address1', 'addres2', 'city', 'company', 'contact', 'country_id', 'created', 'created_by', 'email', 'fax', 'is_active', 'is_public', 'is_warehouse', 'name', 'phone1', 'state_province_id', 'updated', 'updated_by', 'zip');
-	function OfficeDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('offices');
 	}
 	function getOfficeById($id) {

@@ -16,7 +16,7 @@ class PvtTableRelationshipDAO extends DataAccessObject {
 	var $modelName = 'PvtTableRelationshipStruct';
 	var $updateFields = array('table1','table1_key','table2','table2_key','type');
 	var $primaryKey = '';
-	function PvtTableRelationshipDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('pvt_table_relationships');
 		$this->setForceInsert(true);
 	}

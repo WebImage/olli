@@ -15,7 +15,7 @@ class PvtTableDAO extends DataAccessObject {
 	var $modelName = 'PvtTableStruct';
 	var $updateFields = array('app_id', 'friendly_name', 'instance_name', 'is_managed');
 	var $primaryKey = 'name';
-	function PvtTableDAO() { $this->tableName = DatabaseManager::getTable('pvt_tables'); }
+	function __construct() { $this->tableName = DatabaseManager::getTable('pvt_tables'); }
 	
 	function getTablesByAppId($app_id) {
 		$sql_select = "

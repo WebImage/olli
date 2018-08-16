@@ -15,7 +15,7 @@ class FeedItemDAO extends DataAccessObject {
 	var $primaryKey = 'id';
 	var $modelName = 'FeedItemStruct';
 	var $updateFields = array('abstract', 'approved', 'approved_by', 'author_id', 'body', 'created', 'created_by', 'enable_comments', 'is_draft', 'feed_category_id', 'feed_id', 'publish_end', 'publish_start', 'short_title', 'title', 'updated', 'updated_by');
-	function FeedItemDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('feed_items');
 	}
 	

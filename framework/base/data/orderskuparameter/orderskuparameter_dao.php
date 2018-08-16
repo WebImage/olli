@@ -15,7 +15,7 @@ class OrderSkuParameterDAO extends DataAccessObject {
 	var $modelName = 'OrderSkuParameterStruct';
 	var $updateFields = array('created', 'created_by', 'order_sku_id', 'parameter', 'updated', 'updated_by', 'value');
 	
-	function OrderSkuParameterDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('order_sku_parameters');
 	}
 	

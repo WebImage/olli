@@ -15,7 +15,7 @@ FrameworkManager::loadStruct('pvtform');
 class PvtFormDAO extends DataAccessObject {
 	var $modelName = 'PvtFormStruct';
 	var $updateFields = array('name', 'table');
-	function PvtFormDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('pvt_forms');
 	}
 	

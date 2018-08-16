@@ -14,7 +14,7 @@ FrameworkManager::loadStruct('store');
 class TaxRegionDAO extends DataAccessObject {
 	var $modelName = 'TaxRegionStruct';
 	var $updateFields = array('country_id', 'created', 'created_by', 'site_id', 'state_province_id', 'updated', 'updated_by', 'zip');
-	function TaxRegionDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('tax_regions');
 	}
 	

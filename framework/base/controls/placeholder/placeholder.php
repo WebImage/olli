@@ -1,7 +1,7 @@
 <?php
 
 class PlaceHolderControl extends WebControl {
-	function PlaceHolderControl($init_array=array()) {
+	function __construct($init_array=array()) {
 		WebControl::WebControl($init_array);
 	}
 }

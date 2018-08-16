@@ -17,7 +17,7 @@ class PvtFormFieldDAO extends DataAccessObject {
 	var $updateFields = array('label','sortorder');
 	var $primaryKey = array('form_id', 'field_name');
 	
-	function PvtFormFieldDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('pvt_form_fields');
 		$this->setForceInsert(true);
 	}

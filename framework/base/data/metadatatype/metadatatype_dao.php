@@ -16,7 +16,7 @@ class MetaDataTypeDAO extends DataAccessObject {
 	var $updateFields = array();
 	var $modelName = 'MetaDataTypeStruct';
 	
-	function MetaDataTypeDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('meta_data_types');
 	}
 	

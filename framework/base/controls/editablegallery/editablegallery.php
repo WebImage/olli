@@ -9,7 +9,7 @@ class EditableGalleryControl extends EditableControl {
 	//var $m_align = "center";
 	var $m_imageSpacing = 20;
 	
-	function EditableGalleryControl($init=array()) {
+	function __construct($init=array()) {
 		EditableControl::EditableControl($init);
 		Page::addScript(ConfigurationManager::get('DIR_WS_GASSETS_JS') . 'jquery/jquery.js');
 		Page::addScript(ConfigurationManager::get('DIR_WS_GASSETS_JS') . 'jquery/thickbox.js');

@@ -15,7 +15,7 @@ class CustomerAddressDAO extends DataAccessObject {
 	var $modelName = 'CustomerAddressStruct';
 	var $updateFields = array('address1', 'address2', 'city', 'company', 'country_id', 'created', 'created_by', 'customer_id', 'fax', 'name', 'phone1', 'state_province_id', 'zip', 'updated', 'updated_by');
 
-	function CustomerAddressDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('customer_addresses');
 	}
 	

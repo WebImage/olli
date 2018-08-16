@@ -9,7 +9,7 @@
  */
 class CalendarDAO extends DataAccessObject {
 	var $modelName = 'CalendarStruct';
-	function CalendarDAO() {
+	function __construct() {
 		$this->tableName
 	}
 }

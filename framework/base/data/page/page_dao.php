@@ -20,7 +20,7 @@ class PageDAO extends DataAccessObject {
 	//var $tableName = TABLE_PAGES;
 	var $primaryKey = 'id';
 	var $updateFields = array('created', 'created_by', 'is_section', 'is_secure', 'meta_key', 'meta_desc', 'page_key', 'page_left', 'page_right', 'page_url', 'parent_id', 'template_id', 'title', 'updated', 'updated_by');
-	function PageDAO() {
+	function __construct() {
 		$this->tableName = DatabaseManager::getTable('pages');
 	}
 	function getPageById($page_id) {

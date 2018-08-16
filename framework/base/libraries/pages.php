@@ -358,12 +358,12 @@ class PageRequest {
 	}
 }
 class PageHeader {
-	function PageHeader() {}
+	function __construct() {}
 	function renderHtml() {}
 }
 class PageHeaderStylesheet extends PageHeader {
 	var $src, $type, $media, $rel;
-	function PageHeaderStylesheet($src, $type='text/css', $media='all', $rel='stylesheet') {
+	function __construct($src, $type='text/css', $media='all', $rel='stylesheet') {
 		$this->src = $src;
 		$this->type = $type;
 		$this->media = $media;
@@ -375,7 +375,7 @@ class PageHeaderStylesheet extends PageHeader {
 }
 class PageHeaderScript extends PageHeader {
 	var $src, $type;
-	function PageHeaderScript($src, $type='text/javascript') { $this->src = $src; $this->type = $type; }
+	function __construct($src, $type='text/javascript') { $this->src = $src; $this->type = $type; }
 	function renderHtml() {
 		return '<script src="' . $this->getSource() . '" type="' . $this->getType() . '"></script>';
 	}
@@ -1064,7 +1064,6 @@ class SiteMap {
 	 * this parameter  from the iniFromXml function.
 	 */
 	var $m_nodes=array();
-	function SiteMap() {}
 	function getNodes() { return $this->m_nodes; }
 	function initFromXml($xml) {
 		FrameworkManager::loadLibrary('xml.compile');
@@ -1162,7 +1161,7 @@ class SiteMapNode { //extends Collection {
 }
 class Link {
 	var $_link, $_title;
-	function Link($link, $title) {
+	function __construct($link, $title) {
 		$this->setLink($link);
 		$this->setTitle($title);
 	}
@@ -1174,15 +1173,13 @@ class Link {
 	
 }
 class BreadCrumbElement extends Link {
-	function BreadCrumbElement($title, $url=null) {
+	function __construct($title, $url=null) {
 		$this->Link($url, $title);
 	}	
 }
 class BreadCrumb {
 	var $_trail = array();
 
-	function BreadCrumb() {
-	}
 	/**
 	 * $link_last_element = true/false = whether to link last element in trail
 	 */

@@ -13,7 +13,7 @@ class EditableFeedControl extends EditableControl {
 	var $m_resultsPerPage;
 	var $m_displayTitle = true;
 		
-	function EditableFeedControl($init_array=array()) {
+	function __construct($init_array=array()) {
 		EditableControl::EditableControl($init_array);
 	}
 	
