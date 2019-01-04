@@ -537,7 +537,7 @@ class DataWebControl extends WebControl {
 	var $m_data;
 	var $m_dataSource = '';
 	function __construct($init=array()) {
-		WebControl::WebControl($init);
+		parent::__construct($init);
 		$this->setData(new Collection());
 		/*
 		if (strlen($this->getDataSource()) > 0) {
@@ -573,13 +573,13 @@ class DataWebControl extends WebControl {
 			$this->setData($data);
 		}
 	}
-	function render() {
+	function render($auto_init=true) {
 		//$test = $this->getData();
 
 		if (strlen($this->getDataSource()) > 0) {
 			$this->bindData();
 		}
-		return WebControl::render();
+		return parent::render($auto_init);
 	}
 }
 

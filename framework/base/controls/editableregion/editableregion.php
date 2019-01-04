@@ -6,7 +6,7 @@ class EditableRegionControl extends DataWebControl {
 	var $m_renderNoContent = true;
 	#var $m_friendlyName;
 	function __construct($init=array()) {
-		DataWebControl::DataWebControl($init);
+		parent::__construct($init);
 	}
 	function getFriendlyName() {
 		$outer_name = $this->getOuterId();

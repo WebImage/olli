@@ -13,7 +13,7 @@ class HtmlControl extends WebControl {
 	var $m_structKey; // Use only when "id"s might conflict on the page
 
 	function __construct($init=array()) {
-		WebControl::WebControl($init);
+		parent::__construct($init);
 		$this->addPassThru('name');
 	}
 	

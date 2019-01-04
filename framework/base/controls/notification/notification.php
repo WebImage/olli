@@ -9,7 +9,7 @@ class NotificationControl extends WebControl {
 	var $m_itemTemplate = '<li class="notificationmsg">%s</li>';
 	
 	function ErrorControl($init_array=array()) {
-		WebControl::WebControl($init_array);
+		parent::__construct($init_array);
 	}
 	function prepareContent() {
 		$output = '';

@@ -17,7 +17,7 @@ class HtmlDataControl extends HtmlControl {
 	var $m_htmlBetweenRows = ''; // i.e. <br />
 	
 	function __construct($init=array()) {
-		HtmlControl::HtmlControl($init);
+		parent::__construct($init);
 		$this->setData(new Collection());
 	}
 	
@@ -76,7 +76,7 @@ class MultipleChoiceControl extends DataWebControl { // Not yet fully integrated
 	var $_betweenTemplate = '';
 	
 	function __construct($init_array=array()) {
-		DataWebControl::DataWebControl($init_array);
+		parent::__construct($init_array);
 		
 		$this->addPassThru('multiple');
 		$this->addPassThru('size');
@@ -168,7 +168,7 @@ class SelectControl extends HtmlDataControl {
 	var $m_textField = 'name';
 	
 	function __construct($init=array()) {
-		HtmlDataControl::HtmlDataControl($init);
+		parent::__construct($init);
 		$this->addPassThru('multiple');
 		$this->addPassThru('size');
 		$this->addPassThru('onchange');

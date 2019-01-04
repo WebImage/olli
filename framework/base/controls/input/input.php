@@ -34,7 +34,7 @@ class InputControl extends HtmlControl {
 	function setStructKey($struct_key) { $this->m_structKey = $struct_key; }
 	
 	function __construct($init=array()) {
-		HtmlControl::HtmlControl($init);
+		parent::__construct($init);
 		$this->addPassThrus(array(
 			'accept',
 			'align',

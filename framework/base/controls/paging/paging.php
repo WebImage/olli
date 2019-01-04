@@ -63,7 +63,7 @@ class PagingControl extends WebControl {
 	var $m_forControlId; // Use specified page control for result set
 	
 	function __construct($init_array=array()) {
-		WebControl::WebControl($init_array);
+		parent::__construct($init_array);
 	}
 	
 	function getMaxPagePositions() { return $this->m_maxPagePositions; }

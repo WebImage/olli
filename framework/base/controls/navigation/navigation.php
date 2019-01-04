@@ -17,7 +17,7 @@ class NavigationControl extends WebControl {
 	var $m_levelsToInclude = 1;
 	
 	function __construct($init_array=array()) {
-		WebControl::WebControl($init_array);
+		parent::__construct($init_array);
 	}
 	
 	function getNavId() { if (empty($this->m_navId)) return false; else return $this->m_navId; }

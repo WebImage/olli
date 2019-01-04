@@ -28,7 +28,7 @@ class ProductBase extends ExtendableObjectBase {
 			$this->setUpdatedBy($product_struct->updated_by);
 			if (isset($product_struct->sku_price)) $this->setPrice($product_struct->sku_price);
 			
-			$this->ExtendableObjectBase($product_struct->meta_class_id, $product_struct->id);
+			parent::__construct($product_struct->meta_class_id, $product_struct->id);
 		}
 	}
 	function getCode() { return $this->_code; }

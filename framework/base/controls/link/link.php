@@ -6,7 +6,7 @@ class LinkControl extends WebControl {
 	var $m_wrapOutput = '<a%s>%s</a>';
 	var $m_href;
 	function __construct($init=array()) {
-		WebControl::WebControl($init);
+		parent::__construct($init);
 		$this->addPassThru('href');
 		
 		if (substr($this->m_href, 0, 2) == '~/') {

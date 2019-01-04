@@ -4,7 +4,7 @@ class IncludeControl extends WebControl {
 	var $m_file;
 	
 	function __construct($array_init=array()) {
-		WebControl::WebControl($array_init);
+		parent::__construct($array_init);
 	}
 	
 	function prepareContent() {

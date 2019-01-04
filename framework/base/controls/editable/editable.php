@@ -37,7 +37,7 @@ class EditableControl extends DataWebControl {
 	var $m_configChanged = false;
 	
 	function __construct($init=array()) {
-		DataWebControl::DataWebControl($init);
+		parent::__construct($init);
 		
 		if (strlen($this->getId()) == 0) {
 			$id = $this->getPlaceholder() . '_' . $this->getFormPageControlId();

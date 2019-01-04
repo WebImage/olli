@@ -45,7 +45,7 @@ class DataListControl extends DataWebControl {
 	var $m_emptyTemplateWrapClassId;
 	
 	function __construct($init=array()) {
-		DataWebControl::DataWebControl($init);
+		parent::__construct($init);
 	}
 
 	function prepareContent() {

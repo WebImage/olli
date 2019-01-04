@@ -10,7 +10,7 @@ class EditableGalleryControl extends EditableControl {
 	var $m_imageSpacing = 20;
 	
 	function __construct($init=array()) {
-		EditableControl::EditableControl($init);
+		parent::__construct($init);
 		Page::addScript(ConfigurationManager::get('DIR_WS_GASSETS_JS') . 'jquery/jquery.js');
 		Page::addScript(ConfigurationManager::get('DIR_WS_GASSETS_JS') . 'jquery/thickbox.js');
 		Page::addStyleSheet(ConfigurationManager::get('DIR_WS_GASSETS_CSS') . 'jquery/thickbox.css');

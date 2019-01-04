@@ -10,7 +10,7 @@ class ErrorControl extends WebControl {
 	var $m_itemTemplate = '<li class="errormsg">%s</li>';
 	
 	function __construct($init_array=array()) {
-		WebControl::WebControl($init_array);
+		parent::__construct($init_array);
 	}
 	function prepareContent() {
 		$output = '';

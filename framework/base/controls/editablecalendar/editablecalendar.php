@@ -8,7 +8,7 @@ class EditableCalendarControl extends EditableControl {
 	var $m_startMonth;
 	
 	function __construct($init_array=array()) {
-		EditableControl::EditableControl($init_array);
+		parent::__construct($init_array);
 	}
 
 	function getScreenLink($edit_mode, $page_control_id) {

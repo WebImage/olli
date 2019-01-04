@@ -14,7 +14,7 @@ class EditableFeedControl extends EditableControl {
 	var $m_displayTitle = true;
 		
 	function __construct($init_array=array()) {
-		EditableControl::EditableControl($init_array);
+		parent::__construct($init_array);
 	}
 	
 	function getFeedId() { if (!empty($this->m_feedId)) return $this->m_feedId; else return false; }

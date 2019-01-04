@@ -11,7 +11,7 @@ class LiteralControl extends WebControl {
 	var $m_htmlTag; // Only used if m_struct is defined;
 	
 	function __construct($init_array=array()) {
-		WebControl::WebControl($init_array);
+		parent::__construct($init_array);
 		$this->addPassThru('for');
 	}
 

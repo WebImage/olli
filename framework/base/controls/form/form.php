@@ -8,7 +8,7 @@ class FormControl extends WebControl {
 	#var $elements = array();
 	private $formFieldContainer;
 	function __construct($init_array=array()) {
-		WebControl::WebControl($init_array);
+		parent::__construct($init_array);
 		$this->formFieldContainer = new FormElementContainer();
 		$this->formFieldContainer->setOption('labelPosition', LABEL_POS_TABLE);
 		$this->formFieldContainer->setOption('tableCellPadding', 5);

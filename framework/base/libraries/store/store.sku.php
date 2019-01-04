@@ -63,7 +63,7 @@ class SkuBase extends ExtendableObjectBase {
 			$this->setWarehouseId($sku_struct->warehouse_id);
 			$this->setWeight($sku_struct->weight);
 			
-			$this->ExtendableObjectBase($sku_struct->meta_class_id, $sku_struct->id);
+			parent::__construct($sku_struct->meta_class_id, $sku_struct->id);
 			MetaHelper::extend($this->getMetaClassId(), $this->getId(), $this); // Might move this to functions that need this so that additional calls can be delayed until absolutely needed
 		}
 	}

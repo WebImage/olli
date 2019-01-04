@@ -34,7 +34,7 @@ class LoginControl extends WebControl {
 	
 	function __construct($init_array=array()) {
 		if (empty($this->m_formAction)) $this->m_formAction = ConfigurationManager::get('DIR_WS_HOME') . 'login.html';
-		WebControl::WebControl($init_array);
+		parent::__construct($init_array);
 	}
 	
 	function prepareContent() {
