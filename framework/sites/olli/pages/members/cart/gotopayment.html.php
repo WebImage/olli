@@ -17,7 +17,7 @@ if ($payment_option = PaymentManager::getPaymentOptionFromFileKey('cashnet')) {
 	$cashnet_fields = array();
 	
 	// Item code - links to OLLI product code
-	$cashnet_fields[] = array('itemcode1',	'HIR2FEE');
+	$cashnet_fields[] = array('itemcode1',	ConfigurationManager::get('CASHNET_ITEM_CODE'));
 	
 	// Description for checkout item
 	$cashnet_fields[] = array('desc1', 		'Store Payment');

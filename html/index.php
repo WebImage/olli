@@ -2,16 +2,17 @@
 
 // Welcome to AthenaCMS
 #header('Location: /backsoon.html');
-$autoload = __DIR__ . '/../vendor/autoload.php';
 
 require_once(__DIR__ . '/../framework/base/config/config.php');
 
-if (file_exists($autoload)) {
-	include_once($autoload);
-	$dotenv = \Dotenv\Dotenv::create(__DIR__ . '/../');
-	$dotenv->safeLoad();
-	ConfigurationManager::set('FILE_ORDER_LOG', getenv('ORDER_LOG'));
-}
+include_once(__DIR__ . '/../vendor/autoload.php');
+$dotenv = \Dotenv\Dotenv::create(__DIR__ . '/../');
+$dotenv->safeLoad();
+ConfigurationManager::set('FILE_ORDER_LOG', getenv('ORDER_LOG'));
+ConfigurationManager::set('CASHNET_URL', getenv('CASHNET_URL') ?: 'https://commerce.cashnet.com/csumbhir2'); // TEST=https://train.cashnet.com/csumbhir2test
+ConfigurationManager::set('CASHNET_ITEM_CODE', getenv('CASHNET_ITEM_CODE') ?: 'HIR2FEE');
+
+echo ConfigurationManager::get('CASHNET_URL');exit;
 
 if (Roles::isUserInRole('AdmBase')) {
     $override_today = Page::get('overridetoday');

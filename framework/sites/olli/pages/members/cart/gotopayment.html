@@ -5,7 +5,7 @@
 	
 		<p>You will now be taken to the payment page.</p>
 		
-		<form method="post" action="https://commerce.cashnet.com/csumbhir2">
+		<form method="post" action="<?php echo ConfigurationManager::get('CASHNET_URL'); ?>">
 		
 		<cms:Literal id="cashnet_fields" />
 		
