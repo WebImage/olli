@@ -1174,7 +1174,7 @@ class Link {
 }
 class BreadCrumbElement extends Link {
 	function __construct($title, $url=null) {
-		$this->Link($url, $title);
+		parent::__construct($url, $title);
 	}	
 }
 class BreadCrumb {
