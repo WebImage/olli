@@ -1,8 +1,8 @@
 <?php
-
 FrameworkManager::loadLibrary('store');
-#FrameworkManager::loadLibrary('upay');
+FrameworkManager::loadLibrary('logwriter');
 
+$logs = new LogWriter(ConfigurationManager::get('FILE_ORDER_LOG'));
 $order_id = Membership::getParameter('CHECKOUT_ORDER_ID');
 
 #Page::set('EXT_TRANS_ID', $order_id);
@@ -11,6 +11,8 @@ $order = OrderHelper::getFromOrderId($order_id);
 $order_struct = $order->getOrderStruct();
 $payments = $order->getPayments();
 $payment = $payments[0];
+
+$logs->log('User ' . $order_struct->customer_id . ' is ready to purchase order ' . $order_id);
 
 if ($payment_option = PaymentManager::getPaymentOptionFromFileKey('cashnet')) {
 	

@@ -7,9 +7,8 @@ class LogWriter {
 	}
 
 	public function log($txt) {
-		//$txt = date('Y-m-d H:i:s') . ' ' . $txt . PHP_EOL;
-		$txt .= PHP_EOL;
-		fwrite($this->fp, $txt);
+		$txt = date('Y-m-d H:i:s') . ' ' . $txt . PHP_EOL;
+		if ($this->fp) fwrite($this->fp, $txt);
 	}
 
 	public function close() {
