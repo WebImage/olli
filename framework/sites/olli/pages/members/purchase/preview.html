@@ -1,0 +1,111 @@
+<@Page masterPageFile="~/templates/default.tpl">
+<cms:Content placeHolderId="ph_main">
+	<h1>Purchase OLLI Membership Form</h1>
+	<cms:Content id="membership_nolevels" visible="false">
+		<p>There are not currently any memberships available.  Please check back, as new memberships will be released shortly.</p>
+	</cms:Content>
+	<cms:Content id="membership_levels">
+		<p>Congratulations on your decision to join OLLI. There are many OLLI charter member benefits that you are sure to enjoy.</p>
+		
+		<cms:Literal id="account_message" />
+
+		<hr />
+		<form method="post" action="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>members/purchase/">
+		
+			<cms:Input type="hidden" value="0" id="member_gift" /><h2>Membership Level</h2>
+				<cms:DataList id="dl_membership_levels">
+					<Template>
+						<ItemTemplate><![CDATA[
+						<div style="background-color:#e1e1e1;padding:5px;padding-right:10px;margin-bottom:5px;">
+							<table cellspacing="0" cellpadding="0" border="0" width="100%"><tr>
+								<td><input type="radio" name="member_level" id="member_level_<Data field="sku_id" />" value="<Data field="sku_id" />" <Data field="selected" /> /> <label for="member_level_<Data field="sku_id" />" /><Data field="name" /></label></td>
+								<td align="right">$<Data field="price" format="number_format('%field', 2)"/></td>
+							</tr></table>
+						</div>
+						]]></ItemTemplate>
+					</Template>
+				</cms:DataList>
+			<hr />
+			<cms:Content id="membership_fields">
+				
+				<h2>General Information</h2>
+				<style type="text/css">
+					table.form {}
+					table.form td.field-name, table.form td.field-value { padding:10px 0; }
+					table.form td.field-name { padding-right:10px; }
+					table.form tr { _background-color:#efefef; }
+					table.form tr.altrow { background-color:#fff; }
+				</style>
+				<table cellspacing="0" cellpadding="0" border="0" width="530" class="form">
+					<tr>
+						<td width="140" class="field-name"><label for="first_name">First Name:</label></td>
+						<td class="field-value"><cms:Input value="" type="text" id="first_name" /></td>
+					</tr>
+					<tr class="altrow">
+						<td width="140" class="field-name"><label for="middle_initial">Middle Initial:</label></td>
+						<td class="field-value"><cms:Input size="1" maxlength="1" value="" type="text" id="middle_initial" /></td>
+					</tr>
+					<tr>
+						<td width="140" class="field-name"><label for="last_name">Last Name:</label></td>
+						<td class="field-value"><cms:Input value="" type="text" id="last_name" /></td>
+					</tr>
+					<tr class="altrow">
+						<td width="140" class="field-name"><label>Gender:</label></td>
+						<td class="field-value"><cms:Input type="radio" name="gender" value="M" />M<cms:Input type="radio" name="gender" value="F"  />F</td>
+					</tr>
+					
+					<tr>
+						<td width="140" class="field-name"><label for="age">Age:</label></td>
+						<td class="field-value"><cms:Input size="2" maxlength="3" value="" type="text" id="age" /></td>
+					</tr>
+					<tr class="altrow">
+						<td width="140" class="field-name"><label for="birth_month">Month of Birthday: </label></td>
+						<td class="field-value"><cms:Select id="birth_month" /></td>
+					</tr>
+					
+					<tr>
+						<td width="140" class="field-name"><label for="address1">Address:</label></td>
+						<td class="field-value"><cms:Input size="30" maxlength="50" value="" type="text" id="address1" /></td>
+					</tr>
+					<tr class="altrow">
+						<td width="140" class="field-name"><label for="city">City</label>, <label for="state">State</label> <label id="zip">Zip</label></td>
+						<td class="field-value">
+							<cms:Input size="15" maxlength="30" value="" type="text" id="city" />, 
+							<cms:Input size="2" maxlength="3" value="" type="text" id="state" /> 
+							<cms:Input size="5" maxlength="10" value="" type="text" id="zip" />
+						</td>
+					</tr>
+					<tr>
+						<td width="140" class="field-name"><label for="phone1">Phone:</label></td>
+						<td class="field-value"><cms:Input size="15" maxlength="18" value="" type="text" id="phone1" /> (ex. 123-456-7890)</td>
+					</tr>
+				</table>
+				<hr />
+				<h2>Establish OLLI Login Settings</h2>
+				<p><em>Your username and password will allow you to log back into your OLLI account in the future.</em></p>
+				<table cellspacing="5" cellpadding="0" border="0" width="530">
+					<tr>
+						<td width="140" class="field-name"><label for="username">Username:</label></td>
+						<td class="field-value"><cms:Input size="15" maxlength="20" value="" type="text" id="username" /></td>
+					</tr>
+					<tr>
+						<td width="140" class="field-name"><label for="email">Email:</label></td>
+						<td class="field-value"><cms:Input size="50" maxlength="255" value="" type="text" id="email" /></td>
+					</tr>
+					<tr>
+						<td width="140" class="field-name" valign="top"><br />Password:</td>
+						<td valign="top">Password must be between 5-15 alphanumeric characters<br />
+						<cms:Input type="password" size="15" maxlength="15" id="password" /></td>
+					</tr>
+					<tr>
+						<td width="140" class="field-name"><label for="confpass">Confirm Password:</label></td>
+						<td class="field-value"><cms:Input type="password"  size="15" maxlength="15" id="confpass" /></td>
+					</tr>
+				</table>
+				
+				<hr />
+			</cms:Content>
+			<input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>b_submit.png" width="72" height="26" border="0" />
+		</form>
+	</cms:Content>
+</cms:Content>

@@ -1,0 +1,185 @@
+<?php
+
+// Load logic
+FrameworkManager::loadLogic('membership'); // Core membership logic
+FrameworkManager::loadLogic('member'); // OLLI member logic
+FrameworkManager::loadLogic('memberprofile'); // OLLI member profile logic
+// Load data structure
+FrameworkManager::loadStruct('membership');
+FrameworkManager::loadStruct('memberprofile');
+
+// Get display controls
+$membership_levels = &Page::getControlById('membership_levels');
+$membership_nolevels = &Page::getControlById('membership_nolevels');
+
+$membership = Membership::getProvider();
+
+if ($membership->getUser()) { // If the person is already signed in, there's no point in having them fill out the questions again
+	$membership_fields = &Page::getControlById('membership_fields');
+	$membership_fields->visible(false);
+} else {
+	$account_message = &Page::getControlById('account_message');
+	$account_message->setText('<p>Already have an account?  <a href="' . ConfigurationManager::get('DIR_WS_HOME') . 'login.html?returnpath=' . urlencode(ConfigurationManager::get('DIR_WS_HOME') . 'members/purchase/') .'">Login here first.</a></p>');
+}
+
+/**
+ * Retrieve the membership types that are available for purchase today
+ */
+$member_types = MemberSkuLogic::getAvailableMemberTypes();
+$member_types = new ResultSet();
+$t_member_types = MemberSkuLogic::getMemberSkus();
+while ($type = $t_member_types->getNext()) if ($type->enable == 1) $member_types->add($type);
+
+if ($member_types->getCount() == 0) {
+	// If there are not currently any membership types available for purchase (e.g. between semesters), hide controls and display friendly message.
+	$membership_levels->visible(false);
+	$membership_nolevels->visible(true);
+} else {
+	// Iterate through membership types and select previously selected membership level
+	$rs_member_types = new ResultSet();
+	
+	while ($member_type = $member_types->getNext()) {
+		if ($member_type->enable == 1) {
+			if ($member_type->sku_id == Page::get('member_level') || $member_types->getCount() == 0) {
+				$member_type->selected = ' checked="true" ';
+			} else {
+				$member_type->selected = '';
+			}
+			$rs_member_types->add($member_type);
+		}
+	}
+	
+	// Membership levels data list - set data
+	$dl_membership_levels = &Page::getControlById('dl_membership_levels');
+	$dl_membership_levels->setData($rs_member_types);
+	
+	/**
+	 * Handle Posted Data
+	 */
+	if (Page::isPostBack()) {
+		if (strlen(Page::get('member_level')) == 0) ErrorManager::addError('Please select a membership level.');
+		
+		// Only need to check profile if the current user is not already a user
+		if (!$membership->getUser()) {
+			// Member profile struct
+			$member_profile = new MemberProfileStruct();
+			
+			$member_profile->fname		= Page::get('first_name');
+			#$member_profile->middle_initial	= Page::get('middle_initial');
+			$member_profile->lname		= Page::get('last_name');
+			$member_profile->gender		= Page::get('gender');
+			$member_profile->age		= Page::get('age');
+			$member_profile->birth_month	= Page::get('birth_month');
+			$member_profile->address1	= Page::get('address1');
+			$member_profile->city		= Page::get('city');
+			$member_profile->state		= Page::get('state');
+			$member_profile->zip		= Page::get('zip');
+			$member_profile->phone1		= Page::get('phone1');
+			
+			/**
+			 * Error Checking
+			 */
+			if (empty($member_profile->fname))		ErrorManager::addError('Please enter a first name.');
+			if (empty($member_profile->lname))		ErrorManager::addError('Please enter your last name.');
+			#if (empty($member_profile->gender))		ErrorManager::addError('Please specify your gender.');
+			#if (empty($member_profile->age))		ErrorManager::addError('Please enter your age.');
+			#if (empty($member_profile->birth_month))	ErrorManager::addError('Please select your birth month.');
+			if (empty($member_profile->address1))		ErrorManager::addError('Please enter your address.');
+			if (empty($member_profile->city))		ErrorManager::addError('Please enter your city.');
+			
+			// Check state
+			if (empty($member_profile->state))		ErrorManager::addError('Please enter your state.');
+			else if (preg_match('/[^A-Z]+/i', $member_profile->state)) {
+				ErrorManager::addError('State should be a two-character state abbreviation.');
+			}
+			
+			// Check ZIP
+			if (empty($member_profile->zip))		ErrorManager::addError('Please enter a zip code for your address.');
+			
+			// Check phone
+			if (empty($member_profile->phone1))		ErrorManager::addError('Please enter a contact phone number.');
+			else {
+				// Get phone digits only
+				$phone1 = preg_replace('/[^0-9]+/', '', $member_profile->phone1);
+				if (strlen($phone1) < 10) {
+					$phone_error = 'Your phone number did not include enough digits.';
+					
+					// If there are 7 digits, they probably just forgot to add their area code.  Make note of that in the error here
+					if (strlen($phone) >= 7) $phone_error .= '  Be sure to include your area code.';
+					
+					ErrorManager::addError($phone_error);
+				} else {
+					if (substr($phone1, 0, 1) == '1') $phone1 = substr($phone1, 1); // Drop country code
+					if (strlen($phone1) > 10) ErrorManager::addError('Phone number should be in the format (###) ###-#### or ###-###-####.');
+				}
+			}
+		
+			$username	= Page::get('username');
+			$email		= Page::get('email');
+			$password	= Page::get('password');
+			$confpass	= Page::get('confpass');
+			
+			$user_count = 0;
+			$email_count = 0;
+			
+			if (strlen($username) == 0)		ErrorManager::addError('Please specify a username.  Must be 5-15 alphanumeric characters.');
+			else {
+				$user_count = MembershipLogic::getNumMembershipsByUsername($username);
+				
+				if ($user_count > 0) 		ErrorManager::addError('The username you entered is already being used.  Please double check that you have not already created an account.');
+			}
+		
+			if (strlen($email) == 0)		ErrorManager::addError('Please enter your email address.');		
+			else {
+				$email_count = MembershipLogic::getNumMembershipsByEmail($email);
+				// If a membership already exists with this email addres, throw an error; only display if the user error above is not shown
+				if ($user_count == 0 && $email_count > 0) 	ErrorManager::addError('The email you entered is already in use.  Please double check that you have not already created an account.');
+			}
+			
+			if ($password != $confpass)		ErrorManager::addError('The confirm password you entered did not match the password you entered.');
+		}
+		
+		if (!ErrorManager::anyDisplayErrors()) {
+			// Only need to setup the membership struct if this user is not a member
+			if (!$membership->getUser()) {
+				$membership_struct = new MembershipStruct();
+				$membership_struct->email	= $email;
+				$membership_struct->enable	= 1;
+				$membership_struct->password	= $password;
+				$membership_struct->username	= $username;
+			}
+			
+			FrameworkManager::loadLogic('product');
+
+			$sku_id = Page::get('member_level');
+			
+			if ($sku = ProductLogic::getSkuById($sku_id)) {
+				$message = '';
+				$membership->addCartItem($sku, 1, $message);
+				#Page::redirect(ConfigurationManager::get('DIR_WS_HOME') . 'members/cart/');
+			} else {
+				ErrorManager::addError('There is an error with the membership you selected.  Please contact support.');
+			}
+			
+			if ($membership->getUser()) { // Already a user and logged in
+				#MemberProfileLogic::save($member_profile);
+				Page::redirect(ConfigurationManager::get('DIR_WS_HOME') . 'members/cart/');
+			} else {
+				if ($membership = Membership::createUserAndLogin($membership_struct)) {
+					MemberProfileLogic::save($member_profile);
+					Page::redirect(ConfigurationManager::get('DIR_WS_HOME') . 'members/cart/');
+				} else {
+					ErrorManager::addError('Unable to create account. Please contact support.');
+				}
+			}
+			
+		}
+		
+	}
+}
+
+$rs_months = ResultSetHelper::buildResultSetFromArray( array('' => '-- Select Month --', 1=>'January', 2=>'February', 3=>'March', 4=>'April', 5=>'May', 6=>'June', 7=>'July', 8=>'August', 9=>'September', 10=>'October', 11=>'November', 12=>'December') );
+$cbo_birth_month = &Page::getControlById('birth_month');
+$cbo_birth_month->setData($rs_months);
+
+?>
