@@ -2,12 +2,14 @@
 
 // Load libraries
 FrameworkManager::loadLibrary('store');
+FrameworkManager::loadLibrary('mail');
 
 // Load logic
 FrameworkManager::loadLogic('member'); // OLLI member logic
 FrameworkManager::loadLogic('memberterm');
 FrameworkManager::loadLogic('course');
 FrameworkManager::loadLogic('term');
+FrameworkManager::loadLogic('order');
 
 // Load structs
 FrameworkManager::loadStruct('store'); // For OrderStruct
@@ -56,6 +58,16 @@ if (Page::isPostBack()) {
 		}
 	
 		$order->complete();
+		
+		$html_email = OrderHelper::getConfirmationHtmlEmail($order);
+
+		$mail = new MailMessage();
+		$mail->setFrom('no-reply@olli.csumb.edu');
+		$mail->setSubject('OLLI Order #' . $order->getId() . ' confirmation');
+		$mail->addRecipient($order->getEmail());
+		$mail->setHtmlBody($html_email);
+		$mail->send();
+
 		Page::redirect('../view.html?membershipid=' . $membership_id);
 	}
 }
