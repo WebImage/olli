@@ -10,6 +10,8 @@ FrameworkManager::loadLogic('memberterm');
 FrameworkManager::loadLogic('course');
 FrameworkManager::loadLogic('term');
 FrameworkManager::loadLogic('order');
+FrameworkManager::loadLogic('sku');
+FrameworkManager::loadLogic('product');
 
 // Load structs
 FrameworkManager::loadStruct('store'); // For OrderStruct
@@ -42,12 +44,20 @@ if (Page::isPostBack()) {
 			array_push($order_items, $order_sku_struct);
 			$order_struct->total += $order_sku_struct->price;
 		}
-		
+
 		foreach($selected_courses as $selected_course) {
+			$sku = SkuLogic::getSkuById($selected_course);
+			$product = ProductLogic::getProductById($sku->product_id);
+
 			$order_sku_struct = new OrderSkuStruct();
 			$order_sku_struct->sku_id = $selected_course;
+			$order_sku_struct->sku_code = $sku->code;
+			$order_sku_struct->sku_name = $sku->name;
 			$order_sku_struct->price = $order_sku_struct->total_price = Page::get('price_' . $selected_course);
 			$order_sku_struct->quantity = 1;
+			$order_sku_struct->product_code = $product->code;
+			$order_sku_struct->product_name = $product->name;
+
 			array_push($order_items, $order_sku_struct);
 			$order_struct->total += $order_sku_struct->price;
 		}
@@ -56,7 +66,7 @@ if (Page::isPostBack()) {
 		foreach($order_items as $order_item) {
 			$order->addOrderItem($order_item);
 		}
-	
+		
 		$order->complete();
 		
 		$html_email = OrderHelper::getConfirmationHtmlEmail($order);
