@@ -421,18 +421,24 @@ class OrderHelper {
 
 		// Add cart items to order
 		$order_total = 0;
+		/** @var CourseSkuShoppingCartItem $cart_item */
 		foreach($cart_items as $cart_item) {
-
+			/** @var Product $product */
 			$product = $cart_item->getProduct();
+			/** @var SkuBase $sku */
 			$sku = $cart_item->getSku();
-			
+
 			$order_sku = new OrderSkuStruct();
 
-			$order_sku->price		= $cart_item->getUnitPrice(); //$sku->getPrice();
+			$order_sku->price		    = $cart_item->getUnitPrice(); //$sku->getPrice();
 			$order_sku->quantity		= $cart_item->getQuantity();
-			$order_sku->shipped		= 0;
-			$order_sku->sku_id		= $sku->getId();
-			
+			$order_sku->shipped	    	= 0;
+			$order_sku->sku_id		    = $sku->getId();
+			$order_sku->product_code    = $product->getCode();
+			$order_sku->product_name    = $product->getName();
+			$order_sku->sku_code        = $sku->getCode();
+			$order_sku->sku_name        = $sku->getName();
+
 			$parameters			= array();
 			$discounts			= array();
 			
