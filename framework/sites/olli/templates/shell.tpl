@@ -12,7 +12,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <!--<title>Osher Lifelong Learning Institute</title>-->
-<?php Page::addStylesheetToTop($css_path . 'default.css?updated=20170701'); ?>
+<?php Page::addStylesheetToTop($css_path . 'default.css?updated=20190311'); ?>
     <?php if (Roles::isUserInRole('AdmBase')): ?>
         <?php Page::addStylesheetToTop('/assets/olli/js/jquery/jquery-ui.min.css'); ?>
         <?php Page::addStylesheetToTop('/assets/olli/js/jquery/jquery-ui.theme.css'); ?>
@@ -72,7 +72,8 @@
 			<cms:Link href="~/members/cart/">Shopping Cart</cms:Link> | 
 			<cms:Link href="~/about/directions.html">Directions</cms:Link>
 		</div>
-	</div>
+        <div id="created-by"><a href="https://www.corporatewebimage.com">E-Commerce and Website Design by Corporate Web Image, Inc.</a></div>
+    </div>
 </div>
 <script type="text/javascript">
 
