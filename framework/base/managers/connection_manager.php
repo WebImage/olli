@@ -24,6 +24,7 @@ class ConnectionManager {
 	var $databases = array();
 	var $connections = array();
 	var $connection_configs = array();
+	var $defaultConnectionName = 'default';
 	
 	public static function &getInstance() {
 		static $instance;
@@ -32,8 +33,9 @@ class ConnectionManager {
 		}
 		return $instance[0];
 	}
-	public static function getConnection($connection_name='default') {
+	public static function getConnection($connection_name=null) {
 		$_this = &ConnectionManager::getInstance();
+		if (null === $connection_name) $connection_name = $_this->defaultConnectionName;
 
 		if (!isset($_this->connections[$connection_name]) && isset($_this->connection_configs[$connection_name])) {
 			$_this->connections[$connection_name] = mysqli_connect(

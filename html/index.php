@@ -3,11 +3,15 @@
 // Welcome to AthenaCMS
 #header('Location: /backsoon.html');
 
-require_once(__DIR__ . '/../framework/base/config/config.php');
-
 include_once(__DIR__ . '/../vendor/autoload.php');
 $dotenv = \Dotenv\Dotenv::create(__DIR__ . '/../');
 $dotenv->safeLoad();
+
+// Optional setup file
+$setup_file = __DIR__ . '/../framework/sites/global/config/setup.php';
+if (file_exists($setup_file)) require($setup_file);
+require_once(__DIR__ . '/../framework/base/config/config.php');
+
 ConfigurationManager::set('FILE_ORDER_LOG', getenv('ORDER_LOG'));
 ConfigurationManager::set('CASHNET_URL', getenv('CASHNET_URL') ?: 'https://commerce.cashnet.com/csumbhir2'); // TEST=https://train.cashnet.com/csumbhir2test
 ConfigurationManager::set('CASHNET_ITEM_CODE', getenv('CASHNET_ITEM_CODE') ?: 'HIR2FEE');
