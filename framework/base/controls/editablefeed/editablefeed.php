@@ -41,10 +41,10 @@ class EditableFeedControl extends EditableControl {
 			$feed_items = FeedLogic::getFeedItemsByFeedId($this->getFeedId()); 
 
 			if ($feed_items->getCount() > 0 || Page::isAdminRequest()) {
-				$editablefeed_items = &Page::getControlById('feed_items');
+				$editablefeed_items = Page::getControlById('feed_items');
 				$editablefeed_items->setData($feed_items);
 				if ($this->displayTitle()) {
-					$editablefeed_name = &Page::getControlById('feed_name');
+					$editablefeed_name = Page::getControlById('feed_name');
 					$editablefeed_name->setText($feed->short_name);
 					$editablefeed_name->setWrapOutput('<h1%s>%s</h1>');
 				}
@@ -106,13 +106,13 @@ class EditableFeedControl extends EditableControl {
 	
 	function screenFeedItems() {
 	
-		$text = &Page::getControlById('whatever');
+		$text = Page::getControlById('whatever');
 		
 		FrameworkManager::loadLogic('feed');
 		FrameworkManager::loadLogic('content');
 		$feed_items = FeedLogic::getFeedItemsByFeedId($this->getFeedId()); 
 
-		$feed_item_obj = &Page::getControlById('feeditems');
+		$feed_item_obj = Page::getControlById('feeditems');
 		
 		$feed_item_obj->setData($feed_items);
 	}

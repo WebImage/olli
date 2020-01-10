@@ -3,7 +3,6 @@
 class DatabaseRequestHandler extends RequestHandler {
 	private $getPage;
 	function canHandleRequest() {
-		#$_this = &Page::getInstance();
 		FrameworkManager::loadLogic('page');
 		FrameworkManager::loadLogic('pagecontrol');
 
@@ -37,7 +36,7 @@ class DatabaseRequestHandler extends RequestHandler {
 				
 				$control = PageControlLogic::buildControlByPageControlId($get_controls);
 
-				if ($parent_control = &Page::getControlById($get_controls->placeholder)) {
+				if ($parent_control = Page::getControlById($get_controls->placeholder)) {
 					// Create hierarchal controls
 					$parent_control->addControl($control);
 					

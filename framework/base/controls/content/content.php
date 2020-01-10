@@ -6,9 +6,6 @@ class ContentControl extends WebControl {
 	function __construct($init_array=array()) {
 		parent::__construct($init_array);
 	}
-	function getInitCode() { 
-		parent::getInitCode();
-	}
 }
 
 ?>

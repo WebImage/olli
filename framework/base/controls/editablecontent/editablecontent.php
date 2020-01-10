@@ -32,8 +32,8 @@ class EditableContentControl extends EditableControl {
 		$content = Page::getStruct('content');
 
 		if ($content_id = $this->getContentId()) {
-			$content_title = &Page::getControlById('content_title');
-			$content_description = &Page::getControlById('content_description');
+			$content_title = Page::getControlById('content_title');
+			$content_description = Page::getControlById('content_description');
 
 			$content = ContentLogic::getContentById($this->getContentId());
 			

@@ -282,7 +282,7 @@ class CompileControl {
 		foreach($object->getControls() as $child) {
 			if ($options['build_for_page']) {
 				if ($child->renderOnRoot()) {
-					$object->render_code .= 'if ($render_control = &Page::getControlById(\'' . $child->getId() . '\')) echo $render_control->render();'."\r\n";
+					$object->render_code .= 'if ($render_control = Page::getControlById(\'' . $child->getId() . '\')) echo $render_control->render();'."\r\n";
 				} else { // This will ensure that even if this object's rendered output is not outputted, i.e. when <cms:Content> is at the root that it's output can still be cached
 					// Do nothing
 				}

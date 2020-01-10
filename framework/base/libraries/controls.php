@@ -7,8 +7,7 @@
  * 05/11/2010	Removed FrameworkManager::loadManager('connection') from header because it is loaded by FrameworkManager::init();
  * 05/13/2010	Modified wrapOutput() to not run if the wrapOutput value is "false"
  */
-class Object { }
-class Control extends Object {
+class Control {
 	var $m_id; // Must not be null
 	var $m_renderNoContent = false;
 	var $m_visible = true;

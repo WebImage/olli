@@ -565,8 +565,8 @@ class MembershipUser {
 	function isPasswordChanged() { return $this->changePassword; }
 }
 class MembershipProvider extends ProviderBase {
-	function createUser() {} // Creates a new user.
-	function createUserAndLogin() {}
+	function createUser($membership_struct) {} // Creates a new user.
+	function createUserAndLogin($membership_struct) {}
 	function deleteUser($user) {} // Deletes a user.
 	function updateUser($user) {} // Updates a user with new information.
 	function getUser($user_id=null) {} // Gets logged-in user if $user_id IS NULL, otherwise returns user defined by user_id

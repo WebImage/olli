@@ -219,7 +219,7 @@ class PagingControl extends WebControl {
 	}
 
 	function _preparePageRange() {
-		if ($test = &Page::getControlById($this->getForControlId())) {
+		if ($test = Page::getControlById($this->getForControlId())) {
 			$data = $test->getData();
 			
 			if (is_a($data, 'ResultSet')) {

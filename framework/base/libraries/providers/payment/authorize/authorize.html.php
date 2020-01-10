@@ -6,7 +6,7 @@ $order			= $this->getOrder();
  * Configure Form Credit Card Types
  */
  
-$auth_card_type		= &Page::getControlById('auth_card_type');
+$auth_card_type		= Page::getControlById('auth_card_type');
 
 $config_card_types	= 'MC=>Master Card;V=>Visa;AMX=>American Express;';
 $config_cards = explode(';', $config_card_types);
@@ -34,8 +34,8 @@ $auth_card_type->setData($result_card_types);
  * Configure Form Credit Card Month/Date
  */
 
-$auth_card_exp_month	= &Page::getControlById('auth_card_exp_month');
-$auth_card_exp_year	= &Page::getControlById('auth_card_exp_year');
+$auth_card_exp_month	= Page::getControlById('auth_card_exp_month');
+$auth_card_exp_year	= Page::getControlById('auth_card_exp_year');
 
 $result_months		= new ResultSet();
 $result_years		= new ResultSet();

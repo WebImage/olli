@@ -6,11 +6,11 @@ class CyberSourcePaymentOption extends PaymentOption {
 		$payment = $this->getPayment();
 		
 		// Field Control Objects
-		$txt_card_number	= &Page::getControlById($this->getFormFieldName('credit_card_number'));
-		$cbo_card_type		= &Page::getControlById($this->getFormFieldName('credit_card_type'));
-		$cbo_card_exp_month	= &Page::getControlById($this->getFormFieldName('credit_card_exp_month'));
-		$cbo_card_exp_year	= &Page::getControlById($this->getFormFieldName('credit_card_exp_year'));
-		$txt_card_csc		= &Page::getControlById($this->getFormFieldName('credit_card_csc'));
+		$txt_card_number	= Page::getControlById($this->getFormFieldName('credit_card_number'));
+		$cbo_card_type		= Page::getControlById($this->getFormFieldName('credit_card_type'));
+		$cbo_card_exp_month	= Page::getControlById($this->getFormFieldName('credit_card_exp_month'));
+		$cbo_card_exp_year	= Page::getControlById($this->getFormFieldName('credit_card_exp_year'));
+		$txt_card_csc		= Page::getControlById($this->getFormFieldName('credit_card_csc'));
 		
 		$cbo_card_type->setData( $this->_getCardTypes() );
 		$cbo_card_exp_month->setData( $this->_getCardExpMonths() );

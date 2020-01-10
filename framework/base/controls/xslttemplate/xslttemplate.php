@@ -14,10 +14,6 @@ class XsltTemplateControl extends WebControl {
 		parent::__construct($init_array);
 	}
 	
-	public function getInitCode($build_for_page=true) {
-		WebControl::getInitCode($build_for_page);
-	}
-	
 	/**
 	 * Gets a user friendly list of views that the public can see
 	 * @return array

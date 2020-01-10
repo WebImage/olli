@@ -48,7 +48,7 @@ class PaymentInterfaceHelper {
 		if (isset($payments[0])) $payment = $payments[0];
 		
 		// Get object (no error checking)
-		$placeholder_object = &Page::getControlById($placeholder_name);
+		$placeholder_object = Page::getControlById($placeholder_name);
 		
 		// Load required logic
 		FrameworkManager::loadLogic('paymentoption');

@@ -85,8 +85,6 @@ class CWI_XML_Compile {
 						}
 						if ($xml_tag->getType() == CWI_XML_Tag::TYPE_OPEN || $xml_tag->getType() == CWI_XML_Tag::TYPE_OPENCLOSE) {
 							$has_valid_tags = true;
-							#for ($s=0; $s < ($iteration+1); $s++) echo '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
-							#echo $xml_tag->getName() . ' = ' . ($iteration+1) . ' = ' . number_format(memory_get_usage() / 1024) . 'kb<br />';
 							$new_tag = new CWI_XML_Traversal();
 							$new_tag->setTagName($xml_tag->getName());
 							$new_tag->setNamespace($xml_tag->getNamespace());
@@ -107,8 +105,6 @@ class CWI_XML_Compile {
 								throw new CWI_XML_CompileException('XML tag mismatched.  Closing tag found was ' . $xml_tag->getName() . ', but we were looking for ' . $check_close_tag, CWI_XML_ERROR_TAG_MISMATCH);
 							}
 
-							#for ($s=0; $s < ($iteration); $s++) echo '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
-							#echo $xml_tag->getName() . ' = ' . ($iteration) . ' = ' . number_format(memory_get_usage() / 1024) . 'kb<br />';
 							$i = $end;
 							return $i;
 						} else if ($xml_tag->getType() == CWI_XML_Tag::TYPE_DECLARATION || $xml_tag->getType() == CWI_XML_Tag::TYPE_INSTRUCTION) { // Ignore for now

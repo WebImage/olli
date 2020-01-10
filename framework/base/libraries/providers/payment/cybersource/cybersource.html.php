@@ -16,7 +16,7 @@ if ($card_exp = Page::get('credit_card_expiration')) {
  * Configure Form Credit Card Types
  */
 
-$card_type		= &Page::getControlById('credit_card_type');
+$card_type		= Page::getControlById('credit_card_type');
 
 $config_card_types	= 'MC=>Master Card;V=>Visa;AMX=>American Express;';
 $config_cards = explode(';', $config_card_types);
@@ -44,8 +44,8 @@ $card_type->setData($result_card_types);
  * Configure Form Credit Card Month/Date
  */
 
-$card_exp_month	= &Page::getControlById('credit_card_exp_month');
-$card_exp_year	= &Page::getControlById('credit_card_exp_year');
+$card_exp_month	= Page::getControlById('credit_card_exp_month');
+$card_exp_year	= Page::getControlById('credit_card_exp_year');
 
 $result_months		= new ResultSet();
 $result_years		= new ResultSet();
