@@ -46,25 +46,25 @@ class LoginControl extends WebControl {
 		$user_val = Page::isPostBack() ? Page::getStructFieldValue('membership', 'username') : Page::get('username');
 		$pass_val = Page::isPostBack() ? Page::getStructFieldValue('membership', 'password'): '';
 
-		$form_html = '<form method="post" action="' . $this->m_formAction . '">';
-		$form_html .= '<strong>'.$this->m_titleText .'</strong><br />';
-		$form_html .= '<label for="' . $id_user . '">' . $this->m_usernameText . '</label><input type="text" id="' . $id_user . '" name="auto[membership][username]" value="' . htmlentities($user_val) . '" /><br />';
-		$form_html .= '<label for="' . $id_pass . '">' . $this->m_passwordText . '</label><input type="password" id="' . $id_pass .'" name="auto[membership][password]" value="' . htmlentities($pass_val) . '" /><br />';
+		$form_html = '<form id="login-form" method="post" action="' . $this->m_formAction . '">';
+		$form_html .= '<div id="login-title">'.$this->m_titleText .'</div>';
+		$form_html .= '<div class="form-row"><label for="' . $id_user . '">' . $this->m_usernameText . '</label><input type="text" id="' . $id_user . '" name="auto[membership][username]" value="' . htmlentities($user_val) . '" /></div>';
+		$form_html .= '<div class="form-row"><label for="' . $id_pass . '">' . $this->m_passwordText . '</label><input type="password" id="' . $id_pass .'" name="auto[membership][password]" value="' . htmlentities($pass_val) . '" /></div>';
 
 		if ($return_path = Page::get('returnpath')) {
 			$form_html .= '<input type="hidden" name="returnpath" value="' . $return_path . '" />';
 		}
 
-		$form_html .= '<p><input type="checkbox" name="agree_terms" value="true"' . (Page::get('agree_terms')=='true' ? ' checked="checked"': '') . ' /> I have read and agree to the <a href="/terms.html" target="_blank">Terms and Conditions</a></p>';
+		$form_html .= '<div class="form-row"><input type="checkbox" name="agree_terms" value="true"' . (Page::get('agree_terms')=='true' ? ' checked="checked"': '') . ' /> I have read and agree to the <a href="/terms.html" target="_blank">Terms and Conditions</a></div>';
 
 		if (empty($this->m_loginButtonImage)) { // Standard form button
-			$form_html .= '<p><input type="submit" value="'.$this->m_loginButtonText.'" /></p>';
+			$form_html .= '<div class="form-row"><input type="submit" value="'.$this->m_loginButtonText.'" /></div>';
 		} else {
-			$image_html = '<p><input type="image" src="' . ConfigurationManager::getValueFromString($this->m_loginButtonImage) . '"';
+			$image_html = '<div class="form-row"><input type="image" src="' . ConfigurationManager::getValueFromString($this->m_loginButtonImage) . '"';
 			if (!empty($this->m_loginButtonImageWidth)) $image_html .= ' width="' . $this->m_loginButtonImageWidth . '"';
 			if (!empty($this->m_loginButtonImageHeight)) $image_html .= ' height="' . $this->m_loginButtonImageHeight . '"';
 			if (!empty($this->m_loginButtonText)) $image_html .= ' alt="' . $this->m_loginButtonText . '" style="margin-top:10px;"';
-			$image_html .= ' /></p>';
+			$image_html .= ' /></div>';
 			$form_html .= $image_html;
 		}
 

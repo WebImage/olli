@@ -103,9 +103,10 @@ a.active {
 	}
 #col2 {
 	float:left;
-	padding:30px;padding-top:5px;
+	padding: 5px 30px 30px;
 	width:540px;
-	}
+	line-height: 1.8em;
+}
 #admincolumns {
 	padding:10px;
 	width:780px;
@@ -309,3 +310,37 @@ div .error .errordesc {
 }
 .left { float: left; }
 .right { float: right; }
+
+#login-form #login-title {
+	font-weight: bold;
+	border-bottom: 1px solid #ccc;
+}
+#login-form label {
+	display: block;
+	margin-bottom:1px;
+	text-align: left;
+}
+#login-form .form-row {
+	margin: 10px 0;
+}
+#login-form input[type="text"], #login-form input[type="password"] {
+	border: 1px solid #5c8aab;
+	border-radius: 2px;
+	box-sizing: border-box;
+	font-size: 1.1rem;
+	width: 100%;
+}
+#login-form input[type="submit"] {
+	background-color: #5c8aab;
+	border: 1px solid #5c8aab;
+	border-radius: 5px;
+	box-shadow: 3px 3px 5px #ccc;
+	color: #fff;
+	cursor: pointer;
+	display: block;
+	padding: 5px;
+	width: 100%;
+}
+#login-form input[type="submit"]:hover {
+	background-color: #469;
+}
