@@ -14,7 +14,7 @@ FrameworkManager::loadStruct('memberprofile');
 
 class MemberProfileDAO extends DataAccessObject {
 	var $modelName = 'MemberProfileStruct';
-	var $updateFields = array('active', 'addr1', 'addr2', 'admin_notes', 'age', 'birth_month', 'children', 'children_ages', 'children_concerns', 'children_visit', 'city', 'computer', 'computer_platform', 'created', 'eatout', 'education', 'email', 'enable', 'fname', 'gender', 'grandchildren', 'grandchildren_ages', 'grandchildren_concerns', 'grandchildren_visit', 'hobbies', 'id', 'interests', 'internet', 'last_activity', 'last_login', 'lname', 'marital_status', 'membership_id', 'mname', 'phone1', 'retired', 'state', 'stores', 'television', 'updated', 'updated_by', 'zip');
+	var $updateFields = array('active', 'addr1', 'addr2', 'admin_notes', 'age', 'birth_month', 'children', 'children_ages', 'children_concerns', 'children_visit', 'city', 'computer', 'computer_platform', 'created', 'eatout', 'education', 'email', 'enable', 'fname', 'gender', 'grandchildren', 'grandchildren_ages', 'grandchildren_concerns', 'grandchildren_visit', 'hobbies', 'interests', 'internet', 'last_activity', 'last_login', 'lname', 'marital_status', 'membership_id', 'mname', 'phone1', 'retired', 'state', 'stores', 'television', 'updated', 'updated_by', 'zip');
 
 	function __construct() {
 		$this->tableName = DatabaseManager::getTable('member_profiles');

@@ -42,7 +42,7 @@ class MemberProfileLogic {
 			 * will be updated instead of inserted as a new profile record
 			 */
 			if ($profile_struct = MemberProfileLogic::getMemberProfileByMembershipId($member_profile_struct->membership_id)) {
-				$member_profile_dao->id = $profile_struct->id;
+				$member_profile_struct->id = $profile_struct->id;
 			}
 		}
 		// Save the record
