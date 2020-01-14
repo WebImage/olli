@@ -5,7 +5,7 @@
 		</databaseConnections>
 
 		<tables>
-			<add name="sites" value="ollicms_sites" />
+			<add name="sites" value="sites" />
 		</tables>
 	</database>
 	<settings>

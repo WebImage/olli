@@ -53,12 +53,12 @@ $sql_select = "
 		s.name AS sku_name,
 		m.email,
 		mp.addr1 AS address1, mp.addr2 AS address2, mp.city, mp.state, mp.zip, mp.fname, mp.lname, mp.phone1
-	FROM ollicms_members_terms t
-		LEFT JOIN ollicms_order_skus os ON os.id = t.order_sku_id
-		LEFT JOIN ollicms_skus s ON s.id = os.sku_id
-		LEFT JOIN ollicms_products p ON p.id = s.product_id
-		LEFT JOIN ollicms_memberships m ON m.id = t.membership_id
-		LEFT JOIN ollicms_member_profiles mp ON mp.membership_id = t.membership_id
+	FROM members_terms t
+		LEFT JOIN order_skus os ON os.id = t.order_sku_id
+		LEFT JOIN skus s ON s.id = os.sku_id
+		LEFT JOIN products p ON p.id = s.product_id
+		LEFT JOIN memberships m ON m.id = t.membership_id
+		LEFT JOIN member_profiles mp ON mp.membership_id = t.membership_id
 	WHERE t.term_id = '" . $term_id . "'
 	ORDER BY s.sortorder, mp.fname, mp.lname";
 // Query statistics
@@ -107,9 +107,9 @@ $sql_select = "
 		mbr.email,
 		mp.addr1 AS address1, mp.addr2 AS address2, mp.city, mp.state, mp.zip, mp.fname, mp.lname, mp.phone1,
 		COUNT(m.member_id) AS num_courses
-	FROM ollicms_courses_members m 
-		LEFT JOIN ollicms_memberships mbr ON mbr.id = m.member_id
-		LEFT JOIN ollicms_member_profiles mp ON mp.membership_id = m.member_id
+	FROM courses_members m 
+		LEFT JOIN memberships mbr ON mbr.id = m.member_id
+		LEFT JOIN member_profiles mp ON mp.membership_id = m.member_id
 	WHERE m.term_id = '" . $term_id . "' AND m.dropped = 0 
 	GROUP BY m.member_id, mp.fname, mp.lname
 	ORDER BY mp.fname, mp.lname";

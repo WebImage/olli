@@ -4,7 +4,7 @@
 		<var name="EMAIL_GIFT_MEMBERSHIP_NOTIFICATION" value="mcrompton@csumb.edu" />
 	</settings>
 	<database>
-		<tables prefix="ollicms_">
+		<tables>
 			<add name="academic_years" value="academic_years" />
 			<add name="courses" value="products" />
 			<add name="courses_members" value="courses_members" />
