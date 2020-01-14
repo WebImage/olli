@@ -7,7 +7,7 @@ FrameworkManager::loadLogic('coursemember');
 
 $courses = CourseMemberLogic::getCoursesByMembershipId($user->getId());
 
-$dl_courses = &Page::getControlById('dl_courses');
+$dl_courses = Page::getControlById('dl_courses');
 $dl_courses->setData($courses);
 
 ?>

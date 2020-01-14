@@ -30,7 +30,7 @@ if (Page::isPostBack()) {
 }
 
 
-$parent_category = &Page::getControlById('parent_category');
+$parent_category = Page::getControlById('parent_category');
 $parent_category->setData(
 	CategoryLogic::getAllCategoriesExceptId($category->id)
 	);

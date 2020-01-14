@@ -6,7 +6,7 @@ $prod_id = Page::get('prodid');
 
 $existing_skus = ProductLogic::getSkusByProductId($prod_id, true);
 
-$product_sku_list = &Page::getControlById('product_sku_list');
+$product_sku_list = Page::getControlById('product_sku_list');
 if ($existing_skus->getCount() > 0) {
 	while ($sku = $existing_skus->getNext()) {
 	if ($sku->visible == 0) $sku->style = ' style="text-decoration:line-through;background-color:#e1e1e1;"';

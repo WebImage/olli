@@ -9,7 +9,7 @@ if ($delete_permission = Page::get('delete')) {
 
 $permissions = PermissionLogic::getPermissions();
 
-$dg_permissions = &Page::getControlById('dg_permissions');
+$dg_permissions = Page::getControlById('dg_permissions');
 $dg_permissions->setData($permissions);
 
 ?>

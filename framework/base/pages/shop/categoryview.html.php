@@ -19,7 +19,7 @@ FrameworkManager::loadLogic('template');
 $category = CategoryLogic::getCategoryBaseById($category_id);
 $category_name = $category->getName();
 if (!empty($category_name)) {
-	$lbl_category_name = &Page::getControlById('lbl_category_name');
+	$lbl_category_name = Page::getControlById('lbl_category_name');
 	$lbl_category_name->setText('<h1>'.$category_name.'</h1>');
 }
 
@@ -73,7 +73,7 @@ while ($category_struct = $child_categories->getNext()) {
 
 	$data_child_categories->add($display_category);
 }
-$dl_category_list = &Page::getControlById('dl_categories');
+$dl_category_list = Page::getControlById('dl_categories');
 $dl_category_list->setData($data_child_categories);
 
 /*class CategoryView {
@@ -136,7 +136,7 @@ while ($product_struct = $returned_products->getNext()) {
 		
 	$products->add($display_product);
 }
-$dl_product_list = &Page::getControlById('dl_products');
+$dl_product_list = Page::getControlById('dl_products');
 $dl_product_list->setData($products);
 
 $categories = CategoryLogic::getCategories();
@@ -150,7 +150,7 @@ while ($category_struct = $categories->getNext()) {
 	$catlist->add($display_category);
 }
 
-$dl_category_list = &Page::getControlById('dl_category_list');
+$dl_category_list = Page::getControlById('dl_category_list');
 $dl_category_list->setData($catlist);
 
 ?>

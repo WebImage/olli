@@ -32,10 +32,10 @@ while ($role_struct = $rs_roles->getNext()) {
 	}
 }
 
-$dl_current = &Page::getControlById('dl_current');
+$dl_current = Page::getControlById('dl_current');
 $dl_current->setData($rs_current_roles);
 
-$dl_candidate = &Page::getControlById('dl_candidate');
+$dl_candidate = Page::getControlById('dl_candidate');
 $dl_candidate->setData($rs_candidate_roles);
 
 ?>

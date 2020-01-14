@@ -21,7 +21,7 @@ $table_struct = PvtTableLogic::getTableByName($table);
 $form_struct = PvtFormLogic::getFormById($form_id);
 
 // Breadcrumb
-$lbl_breadcrumb = &Page::getControlById('lbl_breadcrumb');
+$lbl_breadcrumb = Page::getControlById('lbl_breadcrumb');
 $lbl_breadcrumb->setText('<p><a href="' . ConfigurationManager::get('DIR_WS_ADMIN') . 'appbuilder/">Apps</a> &raquo; ' . $app_struct->name . ' &raquo; <a href="' . ConfigurationManager::get('DIR_WS_ADMIN') . 'appbuilder/tables/?aid=' . $app_struct->id . '">Tables</a> &raquo; ' . $table_struct->friendly_name . ' &raquo; <a href="' . ConfigurationManager::get('DIR_WS_ADMIN') . 'appbuilder/tables/forms.html?aid=' . $app_struct->id . '&table=' . $table . '">Forms</a> &raquo; <a href="' . ConfigurationManager::get('DIR_WS_ADMIN') . 'appbuilder/tables/editform.html?aid=' . $app_struct->id . '&table=' . $table . '&formid=' . $form_id . '">' . $form_struct->name . '</a></p>');
 
 if (Page::isPostBack()) {
@@ -99,7 +99,7 @@ foreach($builtin_fields as $table_field=>$label) {
  * Build Form
  */
 
-#$frm_fields = &Page::getControlById('frm_fields');
+#$frm_fields = Page::getControlById('frm_fields');
 #$frm_fields = new FormElementContainer();
 
 #$frm_fields->addElement( new HiddenElement('formid', $form_id) );
@@ -108,10 +108,10 @@ foreach($builtin_fields as $table_field=>$label) {
 $field_formid = new HiddenElement('formid', $form_id);
 $field_numfields = new HiddenElement('numfields', $num_fields);
 
-$hidden_fields = &Page::getControlById('hidden_fields');
+$hidden_fields = Page::getControlById('hidden_fields');
 $hidden_fields->setText( $field_formid->render() . $field_numfields->render() );
 
-$dl_fields = &Page::getControlById('dl_fields');
+$dl_fields = Page::getControlById('dl_fields');
 $rs_fields = new ResultSet();
 
 /**

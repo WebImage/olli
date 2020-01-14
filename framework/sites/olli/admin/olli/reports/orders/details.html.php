@@ -64,34 +64,34 @@ foreach($order_items as $order_item) {
 	$rs_order_items->add($order_item_struct);
 }
 
-$dl_order_items = &Page::getControlById('dl_order_items');
+$dl_order_items = Page::getControlById('dl_order_items');
 $dl_order_items->setData($rs_order_items);
 
 $order_struct = $order->getOrderStruct();
 
-#$cbo_order_status_id = &Page::getControlById('cbo_order_status_id');
+#$cbo_order_status_id = Page::getControlById('cbo_order_status_id');
 #$cbo_order_status_id->setValue($order_struct->order_status_id);
 #$cbo_order_status_id->setData( OrderLogic::getOrderStatus() );
 
-$order_id = &Page::getControlById('order_id');
+$order_id = Page::getControlById('order_id');
 #$order_id->setText(OrderHelper::getFormattedIdFromStruct($order_struct));
 $order_id->setText($order_struct->id);
 
-$email = &Page::getControlById('email');
+$email = Page::getControlById('email');
 $email->setText($order_struct->email);
 
-$order_date = &Page::getControlById('order_date');
+$order_date = Page::getControlById('order_date');
 $order_date->setText(database_format_date('M. d', $order_struct->created));
-$order_date_year = &Page::getControlById('order_date_year');
+$order_date_year = Page::getControlById('order_date_year');
 $order_date_year->setText(database_format_date('Y', $order_struct->created));
 
-$order_total = &Page::getControlById('order_total');
+$order_total = Page::getControlById('order_total');
 $order_total->setText(number_format($order_struct->total, 2));
 
-#$order_completed = &Page::getControlById('order_completed');
+#$order_completed = Page::getControlById('order_completed');
 #if (empty($order_struct->completed)) $order_completed->setText('n/a'); else $order_completed->setText($order_struct->completed);
 
-$order_status = &Page::getControlById('order_status');
+$order_status = Page::getControlById('order_status');
 $order_status->setText($order_struct->order_status);
 
 $lbl_customer_id = Page::getControlById('lbl_customer_id');
@@ -169,7 +169,7 @@ $order_sku_shipment->shipment_info .= $order_sku_shipment->customer_address_fax
 	}
 }
 
-#$dl_order_shipments = &Page::getControlById('dl_order_shipments');
+#$dl_order_shipments = Page::getControlById('dl_order_shipments');
 #$dl_order_shipments->setData($rs_shipment);
 
 #$shipping_address		= CustomerAddressLogic::getCustomerAddressById($order->shipping_address_id);

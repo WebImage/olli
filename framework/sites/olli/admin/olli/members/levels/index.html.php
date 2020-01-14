@@ -22,7 +22,7 @@ while ($member_level = $rs_member_levels->getNext()) {
 }
 
 // Datagrid
-$dg_member_levels = &Page::getControlById('dg_member_levels');
+$dg_member_levels = Page::getControlById('dg_member_levels');
 $dg_member_levels->setData($rs_member_levels);
 
 ?>

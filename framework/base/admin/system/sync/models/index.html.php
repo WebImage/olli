@@ -87,7 +87,7 @@ if ($valid) {
 			
 		if ($show_row) $rs_models->add($model);
 	}
-	$dg_models = &Page::getControlById('dg_models');
+	$dg_models = Page::getControlById('dg_models');
 	$dg_models->setData($rs_models);
 }
 
@@ -101,9 +101,9 @@ $rs_config_status = ResultSetHelper::buildResultSetFromArray(array(
 	'yes'	=> 'Yes',
 	'no'	=> 'No'
 	));
-$txt_installed_status = &Page::getControlById('installedstatus');
+$txt_installed_status = Page::getControlById('installedstatus');
 $txt_installed_status->setData($rs_installed_status);
-$txt_config_status = &Page::getControlById('configstatus');
+$txt_config_status = Page::getControlById('configstatus');
 $txt_config_status->setData($rs_config_status);
 
 ?>

@@ -100,7 +100,7 @@ exit;*/
 	}
 	
 	if ($page->page_url == '/index.html') {
-		$show_parent_info = &Page::getControlById('show_parent_info');
+		$show_parent_info = Page::getControlById('show_parent_info');
 		$show_parent_info->visible(false);
 	}
 	
@@ -112,7 +112,7 @@ if (!$is_new_page) {
 	// Parameters
 	$option_parameters = PageParameterLogic::getPageParametersByPageId($page->id);
 	
-	$dl_page_params = &Page::getControlById('dl_page_params');
+	$dl_page_params = Page::getControlById('dl_page_params');
 	$dl_page_params->setData($option_parameters);
 	
 }
@@ -140,6 +140,6 @@ while ($parent_page = $parent_page_hierarchy->getNext()) {
 	}
 }
 
-$cbo_parent_id = &Page::getControlById('parent_id');
+$cbo_parent_id = Page::getControlById('parent_id');
 $cbo_parent_id->setData($parent_pages);
 ?>

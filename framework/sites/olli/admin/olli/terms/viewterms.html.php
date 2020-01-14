@@ -23,10 +23,10 @@ Page::setTitle('Semesters for ' . $year);
 $terms = TermLogic::getTermsByAcademicYear($year);
 
 if ($terms->getCount() > 0) {
-	$dg_terms = &Page::getControlById('dg_terms');
+	$dg_terms = Page::getControlById('dg_terms');
 	$dg_terms->setData($terms);
 } else {
-	$lbl_noterms = &Page::getControlById('lbl_noterms');
+	$lbl_noterms = Page::getControlById('lbl_noterms');
 	$lbl_noterms->visible(true);
 }
 

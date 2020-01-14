@@ -13,7 +13,7 @@ class ConfigurationManager {
 	private $configRoot;
 	
 	public static function getConfig() {
-		$_this = &Singleton::getInstance('ConfigurationManager');
+		$_this = Singleton::getInstance('ConfigurationManager');
 		return $_this->configRoot;
 	}
 	
@@ -46,7 +46,7 @@ class ConfigurationManager {
 	}
 	
 	public static function get($name) {
-		$_this = &Singleton::getInstance('ConfigurationManager');
+		$_this = Singleton::getInstance('ConfigurationManager');
 		if (isset($_this->settings[$name])) {
 			$var_value = $_this->settings[$name];
 
@@ -75,7 +75,7 @@ class ConfigurationManager {
 	}
 	
 	public static function set($name, $value) {
-		$_this = &Singleton::getInstance('ConfigurationManager');
+		$_this = Singleton::getInstance('ConfigurationManager');
 		$_this->settings[$name] = $value;
 	}
 	
@@ -83,7 +83,7 @@ class ConfigurationManager {
 	 * Add a configuration object to the site
 	 */
 	public static function addConfigSettings($xml_config_obj) {
-		$_this = &Singleton::getInstance('ConfigurationManager');
+		$_this = Singleton::getInstance('ConfigurationManager');
 		if (is_object($xml_config_obj) && is_a($xml_config_obj, 'CWI_XML_Traversal')) {
 
 			/** 
@@ -304,7 +304,7 @@ class ConfigurationManager {
 	 * @param string $xml_file_tag A xml_file_tag is an abbreviated way to identify a config file (<config><configFile file="/path/to/global_config.xml" tag="global" /></config>.  Additionally, the tag is also used for caching 
 	 */
 	public static function addConfigFile($config_xml_filepath, $xml_file_tag='NA') {		
-		$_this = &Singleton::getInstance('ConfigurationManager');
+		$_this = Singleton::getInstance('ConfigurationManager');
 
 		$configuration_file = $config_xml_filepath;
 		if (file_exists($configuration_file)) {
@@ -360,7 +360,7 @@ class ConfigurationManager {
 	 *
 	 */
 	public static function addPathMapping($path_regex, $translation, $handler) {
-		$_this = &Singleton::getInstance('ConfigurationManager');
+		$_this = Singleton::getInstance('ConfigurationManager');
 		$_this->_pathMappings[] = array(
 			'path_regex' => $path_regex,
 			'translation' => $translation,
@@ -369,12 +369,12 @@ class ConfigurationManager {
 	}
 	
 	public static function getPathMappings() {
-		$_this = &Singleton::getInstance('ConfigurationManager');
+		$_this = Singleton::getInstance('ConfigurationManager');
 		return $_this->_pathMappings;
 	}
 	
 	public static function addRequestHandler($name, $class, $file) {
-		$_this = &Singleton::getInstance('ConfigurationManager');
+		$_this = Singleton::getInstance('ConfigurationManager');
 		array_unshift($_this->_requestHandlers, array(
 			'name'	=> $name,
 			'class'	=> $class,
@@ -383,19 +383,19 @@ class ConfigurationManager {
 	}
 	
 	public static function addPageSecureConnection($path_regex) {
-		$_this = &Singleton::getInstance('ConfigurationManager');
+		$_this = Singleton::getInstance('ConfigurationManager');
 		$_this->_pathSecureConnections[] = array(
 			'path_regex' => $path_regex
 		);
 	}
 	
 	public static function getRequestHandlers() {
-		$_this = &Singleton::getInstance('ConfigurationManager');
+		$_this = Singleton::getInstance('ConfigurationManager');
 		return $_this->_requestHandlers;
 	}
 	
 	public static function getRequestHandlerByName($name) {
-		$_this = &Singleton::getInstance('ConfigurationManager');
+		$_this = Singleton::getInstance('ConfigurationManager');
 		$request_handlers = $_this->_requestHandlers;
 		foreach($request_handlers as $request_handler) {
 			if ($request_handler['name'] == $name) return $request_handler;
@@ -404,12 +404,12 @@ class ConfigurationManager {
 	}
 	
 	public static function getPageSecureConnections() {
-		$_this = &Singleton::getInstance('ConfigurationManager');
+		$_this = Singleton::getInstance('ConfigurationManager');
 		return $_this->_pageSecureConnections;
 	}
 	
 	public static function addLocationRoles($path_regex, $roles_array) {
-		$_this = &Singleton::getInstance('ConfigurationManager');
+		$_this = Singleton::getInstance('ConfigurationManager');
 		$_this->_locationRoles[] = array(
 			'path_regex' => $path_regex,
 			'roles' => $roles_array
@@ -417,7 +417,7 @@ class ConfigurationManager {
 	}
 	
 	public static function getLocationRoles() {
-		$_this = &Singleton::getInstance('ConfigurationManager');
+		$_this = Singleton::getInstance('ConfigurationManager');
 		return $_this->_locationRoles;
 	}
 

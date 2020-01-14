@@ -60,7 +60,7 @@ if (Page::isPostBack()) {
 
 /////////////////////////////////////////
 
-$product_name = &Page::getControlById('product_name');
+$product_name = Page::getControlById('product_name');
 $product_name->setText($product->name);
 
 Page::setStruct('sku', $sku);

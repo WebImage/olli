@@ -23,7 +23,7 @@ function fields2Array($update_fields) {
 }
 
 if (Page::isPostBack()) {
-	$generated_output = &Page::getControlById('generated_output');
+	$generated_output = Page::getControlById('generated_output');
 	
 	$output = '<pre>';
 	// Configuration Table [Add]

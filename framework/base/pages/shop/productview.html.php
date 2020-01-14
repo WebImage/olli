@@ -39,7 +39,7 @@ while ($sku = $skus->getNext()) {
 		$last_price = $sku->getPrice();
 	}
 }
-$lbl_price = &Page::getControlById('lbl_price');
+$lbl_price = Page::getControlById('lbl_price');
 if ($multiple_prices) {
 	$lbl_price->setText('Starting At');
 } else {

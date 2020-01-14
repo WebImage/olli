@@ -2,7 +2,7 @@
 
 FrameworkManager::loadLogic('shippingmethod');
 
-$dl_shipping_method = &Page::getControlById('dl_shipping_method');
+$dl_shipping_method = Page::getControlById('dl_shipping_method');
 $methods = ShippingMethodLogic::getAllShippingMethods();
 
 $shipping_methods = new ResultSet();

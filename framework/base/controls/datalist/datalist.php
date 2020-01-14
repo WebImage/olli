@@ -52,7 +52,7 @@ class DataListControl extends DataWebControl {
 
 		if ($this->prepareInternal()) {
 			$templates = $this->getItemTemplate();
-			
+			if (null === $templates) $templates = [];
 		
 			$data = $this->getData();
 	
@@ -60,7 +60,7 @@ class DataListControl extends DataWebControl {
 			
 			$item_template_content = '';
 			$cache = '';
-	
+
 			$template_index_max = count($templates) - 1;
 			$ti = -1; // Template index
 			

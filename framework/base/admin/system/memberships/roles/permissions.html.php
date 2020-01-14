@@ -74,7 +74,7 @@ while ($permission = $permissions->getNext()) {
 	$rs_permissions->add($row);
 }
 
-$dg_permissions = &Page::getControlById('dg_permissions');
+$dg_permissions = Page::getControlById('dg_permissions');
 $dg_permissions->setData($rs_permissions);
 
 ?>

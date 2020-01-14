@@ -50,6 +50,7 @@ if ($active_term = TermLogic::getActiveRegistrationTerm()) {
         if ($course_sku_struct->term_id != $active_term->id) Page::redirect(ConfigurationManager::get('DIR_WS_HOME') . 'courses/');
 
         $is_registration_disabled = ($course_sku_struct->disable_registration == 1);
+		$is_course_full = CourseMemberLogic::isCourseFull($course_sku_struct);
         $is_using_waitlist = CourseMemberLogic::isCourseUsingWaitlist($course_sku_struct);
 
         if ($course_struct = CourseLogic::getCourseById($course_sku_struct->product_id)) {
@@ -57,29 +58,29 @@ if ($active_term = TermLogic::getActiveRegistrationTerm()) {
         	if ($is_registration_disabled) $course_name .= ' <span style="color:#c00;">(Closed)</span>';
         	else if ($is_using_waitlist) $course_name .= '<span style="color: #c00;">(Waitlist)</span>';
 
-            $lbl_course_name = &Page::getControlById('course_name');
+            $lbl_course_name = Page::getControlById('course_name');
             $lbl_course_name->setText($course_name);
 
-            $lbl_course_description = &Page::getControlById('course_description');
+            $lbl_course_description = Page::getControlById('course_description');
             $lbl_course_description->setText('<p>' . nl2br($course_struct->description) . '</p>');
 
             $day_info = $course_sku_struct->day_info;
             if (empty($day_info)) $day_info = 'TBA';
-            $lbl_course_day_info = &Page::getControlById('course_day_info');
+            $lbl_course_day_info = Page::getControlById('course_day_info');
             $lbl_course_day_info->setText(htmlOrTextFormat($day_info));
 
             $location = $course_sku_struct->location;
             if (empty($location)) $location = 'TBA';
-            $lbl_course_location = &Page::getControlById('course_location');
+            $lbl_course_location = Page::getControlById('course_location');
             $lbl_course_location->setText(htmlOrTextFormat($location));
 
-            $lbl_course_price = &Page::getControlById('course_price');
+            $lbl_course_price = Page::getControlById('course_price');
             $lbl_course_price->setText('$' . number_format($course_sku_struct->price, 2) );
 
-            $lbl_course_fee = &Page::getControlById('course_fee');
+            $lbl_course_fee = Page::getControlById('course_fee');
             $lbl_course_fee->setText('$' . number_format($course_sku_struct->fee, 2) );
 
-            $lbl_course_facilitator = &Page::getControlById('course_facilitator');
+            $lbl_course_facilitator = Page::getControlById('course_facilitator');
             $lbl_course_facilitator->setText(htmlOrTextFormat($course_sku_struct->facilitator));
 
             if (intval($course_sku_struct->fee) == 0 && intval($course_sku_struct->price) == 0) $require_membership = false;

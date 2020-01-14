@@ -40,13 +40,13 @@ class NavigationManager {
 	var $navigation = array(); // Navigation ID storage
 	
 	function addNavigationItem($nav_id, $link, $name, $link_id) {
-		$instance = &Singleton::getInstance('NavigationManager');
+		$instance = Singleton::getInstance('NavigationManager');
 		if (!isset($instance->navigation[$nav_id])) $instance->navigation[$nav_id] = array();
 		array_push($instance->navigation[$nav_id], new NavigationItem($link, $name, $link_id));
 	}
 	
 	function getNavigation($nav_id) {
-		$instance = &Singleton::getInstance('NavigationManager');
+		$instance = Singleton::getInstance('NavigationManager');
 		if (isset($instance->navigation[$nav_id])) {
 			return $instance->navigation[$nav_id];
 		} else {

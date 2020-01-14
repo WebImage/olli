@@ -52,6 +52,6 @@ while ($row = $rows->getNext()) {
 }
 if ($rows->getCount() == 0) $table_html .= '<tr><td align="center" colspan="' . count($headers) . '">There are not currently any records in this table.</td></tr>';
 $table_html .= '</table>';
-$datagrid = &Page::getControlById('datagrid');
+$datagrid = Page::getControlById('datagrid');
 $datagrid->setText($table_html);
 ?>

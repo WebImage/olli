@@ -17,25 +17,25 @@ class MessageManager {
 	public static function init() { return true; }
 	
 	public static function _initMessageType($message_type) {
-		$_this = &Singleton::getInstance('MessageManager');
+		$_this = Singleton::getInstance('MessageManager');
 		if (!isset($_this->m_messageStack[$message_type])) $_this->m_messageStack[$message_type] = new Collection();
 		return $_this;
 	}
 	
 	public static function addMessage($message_type, $message) {
 		MessageManager::_initMessageType($message_type);
-		$_this = &Singleton::getInstance('MessageManager');
+		$_this = Singleton::getInstance('MessageManager');
 		$_this->m_messageStack[$message_type]->add($message);
 	}
 	public static function getMessageCountByType($message_type) {
 		MessageManager::_initMessageType($message_type);
-		$_this = &Singleton::getInstance('MessageManager');
+		$_this = Singleton::getInstance('MessageManager');
 		
 		return $_this->m_messageStack[$message_type]->getCount();
 	}
 	public static function getMessagesByType($message_type) {
 		MessageManager::_initMessageType($message_type);
-		$_this = &Singleton::getInstance('MessageManager');
+		$_this = Singleton::getInstance('MessageManager');
 		return $_this->m_messageStack[$message_type];
 	}
 	public static function anyMessagesByType($message_type) {
@@ -72,11 +72,11 @@ class DebugDBManager {
 	}
 	public static function getMessages() { return MessageManager::getMessagesByType(MESSAGE_TYPE_DEBUG_DB); }
 	public static function addTime($time) {
-		$_this = &Singleton::getInstance('DebugDBManager');
+		$_this = Singleton::getInstance('DebugDBManager');
 		$_this->m_totalTime += $time;
 	}
 	public static function getTotalTime() { 
-		$_this = &Singleton::getInstance('DebugDBManager');
+		$_this = Singleton::getInstance('DebugDBManager');
 		return $_this->m_totalTime;
 	}
 }

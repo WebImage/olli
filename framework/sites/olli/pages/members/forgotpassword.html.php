@@ -11,16 +11,16 @@ $conf_pass	= Page::get('confpass'); // Reset form only
 $form_mode = ($conf_email & $verify) ? 'reset' : 'retrieve';
 
 // Set default form visibility
-$retrievepassword	 = &Page::getControlById('retrievepassword');
+$retrievepassword	 = Page::getControlById('retrievepassword');
 $retrievepassword->visible(false);
 
-$resetpassword		 = &Page::getControlById('resetpassword');
+$resetpassword		 = Page::getControlById('resetpassword');
 $resetpassword->visible(false);
 
-$emailsent		= &Page::getControlById('emailsent');
+$emailsent		= Page::getControlById('emailsent');
 $emailsent->visible(false);
 
-$passwordreset		= &Page::getControlById('passwordreset');
+$passwordreset		= Page::getControlById('passwordreset');
 $passwordreset->visible(false);
 
 switch ($form_mode) {

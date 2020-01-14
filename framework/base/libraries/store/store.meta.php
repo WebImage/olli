@@ -3,7 +3,7 @@
 FrameworkManager::loadLibrary('html.form.fileupload');
 
 class MetaObjectDAO extends DataAccessObject {
-	function load($object_id, $meta_class_type) {
+	function loadByIdAndType($object_id, $meta_class_type) {
 		$table = $meta_class_type->table_name;
 		$sql_select = "
 			SELECT *
@@ -54,7 +54,7 @@ class MetaHelper {
 
 		$meta_object_dao = new MetaObjectDAO();
 
-		$owner = $meta_object_dao->load($meta_object_id, $meta_class_by_id);
+		$owner = $meta_object_dao->loadByIdAndType($meta_object_id, $meta_class_by_id);
 
 		$meta_field_dao = new MetaFieldDAO();
 		$fields = $meta_field_dao->getFieldsByMetaClassId($meta_class_id);
@@ -96,7 +96,7 @@ class MetaHelper {
 
 				$data_object = new DataAccessObject();
 				$data_object->setCacheResults(false);
-				
+
 				$product_extension_dao = $data_object->selectQuery($sql);
 
 				if ($product_extension_dao->getCount() == 0) {
@@ -109,23 +109,17 @@ class MetaHelper {
 				$table_fields = array();
 				while ($field = $meta_fields->getNext()) {
 					$field_name = $field->m_field->name;
-					
+
 					if (isset($product_extension->$field_name)) $field->setValue($product_extension->$field_name);
 					else $field->setValue(null);
 					$field->setOwner($meta_class);
-					
+
 					$primary_key = $meta_class->primary_key;
 					$primary_key_value = $product_extension->$primary_key;
 					$field->setPrimaryKeyValue($primary_key_value);
-					
+
 					$object_base->setMetaField($field_name, $field);
-
-					/*
-					if (isset($product_extension->$field_name)) $object_base->setMetaField($field_name, $product_extension->$field_name);
-					else $object_base->setMetaField($field_name, null);
-					*/
 				}
-
 			}
 		}
 		return $object_base;

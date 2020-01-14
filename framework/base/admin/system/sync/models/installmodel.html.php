@@ -46,14 +46,14 @@ if (!ErrorManager::anyDisplayErrors()) {
 		$requirement->status = ($requirement->installed == 1) ? 'Installed':'Will be installed';
 		$rs_installation_manifest->setAt($rs_installation_manifest->getCurrentIndex(), $requirement);
 	}
-	$dg_requirements = &Page::getControlById('dg_requirements');
+	$dg_requirements = Page::getControlById('dg_requirements');
 	$dg_requirements->setData($rs_installation_manifest);
 
 	$model = $plugin_tree->getModel();
-	$lbl_model = &Page::getControlById('lbl_model');
+	$lbl_model = Page::getControlById('lbl_model');
 	$lbl_model->setText($model->getName());
 	
-	$lbl_status = &Page::getControlById('lbl_status');
+	$lbl_status = Page::getControlById('lbl_status');
 	
 	$table_creator = CWI_DB_TableCreatorFactory::createWithModel($model);
 	if ($table_creator->tableExists( $model->getTableName() )) {
@@ -62,7 +62,7 @@ if (!ErrorManager::anyDisplayErrors()) {
 		$lbl_status->setText('Not Installed.  <a href="installmodel.html?model=' . $retrieve_model . '&retrievallink=' . urlencode($retrieval_link) . '&install=yes">Install Now</a>');
 	}
 	
-	$lbl_table_name = &Page::getControlById('lbl_table_name');
+	$lbl_table_name = Page::getControlById('lbl_table_name');
 	$lbl_table_name->setText($model->getTableName());
 	
 	$rs_fields = new ResultSet();
@@ -80,7 +80,7 @@ if (!ErrorManager::anyDisplayErrors()) {
 		$field_struct->auto_increment	= ($model_field->isAutoIncrement()) ? 'X':'&nbsp;';
 		$rs_fields->add($field_struct);
 	}
-	$dg_fields = &Page::getControlById('dg_fields');
+	$dg_fields = Page::getControlById('dg_fields');
 	$dg_fields->setData($rs_fields);
 	
 }

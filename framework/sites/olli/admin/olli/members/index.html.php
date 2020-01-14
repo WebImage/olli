@@ -27,7 +27,7 @@ while ($member_profile = $member_profiles->getNext()) {
 	$member_profiles->setAt($member_profiles->getCurrentIndex(), $member_profile);
 }
 
-$dg_member_profiles = &Page::getControlById('dg_member_profiles');
+$dg_member_profiles = Page::getControlById('dg_member_profiles');
 $dg_member_profiles->setData($member_profiles);
 
 ?>

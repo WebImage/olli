@@ -15,7 +15,7 @@ function normalize_student_phone_number($phone) {
 #FrameworkManager::loadLogic('memberprofile');
 #$member_profiles = MemberProfileLogic::getMemberProfiles();
 
-#$dg_member_profiles = &Page::getControlById('dg_member_profiles');
+#$dg_member_profiles = Page::getControlById('dg_member_profiles');
 #$dg_member_profiles->setData($member_profiles);
 
 ?>

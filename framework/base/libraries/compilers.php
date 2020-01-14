@@ -83,7 +83,7 @@ class CompileControl {
 				} else { //
 					// Process any text in the buffer and add it to the structure
 					if (!empty($text_buffer) && !isset($object->hold_for_tag)) {
-						$get_id = &CompileControl::getGenericControlId();
+						$get_id = CompileControl::getGenericControlId();
 						$text_control_name = 'tc1_' . $get_id; // tc = text control
 						$text_control_name = uniqid($text_control_name);
 						$this_object = new LiteralControl();
@@ -131,7 +131,7 @@ class CompileControl {
 						$this_object->tagStack = array();
 						
 						if (strlen($this_object->getParam('id')) == 0) {
-							$get_id = &CompileControl::getGenericControlId();
+							$get_id = CompileControl::getGenericControlId();
 							// gc = generic_control
 							$generic_control_name = 'gc_' . $get_id;
 							$generic_control_name = uniqid($generic_control_name);
@@ -248,7 +248,7 @@ class CompileControl {
 		}
 
 		if (!empty($text_buffer)) {
-			$get_id = &CompileControl::getGenericControlId();
+			$get_id = CompileControl::getGenericControlId();
 			$text_control_name = 'tc2_' . $get_id; // tc = text control 
 			$text_control_name = uniqid($text_control_name);
 			$this_object = new LiteralControl();

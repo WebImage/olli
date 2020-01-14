@@ -26,7 +26,7 @@ while ($new_order = $new_orders->getNext()) {
 
 
 
-$dl_order = &Page::getControlById('dl_order');
+$dl_order = Page::getControlById('dl_order');
 $dl_order->setData($new_orders);
 
 ?>

@@ -38,25 +38,25 @@ $total		= $order->getTotal();
 /**
  * Set Fields 
  */
-$lbl_created = &Page::getControlById('lbl_created');
+$lbl_created = Page::getControlById('lbl_created');
 $lbl_created->setText($created);
 
-$lbl_email = &Page::getControlById('lbl_email');
+$lbl_email = Page::getControlById('lbl_email');
 $lbl_email->setText($email);
 
-$lbl_status = &Page::getControlById('lbl_status');
+$lbl_status = Page::getControlById('lbl_status');
 $lbl_status->setText($status);
 
-$lbl_order_id = &Page::getControlById('lbl_order_id');
+$lbl_order_id = Page::getControlById('lbl_order_id');
 $lbl_order_id->setText( OrderHelper::getFormattedIdFromStruct($order_struct) );
 
-$lbl_tax = &Page::getControlById('lbl_tax');
+$lbl_tax = Page::getControlById('lbl_tax');
 $lbl_tax->setText(number_format($tax, 2));
 
-$lbl_shipping_cost = &Page::getControlById('lbl_shipping_cost');
+$lbl_shipping_cost = Page::getControlById('lbl_shipping_cost');
 $lbl_shipping_cost->setText(number_format($shipping_cost, 2));
 
-$lbl_total = &Page::getControlById('lbl_total');
+$lbl_total = Page::getControlById('lbl_total');
 $lbl_total->setText(number_format($total, 2));
 
 /**
@@ -78,7 +78,7 @@ foreach($items as $item) {
 	$rs_items->add($order_sku);
 }
 
-$dl_order_items = &Page::getControlById('dl_order_items');
+$dl_order_items = Page::getControlById('dl_order_items');
 $dl_order_items->setData($rs_items);
 
 ?>

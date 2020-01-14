@@ -23,7 +23,7 @@ if ($sku = ProductLogic::getSkuById($sku_id)) {
     $course_key = CWI_STRING_Helper::strToMachineKey($product->getName());
 	$return_url = ConfigurationManager::get('DIR_WS_HOME') . 'courses/view/' . $course_key . '-' . $sku->id . '.html';
 
-	$membership_required = (intval($course_sku->fee) > 0 || intval($course->price) > 0);
+	$membership_required = (intval($course_sku->fee) > 0 || intval($course_sku->price) > 0);
 	$is_considered_member = MemberTermLogic::isMemberOrMembershipInCart($customer, $course_sku->term_id);
 
 	if ($course_sku->disable_registration == 1) {

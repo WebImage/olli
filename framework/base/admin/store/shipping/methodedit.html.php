@@ -81,7 +81,7 @@ if (!$is_new_method) {
 	// Parameters
 	$option_parameters = ShippingMethodParameterLogic::getShippingMethodParametersByShippingMethodId($shipping_method->id);
 	
-	$dl_method_params = &Page::getControlById('dl_method_params');
+	$dl_method_params = Page::getControlById('dl_method_params');
 	$dl_method_params->setData($option_parameters);
 	
 }

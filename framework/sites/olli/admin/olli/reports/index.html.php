@@ -210,7 +210,7 @@ if ($ctl_summary) $ctl_summary->setData($rs_stats);
 $chart_data = implode(',', $chart_data_array);
 $chart_labels = implode('|', $chart_label_array);
 
-$member_nonmember_chart = &Page::getControlById('member_nonmember_chart');
+$member_nonmember_chart = Page::getControlById('member_nonmember_chart');
 if (count($chart_data_array) > 0) {
 	$member_nonmember_chart->setText('<img src="http://chart.apis.google.com/chart?cht=' . GOOGLE_CHART_PIE . '&chd=t:' . $chart_data . '&chs=500x180&chl=' . $chart_labels . '&chco=19607f&chf=bg,s,ffffff00" border="0" width="500" height="180" />');
 } else {
@@ -229,7 +229,7 @@ if (count($chart_mem_type_data) > 0) {
 	$avg_courses_chart->setText('No chart available.  Select a different term.');
 }
 
-$dg_members = &Page::getControlById('dg_members');
+$dg_members = Page::getControlById('dg_members');
 $dg_members->setData($rs_term_members);
 
 $export = Page::get('export');

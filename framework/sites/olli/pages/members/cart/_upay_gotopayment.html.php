@@ -70,7 +70,7 @@ if ($payment_option = PaymentManager::getPaymentOptionFromFileKey('upay')) {
 #ErrorManager::addError('An unknown error has occurred.  This error will prevent you from properly making a payment.  Please contact support.');
 
 if (ErrorManager::anyDisplayErrors()) {
-	$payment_form = &Page::getControlById('payment_form');
+	$payment_form = Page::getControlById('payment_form');
 	$payment_form->visible(false);
 }
 

@@ -18,7 +18,7 @@ while ($page = $page_hierarchy->getNext()) {
 	$pages->add($page);
 }
 
-$lst_pages = &Page::getControlById('lst_pages');
+$lst_pages = Page::getControlById('lst_pages');
 $lst_pages->setData($pages);
 
 ?>

@@ -30,7 +30,7 @@ if (Page::isPostBack()) {
 	}
 }
 
-$cbo_templates = &Page::getControlById('cbo_templates');
+$cbo_templates = Page::getControlById('cbo_templates');
 $cbo_templates->setData($product_templates);
 
 Page::setStruct('product', $product);

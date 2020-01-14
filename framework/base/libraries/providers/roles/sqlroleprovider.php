@@ -4,7 +4,7 @@
  */
 class SqlRoleProvider extends RoleProvider {
 	/*function _addPermissionSet($permission, $create, $read, $update, $delete) {
-		$roles_provide = &Roles::getInstance();
+		$roles_provide = Roles::getInstance();
 		$_this->m_availablePermissions[$permission] = new Permission($create, $read, $update, $delete);
 	}*/
 
@@ -26,7 +26,7 @@ class SqlRoleProvider extends RoleProvider {
 		if (is_null($user_obj)) {
 			if ($user = Membership::getUser()) {
 				// Get Main Role Provider
-				$role_provider = &Singleton::getInstance('RoleProvider');
+				$role_provider = Singleton::getInstance('RoleProvider');
 				
 				// Load Roles Data Access Object
 				FrameworkManager::loadDAO('role');
@@ -62,7 +62,7 @@ class SqlRoleProvider extends RoleProvider {
 	function _getAllRolesForUser($user_obj=null) {
 		FrameworkManager::loadDAO('role');
 		
-		$role_provider = &Singleton::getInstance('RoleProvider');
+		$role_provider = Singleton::getInstance('RoleProvider');
 		
 		if (is_null($user_obj)) {
 			if ($user_obj = Membership::getUser()) {
@@ -130,7 +130,7 @@ class SqlRoleProvider extends RoleProvider {
 	
 	function _hasPermission($permission) {
 		SqlRoleProvider::_getAllPermissionsForUser();
-		$role_provider = &Singleton::getInstance('RoleProvider');
+		$role_provider = Singleton::getInstance('RoleProvider');
 		if (isset($role_provider->m_availablePermissions[$permission])) return $role_provider->m_availablePermissions[$permission];
 		else return false;
 	}

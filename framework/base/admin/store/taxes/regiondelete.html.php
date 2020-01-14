@@ -14,7 +14,7 @@ if (Page::get('confirm') == 1) {
 
 
 
-$lbl_region_name = &Page::getControlById('lbl_region_name');
+$lbl_region_name = Page::getControlById('lbl_region_name');
 
 if (empty($tax_region->country_id)) {
 	$lbl_region_name->setText('All Locations');

@@ -70,17 +70,17 @@ if (class_exists($data_field_class)) {
 	$data_field = new $data_field_class();
 
 	if ($data_field->hasOptionChoices()) {
-		$content_choices = &Page::getControlById('content_choices');
+		$content_choices = Page::getControlById('content_choices');
 		$content_choices->visible(true);
 	}
 	
 	if ($data_field->hasOptionDefault()) {
-		$content_default = &Page::getControlById('content_default');
+		$content_default = Page::getControlById('content_default');
 		$content_default->visible(true);
 	}
 	
 	if ($data_field->hasOptionRequired()) {
-		$content_required = &Page::getControlById('content_required');
+		$content_required = Page::getControlById('content_required');
 		$content_required->visible(true);
 	}
 } else {
@@ -124,7 +124,7 @@ if (Page::isPostBack()) {
 	}
 }
 
-$literal_config = &Page::getControlById('literal_config');
+$literal_config = Page::getControlById('literal_config');
 $literal_config->setText($config_container->render());
 
 Page::setStruct('pvttablefield', $field_struct);

@@ -50,7 +50,7 @@ if (Page::isPostBack()) {
 $rs_field_types = PvtTableLogic::getFieldTypes();
 
 for ($i=1; $i <= $total_fields; $i++) {
-	$cbo_field_types = &Page::getControlById('newfieldtype' . $i);
+	$cbo_field_types = Page::getControlById('newfieldtype' . $i);
 	$cbo_field_types->setData($rs_field_types);
 }
 

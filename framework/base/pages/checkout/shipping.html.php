@@ -86,8 +86,8 @@ FrameworkManager::loadStruct('cartaddress');
 
 $shipping_options		= $shipment_manager->getShippingOptionsData();
 
-$lbl_shipping_method		= &Page::getControlById('lbl_shipping_method');
-$lst_shipping_method_control	= &Page::getControlById('lst_shipping_method');
+$lbl_shipping_method		= Page::getControlById('lbl_shipping_method');
+$lst_shipping_method_control	= Page::getControlById('lst_shipping_method');
 
 // Set label test
 $lbl_shipping_method->setText('<strong>Shipping &amp; Handling:</strong><br />');

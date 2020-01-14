@@ -68,7 +68,7 @@ if ($tax_region_id && $tax_category_id) {
 $tax_region = TaxLogic::getRegionById($tax_region_id);
 $tax_category = TaxLogic::getTaxCategoryById($tax_category_id);
 
-$lbl_location_category = &Page::getControlById('lbl_location_category');
+$lbl_location_category = Page::getControlById('lbl_location_category');
 if (empty($tax_region->country_id)) {
 	$location_category = 'Jurisdiction: All Locations';
 } else if (!empty($tax_region->country_id) && empty($tax_region->state_province_id)) {
@@ -106,7 +106,7 @@ $rs_tax_values = TaxLogic::getValueCombinationsByRegionIdAndCategoryId($tax_regi
 
 #}
 
-$tax_value_list = &Page::getControlById('taxvaluelist');
+$tax_value_list = Page::getControlById('taxvaluelist');
 $tax_value_list->setData($rs_tax_values);
 
 

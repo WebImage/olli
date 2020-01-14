@@ -79,7 +79,7 @@ while ($role = $roles->getNext()) {
 		$rs_roles->add($obj);
 	}
 }
-$cbo_roles = &Page::getControlById('cbo_roles');
+$cbo_roles = Page::getControlById('cbo_roles');
 $cbo_roles->setData($rs_roles);
 
 Page::setStruct('sku', $sku);

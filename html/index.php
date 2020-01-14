@@ -23,4 +23,6 @@ if (Roles::isUserInRole('AdmBase')) {
     }
 }
 
+if (Page::getPath() == '/admin') Page::redirect('/admin/');
+
 require_once(__DIR__ . '/../framework/base/config/render.php');

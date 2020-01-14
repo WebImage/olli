@@ -79,7 +79,7 @@ if ($payment_option = PaymentManager::getPaymentOptionFromFileKey('cashnet')) {
 }
 
 if (ErrorManager::anyDisplayErrors()) {
-	$payment_form = &Page::getControlById('payment_form');
+	$payment_form = Page::getControlById('payment_form');
 	$payment_form->visible(false);
 }
 

@@ -337,13 +337,13 @@ class Membership {
 	private function init() {
 		if (!Membership::$isInitialized) {
 			Membership::$isInitialized = true;
-			$_this = &Membership::getInstance();
+			$_this = Membership::getInstance();
 			$_this->providers = new LazyProviderDictionary();
 		}
 	}
 	
 	public static function addProvider($config) {
-		$_this = &Membership::getInstance();
+		$_this = Membership::getInstance();
 		$name = $config->get('name');
 		$_this->providers->set($name, new LazyProvider($config));
 		return true;
@@ -358,15 +358,15 @@ class Membership {
 	}
 	
 	public static function setDefaultProvider($provider) {
-		$_this = &Membership::getInstance();
+		$_this = Membership::getInstance();
 		$_this->m_defaultProvider = $provider;
 	}
 	public static function getDefaultProvider() {
-		$_this = &Membership::getInstance();
+		$_this = Membership::getInstance();
 		return $_this->m_defaultProvider;
 	}
 	public static function getProvider($provider_name=null) {
-		$_this = &Membership::getInstance();
+		$_this = Membership::getInstance();
 		if (is_null($provider_name)) $provider_name = Membership::getDefaultProvider(); 
 		
 		if ($provider_wrapper = $_this->providers->get($provider_name)) {
@@ -378,7 +378,7 @@ class Membership {
 	}
 	
 	public static function getProviders() {
-		$_this = &Membership::getInstance();
+		$_this = Membership::getInstance();
 		
 		$providers = $_this->providers->getAll();
 		$return = new ProviderDictionary();
@@ -597,14 +597,14 @@ class Roles {
 		$provider = Roles::getProvider();
 		$provider->addPermissionSet($permission, $create, $read, $update, $delete);
 		/*
-		$_this = &Roles::getInstance();
+		$_this = Roles::getInstance();
 		$_this->m_permissions[$permission] = new Permission($create, $read, $update, $delete);
 		*/
 	}
 	public static function &getInstance() { return Singleton::getInstance('Roles'); }
 	function init() {}
     public static function addProvider($config) {
-		$_this = &Roles::getInstance();
+		$_this = Roles::getInstance();
 		$name = $config->get('name');
 		$class_name = $config->get('className');
 		$provider = new $class_name;
@@ -616,22 +616,22 @@ class Roles {
 	}
 	
 	public static function setDefaultProvider($provider) {
-		$_this = &Roles::getInstance();
+		$_this = Roles::getInstance();
 		$_this->m_defaultProvider = $provider;
 	}
 	public static function getDefaultProvider() {
-		$_this = &Roles::getInstance();
+		$_this = Roles::getInstance();
 		return $_this->m_defaultProvider;
 	}
     public static function getProvider($provider_name=null) {
-		$_this = &Roles::getInstance();
+		$_this = Roles::getInstance();
 		if (is_null($provider_name)) $provider_name = Roles::getDefaultProvider(); 
 		if (!isset($_this->m_providers[$provider_name])) return false;
 		return $_this->m_providers[$provider_name];
 	}
 
     public static function getProviders() {
-		$_this = &Roles::getInstance();
+		$_this = Roles::getInstance();
 		return $_this->m_providers;
 	}
 	function isStarted() {
@@ -780,7 +780,7 @@ class Profiles {
 		#$config->set('__classLoaded', false);
 		#$config->set('__instantiatedObject', null);
 
-		$_this = &Profiles::getInstance();
+		$_this = Profiles::getInstance();
 		$name = $config->get('name');
 		$class_name = $config->get('className');
 		#$provider = new $class_name;
@@ -792,12 +792,12 @@ class Profiles {
 	}
 	
 	function setDefaultProvider($provider) {
-		$_this = &Profiles::getInstance();
+		$_this = Profiles::getInstance();
 		$_this->m_defaultProvider = $provider;
 	}
 	
 	function getDefaultProvider() {
-		$_this = &Profiles::getInstance();
+		$_this = Profiles::getInstance();
 		return $_this->m_defaultProvider;
 	}
 	function isProfilingActive() {
@@ -808,7 +808,7 @@ class Profiles {
 	}
 	
 	function getProvider($provider_name=null) {
-		$_this = &Profiles::getInstance();
+		$_this = Profiles::getInstance();
 		/**
 		 * SCENARIO #1 - provider_name not passed
 		 */
@@ -857,18 +857,18 @@ class Profiles {
 		return $_this->m_providers[$provider_name];
 	}
 	private function getCurrentProfile() {
-		$_this = &Profiles::getInstance();
+		$_this = Profiles::getInstance();
 		if (!is_null($_this->currentProfile)) return $_this->currentProfile;
 		else return false;
 	}
 	private function setCurrentProfile($profile) {
-		$_this = &Profiles::getInstance();
+		$_this = Profiles::getInstance();
 		$_this->currentProfile = $profile;
 	}
 
 	
 	function getProviders() {
-		$_this = &Profiles::getInstance();
+		$_this = Profiles::getInstance();
 		return $_this->m_providers;
 	}
 	// Profiles specific methods

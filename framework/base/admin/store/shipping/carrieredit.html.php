@@ -118,13 +118,13 @@ if (!$is_new_carrier) {
 		if (!empty($package->id)) $package->checkbox_html = ' checked="true"';
 		$packages->add($package);
 	}
-	$dl_shipping_packages = &Page::getControlById('dl_shipping_packages');
+	$dl_shipping_packages = Page::getControlById('dl_shipping_packages');
 	$dl_shipping_packages->setData($packages);
 	
 	// Parameters
 	$option_parameters = ShippingOptionParameterLogic::getShippingOptionParametersByShippingOptionId($shipping_option->id);
 	
-	$dl_shipping_params = &Page::getControlById('dl_shipping_params');
+	$dl_shipping_params = Page::getControlById('dl_shipping_params');
 	$dl_shipping_params->setData($option_parameters);
 	
 }

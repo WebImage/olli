@@ -14,7 +14,7 @@ if ($page_id = Page::get('pageid')) {
 		$rs_page_controls->add($page_control);
 	}
 	
-	$cbo_page_controls = &Page::getControlById('cbo_page_controls');
+	$cbo_page_controls = Page::getControlById('cbo_page_controls');
 	$cbo_page_controls->setData($rs_page_controls);
 }
 

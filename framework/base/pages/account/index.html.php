@@ -5,7 +5,7 @@ if (!$user = Membership::getUser()) Page::redirect(ConfigurationManager::get('DI
 
 $orders = OrderLogic::getOrdersByCustomerId($user->getId());
 
-$dg_order = &Page::getControlById('dg_order');
+$dg_order = Page::getControlById('dg_order');
 $rs_orders = new ResultSet();
 $count = 0;
 while ($order = $orders->getNext()) {

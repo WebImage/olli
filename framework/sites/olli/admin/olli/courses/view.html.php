@@ -15,19 +15,19 @@ if ($course_id = Page::get('cid')) {
 	Page::redirect('index.html');
 }
 
-$lbl_course_id = &Page::getControlById('lbl_course_id');
+$lbl_course_id = Page::getControlById('lbl_course_id');
 $lbl_course_id->setText($course_id);
 
-$lbl_course_enable = &Page::getControlById('lbl_course_enable');
+$lbl_course_enable = Page::getControlById('lbl_course_enable');
 $lbl_course_enable->setText( $course->enable == 1 ? 'Enabled':'Not Enabled' );
 
-$lbl_course_name = &Page::getControlById('lbl_course_name');
+$lbl_course_name = Page::getControlById('lbl_course_name');
 $lbl_course_name->setText( 'Course Semesters for ' . htmlentities($course->name) );
 
 if (empty($course->name)) $course->name = '&lt;No Title&gt;';
 Page::setTitle( Page::getTitle() . ': ' . $course->name );
 
-$lbl_course_desc = &Page::getControlById('lbl_course_desc');
+$lbl_course_desc = Page::getControlById('lbl_course_desc');
 $lbl_course_desc->setText( nl2br(htmlentities($course->description)) );
 
 $terms = CourseLogic::getTermsByCourseId($course_id);
@@ -65,5 +65,5 @@ while ($term = $terms->getNext()) {
 	if (!$term->num_enrolled) $term->num_enrolled = 0;
 }
 
-$dl_terms = &Page::getControlById('dl_terms');
+$dl_terms = Page::getControlById('dl_terms');
 $dl_terms->setData($terms);

@@ -11,11 +11,11 @@ $course_sku = CourseLogic::getCourseSkuBySkuId($course_sku_id);
 Page::setTitle($course_sku->course_name . ' - ' . $course_sku->name);
 Page::set('product_id', $course_sku->product_id); // Used for redirecting back to course details
 
-$lbl_students_header = &Page::getControlById('lbl_students_header');
+$lbl_students_header = Page::getControlById('lbl_students_header');
 $lbl_students_header->setText('Students enrolled for ' . $course_sku->name . ' (' . $course_sku->course_name . ')');
 
 $rs_course_members = CourseMemberLogic::getCourseMembersByCourseSkuId($course_sku_id);
-$lbl_total_enrolled = &Page::getControlById('lbl_total_enrolled');
+$lbl_total_enrolled = Page::getControlById('lbl_total_enrolled');
 $lbl_total_enrolled->setText($rs_course_members->getCount());
 
 // Initialize membership types for statistics
@@ -67,16 +67,16 @@ foreach($membership_types as $type=>$num_enrolled) {
 	array_push($chart_data, $num_enrolled);
 }
 
-$dl_member_types = &Page::getControlById('dl_member_types');
+$dl_member_types = Page::getControlById('dl_member_types');
 $dl_member_types->setData($rs_member_types);
 if (count($chart_data) < count($colors)) $colors = array_slice($colors, 0, count($chart_data));
 
-$chart_member_types = &Page::getControlById('chart_member_types');
+$chart_member_types = Page::getControlById('chart_member_types');
 $chart_member_types->setText('<img src="http://chart.apis.google.com/chart?cht=p&chd=t:' . urlencode(implode(',', $chart_data)) . '&chs=234x70&chl=' . urlencode(implode('|', $chart_titles)) . '&chco=' . implode(',', $colors) . '&chf=bg,s,ffffff00" border="0" width="234" height="70" />');
 
 
 // Set Students
-$dg_students = &Page::getControlById('dg_students');
+$dg_students = Page::getControlById('dg_students');
 $dg_students->setData($rs_course_members);
 
 if (Page::get('export') == 1) {

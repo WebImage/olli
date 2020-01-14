@@ -11,7 +11,7 @@ class LocaleManager {
 	 * Get the current locale
 	 */
 	function getCurrentLocale() {
-		$_this = &LocaleManager::getInstance();
+		$_this = LocaleManager::getInstance();
 		$current_locale = $_this->currentLocale;
 		if (empty($current_locale)) {
 			// Check first to see if the user has overridden the default locale
@@ -40,7 +40,7 @@ class LocaleManager {
 	}
 	
 	function getUserSupportedLocales() {
-		$_this = &LocaleManager::getInstance();
+		$_this = LocaleManager::getInstance();
 		if (empty($_this->supportedLocales)) {
 			// Container for results
 			$supported_locales = array();
@@ -65,7 +65,7 @@ class LocaleManager {
 	 * @return void
 	 */
 	function setCurrentLocale($locale_code) { 
-		$_this = &LocaleManager::getInstance();
+		$_this = LocaleManager::getInstance();
 		$_this->currentLocale = $locale_code;
 		SessionManager::set('locale', $locale_code);
 	}

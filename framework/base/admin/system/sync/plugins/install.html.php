@@ -69,7 +69,7 @@ try {
 		$rs_installation_manifest->setAt($rs_installation_manifest->getCurrentIndex(), $struct);
 	}
 	
-	$dg_requirements = &Page::getControlById('dg_requirements');
+	$dg_requirements = Page::getControlById('dg_requirements');
 	$dg_requirements->setData($rs_installation_manifest);
 	
 } catch (Exception $e) {

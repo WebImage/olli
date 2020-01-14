@@ -32,7 +32,7 @@ else
 }
 
 if ($page_struct = PageLogic::getPageById($editing_control->getPageId())) {
-	$lbl_page_description = &Page::getControlById('lbl_page_description');
+	$lbl_page_description = Page::getControlById('lbl_page_description');
 	$lbl_page_description->setText('<p>URL: ' . $page_struct->page_url . '</p>');
 	Page::setTitle(Page::getTitle() . ' for ' . $page_struct->title);
 }

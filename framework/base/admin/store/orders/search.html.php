@@ -26,7 +26,7 @@ $rs_orders->setTotalResults( $orders->getTotalResults() );
 $rs_orders->setCurrentPage( $orders->getCurrentPage() );
 $rs_orders->setResultsPerPage( $orders->getResultsPerPage() );
 
-$pager = &Page::getControlById('pager');
+$pager = Page::getControlById('pager');
 $link_base = 'search.html';
 if (!empty($order_id))		$link_base = CWI_STRING_UrlManipulator::appendUrl($link_base, 'o', $order_id);
 if (!empty($order_total_low))	$link_base = CWI_STRING_UrlManipulator::appendUrl($link_base, 'price_low', $order_total_low);
@@ -57,11 +57,11 @@ while ($order = $orders->getNext()) {
 	$rs_orders->add($order);
 }
 
-$dl_order = &Page::getControlById('dl_order');
+$dl_order = Page::getControlById('dl_order');
 $dl_order->setData($rs_orders);
 
 if ($rs_orders->getCount() == 0) {
-	$order_information = &Page::getControlById('order_information');
+	$order_information = Page::getControlById('order_information');
 	$order_information->setText('<p align="center">There are not any results that match your criteria.</p>');
 }
 

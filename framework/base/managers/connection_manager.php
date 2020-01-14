@@ -34,7 +34,7 @@ class ConnectionManager {
 		return $instance[0];
 	}
 	public static function getConnection($connection_name=null) {
-		$_this = &ConnectionManager::getInstance();
+		$_this = ConnectionManager::getInstance();
 		if (null === $connection_name) $connection_name = $_this->defaultConnectionName;
 
 		if (!isset($_this->connections[$connection_name]) && isset($_this->connection_configs[$connection_name])) {
@@ -49,7 +49,7 @@ class ConnectionManager {
 		return $_this->connections[$connection_name];
 	}
 	public static function addConnection($connection_name, $database_setting) {
-		$_this = &ConnectionManager::getInstance();
+		$_this = ConnectionManager::getInstance();
 		
 		/**
 		 * If a connection already exists under this $connection_name, then it needs to be killed/reset
@@ -61,7 +61,7 @@ class ConnectionManager {
 	}
 	
 	public static function _killConnection($connection_name) {
-		$_this = &ConnectionManager::getInstance();
+		$_this = ConnectionManager::getInstance();
 		if (isset($_this->connections[$connection_name])) {
 			mysqli_close($_this->connections[$connection_name]);
 			unset($_this->connections[$connection_name]);
@@ -83,7 +83,7 @@ class DatabaseManager {
 	 * Gets the global table prefix to be used on all tables.  Uses lazy loading so that information is only loaded once it is requested.
 	 */
 	function getTablePrefix() {
-		$_this = &DatabaseManager::getInstance();
+		$_this = DatabaseManager::getInstance();
 		
 		$table_prefix = '';
 		$xml_config = ConfigurationManager::getConfig();
@@ -99,18 +99,18 @@ class DatabaseManager {
 	}
 	/*
 	function setTablePrefix($prefix) {
-		$_this = &DatabaseManager::getInstance();
+		$_this = DatabaseManager::getInstance();
 		$_this->m_tablePrefix = $prefix;
 	}
 	*/
 
 	function isTableDefined($table_key) {
-		$_this = &DatabaseManager::getInstance();
+		$_this = DatabaseManager::getInstance();
 		return isset($_this->m_tables[$table_key]);
 	}
 	
 	public static function getTable($table_key) {
-		$_this = &DatabaseManager::getInstance();
+		$_this = DatabaseManager::getInstance();
 		$table_name = null;
 		
 			$xml_config = ConfigurationManager::getConfig();
@@ -132,7 +132,7 @@ class DatabaseManager {
 		else return $table_name;
 	}
 	function getTableKey($table_name) {
-		$_this = &DatabaseManager::getInstance();
+		$_this = DatabaseManager::getInstance();
 		$xml_config = ConfigurationManager::getConfig();
 		// Check the obviouos first
 		if ($xml_table = $xml_config->getPathSingleLast('database/tables/add[@value="' . $table_name . '"]')) {
@@ -154,7 +154,7 @@ class DatabaseManager {
 	}
 	/*
 	function addTable($table_key, $table_name, $use_global_prefix) {
-		$_this = &DatabaseManager::getInstance();
+		$_this = DatabaseManager::getInstance();
 		$_this->m_tables[$table_key] = array(
 			'table_name' => $table_name,
 			'use_global_prefix' => $use_global_prefix

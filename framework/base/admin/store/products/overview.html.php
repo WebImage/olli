@@ -27,13 +27,13 @@ if (Page::isPostBack()) {
 }
 
 // Product Name
-$lbl_product_name = &Page::getControlById('lbl_product_name');
+$lbl_product_name = Page::getControlById('lbl_product_name');
 $lbl_product_name->setText($product->getName());
 
 // Product Skus
 $existing_skus = ProductLogic::getSkusByProductId($product_id);
 
-$product_sku_list = &Page::getControlById('product_sku_list');
+$product_sku_list = Page::getControlById('product_sku_list');
 if ($existing_skus->getCount() > 0) {
 	$product_sku_list->setData($existing_skus);
 } else {
@@ -51,7 +51,7 @@ $existing_categories = ProductLogic::getProductCategoriesByProductId($product_id
 #}
 
 
-$dl_categories = &Page::getControlById('dl_existing_product_categories');
+$dl_categories = Page::getControlById('dl_existing_product_categories');
 $dl_categories->setData($existing_categories);
 
 ?>

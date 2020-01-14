@@ -96,7 +96,7 @@ if ($order = OrderHelper::getFromOrderId($order_id)) {
 	$shopping_cart->add($shipping);
 	
 	// Get Page Controls for Display
-	$dl_cart_items		= &Page::getControlById('dl_cart_items');
+	$dl_cart_items		= Page::getControlById('dl_cart_items');
 	$dl_cart_items->setData($shopping_cart);
 	
 } else {

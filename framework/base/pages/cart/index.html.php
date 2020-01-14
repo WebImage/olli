@@ -65,7 +65,7 @@ if (Page::isPostBack() && Page::get('checkout')) {
 // Get Shopping Cart
 $shopping_cart = $customer->getCart();
 
-$lbl_sub_total = &Page::getControlById('lbl_sub_total');
+$lbl_sub_total = Page::getControlById('lbl_sub_total');
 $lbl_sub_total->setText( number_format( $shopping_cart->getSubTotal(), 2 ) );
 
 $items		= $shopping_cart->getCartItems();
@@ -99,8 +99,8 @@ foreach($items as $item) {
 	$cart_items->add($cart_item);
 }
 
-$content_cart_items_noresults = &Page::getControlById('content_cart_items_noresults');
-$content_cart_items = &Page::getControlById('content_cart_items');
+$content_cart_items_noresults = Page::getControlById('content_cart_items_noresults');
+$content_cart_items = Page::getControlById('content_cart_items');
 
 if ($cart_items->getCount() > 0) {
 	// Make appropriate form visible
@@ -108,10 +108,10 @@ if ($cart_items->getCount() > 0) {
 	$content_cart_items->visible(true);
 	
 	// Get DataList Control and set contents
-	$dl_cart_items = &Page::getControlById('dl_cart_items');
+	$dl_cart_items = Page::getControlById('dl_cart_items');
 	$dl_cart_items->setData($cart_items);
 	
-	$txt_item_count = &Page::getControlById('item_count');
+	$txt_item_count = Page::getControlById('item_count');
 	$txt_item_count->setValue($cart_items->getCount());
 } else {
 	// Make appropriate form visible

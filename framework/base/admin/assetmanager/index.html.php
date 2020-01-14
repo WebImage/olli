@@ -64,10 +64,10 @@ while ($asset = $assets->getNext()) {
 	$assets->setAt( $assets->getCurrentIndex(), $asset);
 }
 
-$dl_assets = &Page::getControlById('dl_assets');
+$dl_assets = Page::getControlById('dl_assets');
 $dl_assets->setData($assets);
 
-$paging_assets = &Page::getControlById('paging_assets');
+$paging_assets = Page::getControlById('paging_assets');
 $paging_assets->setLinkBase($base_url);
 
 ?>

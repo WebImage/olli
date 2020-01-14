@@ -48,10 +48,10 @@ while ($year = $academic_years->getNext()) {
 	}
 }
 
-$dg_active = &Page::getControlById('dg_active');
+$dg_active = Page::getControlById('dg_active');
 $dg_active->setData($active_years);
 
-$dg_inactive = &Page::getControlById('dg_inactive');
+$dg_inactive = Page::getControlById('dg_inactive');
 $dg_inactive->setData($inactive_years);
 
 ?>

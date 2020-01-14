@@ -71,17 +71,17 @@ if ($profile) {
 
 Page::setTitle('View Profile: ' . $name);
 
-$lbl_name	= &Page::getControlById('name');
-$lbl_gender	= &Page::getControlById('gender');
-$lbl_age	= &Page::getControlById('age');
-$lbl_created	= &Page::getControlById('created');
-$lbl_address1	= &Page::getControlById('address');
-$lbl_phone1	= &Page::getControlById('phone1');
-$lbl_username	= &Page::getControlById('username');
-$lbl_email	= &Page::getControlById('email');
+$lbl_name	= Page::getControlById('name');
+$lbl_gender	= Page::getControlById('gender');
+$lbl_age	= Page::getControlById('age');
+$lbl_created	= Page::getControlById('created');
+$lbl_address1	= Page::getControlById('address');
+$lbl_phone1	= Page::getControlById('phone1');
+$lbl_username	= Page::getControlById('username');
+$lbl_email	= Page::getControlById('email');
 
 if (!empty($profile->admin_notes)) {
-	$lbl_notes	= &Page::getControlById('lbl_notes');
+	$lbl_notes	= Page::getControlById('lbl_notes');
 	$lbl_notes->setText('<div class="panel-body panel-body-stacked"><strong>Notes:</strong> ' . $profile->admin_notes . ' <br /><a href="edit.html?membershipid=' . Page::get('membershipid') . '">Edit Profile/Notes</a></div>');
 
 }
@@ -128,12 +128,12 @@ Courses
 Order History
 */
 $rs_member_terms = MemberTermLogic::getMemberTermsByMembershipId($membership_id);
-$dl_purchased_memberships = &Page::getControlById('dl_purchased_memberships');
+$dl_purchased_memberships = Page::getControlById('dl_purchased_memberships');
 $dl_purchased_memberships->setData($rs_member_terms);
 
 $rs_member_courses = CourseMemberLogic::getCoursesByMembershipId($membership_id);
 
-$dl_enrolled_courses = &Page::getControlById('dl_enrolled_courses');
+$dl_enrolled_courses = Page::getControlById('dl_enrolled_courses');
 $dl_enrolled_courses->setData($rs_member_courses);
 
 $rs_order_items = new ResultSet();
@@ -203,7 +203,7 @@ while ($order = $orders->getNext()) {
 	
 }
 
-$dl_order_items = &Page::getControlById('dl_order_items');
+$dl_order_items = Page::getControlById('dl_order_items');
 $dl_order_items->setData($rs_order_items);
 
 ?>

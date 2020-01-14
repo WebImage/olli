@@ -100,7 +100,7 @@ if ($member_types->getCount() > 0) {
 			if (Page::get('member_type') == $member_type->sku_id) $member_type->selected = ' checked="true"'; // Make sure to check the box
 			$rs_member_types->add($member_type);
 		}
-		$dl_member_types = &Page::getControlById('dl_member_types');
+		$dl_member_types = Page::getControlById('dl_member_types');
 		$dl_member_types->setData($rs_member_types);
 	}	
 }

@@ -26,7 +26,7 @@ while ($page = $page_hierarchy->getNext()) {
 }
 
 
-$cbo_pages = &Page::getControlById('cbo_pages');
+$cbo_pages = Page::getControlById('cbo_pages');
 $cbo_pages->setData($page_hierarchy);
 
 ?>

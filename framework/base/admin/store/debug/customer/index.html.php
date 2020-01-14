@@ -16,10 +16,10 @@ if (!$customer_id) {
 	$customer_cart_shipments	= CustomerCartShipmentLogic::getShipmentsByCustomerId($customer_id);
 	$customer_payment_methods	= CustomerPaymentMethodLogic::getCustomerPaymentMethodsByCustomerId($customer_id);
 
-	$dg_addresses			= &Page::getControlById('dg_addresses');
-	$dg_cart_payments		= &Page::getControlById('dg_cart_payments');
-	$dg_customer_cart_shipments	= &Page::getControlById('dg_customer_cart_shipments');
-	$dg_customer_payment_methods	= &Page::getControlById('dg_customer_payment_methods');
+	$dg_addresses			= Page::getControlById('dg_addresses');
+	$dg_cart_payments		= Page::getControlById('dg_cart_payments');
+	$dg_customer_cart_shipments	= Page::getControlById('dg_customer_cart_shipments');
+	$dg_customer_payment_methods	= Page::getControlById('dg_customer_payment_methods');
 	
 	$dg_addresses->setData($customer_addresses);
 	$dg_cart_payments->setData($customer_cart_payments);

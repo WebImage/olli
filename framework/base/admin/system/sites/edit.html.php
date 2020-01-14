@@ -130,7 +130,7 @@ if (Page::isPostBack()) {
 
 Page::setStruct('site', $site_struct);
 
-$cbo_environment = &Page::getControlById('cbo_environment');
+$cbo_environment = Page::getControlById('cbo_environment');
 $cbo_environment->setData($rs_environment);
 
 if ($crm_enabled) {

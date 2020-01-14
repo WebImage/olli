@@ -49,7 +49,7 @@ while ($page = $page_hierarchy->getNext()) {
 }
 
 
-$dl_pages = &Page::getControlById('dl_pages');
+$dl_pages = Page::getControlById('dl_pages');
 $dl_pages->setData($page_hierarchy);
 
 ?>

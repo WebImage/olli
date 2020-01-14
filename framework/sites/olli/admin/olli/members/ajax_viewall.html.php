@@ -18,7 +18,7 @@ $first_name = Page::get('first');
 $last_name = Page::get('last');
 $email = Page::get('email');
 
-$dl_member_profiles = &Page::getControlById('dl_member_profiles');
+$dl_member_profiles = Page::getControlById('dl_member_profiles');
 
 if (!empty($first_name) || !empty($last_name)) {
 	$rs_member_profiles = MemberProfileLogic::getMemberProfilesByFirstNameAndLastName($first_name, $last_name);
@@ -48,7 +48,7 @@ if ($search_id || $search_name) {
 	$courses = CourseLogic::getCourses();
 }
 
-$dg_courses = &Page::getControlById('dg_courses');
+$dg_courses = Page::getControlById('dg_courses');
 $dg_courses->setData($courses);
 */
 ?>

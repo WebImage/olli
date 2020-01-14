@@ -11,11 +11,11 @@ if ($install_plugin = Page::get('install')) {
 }
 
 $rs_installed_plugins = PluginLogic::getInstalledPlugins();
-$dg_installed_plugins = &Page::getControlById('dg_installed_plugins');
+$dg_installed_plugins = Page::getControlById('dg_installed_plugins');
 $dg_installed_plugins->setData($rs_installed_plugins);
 
 $rs_notinstalled_plugins = PluginLogic::getNotInstalledPlugins();
-$dg_notinstalled_plugins = &Page::getControlById('dg_notinstalled_plugins');
+$dg_notinstalled_plugins = Page::getControlById('dg_notinstalled_plugins');
 $dg_notinstalled_plugins->setData($rs_notinstalled_plugins);
 
 ?>

@@ -18,7 +18,7 @@ $page = Page::get('p', 1);
 
 $memberships = MembershipLogic::searchMembershipsByKeyword($keyword, $page);
 
-$dg_membership = &Page::getControlById('dg_membership');
+$dg_membership = Page::getControlById('dg_membership');
 $dg_membership->setData($memberships);
 
 ?>

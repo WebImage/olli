@@ -35,7 +35,7 @@ if ($product_id = Page::get('prodid')) {
 	
 	Page::setTitle('Product Categories for ' . $product->name);
 	
-	$xtest = &Page::getControlById('dl_existing_product_categories');
+	$xtest = Page::getControlById('dl_existing_product_categories');
 	$xtest->setData($existing_categories);
 
 	// Get Available Categories
@@ -48,7 +48,7 @@ if ($product_id = Page::get('prodid')) {
 		}
 	}
 	
-	$test = &Page::getControlById('dl_product_categories');
+	$test = Page::getControlById('dl_product_categories');
 	$test->setData($display_results);
 
 } else {

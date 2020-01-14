@@ -74,7 +74,7 @@ if (!ErrorManager::anyDisplayErrors()) {
 $model = $model_plugin->getModel();
 
 if (!ErrorManager::anyDisplayErrors()) {
-	$generated_output = &Page::getControlById('generated_output');
+	$generated_output = Page::getControlById('generated_output');
 
 	$output = '<pre>';
 	// Configuration Table [Add]

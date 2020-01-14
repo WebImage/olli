@@ -67,7 +67,7 @@ if (Page::isPostBack()) {
 $course_struct = CourseLogic::getCourseById($course_id);
 Page::setTitle(Page::getTitle() . ' for ' . $course_struct->name);
 
-$lbl_course_name = &Page::getControlById('lbl_course_name');
+$lbl_course_name = Page::getControlById('lbl_course_name');
 $lbl_course_name->setText($course_struct->name);
 
 $max_desc_len = 120;
@@ -75,7 +75,7 @@ $course_description = strip_tags($course_struct->description);
 if (strlen($course_description) > $max_desc_len) $course_description = substr($course_description, 0, ($max_desc_len-3)) . '...';
 $course_description .= ' [ <a href="edit.html?cid=' . $course_struct->id . '">Edit</a> ]';
 
-$lbl_course_description = &Page::getControlById('lbl_course_description');
+$lbl_course_description = Page::getControlById('lbl_course_description');
 $lbl_course_description->setText($course_description);
 
 /**
@@ -90,7 +90,7 @@ while ($term = $terms->getNext()) {
 	$term_struct->name =$term->academic_year . ' - ' .  $term->name;
 	$rs_terms->add($term_struct);
 }
-$cbo_skus_course_term_id = &Page::getControlById('skus_course_term_id');
+$cbo_skus_course_term_id = Page::getControlById('skus_course_term_id');
 $cbo_skus_course_term_id->setData($rs_terms);
 
 if ($is_new) {

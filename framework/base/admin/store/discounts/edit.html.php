@@ -6,14 +6,14 @@ FrameworkManager::loadLogic('discount');
 $discount = Page::getStruct('discount');
 $discount_restriction = Page::getStruct('discountrestriction');
 
-$restriction_select_skus	= &Page::getControlById('restriction_select_skus');
-$restriction_on_or_after_date	= &Page::getControlById('restriction_on_or_after_date');
-$restriction_within_days	= &Page::getControlById('restriction_within_days');
-$restriction_customer_assigned	= &Page::getControlById('restriction_customer_assigned');
-$restriction_category_assigned	= &Page::getControlById('restriction_category_assigned');
+$restriction_select_skus	= Page::getControlById('restriction_select_skus');
+$restriction_on_or_after_date	= Page::getControlById('restriction_on_or_after_date');
+$restriction_within_days	= Page::getControlById('restriction_within_days');
+$restriction_customer_assigned	= Page::getControlById('restriction_customer_assigned');
+$restriction_category_assigned	= Page::getControlById('restriction_category_assigned');
 
-$discount_select_skus		= &Page::getControlById('discount_select_skus');
-$discount_category_assigned	= &Page::getControlById('discount_category_assigned');
+$discount_select_skus		= Page::getControlById('discount_select_skus');
+$discount_category_assigned	= Page::getControlById('discount_category_assigned');
 
 if (Page::isPostBack()) {
 	$fixed_or_percent = Page::get('fixed_or_percent');

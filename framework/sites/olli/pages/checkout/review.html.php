@@ -116,16 +116,16 @@ if ($order = OrderHelper::getFromCart($error_message)) {
 	}
 
 	// Get Page Controls for Display
-	$dl_cart_items		= &Page::getControlById('dl_cart_items');
+	$dl_cart_items		= Page::getControlById('dl_cart_items');
 	$dl_cart_items->setData($shopping_cart);
 
-	$lbl_shipping_info	= &Page::getControlById('lbl_shipping');
-	$lbl_billing_info	= &Page::getControlById('lbl_billing');
+	$lbl_shipping_info	= Page::getControlById('lbl_shipping');
+	$lbl_billing_info	= Page::getControlById('lbl_billing');
 
-	$lbl_subtotal		= &Page::getControlById('lbl_subtotal');
-	$lbl_tax		= &Page::getControlByid('lbl_tax');
-	$lbl_shipping		= &Page::getControlById('lbl_shipping_cost');
-	$lbl_total		= &Page::getControlById('lbl_total');
+	$lbl_subtotal		= Page::getControlById('lbl_subtotal');
+	$lbl_tax		= Page::getControlByid('lbl_tax');
+	$lbl_shipping		= Page::getControlById('lbl_shipping_cost');
+	$lbl_total		= Page::getControlById('lbl_total');
 
 	// Display Billing & Shipping Address Information
 	$lbl_shipping_info->setText(	$shipping_address_text);

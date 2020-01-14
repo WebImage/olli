@@ -529,7 +529,7 @@ class Page {
 	
 	// Header Functions
     public static function getTitle() {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		return $_this->getCurrentPageRequest()->getPageResponse()->getTitle();
 		/*
 		$title = $_this->m_pageTitle;
@@ -595,7 +595,7 @@ class Page {
 	public static function loadControl($control_file) {
 		FrameworkManager::loadLibrary('xml.compile');
 
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		
 		$control_contents = '';
 
@@ -624,7 +624,7 @@ class Page {
 		return false;
 	}
 	public static function getCurrentPageRequest() {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		$index = count($_this->_pageRequests)-1;
 		
 		if ($index >= 0) {
@@ -633,13 +633,13 @@ class Page {
 		
 	}
 	private static function createPageRequest($url) {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		$page_request = new PageRequest($url);
 		array_push($_this->_pageRequests, $page_request);
 		return $page_request;
 	}
 	private static function endCurrentPageRequest() {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		array_pop($_this->_pageRequests);
 	}
 	public static function init() {
@@ -668,7 +668,7 @@ class Page {
 			}
 		}
 
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 
 		if ($_this->m_initialized) return true;
 		
@@ -699,11 +699,11 @@ class Page {
 	}
 	
 	public static function getRequestedPath() {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		return $_this->m_requestedPath;
 	}
 	public static function getRequestedPathFileType() {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		return $_this->m_requestedPathFileType;
 	}
 	public static function getPath() {
@@ -716,17 +716,17 @@ class Page {
 		#return $_SERVER['QUERY_STRING'];		
 	}
 	public static function getPageDir() {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		return $_this->m_pageDir;
 	}
 	
 	public static function getPageFile() {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		return $_this->m_pageFile;
 	}
 	
 	public static function getPageClass() {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		$file = $_this->getPageFile();
 		//  /the-product-file.html
 		//  _the_product_file_html
@@ -736,12 +736,12 @@ class Page {
 	}
 	
 	public static function setRequestedPath($path) {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		$_this->m_requestedPath = $path;
 	}
 	
 	public static function get($name, $default=false) {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		if ($request = $_this->getCurrentPageRequest()) {
 			$value =  $request->get($name, $default);
 			return $request->get($name, $default);
@@ -753,7 +753,7 @@ class Page {
 	}
 	
 	public static function set($name, $value) {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		if ($request = $_this->getCurrentPageRequest()) {
 			$request->set($name, $value);
 		}
@@ -761,15 +761,15 @@ class Page {
 	}
 	
 	public static function _getDefinedAutoStructs() {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		return $_this->m_autoFormStructs;
 	}
 	public static function _addAutoStruct($struct_name, $object) {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		$_this->m_autoFormStructs[$struct_name] = $object;
 	}
 	public static function _clearAutoStruct($struct_name) {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		if (isset($_this->m_autoFormStructs[$struct_name])) {
 			unset($_this->m_autoFormStructs[$struct_name]);
 		}
@@ -833,13 +833,13 @@ class Page {
 	}
 	/*
 	public static function getLoadType() {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		return $_this->m_loadType;
 	}
 	*/
 	
 	public static function getInitCode() {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		return $_this->getCurrentPageRequest()->getPageResponse()->getInitCode();
 		#return implode('', $_this->m_initCode);
 	}
@@ -847,28 +847,28 @@ class Page {
 	 * Reset init code
 	 */
 	public static function resetInitCode() {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		$_this->getCurrentPageRequest()->getPageResponse()->resetInitCode();
 		#$_this->m_initCode = array();
 	}
 	public static function getAttachInitCode() {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		return $_this->getCurrentPageRequest()->getPageResponse()->getAttachInitCode();
 		#return implode('', $_this->m_attachInitCode);
 	}
 	public static function getRenderCode() {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		return $_this->getCurrentPageRequest()->getPageResponse()->getRenderCode();
 		#return implode('', $_this->m_renderCode);
 	}
 	public static function addControl($control_id, $control) {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		$_this->getCurrentPageRequest()->getPageResponse()->setControl($control_id, $control);
 		#$_this->m_controls[$control_id] = $control;
 	}
 	
-	public static function getExistingControlById($control_id, &$control) {
-		$_this = &Page::getInstance();
+	public static function getExistingControlById($control_id, $control) {
+		$_this = Page::getInstance();
 		
 		$page_response = $_this->getCurrentPageRequest()->getPageResponse();
 		$control = $page_response->getControl($control_id);
@@ -887,7 +887,7 @@ class Page {
 	
 	#function &getControlById($control_id) {
 	public static function getControlById($control_id) {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		
 		return $_this->getCurrentPageRequest()->getPageResponse()->getControl($control_id);
 		/*
@@ -903,7 +903,7 @@ class Page {
 
 		$output = '';
 #FrameworkManager::debug(__class__ . '->render()');
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 
 		$new_request = (!is_null($url) && !empty($url));
 		
@@ -930,13 +930,13 @@ class Page {
 	 * Determines whether the page should automatically be rendered (auto_render=true), or whether render needs to be called manually (auto_render=false)
 	 */
 	public static function autoRender($auto_render=null) {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		if (is_null($auto_render)) return $_this->m_autoRender;
 		else $_this->m_autoRender = $auto_render;
 	}
 	
 	public static function getPageId() {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		if ($request_handler = $_this->getCurrentPageRequest()->getRequestHandler()) {
 			return $request_handler->getPageId();
 		}
@@ -956,7 +956,7 @@ class Page {
 	}
 	
 	public static function getSiteMap() {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		if (is_null($_this->_siteMap)) {
 			$sitemap_xml= file_get_contents(ConfigurationManager::get('DIR_FS_FRAMEWORK_BASE') . 'sitemap.xml');
 			$_this->_siteMap = new SiteMap();
@@ -966,7 +966,7 @@ class Page {
 	}
 	
 	public static function _initializeBreadCrumb() {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 
 		if (!$_this->_isBreadCrumbInitialize()) {
 			$_this->_breadCrumbInitialized = true;
@@ -987,25 +987,25 @@ class Page {
 	}
 	
 	public static function _isBreadCrumbInitialize() {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		return $_this->_breadCrumbInitialized;
 	}
 	
 	public static function addCrumb($title, $url=null) {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		$_this->_initializeBreadCrumb();
 		$_this->_breadCrumbTrail->addCrumb($title, $url);
 	}
 	
 	public static function getBreadCrumbTrail() {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		$_this->_initializeBreadCrumb();
 		return $_this->_breadCrumbTrail->getTrail();
 	}
 	
 	// Options specific to page
 	public static function _initParameters() {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		if (!$_this->_parametersInitialized) {
 			FrameworkManager::loadLogic('pageparameter');
 			$parameters = PageParameterLogic::getPageParametersByPageId($_this->getPageId());
@@ -1017,7 +1017,7 @@ class Page {
 	}
 	
 	public static function getRequestHandler() {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		return $_this->getCurrentPageRequest()->getRequestHandler();
 		#if (!is_null($_this->_requestHandler)) return $_this->_requestHandler;
 		#return false;
@@ -1026,13 +1026,13 @@ class Page {
 	 * Deprecated 05/29/2010
 	 *
 	public static function setRequestHandler($handler) {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		$_this->_requestHandler = $handler;
 	}
 	*/
 	
 	public static function getParameter($parameter_name) {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		$_this->_initParameters();
 		if ($parameter_value = $_this->_parameters->get($parameter_name)) {
 			return $parameter_value;
@@ -1047,7 +1047,7 @@ class Page {
 	}
 	
 	public static function setParameter($parameter_name, $parameter_value) {
-		$_this = &Page::getInstance();
+		$_this = Page::getInstance();
 		$_this->_parameters->set($parameter_name, $parameter_value);
 	}
 	
@@ -1079,7 +1079,7 @@ class SiteMap {
 		}
 	}
 	
-	function _parseChildren($xml_obj, &$parent_obj, $parent_path_array=null) {
+	function _parseChildren($xml_obj, $parent_obj, $parent_path_array=null) {
 	
 		if (is_null($parent_obj)) {
 			$parent_obj = new SiteMapNode();

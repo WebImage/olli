@@ -58,6 +58,7 @@ class SqlCartMembershipProvider extends SqlMembershipProvider {
 			$parameters = SqlCartMembershipProvider::_getCartItemParameters($cart_item->id);
 			$shopping_cart->addCartItemByStruct($cart_item, $parameters);
 		}
+		$_this = Singleton::getInstance('SqlCartMembershipProvider');
 		$_this->_cart = $shopping_cart;
 		return $_this->_cart;
 	}
@@ -203,6 +204,7 @@ class SqlCartMembershipProvider extends SqlMembershipProvider {
 			CartLogic::deleteCartBySessionKey(SessionManager::getId());
 		}
 		// Reset cart object to force system to refresh cart if it is needed after emptyCart() is called.
+		$_this = Singleton::getInstance('SqlCartMembershipProvider');
 		$_this->cart = null;
 		return true;
 	}

@@ -9,16 +9,16 @@ FrameworkManager::loadStruct('membership');
 FrameworkManager::loadStruct('memberprofile');
 
 // Get display controls
-$membership_levels = &Page::getControlById('membership_levels');
-$membership_nolevels = &Page::getControlById('membership_nolevels');
+$membership_levels = Page::getControlById('membership_levels');
+$membership_nolevels = Page::getControlById('membership_nolevels');
 
 $membership = Membership::getProvider();
 
 if ($membership->getUser()) { // If the person is already signed in, there's no point in having them fill out the questions again
-	$membership_fields = &Page::getControlById('membership_fields');
+	$membership_fields = Page::getControlById('membership_fields');
 	$membership_fields->visible(false);
 } else {
-	$account_message = &Page::getControlById('account_message');
+	$account_message = Page::getControlById('account_message');
 	$account_message->setText('<p>Already have an account?  <a href="' . ConfigurationManager::get('DIR_WS_HOME') . 'login.html?returnpath=' . urlencode(ConfigurationManager::get('DIR_WS_HOME') . 'members/purchase/') .'">Login here first.</a></p>');
 }
 
@@ -50,7 +50,7 @@ if ($member_types->getCount() == 0) {
 	}
 	
 	// Membership levels data list - set data
-	$dl_membership_levels = &Page::getControlById('dl_membership_levels');
+	$dl_membership_levels = Page::getControlById('dl_membership_levels');
 	$dl_membership_levels->setData($rs_member_types);
 	
 	/**
@@ -179,7 +179,7 @@ if ($member_types->getCount() == 0) {
 }
 
 $rs_months = ResultSetHelper::buildResultSetFromArray( array('' => '-- Select Month --', 1=>'January', 2=>'February', 3=>'March', 4=>'April', 5=>'May', 6=>'June', 7=>'July', 8=>'August', 9=>'September', 10=>'October', 11=>'November', 12=>'December') );
-$cbo_birth_month = &Page::getControlById('birth_month');
+$cbo_birth_month = Page::getControlById('birth_month');
 $cbo_birth_month->setData($rs_months);
 
 ?>

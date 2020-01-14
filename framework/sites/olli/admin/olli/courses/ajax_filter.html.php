@@ -11,7 +11,7 @@ if ($search_id || $search_name) {
 	$courses = CourseLogic::getCourses();
 }
 
-$dg_courses = &Page::getControlById('dg_courses');
+$dg_courses = Page::getControlById('dg_courses');
 $dg_courses->setData($courses);
 
 ?>
