@@ -56,9 +56,14 @@ class Order {
 	}
 	
 	/**
-	 * $discounts = array of DiscountHistory
+	 * @param OrderSkuStruct $order_item_struct
 	 */
 	function addOrderItem($order_item_struct, $parameters=array(), $discounts=array()) {
+		// Set number value columns to zero if they are not set
+		foreach(array('price', 'total_price') as $var) {
+			if (!is_numeric($order_item_struct->$var)) $order_item_struct->$var = 0;
+		}
+
 		$order_item = array(
 			'order_item_struct'	=> $order_item_struct,
 			'parameters'		=> $parameters,

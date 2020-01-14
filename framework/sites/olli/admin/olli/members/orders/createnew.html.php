@@ -39,7 +39,7 @@ if (Page::isPostBack()) {
 		if (!empty($selected_member_type)) {
 			$order_sku_struct = new OrderSkuStruct();
 			$order_sku_struct->sku_id = $selected_member_type;
-			$order_sku_struct->price = $order_sku_struct->total_price = Page::get('price_' . $selected_member_type);
+			$order_sku_struct->price = $order_sku_struct->total_price = Page::get('price_' . $selected_member_type, 0);
 			$order_sku_struct->quantity = 1;
 			array_push($order_items, $order_sku_struct);
 			$order_struct->total += $order_sku_struct->price;
@@ -53,7 +53,7 @@ if (Page::isPostBack()) {
 			$order_sku_struct->sku_id = $selected_course;
 			$order_sku_struct->sku_code = $sku->code;
 			$order_sku_struct->sku_name = $sku->name;
-			$order_sku_struct->price = $order_sku_struct->total_price = Page::get('price_' . $selected_course);
+			$order_sku_struct->price = $order_sku_struct->total_price = Page::get('price_' . $selected_course, 0);
 			$order_sku_struct->quantity = 1;
 			$order_sku_struct->product_code = $product->code;
 			$order_sku_struct->product_name = $product->name;
