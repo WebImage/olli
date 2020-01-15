@@ -5,10 +5,10 @@ class TermLogic {
 
     public static function getToday() {
         $today = date('Y-m-d H:i:s');
-        if (Roles::isUserInRole('AdmBase')) {
+//        if (Roles::isUserInRole('AdmBase')) {
             $override_today = SessionManager::get('overridetoday');
             if (!empty($override_today)) $today = $override_today;
-        }
+//        }
         return $today;
     }
 	public static function getAllTerms() {

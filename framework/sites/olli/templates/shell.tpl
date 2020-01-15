@@ -7,6 +7,7 @@
 
 	$today = SessionManager::get('overridetoday', date('m/d/Y'));
 	$display_today = date('m/d/Y', strtotime($today));
+	$is_day_overidden = $display_today != date('m/d/Y');
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -27,16 +28,22 @@
 <div id="site">
     <?php if (Roles::isUserInRole('AdmBase')): ?>
         <div style="padding:5px;">
-            <div style="float:right"><a href="/admin/">Back to Admin</a></div>
+            <div style="float:right"><a href="/admin/">Back to Admin</a> | <a href="/login.html?logout=true&returnpath=<?= urlencode(Page::getPath()) ?>">Log out</a></div>
             <form method="get">
-                Override current date: <input type="text" id="overridetoday" name="overridetoday" value="<?php echo $display_today; ?>" size="10" />
+                Override current date: <input type="text" id="overridetoday" name="overridetoday" value="<?php echo $display_today; ?>" size="14" /> (affects you only)
                 <input type="submit" value="Update" />
+
                 <script type="text/javascript">
                     $(document).ready(function() {
                         $('#overridetoday').datepicker();
                     });
                 </script>
             </form>
+        </div>
+    <?php elseif ($is_day_overidden): ?>
+        <div style="padding: 5px; background-color: #fff0f0; position: absolute; top: 0; left: 0; right: 0; text-align: center;">
+            You are currently viewing the site as it will be displayed on <?= $display_today ?><br>
+            Log back in as an admin to reset this date.
         </div>
     <?php endif; ?>
 

@@ -1,0 +1,55 @@
+<@Page templateId="admin-default" title="Site Administration" metaTagDescription="Administer site content">
+<cms:Content id="main-content" placeHolderId="ph_admin_main">
+    <style type="text/css">
+        .ui-datepicker {
+            background-color: #fff;
+            padding: 5px;
+        }
+        .ui-datepicker-title {
+            text-align: center;
+            font-weight: bold;
+        }
+        .ui-datepicker td a {
+            border: 1px solid #c5c5c5;
+            background-color: #f6f6f6;
+            font-weight: normal;
+            color: #454545;
+            display: block;
+            text-align: right;
+            text-decoration: none;
+            padding: 0.2em;
+        }
+        .ui-datepicker td.ui-datepicker-today a {
+            border: 1px solid #dad55e;
+            background-color: #fffa90;
+            color: #777620;
+        }
+        .ui-datepicker td a.ui-state-active {
+            border: 1px solid #003eff;
+            background-color: #007fff;
+            color: #fff;
+        }
+    </style>
+	<cms:WrapOutput wrapClassId="panel">
+		<cms:WrapOutput wrapClassId="panel-header">
+			<cms:WrapOutput wrapClassId="panel-title">Override date</cms:WrapOutput>
+		</cms:WrapOutput>
+		<cms:WrapOutput wrapClassId="panel-body-content">
+            <div style="background-color: #fff; padding: 20px 50px; text-align: center;">
+                <form method="get">
+                    <p>This will allow you to use the website as if it were a different date.</p>
+                    <p>Changing this date will ONLY affect you, and <strong>NOT</strong> other users.</p>
+                    <div style="display: inline-block; border: 1px solid #e1e1e1; padding: 20px;">
+                        Override current date: <input type="text" id="overridetoday" name="overridetoday" value="<?php echo $display_today; ?>" size="14" autocomplete="off" />
+                        <input type="submit" value="Update" />
+                    </div>
+                    <script type="text/javascript">
+                        $(document).ready(function() {
+                            $('#overridetoday').datepicker();
+                        });
+                    </script>
+                </form>
+            </div>
+		</cms:WrapOutput>
+	</cms:WrapOutput>
+</cms:Content>

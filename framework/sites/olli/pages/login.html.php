@@ -38,4 +38,7 @@ if (Page::isPostBack()) {
 } else if (Page::get('logout')) {
 	NotificationManager::addMessage('You have been successfully logged out.');
 	Membership::logOut();
+
+	$return_path = Page::get('returnpath');
+	if ($return_path) Page::redirect($return_path);
 }
