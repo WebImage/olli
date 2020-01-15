@@ -203,7 +203,10 @@ if ($member_types->getCount() == 0 || ErrorManager::anyDisplayErrors()) {
 				#MemberProfileLogic::save($member_profile);
 				Page::redirect($next_step_url);
 			} else {
+
+				/** @var MembershipUser $membership */
 				if ($membership = Membership::createUserAndLogin($membership_struct)) {
+					$member_profile->membership_id = $membership->getId();
 					MemberProfileLogic::save($member_profile);
 
 					/**
@@ -220,14 +223,10 @@ if ($member_types->getCount() == 0 || ErrorManager::anyDisplayErrors()) {
 					ErrorManager::addError('Unable to create account. Please contact support.');
 				}
 			}
-			
 		}
-		
 	}
 }
 
 $rs_months = ResultSetHelper::buildResultSetFromArray( array('' => '-- Select Month --', 1=>'January', 2=>'February', 3=>'March', 4=>'April', 5=>'May', 6=>'June', 7=>'July', 8=>'August', 9=>'September', 10=>'October', 11=>'November', 12=>'December') );
 $cbo_birth_month = Page::getControlById('birth_month');
 $cbo_birth_month->setData($rs_months);
-
-?>
