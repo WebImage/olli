@@ -9,6 +9,7 @@ FrameworkManager::loadStruct('sku');
 $course_id = Page::get('cid');
 if (empty($course_id)) Page::redirect('index.html');
 
+/** @var SkuStrct $sku_struct */
 $sku_struct = Page::getStruct('sku');
 $course_sku_struct = Page::getStruct('coursesku');
 $is_new = (Page::get('new') == 'true');
@@ -20,7 +21,7 @@ if (Page::isPostBack()) {
 		$term_struct = TermLogic::getTermById($course_sku_struct->term_id);
 		$sku_struct->name = $term_struct->name . ' ' . $term_struct->academic_year;
 	}
-	
+
 	if (strlen($sku_struct->price) == 0) ErrorManager::addError('You must specify a price for this course.');
 	else if (!is_numeric($sku_struct->price)) ErrorManager::addError('The price must be a numeric value.');
 	
@@ -36,9 +37,13 @@ if (Page::isPostBack()) {
 	$sku_struct->ship_enabled = 0;
 	$sku_struct->tax_category_id = 0;
 	$sku_struct->visible = 1;
-	
+
 	if (!ErrorManager::anyDisplayErrors()) {
+		// Default required int fields to zero if not set
+		foreach(['stock_qty'] as $var) if (!is_numeric($sku_struct->$var)) $sku_struct->$var = 0;
+
 		$sku_struct = SkuLogic::save($sku_struct);
+
 		$course_sku_struct->object_id = $sku_struct->id;
 		$course_sku_struct->disable_registration = ($course_sku_struct->disable_registration == 1) ? $course_sku_struct->disable_registration : 0;
 		$course_sku_struct->exclude_free = ($course_sku_struct->exclude_free == 1) ? $course_sku_struct->exclude_free : 0;
@@ -47,10 +52,9 @@ if (Page::isPostBack()) {
 
 		$course_sku_struct->auto_waitlist = ($course_sku_struct->auto_waitlist == 1) ? $course_sku_struct->auto_waitlist : 0;
 		$course_sku_struct->using_waitlist = ($course_sku_struct->using_waitlist == 1) ? $course_sku_struct->using_waitlist : 0;
+		$course_sku_struct->fee = is_numeric($course_sku_struct->fee) ? $course_sku_struct->fee : 0;
 
 		$course_sku_struct = CourseSkuLogic::save($course_sku_struct);
-		$dao = new DataAccessObject();
-		$errors = $dao->getErrors();
 
 		Page::redirect('view.html?cid=' . $course_id);
 	}
