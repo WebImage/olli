@@ -7,6 +7,12 @@ include_once(__DIR__ . '/../vendor/autoload.php');
 $dotenv = \Dotenv\Dotenv::create(__DIR__ . '/../');
 $dotenv->safeLoad();
 
+if (getenv('OFFLINE') == 'true' && substr($_SERVER['SCRIPT_URL'], 0, 6) != '/admin') {
+	http_response_code(302);
+	header('Location: /backsoon.html?lastchecked=' . date('Y-m-d:H:i:s'));
+	exit;
+}
+
 // Optional setup file
 $setup_file = __DIR__ . '/../framework/sites/global/config/setup.php';
 if (file_exists($setup_file)) require($setup_file);
