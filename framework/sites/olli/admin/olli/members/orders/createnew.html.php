@@ -5,6 +5,7 @@ FrameworkManager::loadLibrary('store');
 FrameworkManager::loadLibrary('mail');
 
 // Load logic
+FrameworkManager::loadLogic('coursemember');
 FrameworkManager::loadLogic('member'); // OLLI member logic
 FrameworkManager::loadLogic('memberterm');
 FrameworkManager::loadLogic('course');
@@ -110,9 +111,15 @@ if ($member_types->getCount() > 0) {
  * Get the courses for the current registration term
  */
 $courses = CourseLogic::getActiveRegistrationCourses();
+$course_term_ids = array_map(
+	function(CourseSkuStruct $course) {
+		return $course->object_id;
+	},
+	$courses->getAll()
+);
+$num_enrolled_lookup = CourseMemberLogic::createNumRegistrantsLookupForCourseSkuIds($course_term_ids);
 
 $rs_courses = new ResultSet();
-
 while ($course = $courses->getNext()) {
 	$course->selected = '';
 	$course->customer_price = Page::get('price_' . $course->sku_id, $course->price + $course->fee);
@@ -120,6 +127,19 @@ while ($course = $courses->getNext()) {
 	if (is_array($selected_courses) && in_array($course->sku_id, $selected_courses)) {
 		$course->selected = ' checked="true"';
 	}
+
+	$course->display_course_name = $course->course_name;
+
+	if ($course->disable_registration == 1) {
+		$course->display_course_name = '<span style="color: #c00;"><span style="text-decoration: line-through;">' . $course->display_course_name . '</span> <strong>(Registration Disabled)</strong></span>';
+	}
+
+	$num_enrolled = $num_enrolled_lookup->get($course->object_id);
+	$course->num_enrolled = $num_enrolled ? $num_enrolled : 0;
+	$course->enrollment_level = $course->stock_qty > 0 ? round($course->num_enrolled / $course->stock_qty * 100) : 0;
+	$course->chart_enrollment_level = $course->enrollment_level;
+	if ($course->chart_enrollment_level > 100) $course->chart_enrollment_level = 100;
+
 	$rs_courses->add($course);
 }
 

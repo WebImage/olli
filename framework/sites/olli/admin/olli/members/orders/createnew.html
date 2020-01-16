@@ -35,8 +35,16 @@
 					<input type="checkbox" name="courses[]" id="course_<Data field="sku_id" />" value="<Data field="sku_id" />" <Data field="selected" /> />
 				]]></Column>
 				<Column headerText="Name"><![CDATA[
-					<label for="course_<Data field="sku_id" />"><Data field="course_name" /> (<Data field="term_name" />)</label>
+					<label for="course_<Data field="sku_id" />"><Data field="display_course_name" /> (<Data field="term_name" />)</label>
 				]]></Column>
+                <Column headerText="Enrollment" width="50"><![CDATA[
+                    <Data field="num_enrolled" /> of <Data field="stock_qty" />
+                    <div style="position:relative;height: 3px;">
+                        <div style="background-color: #000; position: absolute; width: 100%; top: 1px;overflow:hidden; height: 1px;"></div>
+                        <div style="background-color: #0c0; position: absolute; width: <Data field="chart_enrollment_level" />%; height: 3px;"></div>
+                    </div>
+                    <Data field="enrollment_level"/>%
+                ]]></Column>
 				<Column headerText="Price"><![CDATA[
 					$<Data field="price" />
 				]]></Column>
