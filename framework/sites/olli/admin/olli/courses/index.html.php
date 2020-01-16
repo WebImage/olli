@@ -39,7 +39,7 @@ if ($current_registration_term = TermLogic::getActiveRegistrationTerm()) {
 
 		$num_enrolled = $num_enrolled_lookup->get($course->object_id);
 		$course->num_enrolled = $num_enrolled ? $num_enrolled : 0;
-		$course->enrollment_level = $course->stock_qty > 0 : round($course->num_enrolled / $course->stock_qty * 100) : 0;
+		$course->enrollment_level = $course->stock_qty > 0 ? round($course->num_enrolled / $course->stock_qty * 100) : 0;
 		$course->chart_enrollment_level = $course->enrollment_level;
 		if ($course->chart_enrollment_level > 100) $course->chart_enrollment_level = 100;
 	}
