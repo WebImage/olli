@@ -44,11 +44,11 @@ class CWI_STRING_UrlManipulator { #extends UrlManipulator { // Kept UrlManipulat
 		$base_url	= $url_parts->base_url;
 		$query		= $url_parts->query;
 						
-		$var_sets = split('&', $query);
+		$var_sets = explode('&', $query);
 		$return_value = '';
 		$overwritten = false; // If value already in query string, overwrite.  Otherwise, append value to end of string
 		for ($s=0; $s < count($var_sets); $s++) {
-			$name_value = split('=', $var_sets[$s], 2);
+			$name_value = explode('=', $var_sets[$s], 2);
 			
 			$name = $name_value[0];
 			$value = '';
@@ -79,11 +79,11 @@ class CWI_STRING_UrlManipulator { #extends UrlManipulator { // Kept UrlManipulat
 		$base_url	= $url_parts->base_url;
 		$query		= $url_parts->query;
 		
-		$var_sets = split('&', $query);
+		$var_sets = explode('&', $query);
 
 		$hidden_html = '';
 		for ($s=0; $s < count($var_sets); $s++) {
-			$name_value = split('=', $var_sets[$s], 2);
+			$name_value = explode('=', $var_sets[$s], 2);
 			
 			$name = $name_value[0];
 			$value = '';
