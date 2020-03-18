@@ -43,11 +43,14 @@ class CWI_HTML_FORM_FileUpload {
 			$this->isFile(true);
 			
 			/* ##### Separate file name and extension ##### */
-		
-			$file_explode		= explode('.', basename($_FILES[$this->getFieldName()]['name']));
-		
-			$base_name		= $file_explode[count($file_explode)-2];
-			$file_extension		= $file_explode[count($file_explode)-1];
+			
+			$filename		= basename($_FILES[$this->getFieldName()]['name']);
+			$base_name		= $filename;
+			$file_extension		= '';
+
+			if (preg_match('/(.+)\.(.+)/', $filename, $matches)) {
+				list($match, $base_name, $file_extension) = $matches;
+			}
 			
 			$this->_setFileExtension($file_extension);
 			

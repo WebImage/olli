@@ -29,6 +29,11 @@ class AssetManagerLogic {
 		FrameworkManager::loadDAO('asset');
 		$asset_dao = new AssetDAO();
 		if (isset($asset_struct->manageable) && strlen($asset_struct->manageable) == 0) $asset_struct->manageable = 0;
+
+		foreach(['asset_type_id', 'category_id', 'height', 'width'] as $intvar) {
+			$asset_struct->$intvar = intval($asset_struct->$intvar);
+		}
+
 		return $asset_dao->save($asset_struct);
 	}
 	
@@ -63,8 +68,9 @@ class AssetManagerLogic {
 	
 	public static function saveUpload($upload, $asset_struct, $prepend='') {
 		$new_image = (empty($asset_struct->id));
+
+
 		if ($new_image) $asset_struct = AssetManagerLogic::save($asset_struct); // Added $asset_struct = on 02/17/2010 - not sure why it wasn't there before
-		
 		$rename_file = $prepend;
 		
 		$rename_file .= preg_replace('/[^a-z0-9\-]+/i', '-', $upload->getFileName());

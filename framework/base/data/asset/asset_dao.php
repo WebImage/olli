@@ -66,7 +66,14 @@ class AssetDAO extends DataAccessObject {
 		
 		$search_height = new DAOSearchFieldRange('assets', 'height', $height_min, $height_max);
 		$search->addSearchField($search_height);
-		
+		$search->addSort('assets', 'created', DAOSearch::SORT_DESC);
+
+		$join = new DAOJoin('asset_categories', DAOJoin::JOIN_LEFT, ['asset_categories.id' => 'assets.category_id'], ['name' => 'category_name']);
+		$search->addJoin($join);
+
+		$join = new DAOJoin('asset_types', DAOJoin::JOIN_LEFT, ['asset_types.id' => 'assets.asset_type_id'], ['name' => 'asset_type_name']);
+		$search->addJoin($join);
+
 		return $this->search($search);
 	}
 	
