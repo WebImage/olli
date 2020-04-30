@@ -5,7 +5,11 @@ FrameworkManager::loadLibrary('store');
 
 $new_status = OrderLogic::getOrderStatusByKey('new');
 
-$new_orders = OrderLogic::searchOrders(null, null, null, null, null, $new_status->id);
+
+$page = Page::get('p', 1);
+$results_per_page = 100;
+
+$new_orders = OrderLogic::searchOrders(null, null, null, null, null, $new_status->id, null, $page, $results_per_page);
 
 while ($new_order = $new_orders->getNext()) {
 	// Retrieve additional information
@@ -23,8 +27,6 @@ while ($new_order = $new_orders->getNext()) {
 	$new_order->display_id = OrderHelper::getFormattedIdFromStruct($new_order);
 	$new_orders->setAt($new_orders->getCurrentIndex(), $new_order);
 }
-
-
 
 $dl_order = Page::getControlById('dl_order');
 $dl_order->setData($new_orders);
