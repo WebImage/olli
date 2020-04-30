@@ -73,7 +73,8 @@ class CartAddressDAO extends DataAccessObject {
 	
 	function deleteAddressesByCartId($cart_id) { // Can be passed as a single value or array of cart_id's
 		if (!is_array($cart_id)) $cart_id = array($cart_id);
-		$sql_command = "DELETE FROM " . $this->tableName . " WHERE cart_id IN ('" . implode("', ", $cart_id) . "')";
+		$sql_command = "DELETE FROM " . $this->tableName . " WHERE cart_id IN ('" . implode("', '", $cart_id) . "')";
+		error_log("DELETE: " . $sql_command);
 		return $this->commandQuery($sql_command);
 	}
 	
