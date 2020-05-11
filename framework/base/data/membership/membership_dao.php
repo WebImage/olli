@@ -7,6 +7,7 @@
  * @package DataAccessObject
  * @version 1.0 (10/01/2007), Athena_v1.0
  */
+FrameworkManager::loadLibrary('db.daosearch');
 
 // Load required data structures
 FrameworkManager::loadStruct('membership');
@@ -106,7 +107,7 @@ class MembershipDAO extends DataAccessObject {
 	
 	function searchMemberships($username=null, $email=null, $keyword=null, $current_page=null, $results_per_page=null) {
 		$search = new DAOSearch($this->tableName, $current_page, $results_per_page);
-		
+
 		if (!empty($username)) {
 			$username_field = new DAOSearchField($this->tableName, 'username', $username);
 			$search->addSearchField($username_field);
@@ -115,7 +116,7 @@ class MembershipDAO extends DataAccessObject {
 			$email_field = new DAOSearchField($this->tableName, 'email', $email);
 			$search->addSearchField($email_field);
 		}
-		
+
 		if (!empty($keyword)) {
 			$group = new DAOSearchOrGroup();
 			

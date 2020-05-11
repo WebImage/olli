@@ -26,7 +26,11 @@ class TemplateLogic {
 		$template_dao = new TemplateDAO();
 		return $template_dao->save($template_struct);
 	}
-	
+	/**
+	 * @param string $type Any string value to distinguish the type of template - e.g. Page, ControlXyz
+	 * @param int $object_id The primary id associated with the object
+	 * @param string $object_tag A tag that can be used to distinguish between templates - for example, to distinguish between different views (grid, list, etc.)
+	 */
 	public static function getObjectTemplatesByTypeAndObjectId($type, $object_id, $object_tag=null) {
 		$template_dao = new TemplateDAO();
 		return $template_dao->getObjectTemplatesByTypeAndObjectId($type, $object_id, $object_tag);

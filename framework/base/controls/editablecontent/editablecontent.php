@@ -1,42 +1,33 @@
 <?php
 FrameworkManager::loadControl('editable');
 class EditableContentControl extends EditableControl {
-	/**
-	 * Config Options
-	 * 	contentId	INT content table id
-	 */
-	var $m_contentId;
- 	var $m_content;
-	var $m_renderNoContent = true;
-	
-	/**
-	 * Configs set via config.xml
-	 * Options: none, h1, h2, h3, h4, h5, h6
-	 *    When "none" the header will not be displayed
-	 */
-	var $m_headerFormat = 'h1'; 
-	
-	function __construct($init=array()) {
-		parent::__construct($init);
+	protected function init()
+	{
+		parent::init();
+		$this->setInitParam('renderNoContent', true);
+		/**
+		 * Configs set via config.xml
+		 * Options: none, h1, h2, h3, h4, h5, h6
+		 *    When "none" the header will not be displayed
+		 */
+		$this->setInitParam('headerFormat', 'h1');
 	}
 
-	
-	function getContentId() { if (!empty($this->m_contentId)) return $this->m_contentId; else return false; }	
-	function setContentId($content_id) { $this->m_contentId = $content_id; }
+	function getContentId() { return $this->getConfigValue('contentId'); }
+	function setContentId($content_id) { $this->setConfigValue('contentId', $content_id); }
 	
 	function displayHeader() { return ($this->getHeaderFormat() != 'none'); }
-	function getHeaderFormat() { return $this->m_headerFormat; }
+	function getHeaderFormat() { return $this->getConfigValue('headerFormat'); }
 	
 	function screenDefault() {
 		FrameworkManager::loadLogic('content');
 		$content = Page::getStruct('content');
 
 		if ($content_id = $this->getContentId()) {
-			$content_title = Page::getControlById('content_title');
-			$content_description = Page::getControlById('content_description');
+			$content_title = $this->controlManager->getControls()->get('content_title');
+			$content_description = $this->controlManager->getControls()->get('content_description');
 
 			$content = ContentLogic::getContentById($this->getContentId());
-			
 			if ($this->displayHeader()) {
 				$content_title->setText($content->title);
 				$content_title->setWrapOutput('<'.$this->getHeaderFormat().'%s>%s</'.$this->getHeaderFormat().'>');

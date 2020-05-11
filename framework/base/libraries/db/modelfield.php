@@ -1,8 +1,13 @@
 <?php
 
 class CWI_DB_ModelField {
+	/**
+	 * @property string $type - possible values: varchar, int, decimal, text
+	 **/
 	private $name, $type, $required, $size, $scale, $default, $primaryKey, $autoIncrement; // $relatedModel, $foreignReference, $isCulture
-
+	/**
+	 * Don't add a constructor with required values at this point, because there is code elsewhere that relies on just being able to set this object up manually
+	 **/
 	function getName() { return $this->name; }
 	function getType() { return $this->type; }
 	function getSize() { return $this->size; }

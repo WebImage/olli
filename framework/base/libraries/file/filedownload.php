@@ -1,7 +1,11 @@
 <?php
 
+/**
+ * Forces the browser to download a file
+ * Should be constructed using the static initWithFileContents() or initWithFilePath()
+ **/
 class CWI_FILE_FileDownload {
-	#private $filePath;
+	private $filePath;
 	private $fileContents;
 	private $downloadFileName;
 	private $mimeType;
@@ -10,19 +14,20 @@ class CWI_FILE_FileDownload {
 		$this->setDownloadFileName($download_file_name);
 	}
 		
-	static public function initWithFileContents($file_contents, $download_file_name=null) {
+	public static function initWithFileContents($file_contents, $download_file_name=null) {
 		$file_download = new CWI_FILE_FileDownload($download_file_name);
 		$file_download->setFileContent($file_contents);
 		return $file_download;
 	}
-	/*
-	static public function initWithFilePath($file_path, $download_file_name=null) {
+	
+	public static function initWithFilePath($file_path, $download_file_name=null) {
 		$file_download = new CWI_FILE_FileDownload($download_file_name);
 		$file_download->setFilePath($file_path);
 		return $file_download;
-	}*/	
+	}
 	
-	public function getFileContents() { return $this->fileContent; }
+	public function getFileContents() { return $this->fileContents; }
+	public function getFilePath() { return $this->filePath; }
 	public function getDownloadFileName() {
 		return $this->downloadFileName;
 	}
@@ -37,7 +42,8 @@ class CWI_FILE_FileDownload {
 		}
 	}
 	
-	public function setFileContent($file_content) { $this->fileContent = $file_content; }
+	public function setFileContent($file_content) { $this->fileContents = $file_content; }
+	public function setFilePath($file_path) { $this->filePath = $file_path; }
 	public function setDownloadFileName($download_file_name) { $this->downloadFileName = $download_file_name; }
 	public function setMimeType($mime_type) { $this->mimeType = $mime_type; }
 	
@@ -89,17 +95,25 @@ class CWI_FILE_FileDownload {
 		header('Content-Type: ' . $this->getMimeType());
 		
 		$file_contents = $this->getFileContents();
+		$file_path = $this->getFilePath();
+		
 		$content_transfer_encoding = $this->getContentTransferEncoding();
 		#header('Content-Length: ' . filesize($this->);
-		header('Content-Length: ' . strlen($file_contents));
 		
 		$file = $this->getDownloadFileName();
-		header("Content-Disposition: attachment; filename=$file");
+		
+		header('Content-Disposition: attachment; filename="' . $file . '"');
 		if (!empty($content_transfer_encoding)) {
 			header("Content-Transfer-Encoding: " . $content_transfer_encoding);
 		}
-
-		echo $file_contents;
+		
+		if (empty($file_contents) && !empty($file_path)) {
+			header('Content-Length: ' . filesize($file_path));
+			readfile($file_path);			
+		} else {
+			header('Content-Length: ' . strlen($file_contents));
+			echo $file_contents;
+		}
 
 	}
 }

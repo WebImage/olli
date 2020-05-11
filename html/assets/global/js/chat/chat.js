@@ -135,8 +135,10 @@ ChatSession.prototype.handleMessageReceipt = function(data) {
 					
 					for (i=0; i < communications.length; i++) {
 						communication = communications[i];
-						var event_type = 'on' + communication.type + 'Message';
-						$(this).trigger(event_type, communication);
+						if (communication.type) {
+							var event_type = 'on' + communication.type + 'Message';
+							$(this).trigger(event_type, communication);
+						}
 					}
 				}
 				

@@ -1,8 +1,12 @@
 <?php
 
+FrameworkManager::loadLibrary('string.urlmanipulator');
 FrameworkManager::loadLogic('membership');
 
 $membership_id = Page::get('membershipid');
+
+$return_path = Page::get('returnpath', 'detail.html');
+$return_path_name = Page::get('returnpathname', 'Memberships');
 
 if ($membership_id) {
 	if (!$membership = Membership::getUser($membership_id)) Page::redirect('index.html');
@@ -14,22 +18,30 @@ if (Page::isPostBack()) {
 	$username = Page::get('username');
 	$password = Page::get('password');
 	$email = Page::get('email');
+	$message = '';
+		
+	if (empty($username)) ErrorManager::addError('Username is required');
 	
 	if ($membership_id) { // Existing
+	
 		if (!ErrorManager::anyDisplayErrors()) {
+			
 			$membership->setUsername($username);
 			$membership->setEmail($email);
 			
-			NotificationManager::addMessage('Username updated.');
+			$message = 'Username';
 			
 			if (!empty($password)) {
 				$membership->changePassword($password);
-				NotificationManager::addMessage('Password updated.');
+				$message = ' and password';
 			}
+			
+			$message .= ' updated';
 			
 			// Update membership
 			Membership::updateUser($membership);
 			Page::set('password', '');
+			
 		}
 	} else { // New user
 		FrameworkManager::loadDAO('membership');
@@ -48,6 +60,16 @@ if (Page::isPostBack()) {
 			NotificationManager::addMessage('User successfully created.');
 		}
 	}
+	
+	if (!ErrorManager::anyDisplayErrors()) {
+		
+		$return_path = CWI_STRING_UrlManipulator::appendUrl($return_path, 'membershipid', $membership->getId());
+		
+		if (!empty($message)) $return_path = CWI_STRING_UrlManipulator::appendUrl($return_path, 'message', $message);
+		
+		Page::redirect($return_path);
+	}
+	
 } else {
 	if ($membership_id) {
 		$username = $membership->getUsername();
@@ -55,7 +77,18 @@ if (Page::isPostBack()) {
 		Page::set('username', $username);
 		Page::set('email', $email);
 	}
+	
 }
 
+if ($back_link = Page::getControlById('back_link')) {
+	$back_link->setText($return_path);
+}
+
+if ($back_link_name = Page::getControlById('back_link_name')) {
+	$back_link_name->setText($return_path_name);
+}
+
+Page::set('returnpath', $return_path);
+Page::set('returnpathname', $return_path_name);
 
 ?>

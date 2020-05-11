@@ -1,22 +1,23 @@
 <@Page templateId="admin-default" title="Registered Users">
 
-<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
-	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="viewall.html">Search Users</a></cms:WrapOutput>
-</cms:Content>
-
 
 <cms:Content placeHolderId="ph_admin_main">
 	<!--<div align="center"><img src="http://chart.apis.google.com/chart?cht=p3&chd=t:20,50,30&chs=500x200&chl=Semster%20Member|Annual%20Member|Non%20Member&chco=2a5545" width="500" height="200" border="0" /></div>-->
-	<cms:WrapOutput wrapClassId="actionbar">
-		<cms:WrapOutput wrapClassId="actionbar-action"><a href="edit.html">Create New User</a></cms:WrapOutput>
-	</cms:WrapOutput>
-	
-	<cms:WrapOutput wrapClassId="panel">
-		<cms:WrapOutput wrapClassId="panel-header">
-			<cms:WrapOutput wrapClassId="panel-title"><form method="get" style="margin:0;"><cms:Input type="text" id="mostrecent" value="30" size="2" maxlength="3" /> Most Recently Added Users <input type="submit" value="Update" /></form></cms:WrapOutput>
-		</cms:WrapOutput>
-		<cms:WrapOutput wrapClassId="panel-body">
-			<cms:DataGrid id="dg_member_profiles" class="datagrid">
+	<ul class="nav nav-page-actions">
+		<li><a href="viewall.html">Search Users</a></li>
+		<li><a href="edit.html">Create New User</a></li>
+	</ul>
+
+	<div class="panel panel-default">
+        <div class="panel-heading">
+            <div class="panel-title">
+                <form method="get" style="margin:0;">
+                    <cms:Input type="text" id="mostrecent" value="30" size="2" maxlength="3"/>
+                    Most Recently Added Users <input type="submit" value="Update" class="btn btn-primary"/></form>
+            </div>
+        </div>
+		<div class="panel-body">
+			<cms:DataGrid id="dg_member_profiles" tableClass="table table-striped">
 				<Columns rowClass=",altrow1">
 					<Column width="16"><![CDATA[
 						<a href="view.html?membershipid=<Data field="membership_id" />"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_useredit.gif" width="16" height="16" border="0" /></a>
@@ -49,6 +50,6 @@
 				});
 				
 			</script>
-		</cms:WrapOutput>
-	</cms:WrapOutput>
+        </div>
+    </div>
 </cms:Content>

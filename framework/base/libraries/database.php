@@ -6,8 +6,14 @@ DAOSearch()
 DAOSearchField($table_key, $field_key, $value=null);
 DAOSearchFieldWildcard($table_key, $field_key, $value, $wildcard=false);
 DAOSearchFieldRange($table_key, $field_key, $low_value=null, $high_value=null);
+06/29/2016	(Robert Jones) Changed ResultSet::getTotalResults() to return getCount() when $totalResults has not been manually specified
 01/20/2010	(Robert Jones) Added DAOSearchFieldNull and DAOSearchFieldNotNull
+08/03/2010	(Robert Jones) Added extra code to pagination result count to remove "ORDER BY" clauses from the query string
+08/03/2010	(Robert Jones) Added extra code to do special calculation on GROUP BY pagination calculations
+09/05/2010	(Robert Jones) Moved DAOSearch functionality to db.daosearch library
+09/08/2010	(Robert Jones) Added addUpdateField() to add fields 
 */
+
 class ResultSet extends Collection {
 	var $totalResults; // Stores the total numbers of rows returned for a SELECT query - useful when a LIMIT [start], [number_to_fetch] is used against DataAccessObject::selectQuery() because it allows you to retrieve the number of results for the entire query, as oppposed to the count returned by the query with a LIMIT
 	var $currentPage;
@@ -17,7 +23,10 @@ class ResultSet extends Collection {
 	function setCurrentPage($current_page) { $this->currentPage = $current_page; }
 	function setResultsPerPage($results_per_page) { $this->resultsPerPage = $results_per_page; }
 		
-	function getTotalResults() { return $this->totalResults; }
+	function getTotalResults() {
+		if (null == $this->totalResults) return $this->getCount();
+		return $this->totalResults;
+	}
 	function getCurrentPage() { return $this->currentPage; }
 	function getResultsPerPage() { return $this->resultsPerPage; }
 	function getTotalPages() {
@@ -37,7 +46,7 @@ class ResultSet extends Collection {
 }
 
 class ResultSetHelper {
-	function buildResultSetFromArray($array, $key_field='id', $text_field='name') {
+	public static function buildResultSetFromArray($array, $key_field='id', $text_field='name') {
 		$rs = new ResultSet();
 		foreach($array as $key=>$text) {
 			$row = new stdClass();
@@ -49,6 +58,49 @@ class ResultSetHelper {
 	}
 }
 
+/*
+# Preparing for future query style:
+
+$query = $this->select()
+	->model('test')
+	->alias('my_table')
+	->columns('created', 'created_by')
+	->leftJoin('listing_categories', 'id', 'my_table.listing_category_id', array('jointable-column'))
+	->leftJoin('whatever', array('id' => 'my_table.id'))
+	->where('id', 10)
+	->where('id', '=', 10)
+	->where('id', 'between', 10, 30)
+	->where('id', '>=', '10')
+	->where("id > 10 AND (start_date >= 'test' OR ignore_dates = 1)")
+	->whereBetween('id', 5, 10)
+	->whereGreaterThan('id', 5, true) // TRUE indicates that the operation should be greater than or equal
+	->whereLessThan('id', 5, true)
+	->whereLike('name', 'Robert')
+	->groupBy('column', 'column2')
+	->orderBy('column ASC', 'column DESC')
+	->paginate(1, 20)
+	->exec();
+	
+// How to do or/and groupings in where clause
+->orWhere(function($qb) {
+	$qb->where('id', 1);
+	$qb->where('created', '>=', '2020-04-15 00:00:00');
+])
+
+$this->insert()
+	->set('first_name', 'Robert')
+	->set('last_name', 'Jones')
+	->set('membership_id')
+	->exec();
+
+$this->delete()
+	->where('id', 5)
+	->exec();
+	
+$this->update()
+	->set('last_name', 'Jones II')
+	->where('id', 5);
+*/
 /** 
  * Revision History
  *
@@ -57,6 +109,8 @@ class ResultSetHelper {
  * 04/09/2009	Robert: Added tableExists($table_name) to check if a database table exists table exists
  * 02/02/2010	(Robert Jones) Added function anyErrors(), addError($message), and getErrors() to provide error handling
  * 02/02/2010	(Robert Jones) Added function getDatabaseTables() to retrieve a collection of table names
+ * 09/08/2010	(Robert Jones) Removed $tablePrefix - not necessary since prefix is handled by DatabaseManager::getTable()
+ * 08/17/2011	(Robert Jones) Changed $_forceInsert (removed), setForceInsert(), and isForceInsert() to use setSaveType($save_type) and $_forceSaveType so that UPDATES can also be forced (added constants for SAVE_TYPE_INSERT, SAVE_TYPE_UPDATE
  */
 class DataAccessObject {
 	const SAVE_TYPE_AUTO = 'save-type-auto';
@@ -337,7 +391,7 @@ class DataAccessObject {
 		return $sql;
 	}
 	public function search($dao_search_obj) {
-		$sql = $this->getSearchQueryString($dao_search_obj);
+		$sql = $this->getSearchQueryString($dao_search_obj);		
 		return $this->selectQuery($sql, $this->modelName);
 	}
 	/**
@@ -459,7 +513,7 @@ class DataAccessObject {
 	
 	public function commandQuery($query) { // UPDATE, DELETE, INSERT;
 		$debug_message = '';
-		
+
 		$start_query_time = FrameworkManager::getTime();
 
 		try {
@@ -468,7 +522,7 @@ class DataAccessObject {
 			$this->addError($e->getMessage());
 			return false;
 		}
-		
+
 		if (!@mysqli_query($db, $query)) {
 			// Custodian error
 			$d = new Dictionary(array('sql'=>$query, 'error'=>mysqli_error($db)));
@@ -722,352 +776,6 @@ class DataAccessObject {
 	}
 }
 
-class DAOJoin {
-	const JOIN_INNER	= 'INNER';
-	const JOIN_LEFT		= 'LEFT';
-	const JOIN_RIGHT	= 'RIGHT';
-	/**
-	 * Each $selectFields value can be an array if the field needs to be an alias, i.e. array('field_name', 'field_alias')
-	 **/
-	private $tableKey, $tableAlias, $joinType, $joinFields=array(), $selectFields=array();
-	/**
-	 * @param string $tableKey The table key/model name to select
-	 * @param string $joinType The type of join to use (LEFT, RIGHT, CENTER)
-	 * @param array of string $join_fields the columns to include
-	 * @param array of string $select_fields the columns to include in the select field
-	 **/
-	function __construct($table_key, $join_type=null, $join_fields=null, $select_fields=null) {
-		
-		if (is_null($join_type)) $join_type = DAOJoin::JOIN_INNER;
-		else {
-			$join_type = strtoupper($join_type);
-			if (!in_array($join_type, array(DAOJoin::JOIN_INNER, DAOJoin::JOIN_LEFT, DAOJoin::JOIN_RIGHT))) throw new Exception('join_type ' . $join_type . ' is invalid');
-		}
-		if (!is_array($join_fields)) throw new Exception('join_fields parameter should be of type array');
-		if (!is_null($select_fields)) {
-			$valid = false;
-			if (is_string($select_fields) && $select_fields == DAOSearch::ALL_FIELDS) $valid = true;
-			if (!$valid && !is_array($select_fields)) throw new Exception('select_fields parameter should be of type array');
-		}
-		
-		if (is_array($table_key)) {
-			$this->tableKey = $table_key[0];
-			$this->tableAlias = $table_key[1];
-		} else {
-			$this->tableKey = $table_key;
-			$this->tableAlias = $table_key;
-		}
-
-		$this->joinType = $join_type;
-		$this->joinFields = $join_fields;
-		
-		if (!is_null($select_fields)) $this->selectFields = $select_fields;
-	}
-	public function getTableKey() { return $this->tableKey; }
-	public function getTableAlias() { return $this->tableAlias; }
-	public function getJoinType() { return $this->joinType; }
-	public function getJoinFields() { return $this->joinFields; }
-	public function getSelectFields() { return $this->selectFields; }
-	public function shouldSelectAllFields() { return (is_string($this->selectFields) && $this->selectFields == DAOSearch::ALL_FIELDS); }
-	
-}
-class DAOSearch {
-	const JOIN_INNER	= 'INNER'; // Kept for compatability - should use DAOJoin::JOIN_INNER
-	const JOIN_LEFT		= 'LEFT'; // Kept for compatability - should use DAOJoin::JOIN_LEFT
-	const JOIN_RIGHT	= 'RIGHT'; // Kept for compatability - should use DAOJoin::JOIN_RIGHT
-	
-	const SORT_ASC		= 'ASC';
-	const SORT_DESC		= 'DESC';
-	
-	const ALL_FIELDS	= '*';
-	
-	private $tableKey;
-	private $tableAlias;
-	var $_fields = array();
-	private $_sorts = array();
-	var $_joins = array();
-	private $joins = array();
-	var $_currentPage = 1;
-	var $_resultsPerPage;
-	private $makeDistinct = false;
-	/**
-	 * @param string or array If string, table key and alias will both be set to passed param. If array is passed the first entry will be the table key and the second entry will be the alias
-	 */
-	function __construct($table_key, $current_page=null, $results_per_page=null) {
-		
-		if (is_array($table_key)) {
-			$this->setTableKey($table_key[0]);
-			$this->setTableAlias($table_key[1]);
-		} else {
-			$this->setTableKey($table_key);
-			$this->setTableAlias($table_key);
-		}
-		
-		$this->setCurrentPage($current_page);
-		$this->setResultsPerPage($results_per_page);
-	}
-	
-	function addSearchField($search_field) {
-		$this->_fields[] = $search_field;
-	}
-	
-	// Alias for add sort
-	function addOrder($table_key, $order_by_field, $direction=DAOSearch::SORT_ASC) {
-		$this->addSort($table_key, $order_by_field, $direction);
-	}
-	function addSort($table_key, $order_by_field, $direction=DAOSearch::SORT_ASC) {
-		array_push($this->_sorts, array(
-					       'TABLE_KEY'	=> $table_key,
-					       'COLUMN'		=> $order_by_field,
-					       'DIRECTION'	=> $direction
-					       ));
-	}
-	
-	/**
-	 * Add a complex join statement, primarily using SQL syntax
-	 * @param string $join_table The table key for the table to be joined
-	 * @param array $criteria_array An array of values to be used to join the table, e.g. array('foreign_table.foreign_key = primary_table.primary_key')
-	 * @param string $join_type The type of join to be performed, defaults to DAOSearch::JOIN_INNER
-	 * @return void
-	 */
-	/*
-	function addComplexJoin($join_table, $criteria_array, $join_type=DAOSearch::JOIN_INNER, $fields=array()) {
-		$this->_joins[] = array(
-			'JOIN_TABLE' => $join_table,
-			'JOIN_TYPE' => $join_type,
-			'CRITERIA' => $criteria_array,
-			'COLUMNS' => $columns
-		);
-	}
-	*/
-	function addJoin($join_table, $join_table_field_key=null, $local_key=null, $join_type=DAOSearch::JOIN_INNER) {		
-		if (is_a($join_table, 'DAOJoin')) {
-			array_push($this->joins, $join_table);
-		} else {
-			$join_table_key = $join_table;
-			if (is_array($join_table_key)) $join_table_key = $join_table_key[1];
-			$join = new DAOJoin($join_table, $join_type, array($join_table_key . '.' . $join_table_field_key => $this->getTableKey() . '.' . $local_key));
-			array_push($this->joins, $join);
-
-		}
-		/*
-		$this->addComplexJoin($join_table,
-			array(
-				$join_table . '.' . $join_table_field_key . ' = ' . $this->getTableKey() . '.' . $local_key
-			)
-		);
-		*/
-	}
-	
-	public function getTableKey() { return $this->tableKey; }
-	public function getTableAlias() { return $this->tableAlias; }
-	public function getJoins() { return $this->joins; }
-	public function getSorts() { return $this->_sorts; }
-	public function getCurrentPage() { return $this->_currentPage; }
-	public function getResultsPerPage() { return $this->_resultsPerPage; }
-	
-	public function getWhereString() {
-		$fields = $this->_fields;
-		$queries = array();
-		foreach($fields as $field) {
-			$query_string = $field->getQueryString();
-			if (strlen($query_string) > 0) {
-				$queries[] = $query_string;
-			}
-		}
-		return implode(' AND ', $queries);
-	}
-	
-	public function setTableKey($table_key) { $this->tableKey = $table_key; }
-	public function setTableAlias($alias) { $this->tableAlias = $alias; }
-	public function setCurrentPage($current_page) { if (is_numeric($current_page)) $this->_currentPage = $current_page; }
-	public function setResultsPerPage($results_per_page) { if (is_numeric($results_per_page)) $this->_resultsPerPage = $results_per_page; }
-	
-	// Getter/setter
-	public function makeDistinct($true_false=null) {
-		if (is_null($true_false)) { // Getter
-			return $this->makeDistinct;
-		} else { // Setter
-			$this->makeDistinct = $true_false;
-		}
-	}
-}
-/* Replacing with DAOSearchWhere
-interface IDAOSearchField {
-	//var $tableKey, $_fieldKey, $_value;
-	public function __construct($table_key, $field_field, $value=null);
-	public function getTableKey();
-	public function getFieldKey();
-	public function getQueryString();
-	
-	function setTableKey($table_key);
-	function setFieldKey($field_key);
-}*/
-
-interface IDAOSearchWhere {
-	public function getQueryString();
-}
-
-class DAOSearchGroup implements IDAOSearchWhere {
-	var $_fields = array();
-	public function addSearchField($field) {
-		array_push($this->_fields, $field);
-	}
-	public function getQueries() {
-		$fields = $this->_fields;
-		$queries = array();
-		foreach($fields as $field) {
-			$query_string = $field->getQueryString();
-			if (strlen($query_string) > 0) {
-				$queries[] = $query_string;
-			}
-		}
-		return $queries;
-	}
-	
-	public function getQueryString() {
-		$queries = $this->getQueries();
-		return implode(' AND ', $queries);
-	}
-	
-}
-
-class DAOSearchOrGroup extends DAOSearchGroup {
-	function getQueryString() {
-		$queries = $this->getQueries();
-		return '(' . implode(' OR ', $queries) . ')';
-	}	
-}
-
-class DAOSearchField implements IDAOSearchWhere {
-	var $_tableKey, $_fieldKey, $_value;
-	function __construct($table_key, $field_key, $value=null) {
-		$this->setTableKey($table_key);
-		$this->setFieldKey($field_key);
-		$this->setValue($value);
-	}
-	function getTableKey() { return $this->_tableKey; }
-	function getFieldKey() { return $this->_fieldKey; }
-	function getValue() { return $this->_value; }
-	function getQueryString() {
-		return $this->getTableKey() . "." . $this->getFieldKey() . " = '" . $this->getValue() . "'";
-	}
-	
-	function setTableKey($table_key) { $this->_tableKey = $table_key; }
-	function setFieldKey($field_key) { $this->_fieldKey = $field_key; }
-	function setValue($value) { $this->_value = $value; }
-	
-}
-class DAOSearchFieldWithOperator extends DAOSearchField {
-	private $operator;
-	
-	protected function getQueryStringWithOperator($operator) {
-		return $this->getTableKey() . "." . $this->getFieldKey() . " " . $operator . " '" . $this->getValue() . "'";
-	}
-}
-class DAOSearchFieldNot extends DAOSearchFieldWithOperator { function getQueryString() { return $this->getQueryStringWithOperator('!=');} }
-class DAOSearchFieldGreaterThan extends DAOSearchFieldWithOperator { function getQueryString() { return $this->getQueryStringWithOperator('>');} }
-class DAOSearchFieldLessThan extends DAOSearchFieldWithOperator { function getQueryString() { return $this->getQueryStringWithOperator('<'); } }
-class DAOSearchFieldGreaterThanOrEqual extends DAOSearchFieldWithOperator { function getQueryString() { return $this->getQueryStringWithOperator('>='); } }
-class DAOSearchFieldLessThanOrEqual extends DAOSearchFieldWithOperator { function getQueryString() { return $this->getQueryStringWithOperator('<='); } }
-
-class DAOSearchFieldNull extends DAOSearchFieldWithOperator { function getQueryString() { return $this->getTableKey() . "." . $this->getFieldKey() . ' IS NULL'; } }
-class DAOSearchFieldNotNull extends DAOSearchFieldWithOperator { function getQueryString() { return $this->getTableKey() . "." . $this->getFieldKey() . ' IS NOT NULL'; } }
-
-// Strlen
-class DAOSearchFieldLength extends DAOSearchField {
-	private $operator;
-	
-	protected function getQueryStringWithOperator($operator='=') {
-		return "LENGTH(" . $this->getTableKey() . "." . $this->getFieldKey() . ") " . $operator . " '" . $this->getValue() . "'";
-	}
-	public function getQueryString() { return $this->getQueryStringWithOperator(); }
-}
-class DAOSearchFieldLengthGreaterThan extends DAOSearchFieldLength { function getQueryString() { return $this->getQueryStringWithOperator('>'); } }
-class DAOSearchFieldLengthLessThan extends DAOSearchFieldLength { function getQueryString() { return $this->getQueryStringWithOperator('<'); } }
-class DAOSearchFieldLengthGreaterThanOrEqual extends DAOSearchFieldLength { function getQueryString() { return $this->getQueryStringWithOperator('>='); } }
-class DAOSearchFieldLengthLessThanOrEqual extends DAOSearchFieldLength { function getQueryString() { return $this->getQueryStringWithOperator('<='); } }
-
-class DAOSearchFieldWildcard extends DAOSearchField {
-	var $_value, $_wildcard;
-	function __construct($table_key, $field_key, $value, $wildcard=false) {
-		parent::__construct($table_key, $field_key, $value);
-		$this->isWildcard($wildcard);
-	}
-	
-	function isWildcard($is_wild_card=null) {
-		if (is_null($is_wild_card)) {
-			return $this->_wildcard;
-		} else {
-			$this->_wildcard = $is_wild_card;
-		}
-	}
-	
-	function getQueryString() {
-		return $this->getTableKey() . "." . $this->getFieldKey() . " LIKE '%" . $this->getValue() . "%'";
-	}
-}
-class DAOSearchFieldValues extends DAOSearchField {
-	private $values=array();
-	function __construct($table_key, $field_key, $values) {
-		parent::__construct($table_key, $field_key);
-		if (is_array($values)) $this->values = $values;
-	}
-	public function getQueryString() {
-		$values = array();
-		foreach($this->values as $value) {
-			array_push($values, DataAccessObject::safeString($value) );
-		}
-		return $this->getTableKey() . '.' . $this->getFieldKey() . " IN ('" . implode("', '", $values) . "')";
-	}
-}
-
-class DAOSearchFieldNotValues extends DAOSearchField {
-	private $values=array();
-	function __construct($table_key, $field_key, $values) {
-		parent::__construct($table_key, $field_key);
-		if (is_array($values)) $this->values = $values;
-	}
-	public function getQueryString() {
-		$values = array();
-		foreach($this->values as $value) {
-			array_push($values, DataAccessObject::safeString($value) );
-		}
-		return $this->getTableKey() . '.' . $this->getFieldKey() . " NOT IN ('" . implode("', '", $values) . "')";
-	}
-}
-class DAOSearchFieldRange extends DAOSearchField {
-	var $_lowValue, $_highValue;
-	function __construct($table_key, $field_key, $low_value=null, $high_value=null) {
-		parent::__construct($table_key, $field_key);
-		$this->setLowValue($low_value);
-		$this->setHighValue($high_value);
-	}
-	
-	function getLowValue() { return $this->_lowValue; }
-	function getHighValue() { return $this->_highValue; }
-
-	function setLowValue($low_value) { $this->_lowValue = $low_value; }
-	function setHighValue($high_value) { $this->_highValue = $high_value; }
-	
-	function getQueryString() {
-		$low_value = $this->getLowValue();
-		$high_value = $this->getHighValue();
-		
-		$query = '';
-		if (!empty($low_value) && !empty($high_value)) {
-			$query .= " BETWEEN " . $low_value . " AND " . $high_value;
-		} else if (!empty($low_value)) {
-			$query .= " > '" . $low_value . "'";
-		} else if (!empty($high_value)) {
-			$query .= " < '" . $high_value . "'";
-		}
-		
-		if (!empty($query)) $query = $this->getTableKey() . '.' . $this->getFieldKey() . $query;
-		return $query;
-	}
-	
-}
 /**
  * Takes database formatted string and converts to timestamp
  * @param $database_format string in the format yyyy-mm-dd hh:ii:ss
@@ -1118,5 +826,3 @@ function database_format_date($display_format, $database_format, $default_value=
 		return $default_value;
 	}
 }
-
-?>

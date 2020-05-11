@@ -6,7 +6,7 @@ class CWI_DB_DateHelper {
 	 *	d = 2-digit with leading zeros
 	 *	j = day of month without leading zeros
 	 */
-	function createDayResultSet($key_format='d', $text_format='d') {
+	public static function createDayResultSet($key_format='d', $text_format='d') {
 		$rs = new ResultSet();
 		for($d=1; $d <= 31; $d++) {
 			$key = ($key_format=='d') ? sprintf('%02d', $d) : $d;
@@ -25,11 +25,11 @@ class CWI_DB_DateHelper {
 	 *	M = 3-letter month
 	 *	n = month
 	 */
-	function createMonthResultSet($key_format='n', $text_format='F') {
+	public static function createMonthResultSet($key_format='n', $text_format='F') {
 		$rs = new ResultSet();
 		$months = array(
 			1=>'January',
-			2=>'Februrary',
+			2=>'February',
 			3=>'March',
 			4=>'April',
 			5=>'May',
@@ -84,7 +84,7 @@ class CWI_DB_DateHelper {
 	 *	Y = A full numeric representation of a year, 4 digits
 	 *	y = two digit representation of a year
 	 */
-	function createYearResultSet($start_year, $end_year) {//, $key_format, $text_format) {
+	public static function createYearResultSet($start_year, $end_year) {//, $key_format, $text_format) {
 		// Instantiate ResultSet
 		$rs = new ResultSet();
 		
@@ -112,12 +112,16 @@ class CWI_DB_DateHelper {
 	}
 	
 	
-	function formatDate($display_format, $database_text, $default_value=false) {
+	public static function formatDate($display_format, $database_text, $default_value=false) {
 		if ($mktime = database_date_to_timestamp($database_text)) {
 			return date($display_format, $mktime);
 		} else {
 			return $default_value;
 		}
+	}
+	
+	public static function isDateEmpty($date) {
+		return (empty($date) || $date == '0000-00-00 00:00:00');
 	}
 }
 

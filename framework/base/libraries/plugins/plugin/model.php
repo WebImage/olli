@@ -9,7 +9,7 @@ class CWI_PLUGIN_ModelPlugin extends CWI_PLUGIN_Plugin {
 	}
 	function getModel() { return $this->model; }
 	function isInstalled() {
-		$table_creator = CWI_DB_TableCreatorFactory::createWithModel($this->getModel());
+		$table_creator = CWI_DB_TableCreatorFactory::createFromModel($this->getModel());
 		return $table_creator->tableExists( $this->getModel()->getTableName() );
 	}
 	
@@ -17,7 +17,7 @@ class CWI_PLUGIN_ModelPlugin extends CWI_PLUGIN_Plugin {
 	 * @return int 0=Nothing to Install, 1=Installed, 2=Already Installed(nothing to do), <0 error
 	 */
 	protected function executeInstallation() {
-		$table_creator = CWI_DB_TableCreatorFactory::createWithModel($this->getModel());
+		$table_creator = CWI_DB_TableCreatorFactory::createFromModel($this->getModel());
 		try {
 			if ($table_creator->createTable($this->getModel()->getTableName())) {
 				return 1;

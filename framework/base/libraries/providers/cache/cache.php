@@ -25,21 +25,52 @@ class CWI_PROVIDER_CacheProvider extends ProviderBase {
 	 */
 	public function getCacheByKey($key, $timeout=null) {
 		if (CWI_MANAGER_CacheManager::isCacheEnabled()) {
+
 			$path = $this->getCacheDir() . $this->getCacheFileNameByKey($key);
-			
+
 			if (file_exists($path)) {
+				
 				// Check if file has timedout
 				if (is_numeric($timeout)) {
 					$last_modified = filemtime($path);
 					$cache_age = time() - $last_modified;
 					if ($cache_age > $timeout) return false;
 				}
+				
 				if ($file_contents = @file_get_contents($path)) {
+
 					return $file_contents;
 				}
 			}
 		}
 		return false;
+	}
+	/**
+	 * Returns the age of a cached key in seconds
+	 */
+	public function getCacheAgeByKey($key) {
+		if (CWI_MANAGER_CacheManager::isCacheEnabled()) {
+
+			$path = $this->getCacheDir() . $this->getCacheFileNameByKey($key);
+
+			if (file_exists($path)) {
+				
+				// Get age of cache
+				$last_modified = filemtime($path);
+				$cache_age = time() - $last_modified;
+				return $cache_age;
+				
+			}
+		}
+		return false;
+	}
+	
+	public function deleteCacheByKey($key) {
+		$dir = $this->getCacheDir();
+		$file = $this->getCacheFileNameByKey($key);
+		if (file_exists($dir . $file)) {
+			unlink($dir.$file);
+		}
 	}
 }
 

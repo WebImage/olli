@@ -1,18 +1,7 @@
 <@Page templateId="admin-default" title="View Course">
 
-<cms:Content placeHolderId="ph_page_actions" wrapClassId="page-actionbar">
-	<cms:WrapOutput wrapClassId="page-actionbar-action"><a href="index.html"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Back to Courses</a></cms:WrapOutput>
-</cms:Content>
 
 <cms:Content placeHolderId="ph_admin_main">
-<!--
-	<div class="panel-tabs">
-		<ul>
-			<li id="tab-semesters"><a href="#">Course Semesters</a></li>
-			<li id="tab-description"><a href="#">Description</a></li>
-		</ul>
-	</div>
--->
 	<script type="text/javascript">
 		function activateTab(name) {
 			jQuery('.tab-panel').hide();
@@ -34,10 +23,18 @@
 			});
 		});
 	</script>
-	<!--<cms:WrapOutput wrapClassId="panel">-->
+
+	<ul class="nav nav-page-actions">
+		<li><a href="index.html"> Back to Courses</a></li>
+	</ul>
+	<div class="page-header">
+		<h1>Edit Course</h1>
+	</div>
+	<div class="wrap">
+		<!--<cms:WrapOutput wrapClassId="panel">-->
 		<div id="content-description">
 			<cms:WrapOutput wrapClassId="actionbar">
-				<cms:WrapOutput wrapClassId="actionbar-action"><a href="edit.html?cid=<?php echo Page::get('cid') ?>">Edit Course Title/Description</a></cms:WrapOutput>
+				<cms:WrapOutput wrapClassId="actionbar-action"><a href="edit.html?cid=<?php echo Page::get('cid') ?>" class="btn btn-primary">Edit Course Title/Description</a></cms:WrapOutput>
 			</cms:WrapOutput>
 			<cms:WrapOutput wrapClassId="panel">
 				<cms:WrapOutput wrapClassId="panel-header">
@@ -50,9 +47,7 @@
 			</cms:WrapOutput>
 		</div>
 		<div id="content-semesters"><!-- class="panel-body panel-content tab-panel">-->
-			<cms:WrapOutput wrapClassId="actionbar">
-				<cms:WrapOutput wrapClassId="actionbar-action"><a href="editterm.html?cid=<?php echo Page::get('cid'); ?>">Add New Semester</a></cms:WrapOutput>
-			</cms:WrapOutput>
+			<a href="editterm.html?cid=<?php echo Page::get('cid'); ?>" class="btn btn-primary">Add New Semester</a>
 				
 			<cms:WrapOutput wrapClassId="panel">
 				<cms:WrapOutput wrapClassId="panel-header">
@@ -60,7 +55,7 @@
 					<cms:WrapOutput wrapClassId="panel-description">Manage terms for this course.</cms:WrapOutput>
 				</cms:WrapOutput>
 				<cms:WrapOutput wrapClassId="panel-body">
-					<table cellspacing="0" cellpadding="0" border="0" class="datagrid">
+					<table cellspacing="0" cellpadding="0" border="0" class="table table-striped">
 						<tr>
 							<th width="16">&nbsp;</th>
 							<th>Semester</th>
@@ -91,4 +86,5 @@
 			</cms:WrapOutput>
 		</div>
 	<!--</cms:WrapOutput>-->
+	</div>
 </cms:Content>

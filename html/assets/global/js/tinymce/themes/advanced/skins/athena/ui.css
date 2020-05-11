@@ -4,7 +4,7 @@
 .athenaSkin table td {vertical-align:middle}
 
 /* Containers */
-.athenaSkin table {background:#deecfd;}
+.athenaSkin table {/*background:#deecfd;*/background:#c2deef;}
 .athenaSkin iframe {display:block; background:#FFF}
 .athenaSkin .mceToolbar {height:26px}
 .athenaSkin .mceLeft {text-align:left}
@@ -16,17 +16,17 @@
 .athenaSkin .mceExternalClose {position:absolute; top:3px; right:3px; width:7px; height:7px; background:url(../../img/icons.gif) -820px 0}
 
 /* Layout */
-.athenaSkin table.mceLayout {border:0; border-left:1px solid #CCC; border-right:1px solid #CCC}
-.athenaSkin table.mceLayout tr.mceFirst td {border-top:1px solid #CCC}
-.athenaSkin table.mceLayout tr.mceLast td {border-bottom:1px solid #CCC}
+.athenaSkin table.mceLayout {border:0; /*border-left:1px solid #CCC; border-right:1px solid #CCC */} /* Wraps entire toolbar, body, status */
+.athenaSkin table.mceLayout tr.mceFirst td {/*border-top:1px solid #CCC*/ border:1px solid #ccc;}
+.athenaSkin table.mceLayout tr.mceLast td {/*border-bottom:1px solid #CCC*/ border:1px solid #ccc;}
 .athenaSkin table.mceToolbar, .athenaSkin tr.mceFirst .mceToolbar tr td, .athenaSkin tr.mceLast .mceToolbar tr td {border:0; margin:0; padding:0;}
 .athenaSkin td.mceToolbar {padding-top:1px; vertical-align:top}
-.athenaSkin .mceIframeContainer {border-top:1px solid #CCC; border-bottom:1px solid #CCC}
+.athenaSkin .mceIframeContainer {/*border-top:1px solid #CCC; border-bottom:1px solid #CCC*/} /* Editor Top, Bottom */
 .athenaSkin .mceStatusbar {font-family:'MS Sans Serif',sans-serif,Verdana,Arial; font-size:9pt; line-height:16px; overflow:visible; color:#000; display:block; height:20px}
 .athenaSkin .mceStatusbar div {float:left; margin:2px}
 .athenaSkin .mceStatusbar a.mceResize {display:block; float:right; background:url(../../img/icons.gif) -800px 0; width:20px; height:20px; cursor:se-resize}
 .athenaSkin .mceStatusbar a:hover {text-decoration:underline}
-.athenaSkin table.mceToolbar {margin-left:3px}
+.athenaSkin table.mceToolbar {margin-left:3px; }
 .athenaSkin span.mceIcon, .athenaSkin img.mceIcon {display:block; width:20px; height:20px}
 .athenaSkin .mceIcon {background:url(../../img/icons.gif) no-repeat 20px 20px}
 .athenaSkin td.mceCenter {text-align:center;}
@@ -34,7 +34,7 @@
 .athenaSkin td.mceRight table {margin:0 0 0 auto;}
 
 /* Button */
-.athenaSkin .mceButton {display:block; border:1px solid #F0F0EE; width:20px; height:20px; margin-right:1px}
+.athenaSkin .mceButton {display:block; border:1px solid #c2deef/*#F0F0EE*/; width:20px; height:20px; margin-right:1px}
 .athenaSkin a.mceButtonEnabled:hover {border:1px solid #0A246A; background-color:#B2BBD0}
 .athenaSkin a.mceButtonActive, .athenaSkin a.mceButtonSelected {border:1px solid #0A246A; background-color:#C2CBE0}
 .athenaSkin .mceButtonDisabled .mceIcon {opacity:0.3; -ms-filter:'alpha(opacity=30)'; filter:alpha(opacity=30)}
@@ -62,9 +62,9 @@
 /* SplitButton */
 .athenaSkin .mceSplitButton {width:32px; height:20px; direction:ltr}
 .athenaSkin .mceSplitButton a, .athenaSkin .mceSplitButton span {height:20px; display:block}
-.athenaSkin .mceSplitButton a.mceAction {width:20px; border:1px solid #F0F0EE; border-right:0;}
+.athenaSkin .mceSplitButton a.mceAction {width:20px; border:1px solid #c2deef/*#F0F0EE*/; border-right:0;}
 .athenaSkin .mceSplitButton span.mceAction {width:20px; background:url(../../img/icons.gif) 20px 20px;}
-.athenaSkin .mceSplitButton a.mceOpen {width:9px; background:url(../../img/icons.gif) -741px 0; border:1px solid #F0F0EE;}
+.athenaSkin .mceSplitButton a.mceOpen {width:9px; background:url(../../img/icons.gif) -741px 0; border:1px solid #c2deef/*#F0F0EE*/;}
 .athenaSkin .mceSplitButton span.mceOpen {display:none}
 .athenaSkin table.mceSplitButtonEnabled:hover a.mceAction, .athenaSkin .mceSplitButtonHover a.mceAction, .athenaSkin .mceSplitButtonSelected a.mceAction {border:1px solid #0A246A; border-right:0; background-color:#B2BBD0}
 .athenaSkin table.mceSplitButtonEnabled:hover a.mceOpen, .athenaSkin .mceSplitButtonHover a.mceOpen, .athenaSkin .mceSplitButtonSelected a.mceOpen {background-color:#B2BBD0; border:1px solid #0A246A;}

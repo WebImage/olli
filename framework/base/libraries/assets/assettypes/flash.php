@@ -5,6 +5,6 @@
  * Asset type for Flash assets
  */
 FrameworkManager::loadLibrary('assets.asset');
-class CWI_ASSET_FlashAsset extends CWI_ASSET_Asset {}
+class CWI_ASSETS_FlashAsset extends CWI_ASSETS_Asset {}
 
 ?>

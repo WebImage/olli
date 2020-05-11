@@ -1,18 +1,17 @@
 <?php
 
 class LiteralControl extends WebControl {
-	var $m_text;
-	var $m_for; // render as label instead of text, i.e. <label for="firstname">First Name</label>
+
 	var $m_processInternal = false;
-	var $m_wrapOutput = '';
 	
 	var $m_struct; // Only used if used in form - uses content from Page::getStruct
 	var $m_structKey; // for use with forms and if m_struct is set
 	var $m_htmlTag; // Only used if m_struct is defined;
 	
-	function __construct($init_array=array()) {
-		parent::__construct($init_array);
+	protected function init() {
+		parent::init();
 		$this->addPassThru('for');
+		$this->setWrapOutput(false);
 	}
 
 	function prepareContent() {
@@ -20,23 +19,41 @@ class LiteralControl extends WebControl {
 		if ($this->getFor()) $this->m_wrapOutput = '<label%s>%s</label>';
 		if ($this->getInnerCode()) $output = $this->getInnerCode();
 		if ($this->getStruct()) $output = $this->getProcessStructOutput();
-		if (strlen($this->m_text) > 0) $output = $this->m_text;
+		
+		$text = $this->getText();
+		if (strlen($text) > 0) $output = $text;
 		$this->setRenderedContent($output);
 	}
 			
-	function getFor() { if (!empty($this->m_for)) return $this->m_for; else return false; }
-	function getStruct() { if (!empty($this->m_struct)) return $this->m_struct; else return false; }
-		function getStructKey() {
-		if (empty($this->m_structKey)) {
-			return $this->getId();
-		} else {
-			return $this->m_structKey;
-		}
+	function getFor() { 
+		if ($for = $this->getParam('for')) return $for; # New
+		return false; # New & Legacy
 	}
-	function getText() { return $this->m_text; }
-	function setFor($control_id) { $this->m_for = $control_id; }
-	function setText($text) { $this->m_text = $text; }
-	function setStruct($struct) { $this->m_struct = $struct; }
+	
+	function getStruct() {
+		return $this->getParam('struct');
+	}
+	
+	function getStructKey() {
+		$key = $this->get('structKey');
+		
+		if (empty($key)) return $this->getId();
+		
+		return $key;
+	}
+	function getText() {
+		if ($text = $this->getParam('text')) return $text; # New
+	}
+	function setFor($control_id) {
+		$this->setParam('for', $control_id); # New
+	}
+	function setText($text) {
+		$this->setParam('text', $text); # New
+	}
+	
+	function setStruct($struct) {
+		$this->setParam('struct', $struct);
+	}
 	
 	function getProcessStructOutput() {
 		if (!empty($this->m_htmlTag)) {

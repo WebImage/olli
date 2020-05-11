@@ -8,7 +8,7 @@
 			<cms:WrapOutput wrapClassId="panel-title">Current Roles</cms:WrapOutput>
 		</cms:WrapOutput>
 		<cms:WrapOutput wrapClassId="panel-body">
-			<cms:DataGrid id="dl_current" class="datagrid" emptyTemplateWrapClassId="datagrid-noresults">
+			<cms:DataGrid id="dl_current" tableClass="table" emptyTemplateWrapClassId="datagrid-noresults">
 				<Columns>
 					<Column headerText="Role" field="name" />
 					<Column headerText="Actions" width="100"><![CDATA[<a href="roles.html?membershipid=<?php echo Page::get('membershipid') ?>&removerole=<Data field="id" />">Remove</a>]]></Column>
@@ -24,7 +24,7 @@
 			<cms:WrapOutput wrapClassId="panel-title">Candidate Roles</cms:WrapOutput>
 		</cms:WrapOutput>
 		<cms:WrapOutput wrapClassId="panel-body">
-			<cms:DataGrid id="dl_candidate" class="datagrid" emptyTemplateWrapClassId="datagrid-noresults">
+			<cms:DataGrid id="dl_candidate" tableClass="table" emptyTemplateWrapClassId="datagrid-noresults">
 				<Columns>
 					<Column headerText="Role" field="name" />
 					<Column headerText="Actions" width="100"><![CDATA[<a href="roles.html?membershipid=<?php echo Page::get('membershipid') ?>&addrole=<Data field="id" />">Add</a>]]></Column>

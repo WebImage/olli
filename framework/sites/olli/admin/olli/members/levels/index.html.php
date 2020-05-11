@@ -5,9 +5,7 @@ FrameworkManager::loadLogic('member');
 // Reset Set
 $rs_member_levels = MemberSkuLogic::getMemberSkus();
 
-
 while ($member_level = $rs_member_levels->getNext()) {
-	
 	if ($member_level->enable != 1) {
 		$member_level->name = '<span style="text-decoration:line-through">' . $member_level->name . '</span>';
 	}

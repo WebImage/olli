@@ -24,7 +24,7 @@ class MemberProfileDAO extends DataAccessObject {
 		$this->updateFields = array_merge($this->updateFields, $temp_update_fields);
 	}
 	
-	function getMemberProfiles($num_of_most_recent=null) {
+	public function getMemberProfiles($num_of_most_recent=null) {
 		$sql_select = "
 			SELECT 
 				member_profiles.active, member_profiles.addr1, member_profiles.addr2, member_profiles.admin_notes, member_profiles.age, member_profiles.birth_month, member_profiles.children, member_profiles.children_ages, 
@@ -41,8 +41,8 @@ class MemberProfileDAO extends DataAccessObject {
 		if (!empty($num_of_most_recent)) $sql_select .= ' DESC LIMIT 0, ' . $num_of_most_recent;
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
-	
-	function getMemberProfilesByFirstNameAndLastName($first_name, $last_name) {
+
+	public function getMemberProfilesByFirstNameAndLastName($first_name, $last_name) {
 		$sql_select = "
 			SELECT 
 				member_profiles.active, member_profiles.addr1, member_profiles.addr2, member_profiles.admin_notes, member_profiles.age, member_profiles.birth_month, member_profiles.children, member_profiles.children_ages, 
@@ -67,8 +67,8 @@ class MemberProfileDAO extends DataAccessObject {
 
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
-	
-	function getMemberProfileByMembershipId($membership_id) {
+
+	public function getMemberProfileByMembershipId($membership_id) {
 		$sql_select = "
 			SELECT * 
 			FROM `" . $this->tableName . "`
@@ -77,6 +77,13 @@ class MemberProfileDAO extends DataAccessObject {
 		return $query->getAt(0);
 	}
 
-}
+	public function getMemberProfilesByActiveCode($code)
+	{
+		$sql_select = "
+			SELECT *
+			FROM `" . $this->tableName . "`
+			WHERE code = '" . self::safeString($code) . "' AND login_code_expiration >= '" . date('Y-m-d H:i:s') . "'";
 
-?>
+		return $this->selectQuery($sql_select, $this->modelName);
+	}
+}

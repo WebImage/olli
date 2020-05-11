@@ -80,12 +80,12 @@ $lbl_phone1	= Page::getControlById('phone1');
 $lbl_username	= Page::getControlById('username');
 $lbl_email	= Page::getControlById('email');
 
-if (!empty($profile->admin_notes)) {
-	$lbl_notes	= Page::getControlById('lbl_notes');
-	$lbl_notes->setText('<div class="panel-body panel-body-stacked"><strong>Notes:</strong> ' . $profile->admin_notes . ' <br /><a href="edit.html?membershipid=' . Page::get('membershipid') . '">Edit Profile/Notes</a></div>');
-
+if (empty($profile->admin_notes)) {
+	Page::getControlById('panel-notes')->visible(false);
+} else {
+	$lbl_notes = Page::getControlById('lbl_notes');
+	$lbl_notes->setText(empty($profile->admin_notes) ? 'None' : $profile->admin_notes);
 }
-
 // Prepare gender field
 $gender = '';
 if ($profile) $gender = $profile->gender;

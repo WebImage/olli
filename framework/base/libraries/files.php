@@ -51,30 +51,30 @@ class ImageManipulator {
 	 * Get image resource width
 	 * @return int
 	 */
-	function getWidth() { return $this->_image->getWidth(); }
+	public function getWidth() { return $this->_image->getWidth(); }
 	/**
 	 * Get image resource height
 	 * @return int
 	 */
-	function getHeight() { return $this->_image->getHeight(); }
+	public function getHeight() { return $this->_image->getHeight(); }
 	/**
 	 * Get whether or not the image should be forced to be downloaded - instead of displayed
 	 * @return boolean True if the image should be forced to be downloaded; False (default) if the image should simply be displayed
 	 */
-	function getForceDownload() { return $this->_forceDownload; }
-	function getDownloadFileName() { return $this->_downloadFileName; }
+	public function getForceDownload() { return $this->_forceDownload; }
+	public function getDownloadFileName() { return $this->_downloadFileName; }
 	
 	/**
 	 * Determine whether the file should be forced to be downloaded - instead of displayed
 	 * @param boolean $force_download whether to force download
 	 * @return void
 	 */
-	function setForceDownload($force_download) { $this->_forceDownload = $force_download; }
+	public function setForceDownload($force_download) { $this->_forceDownload = $force_download; }
 	/**
 	 * Set the file name to be used when forcing the download
 	 * @param string $file_name simple file name that will be used for download
 	 */
-	function setDownloadFileName($file_name) { $this->_downloadFileName = $file_name; }
+	public function setDownloadFileName($file_name) { $this->_downloadFileName = $file_name; }
 	
 	
 	/**
@@ -85,7 +85,7 @@ class ImageManipulator {
 	 * @param boolean $display_image_on_error Whether the main image should still be displayed, even if the watermark fails.  True means the image will still be displayed; False means the main image will not be displayed
 	 * @return void
 	 */
-	function addWatermark($file_src, $opacity=50, $pos=WATERMARK_POS_TILE, $display_image_on_error=false) {
+	public function addWatermark($file_src, $opacity=50, $pos=WATERMARK_POS_TILE, $display_image_on_error=false) {
 		if (!$this->_error && $watermark = $this->_getFile($file_src)) {
 			switch ($pos) {
 				case WATERMARK_POS_CENTER:
@@ -124,7 +124,7 @@ class ImageManipulator {
 	 * @param string $file_src The full system path to the file
 	 * @return resource The resource locator for the image created.  Returns false if the extension is not recognized.
 	 */
-	function _getImageResourceFromFile($file_src) {
+	protected function _getImageResourceFromFile($file_src) {
 		$extension = strtolower(substr($file_src, -4));
 
 		if ($extension == '.jpg') {
@@ -143,7 +143,7 @@ class ImageManipulator {
 	 * @param string $file_src Full system path to image
 	 * @return ImageResource
 	 */
-	function _getFile($file_src) {
+	protected function _getFile($file_src) {
 		if (file_exists($file_src)) {
 			list($width, $height) = getimagesize($file_src);
 			if ($image_resource = $this->_getImageResourceFromFile($file_src)) {
@@ -163,8 +163,12 @@ class ImageManipulator {
 	 * @param int $height The target resized height
 	 * @return void
 	 */
-	function resize($width=null, $height=null) {
+	public function resize($width=null, $height=null) {
+		
 		if (!$this->_error) {
+			if (substr($width, -1) == '%') $width = round($this->_image->getWidth() * intval($width) / 100);
+			if (substr($height, -1) == '%') $height = round($this->_image->getHeight() * intval($height) / 100);
+		
 			if (empty($width)) { // Auto create width value
 				if (!empty($height)) { // If height not null then auto calculate portion
 					$width = round( $height / $this->_image->getHeight() * $this->_image->getWidth() );
@@ -181,7 +185,7 @@ class ImageManipulator {
 			}
 			
 			$resize = imagecreatetruecolor($width, $height);
-				
+			
 			$dst_x = 0;
 			$dst_y = 0;
 			$src_x = 0;
@@ -191,6 +195,94 @@ class ImageManipulator {
 			$src_w = $this->_image->getWidth();
 			$src_h = $this->_image->getHeight();
 		
+			imagecopyresampled(
+				$resize, 
+				$this->_image->getImageResource(),
+				// destination coordinates
+				$dst_x,
+				$dst_y,
+				// source coordinates
+				$src_x,
+				$src_y,
+				// destination dimensions
+				$dst_w,
+				$dst_h,
+				// source dimensions
+				$src_w,
+				$src_h);
+			$this->_image->setWidth($width);
+			$this->_image->setHeight($height);
+			$this->_image->setImageResource($resize);
+		}
+	}
+	
+	public function scaleAndCrop($width, $height, $upscale=false) {
+		
+		if (!$this->_error) {
+			
+			$src_x = 0;
+			$src_y = 0;
+			$src_w = $this->_image->getWidth();
+			$src_h = $this->_image->getHeight();
+			
+			$src_scale = $src_w / $src_h;
+			$dst_scale = $width / $height;
+			
+			if ($src_scale > $dst_scale) { // Source wider
+				$w = $src_h * $width / $height;
+				$src_x = ceil( ($src_w - $w) / 2);
+				$src_w = $w;
+			} else if ($src_scale < $dst_scale) { // Source taller
+				$h = $src_w * $height / $width;
+				$src_y = ceil( ($src_h - $h) / 2);
+				$src_h = $h;
+			}
+			
+			// Make sure that if $upscale is false that the source image is greater than the new size
+			if ( $upscale || (!$upscale && $width <= $src_w && $height <= $src_h)) {
+				
+				$target_image = imagecreatetruecolor($width, $height);
+				imagecopyresampled($target_image, $this->_image->getImageResource(), 0, 0, $src_x, $src_y, $width, $height, $src_w, $src_h);
+				
+				$this->_image->setWidth($width);
+				$this->_image->setHeight($height);
+				$this->_image->setImageResource($target_image);
+				
+			}
+			
+		}
+	}
+	
+	public function crop($x, $y, $width, $height) {
+		if (!$this->_error) {
+			if (is_numeric($height) && $height > $this->_image->getHeight()) $height = $this->_image->getHeight();
+			if (substr($width, -1) == '%') $width = round($this->_image->getWidth() * intval($width) / 100);
+			if (substr($height, -1) == '%') $height = round($this->_image->getHeight() * intval($height) / 100);
+			
+			// Check if $x has special keywords and process them accordingly
+			$x = strtolower($x);
+			if ($x == 'left') $x = 0;
+			else if ($x == 'center') $x = round($this->_image->getWidth() / 2) - round($width / 2);
+			else if ($x == 'right') $x = $this->_image->getWidth() - $width;
+			
+			// Check if $y has special keywords and process them accordingly
+			$y = strtolower($y);
+			if ($y == 'top') $y = 0;
+			else if ($y == 'middle') $y = round($this->_image->getHeight() / 2) - round($height / 2);
+			else if ($y == 'bottom') $y = $this->_image->getHeight() - $height;
+
+			$resize = imagecreatetruecolor($width, $height);
+				
+			$dst_x = 0;
+			$dst_y = 0;
+			$dst_w = $width;
+			$dst_h = $height;
+			
+			$src_x = $x;
+			$src_y = $y;
+			$src_w = $width;
+			$src_h = $width;
+			
 			imagecopyresampled(
 				$resize, 
 				$this->_image->getImageResource(),
@@ -211,7 +303,7 @@ class ImageManipulator {
 	/**
 	 * Acts as a setter/getter for $_cache;
 	 */
-	function cache($cache=null) {
+	public function cache($cache=null) {
 		if (is_null($cache)) {
 			return $this->_cache;
 		} else {
@@ -223,7 +315,7 @@ class ImageManipulator {
 	 * Display the current image resource
 	 * @param int $quality The percent image quality
 	 */	 
-	function display($quality=80) {
+	public function display($quality=80) {
 		if (!$this->_error) {
 			if ($this->cache()) {
 				$cache_seconds = 60 * 60;
@@ -242,12 +334,12 @@ class ImageManipulator {
 #				Pragma: no-cache
 			}
 			
-			/*
-			header('Content-Type: image/jpeg; ');
-			header('Content-Length: ' . filesize($this->_image->getFileSrc()) . '; ');
-			*/
 			header('Content-Type: image/jpeg');
-			header('Content-Length: ' . filesize($this->_image->getFileSrc()));
+			#header('Content-Length: ' . filesize($this->_image->getFileSrc()));
+			
+			ob_start();
+			imagejpeg($this->_image->getImageResource(), null, $quality);
+			header('Content-Length: ' . ob_get_length());
 			
 			if ($this->getForceDownload()) {
 				$file = $this->getDownloadFileName();
@@ -267,12 +359,12 @@ class ImageManipulator {
 #				Pragma: no-cache
 			}
 			*/
-			imagejpeg($this->_image->getImageResource(), null, $quality);
+			ob_end_flush();
 
 			#imagejpeg($this->_image->getImageResource(), ConfigurationManager::get('DIR_FS_TMP') . 'test.jpg', $quality);
 			$this->_image->destroyImageResource();
 			
-			imagedestroy($this->_image->getImageResource());
+			@imagedestroy($this->_image->getImageResource());
 		}
 	}
 	
@@ -281,11 +373,69 @@ class ImageManipulator {
 	 * @param string $full_write_path 
 	 * @param int $quality The percent image quality
 	 */	 
-	function writeToFile($full_write_path, $quality=80) {
+	public function writeToFile($full_write_path, $quality=80) {
 		if (!$this->_error) {
 			imagejpeg($this->_image->getImageResource(), $full_write_path, $quality);
 		}
 	}
+	
+	/**
+	
+	
+	COPIED FROM LV TERRITORY
+	
+	
+	
+	 * Added versionExists($new_file_name) 1/28/2009 
+	 * NOTE: This function is not currently in the AthenaCMS version
+	 * Checks to see if a version of the $new_file_name already exists. 
+	 * @param string $file_name currently this can only handle a file name, but can easily be modified to allow a full path
+	
+	function versionExists($new_file_name) {
+		$file_src	= $this->_image->getFileSrc();
+		$dir_parts	= explode('/', $file_src); // Split directories
+		$file_name	= $dir_parts[count($dir_parts)-1]; // Get the last index of $dir_parts; i.e. the file name
+
+		$new_file_parts = explode('.', $new_file_name);
+
+		if (count($new_file_parts) <= 1) { // There is not extension, automatically append the original one here
+			$file_parts	= explode('.', $file_name);
+			$file_ext	= $file_parts[count($file_parts)-1];
+			$new_file_name	= $new_file_name . '.' . $file_ext;
+		}
+		
+		array_pop($dir_parts); // Remove file name from $dir_parts stack
+		$file_path = implode('/', $dir_parts) . '/'; // Put file path back together (sans file name)
+		$new_file_path = $file_path . $new_file_name;
+		return (file_exists($new_file_path));
+	}
+	
+	/**
+	 * Added createVersion() 1/28/2009 
+	 * NOTE: This function is not currently in the AthenaCMS version
+	 * Allows a version of the image resource to be saved to file
+	 * @param string $file_name currently this can only handle a file name, but can easily be modified to allow a full path if necessary in the future
+	 
+	
+	function createVersion($new_file_name, $quality=80) {
+		$file_src	= $this->_image->getFileSrc();
+		$dir_parts	= explode('/', $file_src); // Split directories
+		$file_name	= $dir_parts[count($dir_parts)-1]; // Get the last index of $dir_parts; i.e. the file name
+		
+		$new_file_parts = explode('.', $new_file_name);
+
+		if (count($new_file_parts) <= 1) { // There is not extension, automatically append the original one here
+			$file_parts	= explode('.', $file_name);
+			$file_ext	= $file_parts[count($file_parts)-1];
+			$new_file_name	= $new_file_name . '.' . $file_ext;
+		}
+		
+		array_pop($dir_parts); // Remove file name from $dir_parts stack
+		$file_path = implode('/', $dir_parts) . '/'; // Put file path back together (sans file name)
+		
+		imagejpeg($this->_image->getImageResource(), $file_path . $new_file_name, $quality);
+	}
+	*/
 }
 
 ?>

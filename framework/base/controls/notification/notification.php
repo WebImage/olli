@@ -3,13 +3,15 @@
  * 02/02/2010	(Robert Jones) Added HTML escaping to the outputted notification messages
  */
 class NotificationControl extends WebControl {
-	var $m_class = 'notification';
-	var $m_headerTemplate = '<p class="notificationdesc">Notification(s):</p><ul>';
-	var $m_footerTemplate = '</ul>';
-	var $m_itemTemplate = '<li class="notificationmsg">%s</li>';
 	
-	function ErrorControl($init_array=array()) {
-		parent::__construct($init_array);
+	protected function init() {
+		parent::init();
+		$this->setInitParams(array(
+			'headerTemplate' => '<p class="notificationdesc">Notification(s):</p><ul>',
+			'footerTemplate' => '</ul>',
+			'itemTemplate' => '<li class="notificationmsg">%s</li>',
+			'class' => 'notification'
+		));
 	}
 	function prepareContent() {
 		$output = '';
@@ -24,9 +26,9 @@ class NotificationControl extends WebControl {
 		$this->setRenderedContent($output);
 	}
 	
-	function getHeaderTemplate() { return $this->m_headerTemplate; }
-	function getFooterTemplate() { return $this->m_footerTemplate; }
-	function getItemTemplate() { return $this->m_itemTemplate; }
+	function getHeaderTemplate() { return $this->getParam('headerTemplate'); }
+	function getFooterTemplate() { return $this->getParam('footerTemplate'); }
+	function getItemTemplate() { return $this->getParam('itemTemplate'); }
 }
 
 ?>

@@ -1,12 +1,20 @@
 <?php
 
 class ConfigValueControl extends WebControl {
-	var $m_name;
-	var $m_wrapOutput = false;
+	
+	protected function init() {
+		parent::init();
+		
+		$this->setInitParams(array(
+			'wrapOutput' => false,
+			'name' => ''
+		));
+		
+	}
 	public function prepareContent() {
-		if (!empty($this->m_name)) {
-			$value = ConfigurationManager::get($this->m_name);
-			$this->setRenderedContent( ConfigurationManager::get($this->m_name) );
+		if (strlen($this->getParam('name')) > 0) {
+			$value = ConfigurationManager::get($this->getParam('name'));
+			$this->setRenderedContent( ConfigurationManager::get($this->getParam('name')) );
 		}
 	}
 }

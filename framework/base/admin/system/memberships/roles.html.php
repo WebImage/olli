@@ -1,21 +1,27 @@
 <?php
 
 FrameworkManager::loadLogic('role');
+FrameworkManager::loadLibrary('string.urlmanipulator');
 
 if (!$membership_id = Page::get('membershipid')) Page::redirect('index.html');
 
+$return_path = Page::get('returnpath', 'roles.html');
+$return_path = CWI_STRING_UrlManipulator::appendUrl($return_path, 'membershipid', $membership_id);
+
 if ($remove_role = Page::get('removerole')) {
 	RoleLogic::removeUserFromRole($membership_id, $remove_role);
-	Page::redirect('roles.html?membershipid='.$membership_id); // Refresh page list
+	#Page::redirect('roles.html?membershipid='.$membership_id); // Refresh page list
+	Page::redirect($return_path);
 } else if ($add_role = Page::get('addrole')) {
 	RoleLogic::addUserToRole($membership_id, $add_role);
-	Page::redirect('roles.html?membershipid='.$membership_id); // Refresh page list
+	#Page::redirect('roles.html?membershipid='.$membership_id); // Refresh page list
+	Page::redirect($return_path);
 }
 
 $current_roles = array(); // Placeholder for 
 
 // Get all roles
-$rs_roles = RoleLogic::getRoles();
+$rs_roles = RoleLogic::getVisibleRoles();
 
 // Get all roles for user
 $rs_roles_for_user = RoleLogic::getAllRolesForUser($membership_id);

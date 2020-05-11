@@ -11,7 +11,7 @@
  * 02/10/2010	(Robert Jones) Added $is_primary and $start_page
  */
 class RoleStruct {
-	var $created, $created_by, $description, $id, $name, $site_id, $start_page, $updated, $updated_by, $visible;
+	var $created, $created_by, $description, $id, $name, $start_page, $updated, $updated_by, $visible;
 	var $is_primary; // MembershipsRoles
 }
 

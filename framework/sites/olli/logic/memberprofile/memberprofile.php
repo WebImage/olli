@@ -47,6 +47,7 @@ class MemberProfileLogic {
 		}
 		// Save the record
 		$member_profile_dao = new MemberProfileDAO();
+
 		return $member_profile_dao->save($member_profile_struct);
 	}
 }

@@ -1,4 +1,5 @@
 <?php
+FrameworkManager::loadLibrary('xml.compile');
 /**
  * 01/27/2010	(Robert Jones) Modified class to take advantage of the fact that CWI_XML_Compile::compile() now throws errors
  */
@@ -8,12 +9,14 @@ class CWI_SYNC_DatabaseHelper {
 	 * Convert XML to a database model that can be used to generate SQL
 	 */
 	function convertXmlToModel($xml_traversal_model) {
+		throw new \Exception('Use db.databasehelper');
+
 		#FrameworkManager::loadLibrary('db.generator');
 		FrameworkManager::loadLibrary('db.model');
 
 		if (is_string($xml_traversal_model)) {
 			try {
-				$xml_traversal_model = CWI_XML_Compile::compile($xml_traversal);
+				$xml_traversal_model = CWI_XML_Compile::compile($xml_traversal_model);
 			} catch (Exception $e) {
 				throw new CWI_SYNC_DatabaseConversionException('Unable to compile XML');
 			}
@@ -26,13 +29,19 @@ class CWI_SYNC_DatabaseHelper {
 		if ($xml_model_root = $xml_traversal_model->getPathSingle('/model')) {
 			// Initiate database model
 			$model = new CWI_DB_Model();
-			if (!$model_name = $xml_model_root->getParam('name')) {
+			$model_name = $xml_model_root->getParam('name');
+			$table_name = $xml_model_root->getParam('tableName');
+
+			if (!$model_name) {
 				$model_name = 'UNKNOWN_MODEL_NAME';
 				throw new CWI_SYNC_DatabaseConversionException('Model name missing.');
 			}
-			if (!$table_name = $xml_model_root->getParam('tableName')) {
-				throw new CWI_SYNC_DatabaseConversionException('Table name missing.');
+
+			if (!$table_name) {
+//				throw new CWI_SYNC_DatabaseConversionException('Table name missing.');
+				$table_name = $model_name;
 			}
+
 			// Set model version
 			$model_version = $xml_model_root->getParam('version');
 			if (empty($model_version)) $model_version = 1;

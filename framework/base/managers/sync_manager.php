@@ -1,4 +1,7 @@
 <?php
+/**
+ *  This file duplicates a lot of functionality that exists in the /libraries/plugin/ directory - at some point, the classes on this page should be modified to instead use those files....
+ **/
 FrameworkManager::loadManager('cache');
 FrameworkManager::loadLogic('remoterequest');
 ConfigurationManager::set('SYNC_SERVER', 'https://sync.athenacms.com');
@@ -10,9 +13,12 @@ class CWI_MANAGER_SyncManager {
 	function getVersion() { return (double)1.0; }
 	function login() {
 	}
+
+	public static function getSyncServers() {
+		return explode(',', ConfigurationManager::get('SYNC_SERVER'));
+	}
 	
-	function makeRequest($path, $cache_key, $cache_timeout=600, &$returning_cached_response=false) {
-		
+	public static function makeRequest($path, $cache_key, $cache_timeout=600, &$returning_cached_response=false) {
 		FrameworkManager::loadManager('cache');
 		$cache_key = 'response_' . $cache_key;
 		$is_caching = false;
@@ -58,7 +64,7 @@ class CWI_MANAGER_SyncManager {
 		}
 	}
 	
-	function getPluginByLink($plugin_name, $link, $cache_timeout=600) {
+	public static function getPluginByLink($plugin_name, $link, $cache_timeout=600) {
 		
 		FrameworkManager::loadLibrary('sync.pluginhelper');
 		try {
@@ -90,7 +96,7 @@ class CWI_MANAGER_SyncManager {
 		}
 	}
 	
-	function isPluginInstalledOnSystem($plugin) {
+	public static function isPluginInstalledOnSystem($plugin) {
 		$plugin_path = ConfigurationManager::get('DIR_FS_PLUGINS') . $plugin;
 		return file_exists($plugin_path);
 	}
@@ -101,7 +107,7 @@ class CWI_MANAGER_SyncManager {
 	 * @throws Exception if unable to makeRequest
 	 * @return ResultSet a result set of available plugins
 	 */
-	function getAvailablePlugins($timeout=600) {
+	public static function getAvailablePlugins($timeout=600) {
 		if ($sync_server = ConfigurationManager::get('SYNC_SERVER')) {
 			$request_path = $sync_server . '/plugins';
 			$is_cached_response = null;
@@ -134,7 +140,7 @@ class CWI_MANAGER_SyncManager {
 	/**
 	 * Right now this is just an alias for getModelPluginByLink - in the future this may be a standalone function
 	 */
-	function getModelPluginByName($model, $cache_timeout=600) {
+	public static function getModelPluginByName($model, $cache_timeout=600) {
 		return CWI_MANAGER_SyncManager::getModelPluginByLink($model, null, $cache_timeout);
 	}
 	/**
@@ -147,7 +153,7 @@ class CWI_MANAGER_SyncManager {
 	 * @throws CWI_MANAGER_SyncException if unable to convert the returned xml model into a Model object
 	 * @return Model
 	 */
-	function getModelPluginByLink($model, $link, $cache_timeout=600) {
+	public static function getModelPluginByLink($model, $link, $cache_timeout=600) {
 		#FrameworkManager::loadManager('cache');
 		FrameworkManager::loadLibrary('sync.databasehelper');
 		FrameworkManager::loadLibrary('sync.pluginhelper');
@@ -157,16 +163,18 @@ class CWI_MANAGER_SyncManager {
 				
 		if ($sync_server = ConfigurationManager::get('SYNC_SERVER')) {
 			if (empty($link)) {
-				$request_path = $sync_server . '/models/' . $model;
+				$request_path = $sync_server . '/models/?model=' . $model;
 			} else {
 				$request_path = $link;
 			}
 			
 			$is_cached_response = null;
 			try {
+
 				$response = CWI_MANAGER_SyncManager::makeRequest($request_path, $cache_key, $cache_timeout, $is_cached_response);
-				
+
 				if ($xml_model = $response->getPathSingle('model')) {
+
 					$xml_model->removeParent();
 					
 					$table_is_installed = (DatabaseManager::isTableDefined($xml_model->getParam('name')));
@@ -180,6 +188,10 @@ class CWI_MANAGER_SyncManager {
 						$model = CWI_SYNC_DatabaseHelper::convertXmlToModel( $xml_model );
 					} catch (Exception $e) {
 						throw new CWI_MANAGER_SyncException('Database helper error: ' . $e->getMessage());
+					}
+					
+					if ($cache_model = CWI_MANAGER_CacheManager::getProvider('model')) {
+						$cache_model->saveCacheByKey($model->getName(), $model);
 					}
 					
 					$model_plugin = CWI_SYNC_PluginHelper::convertModelToPlugin($model);
@@ -208,7 +220,7 @@ class CWI_MANAGER_SyncManager {
 		}
 	}		
 	
-	function getAvailableModels($cache_timeout=600) {
+	public static function getAvailableModels($cache_timeout=600) {
 		if ($sync_server = ConfigurationManager::get('SYNC_SERVER')) {
 			$request_path = $sync_server . '/models';
 			$is_cached_response = null;
@@ -248,7 +260,7 @@ class CWI_MANAGER_SyncManager {
 	 * @param CWI_PLUGIN_Plugin $plugin The root plugin that we want to build all sub requirements from (self-looping)
 	 * @param array $included_requirements Includes a list of all plugins that have already been included as part of this true.  Helps to prevent a circular loop where one plugin requires itself or a plugin that has already been included at a higher level
 	 */
-	function buildPluginInstallationTree($plugin, $cache_timeout=1) {//, $included_requirement=array()) {
+	public static function buildPluginInstallationTree($plugin, $cache_timeout=600) {//, $included_requirement=array()) {
 		if (!is_a($plugin, 'CWI_PLUGIN_Plugin')) throw new CWI_MANAGER_SyncException('buildPluginInstallationTree($plugin) expecting object of type CWI_PLUGIN_Plugin.');
 		
 		FrameworkManager::loadLibrary('plugins.plugin.resourcefile');
@@ -261,6 +273,7 @@ class CWI_MANAGER_SyncManager {
 		array_push($included_requirements, $plugin_key);*/
 		
 		#$plugin_collection = new CWI_PLUGIN_PluginCollection();
+		#if ($requirement_collection->getCount() > 0) echo '<div style="border:1px solid #000;padding:20px;margin:20px;"> (TIMEOUT: ' . $cache_timeout . ')';
 		
 		while ($requirement = $requirement_collection->getNext()) {
 			#$requirement->setPluginIndex( $plugin->getPluginCount() );
@@ -275,13 +288,26 @@ class CWI_MANAGER_SyncManager {
 					$plugin->addPlugin($required_plugin);
 					break;
 				case 'CWI_PLUGIN_ModelPluginRequirement':
+					
 					// Get the basic plugin structure
+#$time0 = FrameworkManager::getTime();
 					$required_plugin = CWI_MANAGER_SyncManager::getModelPluginByLink($requirement->getName(), $requirement->getLink(), $cache_timeout);
+#$time1 = FrameworkManager::getTime();
+#echo 'Class: ' . $required_plugin->getName() . '<br />';
+#echo 'Link: ' . $requirement->getLink() . '<br />';
+#echo 'Installed: ';
+#if ($required_plugin->isInstalled()) echo 'Yes'; else echo 'No';
+#echo '<br />';
 					// Add all plugin structure sub requirements
 					$required_plugin = CWI_MANAGER_SyncManager::buildPluginInstallationTree($required_plugin, $cache_timeout);
 					// Add the branch to the current list of [sub] plugins
 					$plugin->addPlugin($required_plugin);
+#}
+#$time2 = FrameworkManager::getTime();
+#echo '<table border="1"><tr><td width="150">' . $required_plugin->getName() . '</td><td width="100">' . round($time1-$time0, 4) . '</td><td width="100">' . round($time2-$time1, 4) . '</td><td width="100">' . round($time2-$time0, 4) . '</td></tr></table>';
+#echo '<hr>';
 					break;
+					
 				case 'CWI_PLUGIN_ResourceFilePluginRequirement':
 					$required_plugin = new CWI_PLUGIN_ResourceFilePlugin($requirement->getName(), $plugin->getBaseDir(), $requirement->getName(), $requirement->getLink());
 
@@ -292,13 +318,14 @@ class CWI_MANAGER_SyncManager {
 					throw new CWI_MANAGER_SyncException('Uknown requirement type (' . get_class($requirement) . ') encountered while building requirement tree.');		
 			}
 		}
+#if ($requirement_collection->getCount() > 0) echo '</div>';
 		return $plugin;
 	}
 	
 	/**
 	 * Takes the results from buildPluginTree and builds a flat ResultSet of all plugins that need to be installed
 	 */
-	function buildInstallationManifestResultSet($plugin_tree, $level=0) {
+	public static function buildInstallationManifestResultSet($plugin_tree, $level=0) {
 		if (!is_a($plugin_tree, 'CWI_PLUGIN_Plugin')) throw new CWI_MANAGER_SyncException('buildInstallationManifestResultSet($plugin_tree) expecting object of type CWI_PLUGIN_Plugin.');
 		$rs_installation = new ResultSet();
 		$plugins = $plugin_tree->getPlugins();
@@ -314,12 +341,65 @@ class CWI_MANAGER_SyncManager {
 			$struct->installed	= ($associated_plugin->isInstalled()) ? 1:0;
 			$rs_installation->add($struct);
 			
-			
 			$child_requirements = CWI_MANAGER_SyncManager::buildInstallationManifestResultSet($associated_plugin, $level+1);
 			$rs_installation->merge($child_requirements);
 		}		
 		
 		return $rs_installation;
+	}
+	
+	public static function getPackageModels($package, $cache_timeout=600) {
+		
+		$models = new ResultSet();
+		
+		if ($sync_server = ConfigurationManager::get('SYNC_SERVER')) {
+			
+			$request_path = $sync_server . '/models/' . $package . '/';
+			$is_cached_response = null;
+			try {
+				$response = CWI_MANAGER_SyncManager::makeRequest($request_path, 'package_models', $cache_timeout, $is_cached_response);
+
+				FrameworkManager::loadLibrary('sync.databasehelper');
+
+				if ($xml_models = $response->getPath('models/model')) {
+					$rs_models = new ResultSet();
+					foreach($xml_models as $xml_model) {
+						$xml_model->removeParent();
+						$models->add(CWI_SYNC_DatabaseHelper::convertXmlToModel( $xml_model ));
+					}
+				} else {
+					throw new CWI_MANAGER_SyncException('There were not any models included in the response from the sync server.');
+				}
+				
+			} catch (Exception $e) {
+				throw $e;
+			}
+			
+		} else {
+			throw new CWI_MANAGER_SyncException('Missing configuration value: SYNC_SERVER');
+		}
+		return $models;
+		
+	}
+	
+	public static function syncModelPackage($package, $cache_timeout=600) {
+		
+		$rs_models = self::getPackageModels($package);
+		$results = new Collection();
+		while ($model = $rs_models->getNext()) {
+			$results->add(CWI_MANAGER_SyncManager::syncModel($model));
+		}
+		return $results;
+	}
+	/**
+	 * @param Model|string $model a model object or model string
+	 * @return CWI_DB_ModelResult
+	 */
+	public static function syncModel($model) {
+		FrameworkManager::loadLibrary('db.tablecreator');
+		$table = CWI_DB_TableCreatorFactory::createFromModel($model);
+		$result = $table->updateOrCreateTable();
+		return $result;
 	}
 }
 

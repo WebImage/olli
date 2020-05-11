@@ -1,30 +1,28 @@
 <@Page templateId="admin-default" title="Membership Levels/Types">
 
 <cms:Content placeHolderId="ph_admin_main">
-	<cms:WrapOutput wrapClassId="actionbar">
-		<cms:WrapOutput wrapClassId="actionbar-action"><a href="edit.html">Add Membership</a></cms:WrapOutput>
-	</cms:WrapOutput>
-	
-	<cms:WrapOutput wrapClassId="panel">
-		<cms:WrapOutput wrapClassId="panel-header">
-			<cms:WrapOutput wrapClassId="panel-title">Membership Levels/Types</cms:WrapOutput>
-		</cms:WrapOutput>
-		<cms:WrapOutput wrapClassId="panel-body">
-			<cms:DataGrid id="dg_member_levels" class="datagrid">
-				<Columns>
-					<Column headerText="Membership Type"><![CDATA[
-						<a href="edit.html?skuid=<Data field="object_id" />"><Data field="name" /></a>
-					]]></Column>
-					<Column headerText="Courses/Term" field="num_free_courses" width="100" align="center" />
-					<Column headerText="Terms" field="num_terms" width="100" align="center" />
-					<Column headerText="Price" field="display_price" width="100" align="right" />
-					<Column headerText="Multi-Year" field="multi_year" width="100" align="center" />
-					<Column headerText="Order" field="sortorder" width="100" align="right" />
-					<Column headerText="Actions" class="actions" width="100"><![CDATA[
-						<a href="edit.html?skuid=<Data field="object_id" />">Edit</a>
-					]]></Column>
-				</Columns>
-			</cms:DataGrid>
-		</cms:WrapOutput>
-	</cms:WrapOutput>
+    <ul class="nav nav-page-actions">
+		<li><a href="edit.html">Add Membership</a></li>
+	</ul>
+
+	<div class="page-header">
+		<h1>Membership Levels/Types</h1>
+	</div>
+	<div class="wrap">
+		<cms:DataGrid id="dg_member_levels" tableClass="table table-striped">
+			<Columns>
+				<Column headerText="Membership Type"><![CDATA[
+					<a href="edit.html?skuid=<Data field="object_id" />"><Data field="name" /></a>
+				]]></Column>
+				<Column headerText="Courses/Term" field="num_free_courses" width="100" align="center" />
+				<Column headerText="Terms" field="num_terms" width="100" align="center" />
+				<Column headerText="Price" field="display_price" width="100" align="right" />
+				<Column headerText="Multi-Year" field="multi_year" width="100" align="center" />
+				<Column headerText="Order" field="sortorder" width="100" align="right" />
+				<Column headerText="Actions" class="actions" width="100"><![CDATA[
+					<a href="edit.html?skuid=<Data field="object_id" />">Edit</a>
+				]]></Column>
+			</Columns>
+		</cms:DataGrid>
+	</div>
 </cms:Content>

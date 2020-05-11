@@ -3,7 +3,8 @@
 FrameworkManager::loadLibrary('plugins.plugincollection');
 
 class CWI_PLUGIN_PluginInstallException extends Exception {}
-class CWI_PLUGIN_Plugin {
+
+abstract class CWI_PLUGIN_Plugin {
 	private $name, $version;
 	/**
 	 * @var CWI_PLUGIN_PluginCollection collection of plugins
@@ -25,7 +26,6 @@ class CWI_PLUGIN_Plugin {
 	 * @var string Error message
 	 */
 	private $installationStatus;
-	
 	/**
 	 * @param string $name The system name for the plugin
 	 * @param int $version The version of the plugin
@@ -92,12 +92,15 @@ class CWI_PLUGIN_Plugin {
 		if ($auto_install_children) $children_status = $this->installChildren();
 		
 		if ($children_status >= 0) {
-			if ($this->isInstalled()) {
-				$this->setInstallationStatus('Already installed.');
-				$status = 0;
-			} else {
+		/**
+		 * Commented out isInstalled() below to just assume that if this is being called it should be installed or re-installed
+		 **/
+		#	if ($this->isInstalled()) {
+		#		$this->setInstallationStatus('Already installed.');
+		#		$status = 0;
+		#	} else {
 				$status = $this->executeInstallation();
-			}
+		#	}
 		} else {
 			$status = -1;
 		}

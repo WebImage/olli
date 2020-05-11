@@ -2,9 +2,14 @@
 	<templates baseDir="~/templates/themes/athenacms/">
 		<template id="admin-default" file="admin/default.tpl">
 			<stylesheets>
+				<add file="%DIR_WS_GASSETS_CSS%bootstrap.min.css" />
+				<add file="%DIR_WS_GASSETS_CSS%bootstrap-theme.min.css" />
+				<add file="%DIR_WS_ADMIN_ASSETS_CSS%default.css" />
+				<!--
 				<add file="%DIR_WS_ADMIN_ASSETS_CSS%themes/athenacms/template.css" />
-				<!--<add file="%DIR_WS_ADMIN_ASSETS_CSS%default.css" />-->
 				<add file="%DIR_WS_ADMIN_ASSETS_CSS%themes/athenacms/controls.css" />
+				<add file="%DIR_WS_ADMIN_ASSETS_CSS%themes/athenacms/jquery-ui-1.8.17.custom.css" />
+				-->
 			</stylesheets>
 			<controls>
 				<control classPath="~/controls/literalcontrol/literalcontrol.php" className="LiteralControl" placeHolderId="ph_main">
@@ -19,10 +24,31 @@
 		<template id="admin-assetmanager" file="admin/assetmanager.tpl">
 			<stylesheets>
 				<add file="%DIR_WS_ADMIN_ASSETS_CSS%themes/athenacms/assetmanager.css" />
-				<add file="%DIR_WS_ADMIN_ASSETS_CSS%themes/athenacms/controls.css" />
+				<!--<add file="%DIR_WS_ADMIN_ASSETS_CSS%themes/athenacms/controls.css" />-->
 			</stylesheets>
 		</template>
 	</templates>
+	
+	<!-- Admin mode of content management -->
+	<adminContent>
+		<stylesheets>
+			<!--<add file="%DIR_WS_ADMIN_ASSETS_CSS%themes/athenacms/controls.css" />-->
+			<add file="%DIR_WS_ADMIN_ASSETS_CSS%themes/blue/admincontrols.css" />
+		</stylesheets>
+		<!--<images baseDir="%DIR_WS_ADMIN_ASSETS_IMG%themes/blue/editablecontrols/" />-->
+	</adminContent>
+	
+	<charts>
+		<colors>
+			<add color="000000" />
+			<add color="333333" />
+			<add color="666666" />
+			<add color="999999" />
+			<add color="aaaaaa" />
+			<add color="cccccc" />
+			<add color="e1e1e1" />
+		</colors>
+	</charts>
 	<!--
 	<stylesheets>
 		<add file="%DIR_WS_ADMIN_ASSETS_CSS%default.css" />
@@ -33,13 +59,15 @@
 		<wrapClass id="page-title-container" class="page-title-l&gt;page-title-r&gt;page-title-bar" />
 		<wrapClass id="page-title" class="page-title" />
 		
+		<!--<wrapClass id="page-actionbar" class="mypage-actionbar" />
+		<wrapClass id="page-actionbar-action" class="mypage-actionbar-action" />-->
 		<wrapClass id="page-actionbar" class="mypage-actionbar" />
 		<wrapClass id="page-actionbar-action" class="mypage-actionbar-action" />
 		
 		<!-- Controls -->
-		<wrapClass id="panel" class="mypanel&gt;mypanel-bottom-l&gt;mypanel-bottom-r" />
-		<wrapClass id="panel-header" class="mypanel-header-l&gt;mypanel-header-r&gt;mypanel-header-center" />
-		<wrapClass id="panel-header2" class="mypanel-header2-outer&gt;mypanel-header2-inner" />
+		<wrapClass id="panel" class="panel panel-default" />
+		<wrapClass id="panel-header" class="panel-heading" />
+		<wrapClass id="panel-header2" class="" />
 		<wrapClass id="panel-title" class="mypanel-title" />
 		<wrapClass id="panel-description" class="mypanel-description" />
 		<wrapClass id="panel-body" class="mypanel-body-outer&gt;mypanel-body-inner&gt;mypanel-body-inner2" />
@@ -52,6 +80,12 @@
 		<wrapClass id="actionbar-action" class="myaction" />
 		
 		<wrapClass id="datagrid-noresults" class="datagrid-noresults" />
+		
+		<!-- Editable Regions -->
+		<wrapClass id="editable-region" class="editable-region&gt;editable-region-inner" />
+		<!--
+		<wrapClass id="editable-control-toolbar" class="editable-control-toolbar" />
+		-->
 			<!--
 			<buildClasses>
 				<class key="header" value="true" default="true" />

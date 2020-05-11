@@ -1,22 +1,26 @@
 <@Page templateId="admin-default" title="Permission Manager">
 <cms:Content placeHolderId="ph_admin_main">
-	<cms:WrapOutput wrapClassId="actionbar">
-		<cms:WrapOutput wrapClassId="actionbar-action"><a href="../"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_back.gif" align="absmiddle" /> Back </a></cms:WrapOutput>
-		<cms:WrapOutput wrapClassId="actionbar-action"><a href="add.html"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>icons/i_useradd.gif" align="absmiddle" /> Add Permission</a></cms:WrapOutput>
-	</cms:WrapOutput>
-	<cms:WrapOutput wrapClassId="panel">
-		<cms:WrapOutput wrapClassId="panel-header">
-			<cms:WrapOutput wrapClassId="panel-title">Permission Manager</cms:WrapOutput>
-		</cms:WrapOutput>
-		<cms:WrapOutput wrapClassId="panel-body">
-			<cms:DataGrid id="dg_permissions" class="datagrid">
-				<Columns>
-					<Column headerText="Permission" field="permission" />
-					<Column headerText="Actions" headerClass="actions" class="actions" width="100"><![CDATA[
-						<a href="index.html?delete=<Data field="permission" />">Delete</a>
-					]]></Column>
-				</Columns>
-			</cms:DataGrid>
-		</cms:WrapOutput>
-	</cms:WrapOutput>
+	
+	<ul class="nav nav-page-actions">
+		<li><a href="<cms:ConfigValue name="DIR_WS_ADMIN">system/memberships/roles/"><i class="glyphicon glyphicon-chevron-left"></i> Back to Roles</a></li>
+		<li><a href="add.html"><i class="glyphicon glyphicon-plus"></i> Add Permission</a></li>
+	</ul>
+	
+	
+	<div class="wrap">
+		<div class="page-header"><h1>Permission Manager</h1></div>
+			
+		<cms:DataGrid id="dg_permissions" tableClass="table table-striped">
+			<Columns>
+				<Column><![CDATA[
+					<Data field="permission" />
+					<a href="#" onclick="if (confirm('Delete permission: <Data field="permission" />?')) window.location.href='index.html?delete=<Data field="permission" />';return false;" class="text-danger"><i class="glyphicon glyphicon-trash"></i></a>
+				]]></Column>
+				<NoResults><![CDATA[
+					There are not currently any permissions setup.
+				]]></NoResults>
+			</Columns>
+		</cms:DataGrid>
+	</div>
+	
 </cms:Content>

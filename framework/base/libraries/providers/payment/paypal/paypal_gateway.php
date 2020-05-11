@@ -4,6 +4,7 @@
  * REQUIRED PAYMENT OPTION PARAMETERS
  * account_email = the PayPal account email that will be used
  */
+FrameworkManager::loadLibrary('store');
 class PayPalPaymentGateway extends PaymentGateway {
 	function charge(&$message) {
 		FrameworkManager::loadLogic('order');

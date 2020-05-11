@@ -8,8 +8,8 @@ FrameworkManager::loadLibrary('sync.databasehelper');
 #class DAOGenerator {}
 #class LogicGenerator {}
 
-$model		= Page::get('model');
-$retrieval_link	= Page::get('retrievallink');
+$target_model   = Page::get('model');
+$retrieval_link = Page::get('retrievallink');
 if (Page::get('nocache')) {
 	$cache_timeout = 1;
 } else {
@@ -32,7 +32,7 @@ function getObjectName($underscored) {
 $errors = array(); // Keep track of errors
 $path = ConfigurationManager::get('DIR_FS_FRAMEWORK_APP') . 'install/models/';
 
-if (!$model = Page::get('model')) die("MISSING MODEL");
+if (!$target_model = Page::get('model')) die("MISSING MODEL");
 	
 
 
@@ -56,8 +56,8 @@ if ($xml_valid) {
 }
 */
 try {
-	if (!$model_plugin= CWI_MANAGER_SyncManager::getModelPluginByLink($model, $retrieval_link, $cache_timeout)) {
-		ErrorManager::addError('Sync manager was unable to load an xml model for: ' . $model);
+	if (!$model_plugin= CWI_MANAGER_SyncManager::getModelPluginByLink($target_model, $retrieval_link, $cache_timeout)) {
+		ErrorManager::addError('Sync manager was unable to load an xml model for: ' . $target_model);
 	}
 } catch (CWI_MANAGER_SyncException $e) {
 	ErrorManager::addError('There was a problem with the request: ' . $e->getMessage());
@@ -71,19 +71,19 @@ if (!ErrorManager::anyDisplayErrors()) {
 	}
 }
 */
-$model = $model_plugin->getModel();
+$target_model = $model_plugin->getModel();
 
 if (!ErrorManager::anyDisplayErrors()) {
 	$generated_output = Page::getControlById('generated_output');
 
 	$output = '<pre>';
 	// Configuration Table [Add]
-	$output .= htmlentities('<add name="'.$model->getName() . '" value="' . $model->getName() . '" />') . "\r\n";
+	$output .= htmlentities('<add name="'.$target_model->getName() . '" value="' . $target_model->getName() . '" />') . "\r\n";
 
-	$object_name = getObjectName($model->getInstanceName());
+	$object_name = getObjectName($target_model->getInstanceName());
 
 	$fields_array = array();
-	$fields = $model->getFields();
+	$fields = $target_model->getFields();
 	$primary_keys = array();
 	foreach($fields as $field) {
 		if ($field->isPrimaryKey()) {
@@ -99,7 +99,7 @@ if (!ErrorManager::anyDisplayErrors()) {
 	#foreach($fields_array as $f) array_push($struct_fields, $f);
 	#if (!empty($primary_key)) array_push($struct_fields, $primary_key);
 	
-	foreach($model->getFields() as $field) {
+	foreach($target_model->getFields() as $field) {
 		$struct_fields[] = $field->getName();
 	}
 	#$struct_fields = $model->getFields();
@@ -110,7 +110,7 @@ if (!ErrorManager::anyDisplayErrors()) {
 	$output .= '&lt;?php' . "\r\n";
 	$output .= "\r\n";
 	$output .= '/**' . "\r\n";
-	$output .= ' * Data structure for ' . getObjectName($model->getName()) . "\r\n";
+	$output .= ' * Data structure for ' . getObjectName($target_model->getName()) . "\r\n";
 	$output .= ' * ' . "\r\n";
 	$output .= ' * @author Robert Jones II <support@corporatewebimage.com>' . "\r\n";
 	$output .= ' * @copyright Copyright (c) 2007 Corporate Web Image, Inc.' . "\r\n";
@@ -131,7 +131,7 @@ if (!ErrorManager::anyDisplayErrors()) {
 	$output .= '&lt;?php' . "\r\n";
 	$output .= "\r\n";
 	$output .= '/**' . "\r\n";
-	$output .= ' * DataAccessObject for ' . getObjectName($model->getName()) . "\r\n";
+	$output .= ' * DataAccessObject for ' . getObjectName($target_model->getName()) . "\r\n";
 	$output .= ' * ' . "\r\n";
 	$output .= ' * @author Robert Jones II <support@corporatewebimage.com>' . "\r\n";
 	$output .= ' * @copyright Copyright (c) 2007 Corporate Web Image, Inc.' . "\r\n";
@@ -155,7 +155,7 @@ if (!ErrorManager::anyDisplayErrors()) {
 	}
 	
 	$output .= '	function ' . $object_name . 'DAO() {' . "\r\n";
-	$output .= '		$this->tableName = DatabaseManager::getTable(\'' . $model->getName() . '\');' . "\r\n";
+	$output .= '		$this->tableName = DatabaseManager::getTable(\'' . $target_model->getName() . '\');' . "\r\n";
 	$output .= '	}' . "\r\n";
 	$output .= "}\r\n";
 	$output .= "\r\n";
@@ -180,9 +180,9 @@ if (!ErrorManager::anyDisplayErrors()) {
 	$output .= 'FrameworkManager::loadDAO(\'' . strtolower($object_name) . '\');' . "\r\n";
 	$output .= "\r\n";
 	$output .= 'class ' . $object_name . 'Logic {' . "\r\n";
-	$output .= '	function getAll' . getObjectName($model->getName()) . '() {' . "\r\n";
-	$output .= '		$' . $model->getInstanceName() . '_dao = new ' . $object_name . 'DAO();' . "\r\n";
-	$output .= '		return $' . $model->getInstanceName() . '_dao->loadAll();' . "\r\n";
+	$output .= '	function getAll' . getObjectName($target_model->getName()) . '() {' . "\r\n";
+	$output .= '		$' . $target_model->getInstanceName() . '_dao = new ' . $object_name . 'DAO();' . "\r\n";
+	$output .= '		return $' . $target_model->getInstanceName() . '_dao->loadAll();' . "\r\n";
 	$output .= '	}' . "\r\n";
 	
 	$camel_primary_key = array();
@@ -192,13 +192,13 @@ if (!ErrorManager::anyDisplayErrors()) {
 
 	if (count($primary_keys) > 0) {
 		$output .= '	function get' . $object_name . 'By' . implode('And', $camel_primary_key) . '($'.implode(', $', $primary_keys) .') {' . "\r\n";
-		$output .= '		$' . $model->getInstanceName() . '_dao = new ' . $object_name . 'DAO();' . "\r\n";
-		$output .= '		return $' . $model->getInstanceName() . '_dao->load($'.$primary_key.');' . "\r\n";
+		$output .= '		$' . $target_model->getInstanceName() . '_dao = new ' . $object_name . 'DAO();' . "\r\n";
+		$output .= '		return $' . $target_model->getInstanceName() . '_dao->load($'.$primary_key.');' . "\r\n";
 		$output .= '	}' . "\r\n";
 		#$output .= '	function save' . $object_name . '($'.$model->getInstanceName().'_struct) {' . "\r\n";
-		$output .= '	function save($'.$model->getInstanceName().'_struct) {' . "\r\n";
-		$output .= '		$' . $model->getInstanceName() . '_dao = new ' . $object_name . 'DAO();' . "\r\n";
-		$output .= '		return $' . $model->getInstanceName() . '_dao->save($' . $model->getInstanceName() . '_struct);' . "\r\n";
+		$output .= '	function save($'.$target_model->getInstanceName().'_struct) {' . "\r\n";
+		$output .= '		$' . $target_model->getInstanceName() . '_dao = new ' . $object_name . 'DAO();' . "\r\n";
+		$output .= '		return $' . $target_model->getInstanceName() . '_dao->save($' . $target_model->getInstanceName() . '_struct);' . "\r\n";
 		$output .= '	}' . "\r\n";
 		$output .= '}' . "\r\n";
 		$output .= "\r\n";

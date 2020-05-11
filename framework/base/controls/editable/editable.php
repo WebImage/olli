@@ -8,60 +8,66 @@
  * 01/27/2010	(Robert Jones) Modified class to take advantage of the fact that CWI_XML_Compile::compile() now throws errors
  * 02/11/2010	(Robert Jones) Added displayAdminControls() to disable admin controls
  */
-class EditableControl extends DataWebControl {	
-	var $m_formatTitleTag = 'h1';
-	var $m_pageControl;
-	var $m_displayMessage; // Message to be displayed with output (used for admin only, will not display in default)
-	
-	/**
-	 * Configuration variables, used by PageControls to display control/window
-	 */
-	var $m_editMode = 'Default'; // Default | Admin
-	var $m_windowMode = 'Internal'; // Internal | Standalone | Full | Admin
-	var $m_hiddenFields = array();
-	var $m_displayAdminControls = true;
-	
-	/**
-	 * Config params to pass to hidden form fields (set in PageControlLogic)
-	 */
-	var $m_formPageControlId;
-	var $m_pageId;
-	var $m_controlId;
-	var $m_placeholder;
-	var $m_sortorder;
-	
+class EditableControl extends CWI_CONTROLS_AbstractPageControl {
 	/**
 	 * Configuration variables, used by PageControls to automatically construct/initialize object
 	 */ 
-	var $m_config = array();
-	var $m_configChanged = false;
-	
-	function __construct($init=array()) {
+	var $configChanged = false;
+	/**
+	 * @var ControlManager
+	 */
+	protected $controlManager;
+	protected $pageControl;
+
+	public function __construct($init=array()) {
 		parent::__construct($init);
-		
-		if (strlen($this->getId()) == 0) {
-			$id = $this->getPlaceholder() . '_' . $this->getFormPageControlId();
-			$this->setId($id);
-		}
-		
-		/* Not Yet Used: */
-		/*
-		$this->setPageId(Page::get('pageid'));
-		$this->setPlaceholder(Page::get('placeholder'));
-		$this->setControlId(Page::get('controltype'));
-		$this->setEditMode(Page::get('editmode', 'Default'));
-		$this->setWindowMode(Page::get('windowmode', 'Internal'));
-		*/
+
+		$this->controlManager = new ControlManager();
 	}
-	
+
+	protected function init()
+	{
+		parent::init();
+
+		$this->setInitParam('formatTitleTag', 'h1');
+		$this->setInitParam('pageControl', '');
+		$this->setInitParam('displayMessage', ''); // Message to be displayed with output (used for admin only, will not display in default)
+
+		/**
+		 * Configuration variables, used by PageControls to display control/window
+		 */
+		$this->setInitParam('editMode', 'Default'); // Default | Admin
+		$this->setInitParam('windowMode', 'Internal'); // Internal | Standalone | Full | Admin
+		$this->setInitParam('hiddenFields', array());
+		$this->setInitParam('displayAdminControls', true);
+
+		/**
+		 * Config params to pass to hidden form fields (set in PageControlLogic)
+		 */
+		$this->setInitParam('pageControlId', '');
+		$this->setInitParam('pageId', '');
+		$this->setInitParam('controlId', '');
+		$this->setInitParam('placeholder', '');
+		$this->setInitParam('sortorder', '');
+	}
+
+	public function getEditMode() {
+		$edit_mode = $this->getRawEditMode();
+		if (empty($edit_mode)) {
+			$edit_mode = EDITABLE_EDITMODE_DEFAULT;
+		}
+		return $edit_mode;
+	}
+
 	/**
 	 *	Calls a customer function ($this->$screen_function) that corresponds to the edit mode
 	 *	then calls the template file to display rendered data
 	 */
-	function prepareContent() {
+	public function prepareContent() {
 		$this->loadPageControl();
 		
 		$screen_function = 'screen'.$this->getEditMode();
+
 		$template = strtolower($this->getEditMode());
 		
 		$template_file = $template . '.html';
@@ -72,95 +78,88 @@ class EditableControl extends DataWebControl {
 
 		$control_contents = file_get_contents($full_template_path);
 
-		$this->m_templateControlObject = CompileControl::compile($control_contents);
+		$this->controlManager->loadControlsFromText($control_contents);
+		$this->controlManager->initialize();
 
-		ob_start();
-		eval($this->m_templateControlObject->init_code);
-		
+		// Call the corresponding function to the mod ewe are in
 		if (method_exists($this, $screen_function)) {
 			$this->$screen_function();
 		}
-		
+
 		$processor_path = $this->getTemplatePath() . $this->getTemplateFile() . '.php';
-		
+
 		if ($full_processor_path = PathManager::translate($processor_path)) {
 			include($full_processor_path);
 		}
-		
-		//$this->savePageControl();
 
-		eval($this->m_templateControlObject->attach_init_code);
-		eval($this->m_templateControlObject->render_code);
-
-		/* $rendered_contents = eval(" ?>" . ob_get_contents() . '<?php '); */
-		$rendered_contents = ob_get_contents();
-		ob_clean();
-		eval(" ?>" . $rendered_contents . "<?php ");
-		$rendered_contents = ob_get_contents();
-		ob_end_clean();
-		$this->setRenderedContent($rendered_contents);
+		$this->setRenderedContent($this->controlManager->render());
 		
 		$this->alterWrapOutput();
 	}
 
-	function loadPageControl() {
+	public function loadPageControl() {
+
 		FrameworkManager::loadLogic('pagecontrol');
-		$page_control_id = $this->getFormPageControlId();
-		
+		$page_control_id = $this->getPageControlId();
+
 		if (empty($page_control_id)) { // New control
-			$this->m_pageControl			= new PageControlStruct();
-			$this->m_pageControl->sortorder	= PageControlLogic::getNextSortOrder(Page::get('pageid'), Page::get('placeholder'));
-			//$this->m_pageControl->config		= 'contentId=' . $content->id;
-			$this->m_pageControl->page_id		= Page::get('pageid');
-			$this->m_pageControl->placeholder	= Page::get('placeholder');
-			$this->m_pageControl->control_id = Page::get('controltype');
-			//$this->m_pageControl = PageControlLogic::save($page_control);
+			$this->pageControl            = new PageControlStruct();
+			$this->pageControl->sortorder = PageControlLogic::getNextSortOrder(Page::get('pageid'), Page::get('placeholder'));
+			//$this->pageControl->config		= 'contentId=' . $content->id;
+			$this->pageControl->page_id     = Page::get('pageid');
+			$this->pageControl->placeholder = Page::get('placeholder');
+			$this->pageControl->control_id  = Page::get('controltype');
+			//$this->pageControl = PageControlLogic::save($page_control);
 		} else {
-			$this->m_pageControl = PageControlLogic::getPageControlById($page_control_id);
+			$this->pageControl = PageControlLogic::getPageControlById($page_control_id);
 		}
-		$this->m_config = Control::ParseConfigString($this->m_pageControl->config);
+
+		$this->setConfig(ConfigDictionary::createFromString($this->pageControl->config));
 	}
 	
-	function alterWrapOutput() {
-		$this->addHidden('pagecontrol', $this->getFormPageControlId());
-		
+	public function alterWrapOutput() {
+		$this->addHidden('pagecontrol', $this->getPageControlId());
 		$this->addHidden('pageid', $this->getPageId());
 		$this->addHidden('placeholder', $this->getPlaceholder());
 		$this->addHidden('controltype', $this->getControlId());
 		$this->addHidden('editmode', $this->getEditMode());
 		$this->addHidden('windowmode', $this->getWindowMode());
-		
+
 		if (Page::get('controlid')) {
 			$this->addHidden('controlid', Page::get('controlid'));
 		}
 
 		if ($this->displayAdminControls() && Page::isAdminRequest() && Roles::isUserInRole('AdmBase')) {
+
 			$form_id = $this->getOuterId() . 'form';
 			$options_view_id = 'controloptionsview_' . $this->getOuterId();
 			$output = '';
+
 			$output .= '<div class="editablecontrol" id="' . $this->getOuterId() . '">';
 			//$output .= '<div class="editablecontrolbar"><!--Content Section -->';
-			if ($this->getWindowMode() == 'Internal') {
+
+			if ($this->getWindowMode() == EDITABLE_WINDOWMODE_INLINE) {
 				$output .= '<div class="editablecontrolbar"><!--Content Section -->';
 
 					$output .= '<nobr>';
 					if ($this->getEditMode() == 'Default') {
 						//Inline editing = $output .= '<a href="#" onclick="'.$this->getOuterId().'.changeEditMode(\'Admin\');return false;"><img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'b_edit.gif" width="47" height="16" border="0" alt="Edit" /></a>';
-						$output .= '<a href="' . ConfigurationManager::get('DIR_WS_ADMIN') .'pagecontrols/edit.html?pagecontrolid=' . $this->getFormPageControlId() . '" class="button"><span>Edit Content</span></a>';
+						$output .= '<a href="' . ConfigurationManager::get('DIR_WS_ADMIN') .'pagecontrols/edit.html?pagecontrolid=' . $this->getPageControlId() . '" class="button"><span>Edit Content</span></a>';
 						$output .= '<a href="#" onclick="' . $this->getOuterId().'.removePageControl();return false;"><img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'icons/i_delete.gif" width="16" height="16" border="0" alt="Delete" /></a>';
 #						$output .= '<div style="background-color:#000;width:20px;height:20px;" class="handle">x</div>';
-						#drop down$output .= '<a _href="' . ConfigurationManager::get('DIR_WS_ADMIN') .'pagecontrols/edit.html?pagecontrolid=' . $this->getFormPageControlId() . '" class="tab" onclick="$(\'#' . $options_view_id . '\').toggle(\'fast\');"><span><img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'icons/i_pencil.gif" width="15" height="14" border="0" align="absmiddle" /> Actions</span></a>';
+						#drop down$output .= '<a _href="' . ConfigurationManager::get('DIR_WS_ADMIN') .'pagecontrols/edit.html?pagecontrolid=' . $this->getPageControlId() . '" class="tab" onclick="$(\'#' . $options_view_id . '\').toggle(\'fast\');"><span><img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'icons/i_pencil.gif" width="15" height="14" border="0" align="absmiddle" /> Actions</span></a>';
 					} else {
 						#$output .= '<a href="#" onclick="'.$this->getOuterId().'.changeEditMode(\'Default\');return false;"><img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'b_cancel.gif" width="55" height="16" border="0" alt="Cancel" /></a>';
 						#$output .= '<img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'divider.gif" width="1" height="16" border="0" style="margin:0 5px 0 12px;" />';
 					}
+
 					#$output .= '<a href="#" id="' . $this->getOuterId() . '_linkmoveup"  onclick="' . $this->getOuterId() . '.moveUp();return false"><img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'icons/i_pageup.gif" width="16" height="16" border="0" alt="Move Up" /></a>';
 					#$output .= '<img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'divider.gif" width="1" height="16" border="0" style="margin:0 5px;" />';
 					#$output .= '<a href="#" id="' . $this->getOuterId() . '_linkmoveup"  onclick="' . $this->getOuterId() . '.moveDown();return false"><img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'icons/i_pagedown.gif" width="16" height="16" border="0" alt="Move Down" /></a>';
 					
 					if ($this->getEditMode() == 'Default') {
-						// $output .= '<a href="#" onclick="editControl(\''. $this->getOuterId() .'\', \'' . $this->getFormPageControlId() . '\', \'Admin\');return false;">Edit</a>';
-						// $output .= ' | <a href="#" onclick="window.open(\''.ConfigurationManager::get('DIR_WS_ADMIN') . 'getcontrolmode.html?pagecontrol=' . $this->getFormPageControlId() . '&editmode=Admin&windowmode=Full&htmlouterid=' . $this->getOuterId() . '&xcontrolid=' . $this->getOuterId() . '\', \'editControl\', \'status=0,toolbar=0,menubar=0,resizable=1,width=800,height=480,location=0,titlebar=0,scrollbars=1\');return false;"><img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'icons/i_openwindow.gif" width="16" height="16" border="0" alt="Edit in Window" /></a>';
+						// $output .= '<a href="#" onclick="editControl(\''. $this->getOuterId() .'\', \'' . $this->getPageControlId() . '\', \'Admin\');return false;">Edit</a>';
+						// $output .= ' | <a href="#" onclick="window.open(\''.ConfigurationManager::get('DIR_WS_ADMIN') . 'getcontrolmode.html?pagecontrol=' . $this->getPageControlId() . '&editmode=Admin&windowmode=Full&htmlouterid=' . $this->getOuterId() . '&xcontrolid=' . $this->getOuterId() . '\', \'editControl\', \'status=0,toolbar=0,menubar=0,resizable=1,width=800,height=480,location=0,titlebar=0,scrollbars=1\');return false;"><img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'icons/i_openwindow.gif" width="16" height="16" border="0" alt="Edit in Window" /></a>';
 						#$output .= '<img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'divider.gif" width="1" height="16" border="0" style="margin:0 5px;" />';
 						// $output .= '<a href="#" onclick="'.$this->getOuterId().'.openEditWindow();return false;"><img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'icons/i_openwindow.gif" width="16" height="16" border="0" alt="Edit in Window" /></a>';
 						// $output .= '<a href="#" onclick="'.$this->getOuterId().'.copyControl();return false;"><img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'icons/i_openwindow.gif" width="16" height="16" border="0" alt="Copy Control" /></a>';
@@ -175,7 +174,7 @@ class EditableControl extends DataWebControl {
 					/* DROP DOWN MENU
 					$output .= '<div class="editablecontroloptions" id="' . $options_view_id . '">
 					<ul>
-					<li><a href="' . ConfigurationManager::get('DIR_WS_ADMIN') .'pagecontrols/edit.html?pagecontrolid=' . $this->getFormPageControlId() . '"><img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'icons/i_pencil.gif" width="15" height="14" border="0" align="absmiddle" /> Edit</a></li>
+					<li><a href="' . ConfigurationManager::get('DIR_WS_ADMIN') .'pagecontrols/edit.html?pagecontrolid=' . $this->getPageControlId() . '"><img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'icons/i_pencil.gif" width="15" height="14" border="0" align="absmiddle" /> Edit</a></li>
 					<li class="hr"><img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'controlbar/hr.gif" /></li>
 					<li><a href="#" id="' . $this->getOuterId() . '_linkmoveup"  onclick="' . $this->getOuterId() . '.moveUp();return false"><img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'icons/i_pageup.gif" width="16" height="16" border="0" alt="Move Up" /> Move Up</a></li>
 					<li><a href="#" id="' . $this->getOuterId() . '_linkmoveup"  onclick="' . $this->getOuterId() . '.moveDown();return false"><img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'icons/i_pagedown.gif" width="16" height="16" border="0" alt="Move Down" /> Move Down</a></li>
@@ -217,13 +216,13 @@ class EditableControl extends DataWebControl {
 	
 	
 	/*
-	function getOuterId() {
+	public function getOuterId() {
 		return $this->getId() . '_container';
 	}
 	*/
 		
-	function setDisplayMessage($message) { $this->m_displayMessage = $message; }
-	function getDisplayMessage() { if (!empty($this->m_displayMessage)) return $this->m_displayMessage; else return false; }
+	public function setDisplayMessage($message) { $this->setParam('displayMessage', $message); }
+	public function getDisplayMessage() { return $this->getParam('displayMessage'); }
 	
 	function _getClassFileKey() {
 		$class_name = strtolower(get_class($this));
@@ -231,7 +230,7 @@ class EditableControl extends DataWebControl {
 		return $class_name;
 	}
 	
-	function getConfigFile() {
+	public function getConfigFile() {
 		$class_name = $this->_getClassFileKey();
 		if ($class_file = PathManager::translate('~/controls/'.$class_name.'/config.xml')) {
 			//$config = file_get_contents(ConfigurationManager::get('DIR_FS_FRAMEWORK_BASE') . 'controls/editablecontent/config.xml');
@@ -319,27 +318,25 @@ class EditableControl extends DataWebControl {
 		}
 		echo $output_html;
 	}
-	
-	function setConfigValue($name, $value) {
-		$this->m_configChanged = true;
-		$this->m_config[$name] = $value;
+
+	public function setConfigValue($name, $value) {
+		$this->configChanged = true;
+		$this->getConfig()->set($name, $value);
 	}
+
+//	public function getConfigValues() { return $this->config; }
+	public function configChanged() { return $this->configChanged; }
 	
-	function getConfigValues() { return $this->m_config; }
-	
-	function getConfigValue($name) { if (isset($this->m_config[$name])) return $this->m_config[$name]; else return false; }
-	function configChanged() { return $this->m_configChanged; }
-	
-	function getFileKey() { // used to generate path information for $this control
+	public function getFileKey() { // used to generate path information for $this control
 		$class_name = get_class($this);
 		$file_key = strtolower(str_replace('control', '', $class_name));
 		return $file_key;
 	}
-	function getConfigFilePath() {
+	public function getConfigFilePath() {
 		return '~/controls/' . $this->getFileKey() . '/config.xml';
 	}
 	/*
-	function buildConfig() {
+	public function buildConfig() {
 		$config_file_contents = file_get_contents(PathManager::translate($this->getConfigFilePath()));
 		FrameworkManager::loadLibrary('xml.compile');
 		$config_xml = CWI_XML_Compile::compile($config_file_contents);
@@ -393,74 +390,50 @@ class EditableControl extends DataWebControl {
 	/**
 	 * Used only when this control is being generated by a data generated page and when linked to a PageControl
 	 */
-	function getFormPageControlId() { return $this->m_formPageControlId; }
-	function setFormPageControlId($page_control_id) { $this->m_formPageControlId = $page_control_id; }
-	
-	function getPageId() { return $this->m_pageId; }
-	function setPageId($page_id) { $this->m_pageId = $page_id; }
-	
-	function getControlId() { return $this->m_controlId; }
-	function setControlId($control_id) { $this->m_controlId = $control_id; }
-	
-	function getPlaceholder() { return $this->m_placeholder; }
-	function setPlaceholder($placeholder) { $this->m_placeholder = $placeholder; }
-	
-	function getSortorder() { return $this->m_sortorder; }
-	function setSortorder($order) { $this->m_sortorder = $order; }
-	
-	function getEditMode() { return $this->m_editMode; }
-	function setEditMode($mode) { $this->m_editMode = $mode; }
-	
-	function getWindowMode() { return $this->m_windowMode; }
-	function setWindowMode($mode) { $this->m_windowMode = $mode; }
-	
-	function addHidden($name, $value) {
-		$this->m_hiddenFields[$name] = $value;
+	public function addHidden($name, $value) {
+		$hidden_fields = $this->getParam('hiddenFields');
+		$hidden_fields[$name] = $value;
+		$this->setParam('hiddenFields', $hidden_fields);
 	}
-	function getHiddenData() {
+	public function getHiddenData() {
 		$hidden_fields = '';
 		foreach($this->	m_hiddenFields as $name=>$value) {
 			$hidden_fields .= '<input type="hidden" name="' . $name . '" value="' . $value . '" />' . "\r\n";
 		}
 		return $hidden_fields;
 	}
-	
-	function getTemplateFile() { return $this->m_templateFile; }
-	function setTemplateFile($template_file) { $this->m_templateFile = $template_file; }
-	function getTemplatePath() {
+
+	public function getTemplateFile() {
+		return $this->templateFile;
+	}
+
+	public function setTemplateFile($template_file) {
+		$this->templateFile = $template_file;
+	}
+
+	public function getTemplatePath() {
 		$class_name = get_class($this);
-		$key = strtolower(substr($class_name, 0, strlen($class_name)-7));
+		$key        = strtolower(substr($class_name, 0, strlen($class_name) - 7));
 		return '~/templates/controls/' . $key . '/';
 	}
 	
-	function savePageControl() {
+	public function savePageControl() {
 		if ($this->configChanged()) {
-			$new_entry = (empty($this->m_pageControl->id));
-			$this->m_pageControl->config = $this->BuildConfigString($this->m_config);
-			/* 
-			//Save Page Control
-			$this->m_pageControl = PageControlLogic::save($this->m_pageControl);
-			$this->setFormPageControlId($this->m_pageControl->id);
-			if ($this->getWindowMode() == 'Full') { // Updates caller field
-				if (!$new_entry) {
-					echo '<script type="text/javascript" language="javascript">opener.'.$this->getOuterId().'.reloadControl();</script>';
-				}
-			}
-			*/
+			$new_entry = (empty($this->pageControl->id));
+			$this->pageControl->config = $this->BuildConfigString($this->m_config);
 		}
 	}
 	
-	function screenDefault() { return true; }
-	function screenAdmin() { return true; }
+	public function screenDefault() { return true; }
+	public function screenAdmin() { return true; }
 	
-	function displayAdminControls($true_false=null) {
+	public function displayAdminControls($true_false=null) {
 		if (is_null($true_false)) {
-			return $this->m_displayAdminControls;
+			return $this->getParam('displayAdminControls');
 		} else {
-			$this->m_displayAdminControls = $true_false;
+			$this->setParam('displayAdminControls', $true_false);
 		}
 	}
-
 }
 
 ?>

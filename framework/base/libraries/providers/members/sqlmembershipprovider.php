@@ -6,6 +6,7 @@
  * 02/10/2010	(Robert Jones) Finally implemented getUsers()
  * 04/06/2010	(Robert Jones) Modified getUsers() to check for usernames and emails
  */
+
 class SqlMembershipProvider extends MembershipProvider {
 
 	function _generateVerifyKey() {
@@ -17,32 +18,33 @@ class SqlMembershipProvider extends MembershipProvider {
 	}
 	
 	function createUser($membership_struct) {
-
+		parent::createUser();
 		FrameworkManager::loadDAO('membership');
 		$membership_dao = new MembershipDAO();
 
-		$membership_struct->login_key = SqlMembershipProvider::_getLoginKeyFromMembershipStruct($membership_struct);
+		$membership_struct->login_key = self::_getLoginKeyFromMembershipStruct($membership_struct);
 		
 		if (strlen($membership_struct->enable) == 0) $membership_struct->enable = 1;
 		
 		if (!empty($membership_struct->password)) {
-			$membership_struct->verify_key = SqlMembershipProvider::_generateVerifyKey();
+			$membership_struct->verify_key = self::_generateVerifyKey();
 			$membership_struct->password = md5($membership_struct->verify_key . $membership_struct->password);	
 		}
 
 		$created_user = $membership_dao->save($membership_struct);
-		$membership_user = SqlMembershipProvider::getMembershipUserFromMembershipStruct($created_user);
+		$membership_user = self::getMembershipUserFromMembershipStruct($created_user);
 
 		return $membership_user;
 	} // Creates a new user.
-	
+
 	function createUserAndLogin($membership_struct) {
-		$membership_user = SqlMembershipProvider::createUser($membership_struct);
-		SqlMembershipProvider::_initSession($membership_user);
+		$membership_user = self::createUser($membership_struct);
+		self::_initSession($membership_user);
 		return $membership_user;
 	}
 	
 	function getUser($user_id=null) {
+		
 		if (is_object($user_id)) return $user_id;
 		
 		$use_loggedin_user = (is_null($user_id));
@@ -50,13 +52,17 @@ class SqlMembershipProvider extends MembershipProvider {
 		FrameworkManager::loadDAO('membership');
 		
 		if ($use_loggedin_user) {
+			
 			$user_id = SessionManager::get('my1');
 			$login_key = SessionManager::get('lk');
 			
 			if ($user_id === false) return false;
 			if ($login_key === false) return false;
+			
 		} else {
+			
 			$login_key = 'NotSet';
+			
 		}
 		
 		$membership_dao = new MembershipDAO();
@@ -67,18 +73,23 @@ class SqlMembershipProvider extends MembershipProvider {
 				if ($membership->enable != 1) return false;
 				if ($login_key != $membership->login_key) return false;
 			}
+			
+			// Call current class (or overriding class) method - not sure this is the best way to override static methods, but it's all that could be figured out at the time this was written
+			return call_user_func(array(get_called_class(), 'getMembershipUserFromMembershipStruct'), $membership);
 
-			return SqlMembershipProvider::getMembershipUserFromMembershipStruct($membership);
+			#return self::getMembershipUserFromMembershipStruct($membership);
 		} else {
+
 			return false;
+			
 		}
 	}
 	
 	function loginAs($user_id) {
 		
-		if ($return_membership = SqlMembershipProvider::getUser($user_id)) {
+		if ($return_membership = self::getUser($user_id)) {
 			
-			SqlMembershipProvider::_initSession($return_membership);
+			self::_initSession($return_membership);
 			
 			return $return_membership;
 		}
@@ -90,7 +101,7 @@ class SqlMembershipProvider extends MembershipProvider {
 	
 	// Updates a user with new information.
 	function updateUser($membership_user_obj) { // MembershipUser
-		$membership_struct = SqlMembershipProvider::_getMembershipStructFromMembershipUser($membership_user_obj);
+		$membership_struct = self::_getMembershipStructFromMembershipUser($membership_user_obj);
 		
 		FrameworkManager::loadDAO('membership');
 		$membership_dao = new MembershipDAO();
@@ -98,7 +109,7 @@ class SqlMembershipProvider extends MembershipProvider {
 		if ($membership_user_obj->isPasswordChanged()) {
 			$password = $membership_user_obj->getPassword();
 			if (!empty($password)) {
-				$membership_struct->verify_key = SqlMembershipProvider::_generateVerifyKey();
+				$membership_struct->verify_key = self::_generateVerifyKey();
 				$membership_struct->password = md5($membership_struct->verify_key . $membership_struct->password);	
 			}
 		} else {
@@ -106,18 +117,19 @@ class SqlMembershipProvider extends MembershipProvider {
 		}
 		
 		$updated_user = $membership_dao->save($membership_struct);
-		$membership_user = SqlMembershipProvider::getMembershipUserFromMembershipStruct($updated_user);
+		$membership_user = self::getMembershipUserFromMembershipStruct($updated_user);
 
 		return $membership_user;
 
 	}
+	
 	function getUsers($email_or_username) { // Returns a list of users.  OR Searches for users by username or e-mail address.
 		FrameworkManager::loadLogic('membership');
 		$return_results = array();
 		//$found_members = MembershipLogic::searchMemberships($username);
 		$found_members = MembershipLogic::getMembershipsByUsernameOrEmail($email_or_username);
 		while ($member_struct = $found_members->getNext()) {
-			array_push($return_results, SqlMembershipProvider::getMembershipUserFromMembershipStruct($member_struct));
+			array_push($return_results, self::getMembershipUserFromMembershipStruct($member_struct));
 		}
 		return $return_results;
 	}
@@ -150,14 +162,14 @@ class SqlMembershipProvider extends MembershipProvider {
 		#if ( (!empty($membership->verify_key)) ? (md5($membership->verify_key . $password) == $membership->password) : ($password == $membership->password || md5($password) == $membership->password) ) {
 		if ($valid) {
 			
-			$membership->login_key = SqlMembershipProvider::_getLoginKeyFromMembershipStruct($membership);
+			$membership->login_key = self::_getLoginKeyFromMembershipStruct($membership);
 
-			$return_membership = SqlMembershipProvider::getMembershipUserFromMembershipStruct($membership);
+			$return_membership = self::getMembershipUserFromMembershipStruct($membership);
 			
 			// Save Login Key
 			$membership_dao->save($membership);
 			
-			SqlMembershipProvider::_initSession($return_membership);
+			self::_initSession($return_membership);
 			
 			return $return_membership;
 		}
@@ -200,17 +212,17 @@ class SqlMembershipProvider extends MembershipProvider {
 		$membership_struct->password			= $membership_user->getPassword();
 		$membership_struct->password_answer		= $membership_user->getPasswordAnswer();
 		$membership_struct->password_question		= $membership_user->getPasswordQuestion();
-		$membership_struct->site_id			= $membership_user->getSiteId();
 		$membership_struct->username			= $membership_user->getUsername();
 		#$membership_struct->verify_key			= $membership_user->getVerifyKey();
 		$membership_struct->visitor_id			= $membership_user->getVisitorId();
 		return $membership_struct;
 	}
 	
-	public function _getMembershipUserFromMembershipStruct($membership_struct) { // kept in case other classes rely on it for backwards compatability
+	public static function _getMembershipUserFromMembershipStruct($membership_struct) { // kept in case other classes rely on it for backwards compatability
 		return self::getMembershipUserFromMembershipStruct($membership_struct);
 	}
-	public function getMembershipUserFromMembershipStruct($membership_struct) {
+	
+	public static function getMembershipUserFromMembershipStruct($membership_struct) {
 		$return_membership = new MembershipUser(
 			$membership_struct->approved, 
 			$membership_struct->approved_by, 
@@ -228,7 +240,6 @@ class SqlMembershipProvider extends MembershipProvider {
 			'', /* Removed this because there is no reason to display $membership_struct->password, */
 			$membership_struct->password_answer, 
 			$membership_struct->password_question, 
-			$membership_struct->site_id, 
 			$membership_struct->username, 
 			$membership_struct->visitor_id
 			);
@@ -243,7 +254,7 @@ class SqlMembershipProvider extends MembershipProvider {
 	}
 	
 	function getParameter($parameter, $user_id=null) {
-		if ($user = SqlMembershipProvider::getUser($user_id)) {
+		if ($user = self::getUser($user_id)) {
 			FrameworkManager::loadLogic('membership');
 			if ($parameter = MembershipLogic::getParameterByMembershipIdAndParameter($user->getId(), $parameter)) {
 				return $parameter->value;
@@ -256,7 +267,7 @@ class SqlMembershipProvider extends MembershipProvider {
 	}
 	
 	function setParameter($parameter, $value, $user_id=null) {
-		if ($user = SqlMembershipProvider::getUser($user_id)) {
+		if ($user = self::getUser($user_id)) {
 			FrameworkManager::loadLogic('membership');
 			
 			if ($parameter_struct = MembershipLogic::getParameterByMembershipIdAndParameter($user->getId(), $parameter)) {
@@ -274,6 +285,7 @@ class SqlMembershipProvider extends MembershipProvider {
 			return false;
 		}
 	}
+	
 }
 
 ?>

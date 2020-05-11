@@ -59,6 +59,21 @@ class SqlRoleProvider extends RoleProvider {
 	}
 	function getUsersInRole() {}
 	
+	function getUsersInRoles(array $role_names, $current_page=null, $results_per_page=null) {
+		FrameworkManager::loadLogic('role');
+		$rs_memberships = RoleLogic::getUsersInRoles($role_names, $current_page, $results_per_page);
+		
+		$memberships = array();
+		
+		while ($membership_struct = $rs_memberships->getNext()) {
+			$membership = Membership::getMembershipUserFromMembershipStruct($membership_struct);
+			array_push($memberships, $membership);
+		}
+		
+		return $memberships;
+		
+	}
+	
 	function _getAllRolesForUser($user_obj=null) {
 		FrameworkManager::loadDAO('role');
 		
@@ -69,9 +84,9 @@ class SqlRoleProvider extends RoleProvider {
 				
 				$role_dao = new RoleDAO();
 				$roles = $role_dao->getAllRolesForUser($user_obj->getId());
-
+				
 				while ($role = $roles->getNext()) {
-					array_push($role_provider->m_roles, $role->name);
+					if (!in_array($role->name, $role_provider->m_roles)) array_push($role_provider->m_roles, $role->name);
 				}
 				return $role_provider->m_roles;
 			} else return array();

@@ -2,7 +2,7 @@
 FrameworkManager::loadLogic('pagecontrol');
 
 if ($page_control = Page::get('pagecontrol')) { // Start from the basis that this PageControl already exists
-	$control = PageControlLogic::buildControlByPageControlId($page_control);
+	$control = PageControlLogic::buildControlByPageControl($page_control);
 } else if ($control_id = Page::get('controltype')) { // Brand new PageControl
 	$test = new PageControlStruct();
 	$test->control_id = $control_id;

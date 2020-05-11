@@ -288,7 +288,7 @@ class Template {
 			
 			if ($this_value == 'index' && Template::validIterator($loop_stack, $this_name)) {
 				$php_code = '<?php ?>';
-			} else if ($this_value == 'count' && Template::validLoop($loop_stack, $this_name)) {
+			} else if ($this_value == 'count' &&Template::validLoop($loop_stack, $this_name)) {
 				$php_code = '<?php ?>';
 			}
 		}

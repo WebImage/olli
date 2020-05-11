@@ -172,8 +172,9 @@ function searchProducts() {
 		//
 		// Create a temp table to store the select results
 		//
-		
-		DataAccessObject::commandQuery("
+
+		$dao = new DataAccessObject();
+		$dao->commandQuery("
 			CREATE TEMPORARY TABLE t_product_index
 			(
 			    `index_id` INT NOT NULL AUTO_INCREMENT,
@@ -182,7 +183,7 @@ function searchProducts() {
 			    `price` DECIMAL(10,2),
 				    PRIMARY KEY (`index_id`)
 			)");
-	
+
 		$stmt = '';
 		$stmt2 = '';
 		$stmt3 = '';
@@ -215,7 +216,8 @@ function searchProducts() {
 	
 		$sql = $stmt . $stmt2 . $stmt3;
 
-		$query = DataAccessObject::commandQuery($sql);
+		$dao = new DataAccessObject();
+		$query = $dao->commandQuery($sql);
 		
 		FrameworkManager::loadStruct('product');
 		
@@ -231,8 +233,9 @@ function searchProducts() {
 		$data_object = new DataAccessObject();
 		$data_object->paginate($page, $recs_per_page);
 		$query_products = $data_object->selectQuery($sql_products, 'ProductStruct');
-		
-		DataAccessObject::commandQuery("DROP TABLE IF EXISTS `t_product_index`");
+
+		$dao = new DataAccessObject();
+		$dao->commandQuery("DROP TABLE IF EXISTS `t_product_index`");
 		
 		return $query_products;
 	}
@@ -251,7 +254,8 @@ function searchProducts() {
 			
 			$sql = "SELECT * FROM " . $table_name . " WHERE object_id = '" . $product->id . "'";
 
-			$product_extension_dao = DataAccessObject::selectQuery($sql);
+			$dao = new DataAccessObject();
+			$product_extension_dao = $dao->selectQuery($sql);
 			$product_extension = $product_extension_dao->getAt(0);
 			
 			$table_fields = array();

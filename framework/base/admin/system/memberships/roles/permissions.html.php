@@ -8,8 +8,14 @@ if (!$role_id = Page::get('roleid')) Page::redirect('index.html');
 
 FrameworkManager::loadLibrary('formbuilder');
 FrameworkManager::loadLogic('role');
+FrameworkManager::loadLogic('permission');
+
+// Make sure all required ("default") permissions are installed from config file
 FrameworkManager::loadStruct('rolepermission');
 
+PermissionLogic::installMissingPermissions();
+
+if (!$role = RoleLogic::getRoleById($role_id)) Page::redirect('index.html?error=NO+ROLE');
 $permissions = RoleLogic::getPermissionsByRoleId($role_id);
 
 if (Page::isPostBack()) {

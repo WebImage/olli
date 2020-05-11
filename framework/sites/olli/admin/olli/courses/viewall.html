@@ -6,27 +6,29 @@
 
 <cms:Content placeHolderId="ph_admin_main">
 
-	<cms:WrapOutput wrapClassId="actionbar">
-		<cms:WrapOutput wrapClassId="actionbar-action"><a href="edit.html">Add Course</a></cms:WrapOutput>
-	</cms:WrapOutput>
+	<ul class="nav ad">
+		<li><a href="edit.html">Add Course</a></li>
+	</ul>
 	
-	<cms:WrapOutput wrapClassId="panel">
-		<cms:WrapOutput wrapClassId="panel-header">
-			<cms:WrapOutput wrapClassId="panel-title">Courses</cms:WrapOutput>
-		</cms:WrapOutput>
-		<cms:WrapOutput wrapClassId="panel-body">
-			<table cellspacing="0" cellpadding="0" border="0" id="results-table" class="datagrid">
+	<div class="panel panel-default">
+		<div class="panel-heading">
+            <div class="panel-title">Courses</div>
+        </div>
+		<div class="panel-body">
+			<table id="results-table" class="table table-striped">
+                <thead>
 				<tr>
 					<th width="10">ID</th>
 					<th>Course Name</th>
 					<th width="100">Actions</th>
-				
 				</tr>
 				<tr>
 					<td width="10" class="filter"><input type="text" id="search_id" style="border:1px solid #767676;background-color:#fff;padding:2px;" onkeyup="checkRunFilter()" onkeydown="checkRunFilter()" style="width:20px" /></td>
 					<td class="filter"><input type="text" id="search_name" style="border:1px solid #767676;background-color:#fff;padding:2px;" onkeyup="checkRunFilter()" onkeydown="checkRunFilter()" style="width:200px" /></td>
 					<td width="100" class="filter">&nbsp;</td>
 				</tr>
+                </thead>
+                <tbody></tbody>
 			</table>
 			<script type="text/javascript">
 				var timer0 = null;
@@ -44,12 +46,12 @@
 					if (search_name_value != last_name_value || search_id_value != last_id_value) {
 						last_name_value = search_name_value;
 						last_id_value = search_id_value;
-						jQuery('#results-table tr.data').remove();
-						jQuery('#results-table').append('<tr class="data"><td colspan="3">Loading dynamic results...</td></tr>');
+						jQuery('#results-table tbody tr').remove();
+						jQuery('#results-table tbody').append('<tr class="data"><td colspan="3">Loading dynamic results...</td></tr>');
 
 						jQuery.get('ajax_filter.html?id='+search_id_value+'&name='+search_name_value, function(content) {
-							jQuery('#results-table tr.data').remove();
-							jQuery('#results-table').append(content);
+							jQuery('#results-table tbody tr').remove();
+							jQuery('#results-table tbody').append(content);
 						});
 					}
 				}
@@ -57,6 +59,6 @@
 					filterCourses();
 				});
 			</script>
-		</cms:WrapOutput>
-	</cms:WrapOutput>
+        </div>
+    </div>
 </cms:Content>

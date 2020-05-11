@@ -3,6 +3,7 @@
 /**
  * 01/27/2010	(Robert Jones) Modified class to take advantage of the fact that CWI_XML_Compile::compile() now throws errors
  * 05/15/2010	(Robert Jones) Added control attribute for emptyTemplateWrapClassId to allow the control to modify the wrapClassId property if there are not any results.
+ * 01/10/2012	(Robert Jones) Added setWrapOutput(false) call to all internally compiled templates to prevent extraneous HTML from being generated, e.g. <div%s>%s</div>
  */
 
 class DataListControl extends DataWebControl {
@@ -31,28 +32,17 @@ class DataListControl extends DataWebControl {
 	 *
 	 */
 	var $m_processInternal = false;
-	var $m_headerTemplate;
-	var $m_groupItemTemplate;
-	var $m_itemsPerGroup = 1;
 	private $groupBy = array();
-	var $m_itemTemplate;
-	var $m_bodyContent;
-	var $m_summaryTemplate;
-	var $m_footerTemplate;
+	private $_itemTemplates = array();
 	
-	var $m_emptyItemTemplate;
-	var $m_emptyTemplate;
-	var $m_emptyTemplateWrapClassId;
-	
-	function __construct($init=array()) {
-		parent::__construct($init);
+	protected function init() {
+		parent::init();
+		$this->setInitParam('itemsPerGroup', 1);
 	}
-
 	function prepareContent() {
 
 		if ($this->prepareInternal()) {
-			$templates = $this->getItemTemplate();
-			if (null === $templates) $templates = [];
+			$templates = $this->getItemTemplates();
 		
 			$data = $this->getData();
 	
@@ -60,15 +50,21 @@ class DataListControl extends DataWebControl {
 			
 			$item_template_content = '';
 			$cache = '';
-
+	
 			$template_index_max = count($templates) - 1;
 			$ti = -1; // Template index
 			
 			$total_cached = 0;
 	
 			for ($ti=0;$ti < count($templates); $ti++) {
+				$control_manager = new ControlManager();
+				$control_manager->loadControlsFromText($templates[$ti]->getTemplate());
+				$templates[$ti]->setTemplate($control_manager->render());
+				/*
 				$make_display_control = CompileControl::compile($templates[$ti]->getTemplate());
+				$make_display_control->setWrapOutput(false);
 				$templates[$ti]->setTemplate($make_display_control->render());
+				*/
 			}
 			
 			$group_by = $this->groupBy;
@@ -76,7 +72,6 @@ class DataListControl extends DataWebControl {
 			$is_grouping_by = (count($this->groupBy) > 0);
 			$release_now = false;
 			$group_row = null;
-		
 		
 			while ($row = $data->getNext()) {
 	
@@ -88,7 +83,6 @@ class DataListControl extends DataWebControl {
 				$template = $templates[$ti];
 				$template->resetValues();
 				$template->set($row);
-	
 				/**
 				 * Begin Expiremental "GroupBy" Functionality
 				 */
@@ -121,8 +115,9 @@ class DataListControl extends DataWebControl {
 					}
 					$group_row = $row;
 				}
-	
+				
 				$cache .= $template->render();
+				
 	
 				$total_cached++;
 				
@@ -134,6 +129,7 @@ class DataListControl extends DataWebControl {
 					if ($group_template = $this->getGroupItemTemplate()) {
 						$cache = sprintf($group_template->render(), $cache);
 					}
+					
 					$item_template_content .= $cache;
 					$cache = '';
 					$total_cached = 0;
@@ -157,7 +153,7 @@ class DataListControl extends DataWebControl {
 				}
 	
 			}
-	
+			
 			$this->setBodyContent($item_template_content);
 			
 			if (strlen($item_template_content)) { // Only display if there is content
@@ -168,7 +164,9 @@ class DataListControl extends DataWebControl {
 				$this->setRenderedContent($output);
 			} else {
 				$empty_template_wrap_class_id = $this->getEmptyTemplateWrapClassId();
+				$empty_template_class = $this->getEmptyTemplateClass();
 				if (!empty($empty_template_wrap_class_id)) $this->setWrapClassId($empty_template_wrap_class_id);
+				if (!empty($empty_template_class)) $this->addClass($empty_template_class);
 				$empty_template = $this->getEmptyTemplate();
 				$this->setRenderedContent($empty_template);
 			}
@@ -228,34 +226,36 @@ class DataListControl extends DataWebControl {
 	}
 	
 	function addItemTemplate($data_tag_template) {
-		$this->m_itemTemplate[] = $data_tag_template;
+		$this->_itemTemplates[] = $data_tag_template;
 	}
 
-	function getHeaderTemplate() { return $this->m_headerTemplate; }
-	function getGroupItemTemplate() { if (!empty($this->m_groupItemTemplate)) return $this->m_groupItemTemplate; else return false; }
-	function getItemTemplate() { return $this->m_itemTemplate; }
-	function getBodyContent() { return $this->m_bodyContent; } 
-	function getSummaryTemplate() { return $this->m_summaryTemplate; }
-	function getFooterTemplate() { return $this->m_footerTemplate; }
-	function getItemsPerGroup() { return $this->m_itemsPerGroup; }
-	function getEmptyItemTemplate() { if (!empty($this->m_emptyItemTemplate)) return $this->m_emptyItemTemplate; else return false; }
-	function getEmptyTemplate() { if (!empty($this->m_emptyTemplate)) return $this->m_emptyTemplate; else return false; }
-	function getEmptyTemplateWrapClassId() { return $this->m_emptyTemplateWrapClassId; }
+	function getHeaderTemplate() { return $this->getParam('headerTemplate'); }
+	function getGroupItemTemplate() { return $this->getParam('groupItemTemplate'); }
+	function getItemTemplates() { return $this->_itemTemplates; }
+	function getBodyContent() { return $this->getParam('bodyContent'); } 
+	function getSummaryTemplate() { return $this->getParam('summaryTemplate'); }
+	function getFooterTemplate() { return $this->getParam('footerTemplate'); }
+	function getItemsPerGroup() { return $this->getParam('itemsPerGroup'); }
+	function getEmptyItemTemplate() { return $this->getParam('emptyItemTemplate'); }
+	function getEmptyTemplate() { return $this->getParam('emptyTemplate'); }
+	function getEmptyTemplateClass() { return $this->getParam('emptyTemplateClass'); }
+	function getEmptyTemplateWrapClassId() { return $this->getParam('emptyTemplateWrapClassId'); }
 	
-	function setHeaderTemplate($header_template) { $this->m_headerTemplate = $header_template; }
-	function setGroupItemTemplate($group_item_template) { $this->m_groupItemTemplate = $group_item_template; }
+	function setHeaderTemplate($header_template) { $this->setParam('headerTemplate', $header_template); }
+	function setGroupItemTemplate($group_item_template) { $this->setParam('groupItemTemplate', $group_item_template); }
 	function setGroupItemTemplateByHtml($html_template) {
 		if ($group_template = ControlTemplateHelper::parseTemplate($html_template)) {
 			$this->setGroupItemTemplate($group_template);
 		}
 	}
-	function setBodyContent($item_template_content) { $this->m_bodyContent = $item_template_content; }
-	function setSummaryTemplate($summary_template) { $this->m_summaryTemplate = $summary_template; }
-	function setFooterTemplate($footer_template) { $this->m_footerTemplate = $footer_template; }
-	function setItemsPerGroup($items_per_group) { $this->m_itemsPerGroup = $items_per_group; }
-	function setEmptyItemTemplate($empty_item_template) { $this->m_emptyItemTemplate = $empty_item_template; }
-	function setEmptyTemplate($empty_template) { $this->m_emptyTemplate = $empty_template; }
-	function setEmptyTemplateWrapClassId($wrap_class_id) { $this->m_emptyTemplateWrapClassId = $wrap_class_id; }
+	function setBodyContent($item_template_content) { $this->setParam('bodyContent', $item_template_content); }
+	function setSummaryTemplate($summary_template) { $this->setParam('summaryTemplate', $summary_template); }
+	function setFooterTemplate($footer_template) { $this->setParam('footerTemplate', $footer_template); }
+	function setItemsPerGroup($items_per_group) { $this->setParam('itemsPerGroup', $items_per_group); }
+	function setEmptyItemTemplate($empty_item_template) { $this->setParam('emptyItemTemplate', $empty_item_template); }
+	function setEmptyTemplate($empty_template) { $this->setParam('emptyTemplate', $empty_template); }
+	function setEmptyTemplateClass($class) { $this->setParam('emptyTemplateClass', $class); }
+	function setEmptyTemplateWrapClassId($wrap_class_id) { $this->setParam('emptyTemplateWrapClassId', $wrap_class_id); }
 	/**
 	 * Groups item templates by specific fields - still working on this...
 	 */

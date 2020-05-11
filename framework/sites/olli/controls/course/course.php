@@ -5,10 +5,6 @@ FrameworkManager::loadLibrary('string.helper');
  * Copyright (c) 2009 Corporate Web Image, Inc.
  */
 class CourseControl extends WebControl {
-	function __construct($init_array) {
-		parent::__construct($init_array);
-	}
-	
 	function prepareContent() {
 		FrameworkManager::loadLogic('course');
 

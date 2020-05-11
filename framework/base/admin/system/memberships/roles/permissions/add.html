@@ -1,23 +1,26 @@
 <@Page templateId="admin-default">
 <cms:Content placeHolderId="ph_admin_main">
-	<form method="post">
+
+	<ul class="nav nav-page-actions">
+		<li><a href="index.html"><i class="glyphicon glyphicon-chevron-left"></i> Back to Permissions</a></li> 
+	</ul>
+	
+	<div class="wrap">
+		<div class="page-header"><h1>Add Permission</h1></div>
 		
-		<cms:WrapOutput wrapClassId="panel">
-			<cms:WrapOutput wrapClassId="panel-header">
-				<cms:WrapOutput wrapClassId="panel-title">Add Permission</cms:WrapOutput>
-			</cms:WrapOutput>
-			<cms:WrapOutput wrapClassId="panel-body-content">
-				<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
-					<tr>
-						<td class="field"><cms:Literal for="label">Permission Key: </cms:Literal></td>
-						<td class="value"><input type="text" name="permission" size="40" /></td>
-					</tr>
-				</table>
-				<p><input type="checkbox" name="add_another" id="add_another" value="1" /> <label for="add_another">Add another permission</label></p>
-			</cms:WrapOutput>
-			<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
-				<cms:Input type="submit" value="Save" class="save" />
-			</cms:WrapOutput>
-		</cms:WrapOutput>
-	</form>
+		<form method="post">
+			
+			<div class="form-group">
+				<label for="permission" class="control-label">Permission Key: </label>
+				<input type="text" name="permission" size="40" class="form-control" />
+			</div>
+		
+			<div class="checkbox">
+				<label><input type="checkbox" name="add_another" id="add_another" value="1" /> <label for="add_another">Add another permission</label>
+			</div>
+		
+			<p><cms:Input type="submit" value="Save" class="btn btn-primary" /></p>
+		
+		</form>
+	</div>
 </cms:Content>

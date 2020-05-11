@@ -1,5 +1,7 @@
 <?php
 
+FrameworkManager::loadLibrary('store');
+
 class AuthorizePaymentOption extends PaymentOption {
 	
 	function validateForm() {

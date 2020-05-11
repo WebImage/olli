@@ -4,13 +4,13 @@ class LocaleManager {
 	private $supportedLocales = array();
 	private $currentLocale;
 	
-	function &getInstance() {
+	public static function getInstance() {
 		return Singleton::getInstance('LocaleManager');
 	}
 	/**
 	 * Get the current locale
 	 */
-	function getCurrentLocale() {
+	public static function getCurrentLocale() {
 		$_this = LocaleManager::getInstance();
 		$current_locale = $_this->currentLocale;
 		if (empty($current_locale)) {
@@ -26,20 +26,20 @@ class LocaleManager {
 	/**
 	 * Resets the current locale 
 	 */
-	function resetLocale() {
+	public static function resetLocale() {
 		SessionManager::del('locale');
 	}
 	/**
 	 * Get the default locale
 	 */
-	function getDefaultLocale() {
+	public static function getDefaultLocale() {
 		$supported_locales = LocaleManager::getUserSupportedLocales();
 		if (count($supported_locales) > 0) {
 			return $supported_locales[0];
 		} else return false;
 	}
 	
-	function getUserSupportedLocales() {
+	public static function getUserSupportedLocales() {
 		$_this = LocaleManager::getInstance();
 		if (empty($_this->supportedLocales)) {
 			// Container for results
@@ -64,7 +64,7 @@ class LocaleManager {
 	 * @param string 
 	 * @return void
 	 */
-	function setCurrentLocale($locale_code) { 
+	public static function setCurrentLocale($locale_code) { 
 		$_this = LocaleManager::getInstance();
 		$_this->currentLocale = $locale_code;
 		SessionManager::set('locale', $locale_code);

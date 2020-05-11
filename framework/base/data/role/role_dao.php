@@ -15,7 +15,7 @@ FrameworkManager::loadStruct('membershiprolepermission');
 class RoleDAO extends DataAccessObject {
 	var $modelName = 'RoleStruct';
 	var $primaryKey = 'id';
-	var $updateFields = array('created', 'created_by', 'description', 'name', 'site_id', 'start_page', 'updated', 'updated_by', 'visible');
+	var $updateFields = array('created', 'created_by', 'description', 'name', 'start_page', 'updated', 'updated_by', 'visible');
 		
 	function __construct() {
 		$this->tableName = DatabaseManager::getTable('roles');
@@ -24,7 +24,25 @@ class RoleDAO extends DataAccessObject {
 	function getRoles() {
 		$sql_select = "
 			SELECT *
-			FROM " . $this->tableName . "
+			FROM `" . $this->tableName . "`
+			ORDER BY name";
+		return $this->selectQuery($sql_select, $this->modelName);
+	}
+	
+	function getRolesByNames(array $names) {
+		$sql_select = "
+			SELECT *
+			FROM `" . $this->tableName . "`
+			WHERE name IN ('" . implode("','", $names) . "')
+			ORDER BY name";
+		return $this->selectQuery($sql_select, $this->modelName);
+	}
+	
+	function getVisibleRoles() {
+		$sql_select = "
+			SELECT *
+			FROM `" . $this->tableName . "`
+			WHERE visible = 1
 			ORDER BY name";
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
@@ -59,11 +77,31 @@ class RoleDAO extends DataAccessObject {
 			WHERE mr.membership_id = '" . $user_id . "'";
 		return $this->selectQuery($select_sql, $this->modelName);
 	}
+	function getVisibleRolesForUser($user_id) {
+		$select_sql = "
+			SELECT r.*, mr.is_primary
+			FROM `" . DatabaseManager::getTable('memberships_roles') . "` mr
+			INNER JOIN `" . DatabaseManager::getTable('roles') . "` r ON r.id = mr.role_id
+			WHERE 
+				mr.membership_id = '" . $user_id . "' AND
+				r.visible = 1";
+		return $this->selectQuery($select_sql, $this->modelName);
+	}
+	
+	function getRolesForUsers($user_ids) {
+		$select_sql = "
+			SELECT r.*, mr.is_primary, mr.membership_id
+			FROM `" . DatabaseManager::getTable('memberships_roles') . "` mr
+			INNER JOIN `" . DatabaseManager::getTable('roles') . "` r ON r.id = mr.role_id
+			WHERE 
+				mr.membership_id IN ('" . implode("','", $user_ids) . "')";
+		return $this->selectQuery($select_sql, $this->modelName);
+	}
 	
 	function getRoleByName($role_name) {
 		$select_sql = "
 			SELECT description, id, name, start_page
-			FROM " . $this->tableName . "
+			FROM `" . $this->tableName . "`
 			WHERE name = '" . $role_name . "'";
 		$query = $this->selectQuery($select_sql, $this->modelName);
 		return $query->getAt(0);

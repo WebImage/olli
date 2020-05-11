@@ -221,11 +221,11 @@ class MailMessage {
 	}
 	
 	public function addCcRecipient($mail_person_obj) {
-		if ($mail_person = $this->getMailPerson($mail_person_obj)) array_push($this->recipients_cc, $mail_person);
+		if ($mail_person = $this->getMailPerson($mail_person_obj)) array_push($this->recipientsCc, $mail_person);
 		else return false;
 	}
 	public function addBccRecipient($mail_person_obj) {
-		if ($mail_person = $this->getMailPerson($mail_person_obj)) array_push($this->recipients_bcc, $mail_person);
+		if ($mail_person = $this->getMailPerson($mail_person_obj)) array_push($this->recipientsBcc, $mail_person);
 		else return false;
 	}
 	

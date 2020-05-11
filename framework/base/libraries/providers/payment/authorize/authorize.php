@@ -1,6 +1,7 @@
 <?php
 
-
+/*
+// Declared in authorize_options.php
 class AuthorizePaymentOption extends PaymentOption {
 	
 	function validateForm() {
@@ -38,5 +39,5 @@ class AuthorizePaymentOption extends PaymentOption {
 	}
 	
 }
-
+*/
 ?>

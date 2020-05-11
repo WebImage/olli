@@ -5,15 +5,16 @@
 /**
  * 01/27/2010	(Robert Jones) Modified class to take advantage of the fact that CWI_XML_Compile::compile() now throws errors
  */
-class PageControlControl extends WebControl {
-	var $m_renderNoContent = true;
-	
+FrameworkManager::loadLibrary('controls.editable.abstracteditinplacecontrol');
+ 
+class PageControlControl extends CWI_CONTROLS_EDITABLE_AbstractEditInPlaceControl {
 	/**
 	 * Configuration variables, used by PageControls to display control/window
 	 */
 	var $m_editMode = 'Default'; // Default | Admin
 	var $m_windowMode = 'Internal'; // Internal | Standalone | Full
 	var $m_hiddenFields = array();
+	protected $localPath;
 	
 	/**
 	 * Configuration variables, used by PageControls to automatically construct/initialize object
@@ -25,11 +26,12 @@ class PageControlControl extends WebControl {
 	/**
 	 * Config params to pass to hidden form fields (set in PageControlLogic)
 	 */
-	var $m_formPageControlId;
+	var $m_pageControlId;
 	var $m_pageId;
 	var $m_controlId;
+	var $controlFriendlyName;
 	var $m_placeholder;
-	var $m_sortorder;
+	var $m_sortorder;	
 	
 	/**
 	 * Holds sub control to be rendered
@@ -44,17 +46,19 @@ class PageControlControl extends WebControl {
 	var $m_configPosted = false;
 	
 	function __construct($init_obj) {
-		parent::__construct($init_obj);
-		
-		$this->m_config = Control::ParseConfigString($init_obj->config);
+		parent::__construct();
+
+		$config = new ConfigDictionary(Control::ParseConfigString($init_obj->config));
+
 		$this->setControlId($init_obj->control_id);
-		$this->setFormPageControlId($init_obj->id);
+		$this->setPageControlId($init_obj->id);
 		$this->setPageId($init_obj->page_id);
 		$this->setSortorder($init_obj->sortorder);
 		$this->setPlaceholder($init_obj->placeholder);
+		$this->setConfig($config);
 
 		if (strlen($this->getId()) == 0) {
-			$id = $this->getPlaceholder() . '_' . $this->getFormPageControlId();
+			$id = $this->getPlaceholder() . '_' . $this->getPageControlId();
 			$this->setId($id);
 		}
 		
@@ -68,27 +72,34 @@ class PageControlControl extends WebControl {
 			include_once(PathManager::translate($control_struct->file_src));
 			$class_name = $control_struct->class_name;
 		}
-		
-		$this->m_childControl = new $class_name($this->m_config);
-		if (strlen($this->m_childControl->getId()) == 0) $this->m_childControl->setId($this->getPlaceholder().'_'.$this->getFormPageControlId());
+		$this->m_childControl = new $class_name();
+
+		if (strlen($this->m_childControl->getId()) == 0) $this->m_childControl->setId($this->getPlaceholder().'_'.$this->getPageControlId());
 	}
-	
+
+	public function init() {
+		$this->setInitParam('renderNoContent', true);
+		parent::init();
+	}
 	function prepareContent() {
+//		echo '<pre>';print_r($this->getEditMode());echo '<hr />' . __FILE__ .':'.__LINE__;exit;
+//		$this->m_childControl->setEditMode($this->getEditMode());
+
 		if ($this->getEditMode() == 'Admin') {
 			$this->updateControlConfig();
 			if (Page::isPostBack() && $this->m_configPosted) {
-			
-				$page_control_id			= $this->getFormPageControlId();
-				$page_control_sortorder			= $this->getSortorder();
-				
-				$page_control_struct			= new PageControlStruct();				
-				$page_control_struct->config		= Control::BuildConfigString($this->m_config);
-				$page_control_struct->page_id		= $this->getPageId();
-				$page_control_struct->placeholder	= $this->getPlaceholder();
-				$page_control_struct->control_id	= $this->getControlId();
-				
+
+				$page_control_id        = $this->getPageControlId();
+				$page_control_sortorder = $this->getSortorder();
+
+				$page_control_struct              = new PageControlStruct();
+				$page_control_struct->config      = Control::BuildConfigString($this->m_config);
+				$page_control_struct->page_id     = $this->getPageId();
+				$page_control_struct->placeholder = $this->getPlaceholder();
+				$page_control_struct->control_id  = $this->getControlId();
+
 				if (empty($page_control_sortorder)) { // Make sure this PageControl has a sort order
-					$page_control_struct->sortorder	= PageControlLogic::getNextSortOrder($page_control_struct->page_id, $page_control_struct->placeholder);
+					$page_control_struct->sortorder = PageControlLogic::getNextSortOrder($page_control_struct->page_id, $page_control_struct->placeholder);
 				}
 				
 				if (!empty($page_control_id)) { // Update Existing Entry
@@ -96,7 +107,7 @@ class PageControlControl extends WebControl {
 				}
 				
 				$page_control_struct = PageControlLogic::save($page_control_struct);
-				$this->setFormPageControlId($page_control_struct->id);
+				$this->setPageControlId($page_control_struct->id);
 			}
 		} else if ($this->getEditMode() == 'Default') {
 			$this->setRenderedContent($this->m_childControl->render());
@@ -109,19 +120,19 @@ class PageControlControl extends WebControl {
 		return $this->m_childControl->getOuterId() . '_container';
 	}
 	function addEditWrap() {
-		$this->addHidden('pagecontrol', $this->getFormPageControlId());
+		$this->addHidden('pagecontrol', $this->getPageControlId());
 		$this->addHidden('pageid', $this->getPageId());
 		$this->addHidden('placeholder', $this->getPlaceholder());
 		$this->addHidden('controltype', $this->getControlId());
 		$this->addHidden('editmode', $this->getEditMode());
 		$this->addHidden('windowmode', $this->getWindowMode());
-		
+
 		$form_id = $this->getOuterId() . 'form';
 		
-		$output = '<div class="editablecontrol" id="' . $this->getOuterId() . '">';
+		$output = '<div class="editable-control" id="' . $this->getOuterId() . '">';
 		
 		if (is_a($this, 'EditableControl')) {
-			$output .= '<div class="editablecontrolbar"><!--Content Section -->';
+			$output .= '<div class="editable-control-bar"><!--Content Section -->';
 			if ($this->getWindowMode() == 'Internal') {
 				$output .= '<nobr>';
 				if ($this->getEditMode() == 'Default') {
@@ -135,8 +146,8 @@ class PageControlControl extends WebControl {
 				$output .= '<img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'divider.gif" width="1" height="16" border="0" style="margin:0 5px;" />';
 				$output .= '<a href="#" id="' . $this->getOuterId() . '_linkmoveup"  onclick="' . $this->getOuterId() . '.moveDown();return false"><img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'icons/i_pagedown.gif" width="16" height="16" border="0" alt="Move Down" /></a>';
 				if ($this->getEditMode() == 'Default') {
-					#$output .= '<a href="#" onclick="editControl(\''. $this->getOuterId() .'\', \'' . $this->getFormPageControlId() . '\', \'Admin\');return false;">Edit</a>';
-					#$output .= ' | <a href="#" onclick="window.open(\''.ConfigurationManager::get('DIR_WS_ADMIN') . 'getcontrolmode.html?pagecontrol=' . $this->getFormPageControlId() . '&editmode=Admin&windowmode=Full&htmlouterid=' . $this->getOuterId() . '&xcontrolid=' . $this->getOuterId() . '\', \'editControl\', \'status=0,toolbar=0,menubar=0,resizable=1,width=800,height=480,location=0,titlebar=0,scrollbars=1\');return false;"><img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'icons/i_openwindow.gif" width="16" height="16" border="0" alt="Edit in Window" /></a>';
+					#$output .= '<a href="#" onclick="editControl(\''. $this->getOuterId() .'\', \'' . $this->getPageControlId() . '\', \'Admin\');return false;">Edit</a>';
+					#$output .= ' | <a href="#" onclick="window.open(\''.ConfigurationManager::get('DIR_WS_ADMIN') . 'getcontrolmode.html?pagecontrol=' . $this->getPageControlId() . '&editmode=Admin&windowmode=Full&htmlouterid=' . $this->getOuterId() . '&xcontrolid=' . $this->getOuterId() . '\', \'editControl\', \'status=0,toolbar=0,menubar=0,resizable=1,width=800,height=480,location=0,titlebar=0,scrollbars=1\');return false;"><img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'icons/i_openwindow.gif" width="16" height="16" border="0" alt="Edit in Window" /></a>';
 					$output .= '<img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'divider.gif" width="1" height="16" border="0" style="margin:0 5px;" />';
 					#$output .= '<a href="#" onclick="'.$this->getOuterId().'.openEditWindow();return false;"><img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'icons/i_openwindow.gif" width="16" height="16" border="0" alt="Edit in Window" /></a>';
 					$output .= '<img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'divider.gif" width="1" height="16" border="0" style="margin:0 5px;" />';
@@ -149,7 +160,7 @@ class PageControlControl extends WebControl {
 			}
 			$output .= '</div>';
 		}
-		$output .= '<div class="editablebody">';
+		$output .= '<div class="editable-body">';
 		$output .= '<form id="' . $form_id . '" method="post" action="' . Page::getPath() . '"';
 		if ($this->getWindowMode() == 'Internal') {
 			#$output .= ' onSubmit="saveAndUpdateControlForm(\'' . $form_id . '\', \'' . $this->getOuterId() . '\');return false;"';
@@ -262,8 +273,11 @@ class PageControlControl extends WebControl {
 	/**
 	 * Used only when this control is being generated by a data generated page and when linked to a PageControl
 	 */
-	function getFormPageControlId() { return $this->m_formPageControlId; }
-	function setFormPageControlId($page_control_id) { $this->m_formPageControlId = $page_control_id; }
+	function getPageControlId() { return $this->m_pageControlId; }
+	function setPageControlId($page_control_id) { $this->m_pageControlId = $page_control_id; }
+	
+	function getLocalPath() { return $this->localPath; }
+	function setLocalPath($path) { $this->localPath = $path; }
 	
 	function getPageId() { return $this->m_pageId; }
 	function setPageId($page_id) { $this->m_pageId = $page_id; }
@@ -283,6 +297,9 @@ class PageControlControl extends WebControl {
 	function getWindowMode() { return $this->m_windowMode; }
 	function setWindowMode($mode) { $this->m_windowMode = $mode; }
 	
+	public function getControlFriendlyName() { return $this->controlFriendlyName; }
+	public function setControlFriendlyName($name) { $this->controlFriendlyName = $name; }
+	
 	function addHidden($name, $value) {
 		$this->m_hiddenFields[$name] = $value;
 	}
@@ -294,8 +311,8 @@ class PageControlControl extends WebControl {
 		return $hidden_fields;
 	}
 	
-	function getTemplateFile() { return $this->m_templateFile; }
-	function setTemplateFile($template_file) { $this->m_templateFile = $template_file; }
+	function getTemplateFile() { return $this->templateFile; }
+	function setTemplateFile($template_file) { $this->templateFile = $template_file; }
 	function getTemplatePath() {
 		$class_name = get_class($this->m_childControl);
 		$key = substr($class_name, 0, strlen($class_name)-7);

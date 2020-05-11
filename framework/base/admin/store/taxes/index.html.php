@@ -1,6 +1,6 @@
 <?php
 
-Page::addCrumb('Tax Regions');
+//Page::addCrumb('Tax Regions');
 
 if (Page::isPostBack()) {
 	FrameworkManager::loadLogic('tax');

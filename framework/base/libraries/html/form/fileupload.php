@@ -43,14 +43,11 @@ class CWI_HTML_FORM_FileUpload {
 			$this->isFile(true);
 			
 			/* ##### Separate file name and extension ##### */
-			
-			$filename		= basename($_FILES[$this->getFieldName()]['name']);
-			$base_name		= $filename;
-			$file_extension		= '';
-
-			if (preg_match('/(.+)\.(.+)/', $filename, $matches)) {
-				list($match, $base_name, $file_extension) = $matches;
-			}
+		
+			$file_explode		= explode('.', basename($_FILES[$this->getFieldName()]['name']));
+		
+			$base_name		= $file_explode[count($file_explode)-2];
+			$file_extension		= $file_explode[count($file_explode)-1];
 			
 			$this->_setFileExtension($file_extension);
 			
@@ -73,13 +70,24 @@ class CWI_HTML_FORM_FileUpload {
 				$this->m_fsPath		= $new_fs_file_location;
 				
 				$replace_fs_path = ConfigurationManager::get('DIR_FS_HOME');
-				if (ConfigurationManager::get('DIR_WS_HOME') != '/') {
-					$replace_fs_path = str_replace(ConfigurationManager::get('DIR_WS_HOME'), '', $replace_fs_path);
+				
+				// Check new path for asset manager path to see if maybe that's where this is being uploaded to:
+				$asset_path = ConfigurationManager::get('DIR_FS_ASSETS_WMS');
+				$asset_path_len = strlen($asset_path);
+				
+				if (substr($new_fs_file_location, 0, $asset_path_len) == $asset_path) { // We are dealing with an asset upload, adjust the folders accordingly
+				
+					$this->m_wsPath = str_replace($asset_path, ConfigurationManager::get('DIR_WS_ASSETS'), $new_fs_file_location);
+					
 				} else {
-					$replace_fs_path = substr($replace_fs_path, 0, strlen($replace_fs_path)-1);
+					if (ConfigurationManager::get('DIR_WS_HOME') != '/') {
+						$replace_fs_path = str_replace(ConfigurationManager::get('DIR_WS_HOME'), '', $replace_fs_path);
+					} else {
+						$replace_fs_path = substr($replace_fs_path, 0, strlen($replace_fs_path)-1);
+					}
+					
+					$this->m_wsPath		= str_replace($replace_fs_path, '', $new_fs_file_location);
 				}
-				//$this->m_wsPath		= str_replace(ConfigurationManager::get('DIR_FS_HOME'), '/', $new_fs_file_location);
-				$this->m_wsPath		= str_replace($replace_fs_path, '', $new_fs_file_location);
 
 				$this->m_newFileName	= $new_file_name;
 				$this->m_isFile		= true;
@@ -90,7 +98,7 @@ class CWI_HTML_FORM_FileUpload {
 				return false;
 			}
 		} else {
-			#$this->setError('Unable to upload file');
+			$this->setError('Unable to upload file');
 			return false;
 		}
 	}

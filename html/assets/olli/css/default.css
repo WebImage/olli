@@ -37,6 +37,10 @@ fieldset legend {
 	height:180px;
 	width:800px;
 	}
+#header.plain {
+	text-align: center;
+	height: auto;
+}
 /*.header-custom #header-logos #olli-logo { display:none; }*/
 /*.header-custom #header-logos #csumb-logo { display:none; }*/
 #header-logos { height:150px; }

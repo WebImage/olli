@@ -19,14 +19,34 @@ class PageDAO extends DataAccessObject {
 	var $modelName = 'PageStruct';
 	//var $tableName = TABLE_PAGES;
 	var $primaryKey = 'id';
-	var $updateFields = array('created', 'created_by', 'is_section', 'is_secure', 'meta_key', 'meta_desc', 'page_key', 'page_left', 'page_right', 'page_url', 'parent_id', 'template_id', 'title', 'updated', 'updated_by');
+	var $updateFields = array('created', 'created_by', 'is_section', 'is_secure', 'meta_key', 'meta_desc', 'page_left', 'page_right', 'page_url', 'parent_id', 'service_handler_class', 'short_title', 'status', 'template_id', 'title', 'type', 'updated', 'updated_by');
 	function __construct() {
 		$this->tableName = DatabaseManager::getTable('pages');
 	}
-	function getPageById($page_id) {
+	
+	public function getNumPages() {
+		$select_sql = "
+			SELECT COUNT(*) AS total
+			FROM `" . $this->tableName . "`
+			WHERE enable = 1 AND `type` = 'S'";
+		$results = $this->selectQuery($select_sql);
+		$query = $results->getAt(0);
+		return $query->total;
+	}
+	
+	public function getPages() {
+		
+		$select_sql = "
+			SELECT *
+			FROM `" . $this->tableName . "`
+			WHERE enable = 1 AND `type` = 'S'";
+		return $this->selectQuery($select_sql);
+	}
+	
+	public function getPageById($page_id) {
 		$select_sql = "
 			SELECT 
-				pages.id, pages.is_section, pages.meta_desc, pages.meta_key, pages.page_key, pages.page_left, pages.page_right, pages.page_url, pages.parent_id, pages.template_id, pages.title, 
+				pages.id, pages.is_section, pages.meta_desc, pages.meta_key, pages.page_left, pages.page_right, pages.page_url, pages.parent_id, pages.service_handler_class, pages.template_id, pages.title, pages.`type`,
 				templates.file_contents AS template_contents, templates.file_src as template_src, templates.name AS template_name
 			FROM " . $this->tableName . " pages
 				LEFT JOIN " . DatabaseManager::getTable('templates') . "  templates ON templates.id = pages.template_id
@@ -35,34 +55,34 @@ class PageDAO extends DataAccessObject {
 		return $results->getAt(0);
 	}
 	
-	function getPageSectionsByParentId($parent_id) {
+	public function getPageSectionsByParentId($parent_id) {
 		$select_sql = "
 			SELECT 
-				pages.id, pages.is_section, pages.meta_desc, pages.meta_key, pages.page_key, pages.page_left, pages.page_right, pages.page_url, pages.parent_id, pages.template_id, pages.title, 
+				pages.id, pages.is_section, pages.meta_desc, pages.meta_key, pages.page_left, pages.page_right, pages.page_url, pages.parent_id, pages.service_handler_class, pages.template_id, pages.title, pages.`type`,
 				templates.file_src as template_src, templates.name AS template_name
 			FROM " . $this->tableName . " pages
 				LEFT JOIN " . DatabaseManager::getTable('templates') . "  templates ON templates.id = pages.template_id
-			WHERE pages.parent_id = '" . $parent_id . "' AND pages.enable = 1 AND pages.is_section = 1
+			WHERE pages.parent_id = '" . $parent_id . "' AND pages.enable = 1 AND pages.is_section = 1 AND pages.`type` = 'S'
 			ORDER BY pages.title";
 		return $this->selectQuery($select_sql, $this->modelName);
 	}
 	
-	function getPagesByParentId($parent_id) {
+	public function getPagesByParentId($parent_id) {
 		$select_sql = "
 			SELECT
-				pages.id, pages.is_section, pages.meta_desc, pages.meta_key, pages.page_key, pages.page_left, pages.page_right, pages.page_url, pages.parent_id, pages.template_id, pages.title, 
+				pages.id, pages.is_section, pages.meta_desc, pages.meta_key, pages.page_left, pages.page_right, pages.page_url, pages.parent_id, pages.service_handler_class, pages.template_id, pages.title, pages.`type`,
 				templates.file_src as template_src, templates.name AS template_name
 			FROM " . $this->tableName . " pages
 				LEFT JOIN " . DatabaseManager::getTable('templates') . "  templates ON templates.id = pages.template_id
-			WHERE pages.parent_id = '" . $parent_id . "' AND pages.enable = 1
+			WHERE pages.parent_id = '" . $parent_id . "' AND pages.enable = 1 AND pages.`type` = 'S'
 			ORDER BY pages.title";
 		return $this->selectQuery($select_sql, $this->modelName);
 	}
 	
-	function getPageByUrl($url) {
+	public function getPageByUrl($url) {
 		$select_sql = "
 			SELECT 
-				pages.id, pages.is_section, pages.is_secure, pages.meta_desc, pages.meta_key, pages.page_key, pages.page_left, pages.page_right, pages.page_url, pages.parent_id, pages.template_id, pages.title, 
+				pages.id, pages.is_section, pages.is_secure, pages.meta_desc, pages.meta_key, pages.page_left, pages.page_right, pages.page_url, pages.parent_id, pages.service_handler_class, pages.template_id, pages.title, pages.`type`,
 				templates.file_contents AS template_contents, templates.file_src as template_src, templates.name AS template_name
 			FROM " . $this->tableName . " pages
 				LEFT JOIN " . DatabaseManager::getTable('templates') . "  templates ON templates.id = pages.template_id
@@ -71,14 +91,14 @@ class PageDAO extends DataAccessObject {
 		return $results->getAt(0);
 	}
 	
-	function getSections() {
+	public function getSections() {
 		$select_sql = "
 			SELECT 
-				pages.id, pages.is_section, pages.is_secure, pages.meta_desc, pages.meta_key, pages.page_key, pages.page_left, pages.page_right, pages.page_url, pages.parent_id, pages.template_id, pages.title, 
+				pages.id, pages.is_section, pages.is_secure, pages.meta_desc, pages.meta_key, pages.page_left, pages.page_right, pages.page_url, pages.parent_id, pages.service_handler_class, pages.template_id, pages.title, pages.`type`,
 				templates.file_src as template_src, templates.name AS template_name
 			FROM " . $this->tableName . " pages
 				LEFT JOIN " . DatabaseManager::getTable('templates') . "  templates ON templates.id = pages.template_id
-			WHERE pages.is_section = 1 AND pages.enable = 1";
+			WHERE pages.is_section = 1 AND pages.enable = 1 AND pages.`type` = 'S'";
 		$results = $this->selectQuery($select_sql, $this->modelName);
 		return $results;
 	}
@@ -86,12 +106,14 @@ class PageDAO extends DataAccessObject {
 	/** 
 	 * Override standard save to see if hierarchy needs to be tweaked
 	 */
-	function save($page_struct) {
+	public function save($page_struct) {
 		if ($this->isNewRecord($page_struct)) {
 			// Create room under parent
-			$page_left = $this->createSpaceForNewNode($page_struct->parent_id);
-			$page_struct->page_left = $page_left;
-			$page_struct->page_right = $page_left + 1;
+			if (!empty($page_struct->parent_id)) {
+				$page_left = $this->createSpaceForNewNode($page_struct->parent_id);
+				$page_struct->page_left = $page_left;
+				$page_struct->page_right = $page_left + 1;
+			}
 		} else {
 			// Check if parent_id has changed, update order if necessary
 			$existing_page = $this->load($page_struct->id);
@@ -131,7 +153,7 @@ class PageDAO extends DataAccessObject {
 	/**
 	 * Create space in the existing hierarchy by shifting left and right points of existing hierarchy
 	 */
-	function createSpaceForNewNode($parent_id, $slots_to_create=1) {
+	public function createSpaceForNewNode($parent_id, $slots_to_create=1) {
 
 		if (!is_numeric($slots_to_create)) $slots_to_create = 1;
 		if ($slots_to_create < 2)

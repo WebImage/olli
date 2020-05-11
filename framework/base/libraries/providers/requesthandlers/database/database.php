@@ -1,85 +1,143 @@
 <?php
 
-class DatabaseRequestHandler extends RequestHandler {
-	private $getPage;
-	function canHandleRequest() {
-		FrameworkManager::loadLogic('page');
-		FrameworkManager::loadLogic('pagecontrol');
+FrameworkManager::loadLibrary('event.manager');
+FrameworkManager::loadLibrary('event.args');
 
-		$this->getPage = PageLogic::getPageByUrl($this->getPageRequest()->getInternalPath());
-		
-		return (!empty($this->getPage));
+class GetControlsArgs extends CWI_EVENT_Args {
+	private $controls;
+	function __construct() {
+		$this->controls = new ResultSet();
 	}
-	function render() {
-		if (!empty($this->getPage)) {
-#FrameworkManager::debug('DatabaseRequestHandler::render()');
-			if (!empty($this->getPage->title)) Page::setTitle($this->getPage->title);
-			if (!empty($this->getPage->meta_key)) Page::addMetaTag('keywords', $this->getPage->meta_key);
-			if (!empty($this->getPage->meta_desc)) Page::addMetaTag('description', $this->getPage->meta_desc);
-			
-			if (empty($this->getPage->template_contents)) { // Load template file
-				$template = Page::loadControl($this->getPage->template_src);
-			} else { // Load template from text
-				$template = Page::loadControlByText($this->getPage->template_contents);
-			}
-			
-			eval( Page::getInitCode() );
-						
-			eval( Page::getAttachInitCode() );
-						
-			$counter = array();
-			$script = '';
+	public function getControls() { return $this->controls; }
+}
 
-			$db_controls = PageControlLogic::getControlsByPageId($this->getPage->id);
+class DatabaseRequestHandler extends AbstractRequestHandler {
+	private $requestHandler;
+	
+	private $pageStruct;
+	
+	public function getPageStruct() { return $this->pageStruct; }
+	public function setPageStruct($page_struct) { $this->pageStruct = $page_struct; }
+	
+	public function canHandleRequest($internal_url=null) {
+		FrameworkManager::loadBaseLogic('page');
+		FrameworkManager::loadBaseLogic('pagecontrol');
+
+		if ($page_struct = PageLogic::getPageByUrl($this->getPageRequest()->getInternalPath())) {
+
+			$page_struct->template_id = (empty($page_struct->template_id)) ? '' : $page_struct->template_id;
+			$this->setPageStruct($page_struct);
 			
+			
+	#		$is_custom = false;
+			if (!empty($this->pageStruct)) {
+	
+				if ($this->pageStruct->type == 'C') {
+
+					$this->requestHandler = null;
+					
+					FrameworkManager::loadLogic('servicehandler');
+					
+					$service_handler_class = $this->pageStruct->service_handler_class;
+					if ($service_handler_struct = ServiceHandlerLogic::getServiceHandler('RequestHandler', $service_handler_class)) {
+						
+						if (!class_exists($service_handler_class)) include_once($service_handler_struct->class_file);
+						
+						if (class_exists($service_handler_class)) {
+							
+							$request_handler = new $service_handler_class;
+							$request_handler->setPageStruct($this->getPageStruct());
+							$request_handler->setPageRequest($this->getPageRequest());
+							$request_handler->init();
+							$this->requestHandler = $request_handler;
+							
+						}
+					}
+				}
+			}
+		}
+		
+		return (!empty($this->pageStruct));
+	}
+	
+	protected function init() {}
+	
+	protected function getControls() {
+		$control_args = new GetControlsArgs();
+
+		$rs_controls = PageControlLogic::getControlsByPageIdOrTemplateId($this->pageStruct->id, $this->pageStruct->template_id);
+		
+		while ($control = $rs_controls->getNext()) {
+			$control_args->getControls()->add($control);
+		}
+		
+		return $control_args->getControls();
+		
+	}
+	
+	function render() {
+
+		if (!empty($this->pageStruct)) {
+
+#FrameworkManager::debug('DatabaseRequestHandler::render()');
+			if (!empty($this->pageStruct->title)) Page::setTitle($this->pageStruct->title);
+			if (!empty($this->pageStruct->meta_key)) Page::addMetaTag('keywords', $this->pageStruct->meta_key);
+			if (!empty($this->pageStruct->meta_desc)) Page::addMetaTag('description', $this->pageStruct->meta_desc);
+			
+			if (empty($this->pageStruct->template_contents)) { // Load template file
+				$template = Page::loadControl($this->pageStruct->template_src);
+			} else { // Load template from text
+				$template = Page::loadControlByText($this->pageStruct->template_contents);
+			}
+
+			//eval( Page::getInitCode() );
+						
+			//eval( Page::getAttachInitCode() );
+			
+			$db_controls = $this->getControls();
+
 			while ($get_controls = $db_controls->getNext()) {
 				
-				$control = PageControlLogic::buildControlByPageControlId($get_controls);
+				$control = PageControlLogic::buildControlByPageControl($get_controls);
 
+				/*
 				if ($parent_control = Page::getControlById($get_controls->placeholder)) {
 					// Create hierarchal controls
 					$parent_control->addControl($control);
 					
-					if (Page::isAdminRequest() && Roles::isUserInRole('AdmBase')) {
-						if (isset($counter[$get_controls->placeholder])) $counter[$get_controls->placeholder] ++;
-						else {
-							$counter[$get_controls->placeholder] = 0;
-							$script .= 'var ' . $get_controls->placeholder . ' = new ControlContainer(\'' . $get_controls->placeholder . '\');'."\r\n";
-						}
-						
-						// Add Javascript for Admin
-						$script .= 'var ' . $control->getOuterId() . ' = new Control(\'' . $control->getOuterId() . '\');'."\r\n";
-						$script .= $control->getOuterId() . '.setPageControlId("' . $control->getFormPageControlId() . '");'."\r\n";
-						$script .= $control->getOuterId() . '.setEditMode("' . $control->getEditMode() . '");'."\r\n";
-						$script .= $get_controls->placeholder . '.addControl(' . $control->getOuterId() . ');'."\r\n";
-					}
 				}
+				*/
+				$this->getPageRequest()->getPageResponse()->getRegionControls($get_controls->placeholder)->add($control);
+				
 			}
-	
-			Page::addScriptText($script);
+			
+			#Page::addScriptText($script);
 		}
 
-		$time = FrameworkManager::getTime();
-		
+		$control_manager = $this->getPageRequest()->getPageResponse()->getControlManager();
+		$control_manager->initialize();
+			
 		ob_start();
-		eval( Page::getRenderCode() );
-		$output = ob_get_contents();
-		ob_clean();
-		$output = eval(" ?>" . $output . "<?php ");
+	
+		echo eval(" ?>" . $control_manager->render() . "<?php ");
+		
 		$output = ob_get_contents();
 		ob_end_clean();
+
 		return $output;
 		
-		DebugManager::addMessage('after render  = '. (FrameworkManager::getTime()-$time));
-		$time = FrameworkManager::getTime();
-		return $output;
-
-		return 'Database';
 	}
 	function getPageId() {
-		if (is_object($this->getPage)) return $this->getPage->id; 
+		if (is_object($this->pageStruct)) return $this->pageStruct->id; 
 		else return false;
 	}
+	
+	function getRequestHandler() {
+		if (is_object($this->requestHandler) && is_a($this->requestHandler, 'IRequestHandler')) {
+			return $this->requestHandler;
+		} else return false;
+	}
+	
 }
 
 ?>

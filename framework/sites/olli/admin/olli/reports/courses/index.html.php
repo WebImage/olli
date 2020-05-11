@@ -12,7 +12,9 @@ Page::setTitle($course_sku->course_name . ' - ' . $course_sku->name);
 Page::set('product_id', $course_sku->product_id); // Used for redirecting back to course details
 
 $lbl_students_header = Page::getControlById('lbl_students_header');
-$lbl_students_header->setText('Students enrolled for ' . $course_sku->name . ' (' . $course_sku->course_name . ')');
+$lbl_students_description = Page::getControlById('lbl_students_description');
+$lbl_students_header->setText($course_sku->course_name);
+$lbl_students_description->setText($course_sku->name);
 
 $rs_course_members = CourseMemberLogic::getCourseMembersByCourseSkuId($course_sku_id);
 $lbl_total_enrolled = Page::getControlById('lbl_total_enrolled');

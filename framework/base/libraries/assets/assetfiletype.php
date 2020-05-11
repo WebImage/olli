@@ -1,6 +1,6 @@
 <?php
 
-class CWI_ASSET_AssetFileType {
+class CWI_ASSETS_AssetFileType {
 	private $name, $classFile, $className; // string
 	private $extensions = array();
 	private $adminPath;

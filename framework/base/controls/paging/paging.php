@@ -1,6 +1,7 @@
 <?php
 /**
  * 01/27/2010	(Robert Jones) Modified class to take advantage of the fact that CWI_XML_Compile::compile() now throws errors
+ * 08/14/2012	(Robert Jones) Added $m_renderNoContent = false to turn off rendering when the paging control is not needed
  */
 
 FrameworkManager::loadLibrary('string.urlmanipulator');
@@ -59,15 +60,15 @@ class PagingControl extends WebControl {
 	 * [NOTE] If the number of pages is less than maxPagePositions then weightType will not matter
 	 */
 	var $m_weightType = 'CENTER';
-	
-	var $m_forControlId; // Use specified page control for result set
-	
-	function __construct($init_array=array()) {
-		parent::__construct($init_array);
+
+	#var $m_forControlId; // Use specified page control for result set
+
+	public function init() {
+		$this->setInitParam('renderNoContent', true);
+		parent::init();
 	}
-	
 	function getMaxPagePositions() { return $this->m_maxPagePositions; }
-	function getForControlId() { return $this->m_forControlId; }
+	function getForControlId() { return $this->getParam('forControlId'); }
 	function getScrollType() { return strtoupper($this->m_scrollType); }
 	function getWeightType() { return strtoupper($this->m_weightType); }
 	function getLinkBase() { return $this->m_linkBase; }
@@ -83,7 +84,7 @@ class PagingControl extends WebControl {
 	function getNextPageLinkTemplate() { return $this->m_nextPageLinkTemplate; }
 	
 	function setMaxPagePositions($max_page_positions) { $this->m_maxPagePositions = $max_page_positions; }
-	function setForControlId($control_id) { $this->m_forControlId = $control_id; }
+	function setForControlId($control_id) { $this->setParam('forControlId', $control_id); }
 	function setScrollType($scroll_type) { $this->m_scrollType = strtoupper($scroll_type); }
 	function setWeightType($weight_type) { $this->m_weightType = strtoupper($weight_type); }
 	function setLinkBase($link_base) { $this->m_linkBase = $link_base; }
@@ -97,7 +98,9 @@ class PagingControl extends WebControl {
 	function setNextPageLinkTemplate($link_template) { $this->m_nextPageLinkTemplate = $link_template; }
 	
 	function prepareContent() {
+		
 		if ($page_range = $this->_preparePageRange()) {
+			
 			if ( $this->_prepareTemplates() ) {
 				
 				$page_num_template		= ControlTemplateHelper::parseTemplate( $this->getPageNumTemplate() );
@@ -218,8 +221,10 @@ class PagingControl extends WebControl {
 		return true;
 	}
 
-	function _preparePageRange() {
+	private function _preparePageRange() {
+		
 		if ($test = Page::getControlById($this->getForControlId())) {
+			
 			$data = $test->getData();
 			
 			if (is_a($data, 'ResultSet')) {

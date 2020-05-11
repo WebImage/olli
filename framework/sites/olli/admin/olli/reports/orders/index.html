@@ -6,10 +6,10 @@
 			<cms:WrapOutput wrapClassId="panel-title"><form method="get" style="margin:0;"><cms:Input type="text" id="numrecent" value="100" size="3" maxlength="4" /> Most Recent Orders <input type="submit" value="Update" /></form></cms:WrapOutput>
 		</cms:WrapOutput>
 		<cms:WrapOutput wrapClassId="panel-body">
-			<cms:DataList id="dl_orders" class="datagrid">
+			<cms:DataList id="dl_orders">
 				<Template>
 					<HeaderTemplate><![CDATA[
-						<table cellspacing="0" cellpadding="0" border="0">
+						<table cellspacing="0" cellpadding="0" border="0" class="table table-striped">
 							<tr>
 								<th>Order No.</th>
 								<th>Total</th>

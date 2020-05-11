@@ -1,7 +1,8 @@
 <?php
 
-FrameworkManager::loadLibrary('db.modelfield');
-FrameworkManager::loadLibrary('db.relatedmodel');
+FrameworkManager::loadBaseLibrary('db.modelfield');
+FrameworkManager::loadBaseLibrary('db.relatedmodel');
+
 class CWI_DB_Model {
 	private $name, $tableName, $instanceName, $fields = array(), $indexes = array(), $version;
 	private $relatedModels = array();
@@ -9,7 +10,7 @@ class CWI_DB_Model {
 
 	public function getName() { return $this->name; }
 	public function getTableName() {
-		if (empty($this->tableName)) return $this->getName();
+		if (empty($this->tableName)) return DatabaseManager::getTable($this->getName());
 		else return $this->tableName;
 	}
 	public function getInstanceName() {

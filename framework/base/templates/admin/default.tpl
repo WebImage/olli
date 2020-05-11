@@ -12,7 +12,7 @@
 		<cms:PlaceHolder id="ph_page_actions" />
 	</cms:WrapOutput>
 	
-        <cms:BreadCrumb id="breadcrumb" class="breadcrumb" />
+      <cms:BreadCrumb id="breadcrumb" class="breadcrumb" />
 
 	<div id="admin-body-container">
 		<div id="admin-body">

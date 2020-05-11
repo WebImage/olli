@@ -47,6 +47,7 @@ class SqlCartMembershipProvider extends SqlMembershipProvider {
 	}
 	
 	function refreshCart() {
+		
 		$cart_items = SqlCartMembershipProvider::getCartItems();
 		$shopping_cart = new ShoppingCart();
 		
@@ -58,7 +59,23 @@ class SqlCartMembershipProvider extends SqlMembershipProvider {
 			$parameters = SqlCartMembershipProvider::_getCartItemParameters($cart_item->id);
 			$shopping_cart->addCartItemByStruct($cart_item, $parameters);
 		}
-		$_this = Singleton::getInstance('SqlCartMembershipProvider');
+		
+		// Validate cart items
+		
+		$shopping_cart_items = $shopping_cart->getCartItems();
+		
+		foreach($shopping_cart_items as $shopping_cart_item) {
+			
+			if (!$shopping_cart_item->isValid()) {
+				
+				CartLogic::deleteCartItemById($shopping_cart_item->getId());
+				
+				$shopping_cart->removeCartItemById($shopping_cart_item->getId());
+				
+			}
+			
+		}
+		
 		$_this->_cart = $shopping_cart;
 		return $_this->_cart;
 	}
@@ -126,7 +143,7 @@ class SqlCartMembershipProvider extends SqlMembershipProvider {
 				$cart_item->session_key = SessionManager::getId();
 			}
 			#$test = ShoppingCartItemFactory::createShoppingCartItemFromCartStruct($cart_item);
-	
+			self::refreshCart();
 			return CartLogic::save($cart_item);
 		} else {
 			if (!empty($cart_item->id)) CartLogic::deleteCartItemById($cart_item->id);
@@ -204,7 +221,6 @@ class SqlCartMembershipProvider extends SqlMembershipProvider {
 			CartLogic::deleteCartBySessionKey(SessionManager::getId());
 		}
 		// Reset cart object to force system to refresh cart if it is needed after emptyCart() is called.
-		$_this = Singleton::getInstance('SqlCartMembershipProvider');
 		$_this->cart = null;
 		return true;
 	}

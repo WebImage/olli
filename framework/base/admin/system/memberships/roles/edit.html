@@ -5,31 +5,29 @@
 </cms:Content>
 
 <cms:Content placeHolderId="ph_admin_main">
-	<form method="post">
-		<cms:Input type="hidden" struct="role" structKey="id" />
-		<cms:WrapOutput wrapClassId="panel">
-			<cms:WrapOutput wrapClassId="panel-header">
-				<cms:WrapOutput wrapClassId="panel-title">Edit Role</cms:WrapOutput>
-			</cms:WrapOutput>
-			<cms:WrapOutput wrapClassId="panel-body-content">
-				<table cellspacing="0" cellpadding="0" border="0" class="detaileditview">
-					<tr>
-						<td class="field"><label>Role Name:</label> </td>
-						<td class="value"><cms:Input type="text" struct="role" structKey="name" /></td>
-					</tr>
-					<tr>
-						<td class="field"><label>Description:</label> </td>
-						<td class="value"><cms:Input type="textarea" struct="role" structKey="description" /></td>
-					</tr>
-					<tr>
-						<td class="field"><label>Start Page:</label> </td>
-						<td class="value"><cms:Input type="text" struct="role" structKey="start_page" /></td>
-					</tr>
-				</table>
-			</cms:WrapOutput>
-			<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
-				<cms:Input type="submit" value="Save" class="save" />
-			</cms:WrapOutput>
-		</cms:WrapOutput>
-	</form>
+	<div class="wrap">
+		<div class="page-header">
+			<h1>Role Details</h1>
+		</div>
+		<form method="post">
+			<cms:Input type="hidden" struct="role" structKey="id" />
+			
+			<div class="form-group label-inline">
+				<label class="control-label">Role Name:</label> 
+				<div class="form-controls"><cms:Input type="text" struct="role" structKey="name" class="form-control" /></div>
+			</div>
+			<div class="form-group label-inline">
+				<label class="control-label">Description:</label> 
+				<div class="form-controls"><cms:Input type="textarea" struct="role" structKey="description" class="form-control" /></div>
+			</div>
+			<div class="form-group label-inline">
+				<label class="control-label">Start URL:</label> 
+				<div class="form-controls"><cms:Input type="text" struct="role" structKey="start_page" class="form-control" /></div>
+			</div>
+			<div class="form-group label-inline">
+				<div class="form-controls"><input type="submit" value="Save" class="btn btn-primary" /></div>
+			</div>
+			
+		</form>
+	</div>
 </cms:Content>

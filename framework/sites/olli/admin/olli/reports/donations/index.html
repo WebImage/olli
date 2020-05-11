@@ -1,71 +1,63 @@
 <@Page templateId="admin-default" title="Donations">
 
 <cms:Content placeHolderId="ph_admin_main">
-	<!--<table cellspacing="0" cellpadding="0" border="0" width="100%">
-		<tr>
-			<td width="70%" valign="top">-->
-			<cms:WrapOutput wrapClassId="panel">
-				<cms:WrapOutput wrapClassId="panel-header">
-					<cms:WrapOutput wrapClassId="panel-title">Semester Statistics</cms:WrapOutput>
-					<cms:WrapOutput wrapClassId="panel-description">
-						<form method="get">
-							<table cellspacing="0" cellpadding="2" border="0">
-								<tr>
-									<td><strong>Start Date: </strong></td>
-									<td>
-										<cms:Select id="start_month" defaultText="-- Month --" />
-										<cms:Select id="start_day" defaultText="-- Day --" />
-										<cms:Select id="start_year" defaultText="-- Year --" />
-									</td>
-								</tr>
-								<tr>
-									<td><strong>End Date: </strong></td>
-									<td>
-										<cms:Select id="end_month" defaultText="-- Month --" />
-										<cms:Select id="end_day" defaultText="-- Day --" />
-										<cms:Select id="end_year" defaultText="-- Year --" />
-									</td>
-								</tr>
-								<tr>
-									<td>&nbsp;</td>
-									<td><input type="submit" value="Apply Filter" />
-								</tr>
-							</table>
-							
-						</form>
-					</cms:WrapOutput>
-				</cms:WrapOutput>
-				
-				<cms:WrapOutput wrapClassId="panel-body-content">
-						<div align="center">
-							<span style="font-size:1.2em;">Total Donations for Period:</span><br />
-							<span style="font-size:1.8em;font-weight:bold;"><cms:Literal id="total_donations" /></strong></span><br />
-							<cms:Literal id="export_link" />
-						</div>
-				</cms:WrapOutput>
-				<cms:WrapOutput wrapClassId="panel-body">
-						<cms:DataGrid id="dg_donations" class="datagrid">
-							<Columns rowClass=",altrow1">
-								<Column headerText="Created" field="created" format="database_format_date('m/d/Y', '%field')" />
-								<Column headerText="User Account/Donor" field="donor_summary" />
-								<Column headerText="Comments" field="comments" />								
-								<Column headerText="Designations" field="designations" />
-								<Column headerText="Tribute Summary" field="tribute_summary" />
-								<Column width="80" align="right" headerText="Amount" field="amount" format="'$' . number_format('%field', 2)"/>
-							</Columns>
-						</cms:DataGrid>
-				</cms:WrapOutput>
-				<cms:WrapOutput wrapClassId="panel-actionbar-bottom">
-					<cms:Paging forControlId="dg_donations" />
-				</cms:WrapOutput>
-		
-			</cms:WrapOutput>
-<!--			</td>
-		
-			<td width="30%" valign="top">
-			Right
-			</td>
-		</tr>
-	</table>
--->
+
+	<div class="page-header">
+		<h1>Donations</h1>
+	</div>
+	<div class="wrap">
+		<div class="panel panel-default">
+			<div class="panel-heading">
+				<div class="panel-title">Semester Statistics</div>
+
+				<form method="get">
+					<table>
+						<tr>
+							<td><strong>Start Date: </strong></td>
+							<td>
+								<cms:Select id="start_month" defaultText="-- Month --" />
+								<cms:Select id="start_day" defaultText="-- Day --" />
+								<cms:Select id="start_year" defaultText="-- Year --" />
+							</td>
+						</tr>
+						<tr>
+							<td><strong>End Date: </strong></td>
+							<td>
+								<cms:Select id="end_month" defaultText="-- Month --" />
+								<cms:Select id="end_day" defaultText="-- Day --" />
+								<cms:Select id="end_year" defaultText="-- Year --" />
+							</td>
+						</tr>
+						<tr>
+							<td>&nbsp;</td>
+							<td><input type="submit" value="Apply Filter" class="btn btn-default" />
+						</tr>
+					</table>
+
+				</form>
+			</div>
+
+			<div class="panel-body">
+				<div align="center">
+					<span style="font-size:1.2em;">Total Donations for Period:</span><br />
+					<span style="font-size:1.8em;font-weight:bold;"><cms:Literal id="total_donations" /></strong></span><br />
+					<cms:Literal id="export_link" />
+				</div>
+
+				<cms:DataGrid id="dg_donations" tableClass="table table-striped">
+					<Columns rowClass=",altrow1">
+						<Column headerText="Created" field="created" format="database_format_date('m/d/Y', '%field')" />
+						<Column headerText="User Account/Donor" field="donor_summary" />
+						<Column headerText="Comments" field="comments" />
+						<Column headerText="Designations" field="designations" />
+						<Column headerText="Tribute Summary" field="tribute_summary" />
+						<Column width="80" align="right" headerText="Amount" field="amount" format="'$' . number_format('%field', 2)"/>
+					</Columns>
+				</cms:DataGrid>
+			</div>
+			<div class="panel-footer">
+				<cms:Paging forControlId="dg_donations" />
+			</div>
+		</div>
+	</div>
 </cms:Content>

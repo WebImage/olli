@@ -1,59 +1,46 @@
-<!DOCTYPE html 
-     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-     "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
 <html>
-<head><cms:PageHeader debug="true" /></head>
+<head>
+<cms:Script file="%DIR_WS_GASSETS_JS%bootstrap.min.js" />
+<cms:PageHeader debug="true" /></head>
 <body>
-<div id="admin-site-container">
-	<cms:AdminNav id="admin-menu" />
-	<!--
-	<table cellspacing="0" cellpadding="0" border="0" width="100%">
-		<tr>
-			<td width="320" valign="top"><div style="width:320px;">Test</div></td>
-			<td valign="top">
-	-->
-	<cms:WrapOutput wrapClassId="page-title-container">
-		<cms:WrapOutput wrapClassId="page-title"><?php echo Page::getTitle() ?></cms:WrapOutput>
-		<cms:PlaceHolder id="ph_page_actions" />
-	</cms:WrapOutput>
 	
-        <cms:BreadCrumb id="breadcrumb" class="breadcrumb" />
+	<div class="navbar navbar-default navbar-admin">
+		<div class="container-fluid">
+			<div class="navbar-header">
+				<a href="<cms:ConfigValue name="DIR_WS_ADMIN" />" class="navbar-brand">AthenaCMS</a>
+				<?php /* <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse-1">
+		            <span class="sr-only">Toggle navigation</span>
+		            <span class="icon-bar"></span>
+		            <span class="icon-bar"></span>
+		            <span class="icon-bar"></span>
+		          </button> */ ?>
+			</div>
+			<div id="navbar-collapse-1" class="collapse navbar-collapse">
+				<cms:AdminNav id="admin-menu"/>
+				<ul class="nav navbar-nav navbar-right">
+					<li><a href="#"><?php echo ConfigurationManager::get('DOMAIN') ?></a></li>
+					<li><a href="mailto:support@corporatewebimage.com"><i class="icon-envelope"></i> Email Support</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+	
+      <cms:BreadCrumb id="breadcrumb" class="breadcrumb" />
 	
 	<div id="admin-body-container">
 		<div id="admin-body">
-			<cms:Error />
-			<cms:Notification />
+			<cms:Error class="alert alert-danger header-alert" />
+			<cms:Notification class="alert alert-info header-alert" />
 			
-				<cms:PlaceHolder id="ph_admin_main">
-					<?php
-					if ($meta_description = Page::getMetaTag('description') && isset($meta_description) && strlen($meta_description) > 0) 
-					echo '<div class="meta_description">' . $meta_description . '</div>';
-					?>
-				</cms:PlaceHolder>
+			<cms:PlaceHolder id="ph_admin_main" />
 		</div>
 	</div>
 </div>
-<div id="footerbottom"><div><div>&copy; <?php echo date('Y') ?> Corporate Web Image, Inc.</div></div></div>
-<!--
-			</td>
-		</tr>
-	</table>
--->
-<div id="header-bar">
-	<div id="admin-logo"><a href="<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>logo.png" width="235" height="37" alt="AthenaCMS - Currently editing <?php echo ConfigurationManager::get('SITE_NAME') ?>" border="0" /></a></div>
-	<div id="site-info">
-		<div id="info-icon">
-			<img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>tpl/i_info.png" width="20" height="20" border="0" />
-		</div>
-		<div>
-			<span id="siteid-editing">Editing: <?php echo ConfigurationManager::get('SITE_NAME') ?></span><br />
-			<span id="siteid-domain"><?php echo ConfigurationManager::get('DOMAIN') ?></span>
-		</div>
-		<div id="comment-icon">
-			<a href="mailto:support@athenacms.com"><img src="<?php echo ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') ?>tpl/i_comment.png" width="28" height="24" border="0" /></a>
-		</div>
-	</div>
-</div>
-
+<div id="footer-bottom">&copy; <?php echo date('Y') ?> Corporate Web Image, Inc.</div>
+<script type="text/javascript">
+	//$('input:submit, a.button').button();
+	$('.dropdown-toggle').dropdown();
+</script>
 </body>
 </html>

@@ -14,6 +14,9 @@
  * 01/27/2010	(Robert Jones) Fixed CWI_XML_Traversal::getRoot(), which for some reason was trying to return (only summarizing here:) $this->getParent()->getParent() instead of $this->getParent()
  * [UNDID]04/24/2010	(Robert Jones) Added htmlentities() to CWI_XML_Data constructor in case XML entities are added
  * 05/14/2010	(Robert Jones) Fixed bug in XML getPath where the function was checking for colon before brackets, so something like ->getPath('tag[@name="d:any"]') would fail because the bug assumed that this was a namespace because of the colon in the attribute check.
+ * 09/03/2010	(Robert Jones) Changed CWI_XML_Tag::render() to render attributes with htmlentities; changed CWI_XML_Data::render() to output encoded values
+ * 07/14/2011	(Robert Jones) Changed CWI_XML_Tag::parseTag() to trim tag name and namespace after parsing out.  There was an issue parsing a xml feed that had a tag spanning multiple lines
+ * 11/22/2011	(Robert Jones) Modified CWI_XML_Traversal constructor to parse out namespace if included in the format "namespace:tag_name" for the $tag_name attribute
  */
 
 interface ICWI_XML_XPATH_Expression {
@@ -88,11 +91,25 @@ class CWI_XML_Traversal {
 	var $_innerCode;
 	*/
 	function __construct($tag_name=null, $data=null, $params=array()) {
-		if (strlen($tag_name) > 0) $this->setTagName($tag_name);
+		
+		if (strlen($tag_name) > 0) {
+			$colon_pos = strpos($tag_name, ':');
+			
+			if ($colon_pos > 0) {
+				
+				$namespace = substr($tag_name, 0, $colon_pos);
+				$tag_name = substr($tag_name, $colon_pos+1);
+				
+				$this->setNamespace($namespace);
+				
+			}
+			
+			$this->setTagName($tag_name);
+		}
+		
 		if (strlen($data) > 0) $this->setData($data);
 		$this->setParams($params);
 	}
-	
 	/**
 	 * Allow object to be serialized without "parent" which can can be reset once the object is woken up via __wakeup()
 	 * @return array the properties that will be serialized
@@ -129,6 +146,9 @@ class CWI_XML_Traversal {
 	}
 	function getParent($path='') { return $this->parent; }
 	
+	/**
+	 * Retrieves all data ("text") from this node and all child nodes
+	 **/
 	function getData($path=null) {
 		$children = $this->getChildren();
 		$data = '';
@@ -151,12 +171,27 @@ class CWI_XML_Traversal {
 				} else {
 					return $data->getData();
 				}*/
-				return html_entity_decode($data->getData());
+				#return html_entity_decode($data->getData());
+				return $data->getData();
 			} else {
 				return false;
 			}
 		}
 	}
+	/**
+	 * Retrieves all data ("text") nodes that are direct children of this node
+	 **/
+	function getDataNodes() {
+		$children = $this->getChildren();
+		$data_children = array();
+		foreach($children as $child) {
+			if (is_object($child) && (is_a($child, 'XmlData') || is_a($child, 'CWI_XML_Data'))) {
+				array_push($data_children, $child);
+			}
+		}
+		return $data_children;
+	}
+	
 	function getParam($name, $default=false) { 
 		if (isset($this->params[$name])) return $this->params[$name];
 		else return $default;
@@ -171,10 +206,12 @@ class CWI_XML_Traversal {
 	 * @param CWI_XML_Traversal $xml_traversal_obj a child to be appended
 	 * @return void
 	 */
-	function addChild($xml_traversal_obj, $add_to_top=false) {
+	function addChild($xml_traversal_obj, $attach_parent=true, $add_to_top=false) {
 		// Make the parent of the child object $this object
 		if (is_object($xml_traversal_obj) && (is_a($xml_traversal_obj, 'XmlTraversal') || is_a($xml_traversal_obj, 'CWI_XML_Traversal') )) {
-			$xml_traversal_obj->setParent($this);
+			if ($attach_parent) {
+				$xml_traversal_obj->setParent($this);
+			}
 		}
 		// Add the child to the children stack
 		if ($add_to_top) {
@@ -183,8 +220,8 @@ class CWI_XML_Traversal {
 			array_push($this->children, $xml_traversal_obj);
 		}
 	}
-	function addChildToTop($xml_traversal_obj) {
-		$this->addChild($xml_traversal_obj, true);
+	function addChildToTop($xml_traversal_obj, $attach_parent=true) {
+		$this->addChild($xml_traversal_obj, $attach_parent, true);
 	}
 	
 	function setChildren($children) {
@@ -194,7 +231,7 @@ class CWI_XML_Traversal {
 		array_splice($this->children, $child_index, 1, array());
 	}
 	function setParent($parent_xml_traversal_obj) {
-		$this->parent = $parent_xml_traversal_obj;
+		$this->parent = &$parent_xml_traversal_obj;
 	}
 	function removeParent() {
 		$this->parent = null;
@@ -429,7 +466,9 @@ getPath('child') => CWI_XML_Traversal('child')
 				 */
 				if ($check_namespace) {
 					$temp_obj = array();
-					foreach($return_obj as $element) {
+					
+					#foreach($return_obj as $element) {
+					foreach($children_by_name as $element) {
 						if ($element->getNamespace() == $required_namespace) {
 							array_push($temp_obj, $element);
 						}
@@ -545,6 +584,8 @@ getPath('child') => CWI_XML_Traversal('child')
 			for ($x=0; $x < $indent_size; $x++) $output .= ' ';
 			
 		}
+		$namespace = $this->getNamespace();
+		if (!empty($namespace)) $output .= $namespace . ':';
 		$output .= $this->getTagName();
 		$params = $this->getParams();
 		if (count($params) > 0) {
@@ -562,6 +603,9 @@ getPath('child') => CWI_XML_Traversal('child')
 		foreach($children as $child) {
 			if (is_a($child, 'CWI_XML_Traversal')) {
 				$output .= $child->debug($indent_size, $level+1);				
+			} else if (is_a($child, 'CWI_XML_Data')) {
+				for ($i=0; $i <= $level; $i++) for ($x=0; $x < $indent_size; $x++) $output .= ' ';
+				$output .= '<span style="color:#999;">[CWI_XML_Data Node]</span>' . "\r\n";
 			}
 		}
 		return $output;
@@ -578,7 +622,8 @@ class CWI_XML_Data {
 	private $data;
 	function __construct($data) { $this->data = $data; }
 	function getData() { return $this->data; }
-	function render() { return $this->getData(); }
+	//function render() { return $this->getData(); }
+	function render() { return htmlentities($this->getData()); }
 }
 class XmlData extends CWI_XML_Data {} // Alias for CWI_XML_Data to keep backwords compatibility
 
@@ -600,7 +645,7 @@ class CWI_XML_Tag {
 		$this->setParams($params);
 		$this->setType($type);
 	}
-	function render() {
+	public function render() {
 		$xml_tag = '<';
 		// Close Tag
 		if (strtolower($this->type) == 'close') $xml_tag .= '/';
@@ -613,7 +658,8 @@ class CWI_XML_Tag {
 		
 		if (strtolower($this->type) != 'close' && count($this->params)) {
 			foreach($this->params as $aname=>$avalue) {
-				$xml_tag .= ' ' . $aname . '="' . str_replace('"', '&quot;', $avalue) . '"';
+				#$xml_tag .= ' ' . $aname . '="' . str_replace('"', '&quot;', $avalue) . '"';
+				$xml_tag .= ' ' . $aname . '="' . htmlentities($avalue) . '"';
 			}
 		}
 		
@@ -623,6 +669,7 @@ class CWI_XML_Tag {
 		return $xml_tag;
 	}
 	public static function parseTag($tag_text) { // Returns a new instance of CWI_XML_Tag
+
 		$inner_tag_start = 1;
 		$inner_tag_length = strlen($tag_text) - 2;
 
@@ -652,10 +699,11 @@ class CWI_XML_Tag {
 			$tag_obj = new CWI_XML_Tag();
 			$tag_obj->setType($tag_type);
 		} else {
+
 			$tag_text = trim(substr($tag_text, $inner_tag_start, $inner_tag_length));
-	
+
 			$params = explode(' ', $tag_text, 2);
-	
+
 			if (strpos($params[0], ':') && $tag_type != CWI_XML_Tag::TYPE_INSTRUCTION) {//$tag_type != 'PHP') {
 				list($tag_namespace, $tag_name) = explode(':', $params[0]);
 			} else {
@@ -667,6 +715,10 @@ class CWI_XML_Tag {
 			} else {
 				$params = '';
 			}
+			
+			// Double check that tag name and namespace are trimmed
+			$tag_name = trim($tag_name);
+			$tag_namespace = trim($tag_namespace);
 			
 			$tag_params = array();
 			preg_match_all('/([a-zA-Z0-9_-]+)="(.*?)"/', $params, $search_params);
@@ -687,18 +739,18 @@ class CWI_XML_Tag {
 		// Return Instatiated Object
 		return $tag_obj;
 	}
-	function getName() { return $this->name; }
-	function getNamespace() { return $this->namespace; }
-	function getParams() { return $this->params; }
-	function getFullName() {
+	public function getName() { return $this->name; }
+	public function getNamespace() { return $this->namespace; }
+	public function getParams() { return $this->params; }
+	public function getFullName() {
 		$name = '';
 		if (strlen($this->getNamespace()) > 0) $name = $this->getNamespace() . ':';
 		$name .= $this->getName();
 	}
-	function getType() { return $this->type; }
-	function getParam($name) { if (isset($this->params[$name])) return $this->params[$name]; else return false; }
+	public function getType() { return $this->type; }
+	public function getParam($name) { if (isset($this->params[$name])) return $this->params[$name]; else return false; }
 	
-	function setName($name) {
+	public function setName($name) {
 		$parts = explode(':', $name, 2);
 		if (count($parts) == 2) {
 			$this->setNamespace($parts[0]);
@@ -706,10 +758,10 @@ class CWI_XML_Tag {
 		}
 		$this->name = $name;
 	}
-	function setNamespace($namespace) { $this->namespace = $namespace; }
-	function setParam($name, $value) { $this->params[$name] = $value; }
-	function setParams($params=array()) { $this->params = $params; }
-	function setType($type) { $this->type = $type; }
+	public function setNamespace($namespace) { $this->namespace = $namespace; }
+	public function setParam($name, $value) { $this->params[$name] = $value; }
+	public function setParams($params=array()) { $this->params = $params; }
+	public function setType($type) { $this->type = $type; }
 }
 class XmlTag extends CWI_XML_Tag {} // Alias for CWI_XML_Tag to keep backwards compatibility
 

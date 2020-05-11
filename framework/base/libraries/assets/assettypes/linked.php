@@ -5,6 +5,6 @@
  * Asset type for linked assets such as PDFs
  */
 FrameworkManager::loadLibrary('assets.asset');
-class CWI_ASSET_LinkedAsset extends CWI_ASSET_Asset {}
+class CWI_ASSETS_LinkedAsset extends CWI_ASSETS_Asset {}
 
 ?>

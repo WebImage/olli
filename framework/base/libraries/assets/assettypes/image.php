@@ -6,7 +6,7 @@
  */
 FrameworkManager::loadLibrary('html.form.fileupload');
 FrameworkManager::loadLibrary('assets.asset');
-class CWI_ASSET_ImageAsset extends CWI_ASSET_Asset {
+class CWI_ASSETS_ImageAsset extends CWI_ASSETS_Asset {
 	function renderHtml() {
 		$template = '<img src="%s" width="%s" height="%s" border="0" assetId="%s" />';
 		return sprintf($template, $this->getWebFilePath(), $this->getProperty('width'), $this->getProperty('height'), $this->getId());
