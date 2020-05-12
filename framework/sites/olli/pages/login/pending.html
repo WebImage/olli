@@ -1,0 +1,79 @@
+<@Page masterPageFile="~/templates/plain.tpl">
+
+<cms:Content placeHolderId="ph_main">
+
+	<div style="font-size: 2em; margin-top: 30px; text-align: center;">
+		Please do not close this page
+	</div>
+
+	<div style="padding: 30px;">
+	<p>We sent you a message via <?= $method ?>. Please <?php if ($method == 'email'): ?> click the link in that email or <?php endif ?> enter the code from the message into the box below.  This will automatically log you in.</p>
+	</div>
+	<div class="panel" style="width: 200px; margin: 20px auto; ">
+		<div class="panel-heading">
+			<div class="panel-title">Code</div>
+		</div>
+		<div class="panel-body">
+			<div id="validation-error" style="color: red;"></div>
+            <div id="validating-code" style="display: none;">
+                Validating...
+            </div>
+            <div id="entering-code">
+                <input type="text" class="input" id="code" style="width: 100%;"/>
+                <p><input type="submit" class="btn" value="Validate" onclick="validateCode(); return false;" /></p>
+            </div>
+
+		</div>
+	</div>
+
+    <script type="text/javascript">
+        var isChecking = false;
+        var timer = null;
+		function validateCode() {
+            $('#validation-error').text('');
+            $('#validating-code').text('Validating...').show();
+            $('#entering-code').hide();
+            isChecking = true;
+            jQuery.get('/login/activate.html?type=ajax&code=' + document.getElementById('code').value + '&email=<?= urlencode($email) ?>&phone=<?= urlencode($phone) ?>', function(response) {
+                if (response.success) {
+                    $('#validating-code').text('Success');
+                    setTimeout(function() {
+                        window.location.href='<?= $goto ?>';
+                    }, 1000);
+                } else {
+                    isChecking = false;
+                    $('#validation-error').text(response.error);
+                    $('#validating-code').hide();
+                    $('#entering-code').show();
+                }
+            });
+		}
+		$(document).ready(function() {
+		    function checkStatus() {
+		        if (isChecking) return;
+		        isChecking = true;
+		        jQuery.get('/login/pending.html?action=<?= ACTION_CHECKSTATUS ?>', function(response) {
+		            isChecking = false;
+                    if (response.success === true) {
+                        clearInterval(timer);
+                        window.location.href = '<?= $goto ?>';
+                    } else {
+                        if (response.reason == 'pending-activation') return;
+
+                        clearInterval(timer);
+
+                        if (response.reason == 'invalid') {
+                            alert('Sorry, but this appears to be an invalid request.  Please try to login again.');
+                        } else if (response.reason == 'no-users') {
+                            alert('Unable to locate account.  Please try logging in again');
+                        } else if (response.reason == 'code-expired') {
+                            alert('Sorry, the login request has expired.  Please try logging in again');
+                        }
+                        window.location.href = '/login';
+                    }
+				});
+			}
+			timer = setInterval(checkStatus, 2000);
+		});
+	</script>
+</cms:Content>

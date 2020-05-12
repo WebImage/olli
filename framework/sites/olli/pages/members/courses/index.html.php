@@ -1,6 +1,6 @@
 <?php
 
-if (!$user = Membership::getUser()) Page::redirect('../index.html');
+if (!$user = Membership::getUser()) Page::redirect('/login.html?returnpath=' . Page::getCurrentPageRequest()->getRequestedUrl());
 
 // Load logic
 FrameworkManager::loadLogic('coursemember');

@@ -1,0 +1,11 @@
+<@Page masterPageFile="~/templates/plain.tpl">
+
+<cms:Content placeHolderId="ph_main">
+
+    <?php if ($user = Membership::getUser() && !ErrorManager::anyDisplayErrors()): ?>
+		<div style="padding: 30px;">
+			<p>Congratulations!  You are now logged in.  If you left the original window open then you can safely close this page.</p>
+			<p><a href="/members/">Member Home</a></p>
+		</div>
+    <?php endif; ?>
+</cms:Content>

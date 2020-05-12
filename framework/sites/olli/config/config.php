@@ -3,6 +3,7 @@
 		'general' => [
 			'STORE_USE_SECURE_CHECKOUT' => 'false',
 			'EMAIL_GIFT_MEMBERSHIP_NOTIFICATION' => 'mcrompton@csumb.edu',
+			'EMAIL_FROM' => 'no-reply@olli.csumb.edu',
 			'ENABLE_PAGE_STATS' => 'false',
 			'DIR_FS_FRAMEWORK_APP' => __DIR__ . '/../',
 			'DIR_WS_ASSETS' => '/assets/olli/',

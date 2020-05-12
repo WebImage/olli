@@ -1,0 +1,33 @@
+<@Page masterPageFile="~/templates/shell.tpl">
+
+<cms:Content placeHolderId="ph_shell_main">
+	<form method="post" style="margin: 0; padding: 20px;">
+		<script type="text/javascript">
+
+		</script>
+
+		<?php /*
+ 		<div style="margin: 30px 0;">
+			<h2>By Phone</h2>
+			<p>Enter your phone number to receive a login code</p>
+			Phone: <input type="text" name="phone"/>
+			<input type="submit" value="Log In"/>
+			<br/>
+			<span style="color: #999;font-style: italic; ">* Standard text messaging rates apply</span>
+		</div>
+ 		*/ ?>
+
+        <div class="panel">
+			<div class="panel-heading"><div class="panel-title">Email Login</div></div>
+			<div class="panel-body text-center">
+				<p>Enter your email to receive a login link</p>
+				<cms:Input type="text" id="email" class="input" size="40" />
+				<p><input type="submit" value="Send Link" class="btn"/></p>
+			</div>
+		</div>
+
+		<div style="margin: 30px 0; border-top: 1px solid #ccc; padding-top: 10px;">
+			Want to login with your email and password instead?  <a href="/login.html?usepassword=true">Login here</a>.
+		</div>
+	</form>
+</cms:Content>

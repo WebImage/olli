@@ -41,4 +41,21 @@ if (Page::isPostBack()) {
 
 	$return_path = Page::get('returnpath');
 	if ($return_path) Page::redirect($return_path);
+} else {
+	if (Page::get('usepassword')) SessionManager::set('use-password', Page::get('usepassword') == 'true');
+
+	$goto = ConfigurationManager::get('DIR_WS_HOME') . 'members/';
+
+	if ($return_path = Page::get('returnpath')) {
+		$goto = $return_path;
+	} else if ($return_path = SessionManager::get('returnpath')) {
+		$goto = $return_path;
+		SessionManager::del('returnpath');
+	} else {
+		if ($start_page = Roles::getStartPage()) $goto = $start_page;
+		else if (Roles::isUserInRole('AdmBase')) $goto = ConfigurationManager::get('DIR_WS_ADMIN');
+	}
+
+	// Prevent user from using this unless they have opted to not use the new /login/ interface
+	if (!SessionManager::get('use-password')) Page::redirect('/login/?returnpath=' . urlencode($goto));
 }
