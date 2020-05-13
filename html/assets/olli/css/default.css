@@ -375,9 +375,7 @@ div .error .errordesc {
 	padding: 5px 10px;
 }
 
-.panel-title {
-
-}
+.panel-title {}
 
 .panel-body {
 	padding: 20px;
