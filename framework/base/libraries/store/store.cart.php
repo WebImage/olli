@@ -88,12 +88,18 @@ class ShoppingCart {
 		if (empty($this->_membershipId)) return false;
 		else return $this->_membershipId;
 	}
+
 	function setMembershipId($membership_id) { $this->_membershipId = $membership_id; }
-	
+
+	public function removeCartItemById($id) {
+		$this->_cartItems = array_filter($this->_cartItems, function(ShoppingCartItem $item) use ($id) {
+			return $item->getId() != $id;
+		});
+	}
 }
 
 class ShoppingCartItemFactory {
-	function createShoppingCartItemFromCartStruct($cart_struct) {
+	public static function createShoppingCartItemFromCartStruct($cart_struct) {
 
 		FrameworkManager::loadLogic('discount');
 		FrameworkManager::loadLogic('product');
@@ -197,6 +203,10 @@ class ShoppingCartItem {
 	}
 	
 	function getQuantity() { return $this->_quantity; }
+
+	/**
+	 * @return SkuBase
+	 */
 	function getSku() { return $this->_sku; }
 	function getProduct() { return $this->_product; }
 	
@@ -262,6 +272,11 @@ class ShoppingCartItem {
 	*/
 	function anyErrors() {
 	}
+
+	public function isValid() {
+		return true;
+	}
+
 	function onPreAddToCart() { return true; } // Occurs just prior to an item actually being added to the user's cart to determine whether this action is allowed
 	function onPreCheckout() { return true; } // Occurs just prior to checkout to ensure that this item is still valid in the shopping cart
 	

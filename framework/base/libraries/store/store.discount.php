@@ -357,8 +357,8 @@ class Discount {
 }
 
 class DiscountManager {
-	function calculateShippingDiscount($cache, $order_shipment, $quantity, $sub_order) {}
-	function getDiscount($items, $current_item) {
+	public static function calculateShippingDiscount($cache, $order_shipment, $quantity, $sub_order) {}
+	public static function getDiscount($items, $current_item) {
 		
 		$discount_amount = 0;
 		$num2 = 0;
@@ -383,7 +383,7 @@ class DiscountManager {
 		echo (($discount_amount + $num2) * $current_item->getQuantity());
 		return (($discount_amount + $num2) * $current_item->getQuantity());
 	}
-	function getDiscounts($items, $current_item) {
+	public static function getDiscounts($items, $current_item) {
 		
 		$sku = $current_item->getSku();
 
@@ -461,8 +461,8 @@ class DiscountManager {
 
 		return $list;
 	}
-	
-	function getOrderDiscount($quantity, $total, $cache=false) {
+
+	public static function getOrderDiscount($quantity, $total, $cache=false) {
 		
 		$total_discount = 0;
 		$order_discounts = DiscountManager::getOrderDiscounts($cache);
@@ -478,8 +478,8 @@ class DiscountManager {
 
 		return $total_discount;
  	}
-	
-	function getOrderDiscounts($cache=false) {
+
+	public static function getOrderDiscounts($cache=false) {
 
 		$list = new Collection();
 
@@ -498,7 +498,7 @@ class DiscountManager {
 	}
 
 
-	function getPercentage($sum, $percentage, $round) {}
+	public static function getPercentage($sum, $percentage, $round) {}
 }
 
 ?>

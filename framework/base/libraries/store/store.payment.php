@@ -317,14 +317,14 @@ class PaymentOption {
 
 class PaymentManager {
 
-	function getPaymentOptionByPaymentOptionId($payment_option_id) {
+	public static function getPaymentOptionByPaymentOptionId($payment_option_id) {
 		FrameworkManager::loadLogic('paymentoption');
 		$payment_option_struct = PaymentOptionLogic::getPaymentOptionById($payment_option_id);
 		return PaymentManager::getPaymentOption($payment_option_struct);
 	}
 	
-	#function getPaymentOption($payment_option_struct, $order=null) {
-	function getPaymentOption($payment_option_struct) {
+	#public static function getPaymentOption($payment_option_struct, $order=null) {
+	public static function getPaymentOption($payment_option_struct) {
 		
 		if (is_object($payment_option_struct)) {
 			$file_key	= $payment_option_struct->file_key;
@@ -362,7 +362,7 @@ class PaymentManager {
 	}
 	
 	#function getPaymentOptionFromFileKey($payment_gateway_key, $order=null) {
-	function getPaymentOptionFromFileKey($payment_gateway_key) {
+	public static function getPaymentOptionFromFileKey($payment_gateway_key) {
 		FrameworkManager::loadLogic('paymentoption');
 		
 		if ($payment_option_struct = PaymentOptionLogic::getPaymentOptionByFileKey($payment_gateway_key)) {
@@ -372,8 +372,8 @@ class PaymentManager {
 
 		return false;
 	}
-	
-	function getPaymentGateway($payment_option) { // $payment_option = PaymentOption
+
+	public static function getPaymentGateway($payment_option) { // $payment_option = PaymentOption
 	
 		if ($payment_option_struct = $payment_option->getPaymentOption()) {
 			
@@ -402,5 +402,3 @@ class PaymentManager {
 	}
 	
 }
-
-?>

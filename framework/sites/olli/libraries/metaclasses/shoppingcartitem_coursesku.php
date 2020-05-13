@@ -29,7 +29,7 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 			
 			$return = new stdClass();
 			$return->num_free_courses = 0;
-			$return->is_member = false;
+			$is_member = false;
 			
 			#######################
 			/**
@@ -357,6 +357,24 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 		return $return_course_items;
 	}
 
-}
+	/**
+	 * Only allow a single course to be in the cart at a time
+	 * @return bool
+	 */
+	public function isValid()
+	{
+		$sku = $this->getSku();
 
-?>
+		$matches = array_map(
+			function(ShoppingCartItem $item) {
+				return $item->getId();
+			},
+			array_filter($this->getShoppingCart()->getCartItems(), function(ShoppingCartItem $item) use ($sku) {
+				return $item->getSku()->getId() == $sku->getId();
+			})
+		);
+
+		// This is valid if it is the only copy of the course in the cart OR it is the first one listed (all others would be removed)
+		return count($matches) == 1 || array_search($this->getId(), $matches) == 0;
+	}
+}
