@@ -115,6 +115,7 @@ class AssetManagerLogic {
 		FrameworkManager::loadDAO('asset');
 		$asset_dao = new AssetDAO();
 		if (strlen($asset_struct->manageable) == 0) $asset_struct->manageable = 0;
+		if (strlen($asset_struct->parent_id) == 0) $asset_struct->parent_id = 0;
 		return $asset_dao->save($asset_struct);
 	}
 	
