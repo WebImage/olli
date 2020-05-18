@@ -1,5 +1,7 @@
 <?php
 
+include('global.php');
+
 /**
 
 assets
@@ -311,7 +313,7 @@ $js_folder_template = '<a class="folder-box pull-left" href="#" id="folder-<Data
 ';
 
 $js_asset_template = '<div class="asset-box pull-left" data-id="<Data field="id" />">
-	<a href="#" class="image">
+	<a href="#" class="image" onClick="insertImage(\'<Data field="id" />\', \'<Data field="file_src" />\', \'<Data field="width" />\', \'<Data field="height" />\');return false;">
 		<img src="<Data field="thumbnail_image" />" width="<Data field="thumbnail_width" />" border="0" alt="<Data field="original_file_name" />" class="preview"  style="width:<Data field="thumbnail_width" />px;margin:0 auto;" />
 	</a>
 	<div class="thumbnail-info">
