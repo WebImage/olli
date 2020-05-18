@@ -64,7 +64,7 @@ class DatabaseRequestHandler extends AbstractRequestHandler {
 	
 	protected function getControls() {
 		$control_args = new GetControlsArgs();
-
+		
 		$rs_controls = PageControlLogic::getControlsByPageIdOrTemplateId($this->pageStruct->id, $this->pageStruct->template_id);
 		
 		while ($control = $rs_controls->getNext()) {
@@ -95,10 +95,10 @@ class DatabaseRequestHandler extends AbstractRequestHandler {
 			//eval( Page::getAttachInitCode() );
 			
 			$db_controls = $this->getControls();
-
+			
 			while ($get_controls = $db_controls->getNext()) {
 				
-				$control = PageControlLogic::buildControlByPageControl($get_controls);
+				$control = PageControlLogic::buildControlByPageControlId($get_controls);
 
 				/*
 				if ($parent_control = Page::getControlById($get_controls->placeholder)) {

@@ -8,7 +8,7 @@
  * @version 1.0 (10/01/2007), Athena_v1.0
  */
 class SiteStruct {
-	var $company_id, $created, $created_by, $domain, $environment, $id, $is_remote, $key, $name, $updated, $updated_by;
+	var $company_id, $created, $created_by, $domain, $enable, $environment, $id, $is_remote, $key, $name, $parent_id, $updated, $updated_by;
 	var $company_name; // Most likely from CRM
 }
 

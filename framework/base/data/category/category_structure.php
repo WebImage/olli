@@ -8,7 +8,7 @@
  * @version 1.0 (10/01/2007), Athena_v1.0
  */
 class CategoryStruct {
-	var $created, $created_by, $description, $enable, $id, $is_inherited, $items_per_page, $meta_class_id, $name, $page_url, $parent_id, $site_id, $sortorder, $template_id, $type_id, $updated, $updated_by;
+	var $created, $created_by, $description, $enable, $id, $is_inherited, $items_per_page, $meta_class_id, $name, $page_url, $parent_id, $sortorder, $template_id, $type_id, $updated, $updated_by;
 };
 
 ?>

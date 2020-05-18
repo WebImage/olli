@@ -10,7 +10,7 @@
  */
 
 class PermissionStruct {
-	var $created, $created_by, $permission, $site_id, $updated, $updated_by;
+	var $created, $created_by, $description, $permission, $updated, $updated_by;
 }
 
 ?>

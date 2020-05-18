@@ -10,7 +10,7 @@
  */
 
 class PluginStruct {
-	var $created, $created_by, $enable, $friendly_name, $name, $site_id, $updated, $updated_by, $version;
+	var $created, $created_by, $enable, $file_src, $friendly_name, $name, $path, $updated, $updated_by, $version;
 	var $in_database, $in_system;
 }
 

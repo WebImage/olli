@@ -22,7 +22,7 @@ class TemplateDAO extends DataAccessObject {
 	
 	function getTemplates($type) {
 		$sql = "
-			SELECT file_src, id, name, `type`
+			SELECT created, created_by, file_contents, file_src, id, name, sortorder, `type`
 			FROM `" . $this->tableName . "`
 			WHERE `type` = '" . $this->safeString($type) . "'";
 		return $this->selectQuery($sql);
@@ -30,7 +30,7 @@ class TemplateDAO extends DataAccessObject {
 	
 	function getAllTemplates() {
 		$sql = "
-			SELECT file_src, id, name, `type`
+			SELECT created, created_by, file_contents, file_src, id, name, sortorder, `type`
 			FROM `" . $this->tableName . "`
 			ORDER BY `type`";
 		return $this->selectQuery($sql);
@@ -39,7 +39,7 @@ class TemplateDAO extends DataAccessObject {
 	function getObjectTemplatesByTypeAndObjectId($type, $object_id, $object_tag=null) {
 		$sql = "
 			SELECT
-				t.file_src, t.id, t.name, t.`type`,
+				t.created, t.created_by, t.file_contents, t.file_src, t.id, t.name, t.sortorder, t.`type`,
 				ot.locale, ot.profile, ot.object_id
 			FROM `" . $this->tableName . "` t
 				INNER JOIN `" . DatabaseManager::getTable('object_templates') . "` ot ON ot.template_id = t.id

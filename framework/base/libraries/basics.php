@@ -14,7 +14,7 @@
 function handle_autoload_core_classes($class_name) {
 
 	$class_lower = strtolower($class_name);
-
+	
 	switch ($class_lower) {
 		case 'abstractrequesthandler':
 		case 'collection':

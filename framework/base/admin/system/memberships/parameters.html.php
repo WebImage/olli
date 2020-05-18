@@ -67,11 +67,11 @@ if (Page::isPostBack()) {
 	}
 	
 } else {
-
+	
 	if ($key = Page::get('key')) {
 		
 		if ($parameter_struct = ParameterLogic::getParameterByTypeAndKey('Membership', $key)) {
-
+			
 			$config = ConfigDictionary::createFromString($parameter_struct->config);
 		
 			if ($limit_roles = $config->get('limitRoles')) {

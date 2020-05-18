@@ -9,7 +9,7 @@
  *
  */
 class MembershipStruct {
-	var $approved, $approved_by, $comment, $created, $created_by, $email, $enable, $failed_login_attempts, $id, $last_activity, $last_login, $last_password_changed, $login_key, $password, $password_answer, $password_question, $site_id, $updated, $updated_by, $username, $verify_key, $visitor_id;
+	var $approved, $approved_by, $central_login_id, $comment, $created, $created_by, $email, $enable, $failed_login_attempts, $id, $last_activity, $last_login, $last_password_changed, $login_key, $password, $password_answer, $password_question, $updated, $updated_by, $username, $verify_key, $visitor_id;
 }
 
 ?>

@@ -94,7 +94,7 @@ class CWI_HTML_FORM_FileUpload {
 				$this->populateInfo();
 				return true;
 			} else {
-				$this->setError('Unable to transfer uploaded file');
+				$this->setError('Unable to transfer uploaded file: ' . $new_fs_file_location);
 				return false;
 			}
 		} else {

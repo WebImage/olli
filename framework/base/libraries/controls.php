@@ -1141,6 +1141,7 @@ class ControlManager implements \WebImage\ServiceManager\IServiceManagerAware {
 		while ($control = $root_controls->getNext()) {
 			$output .= $control->render();
 		}
+		
 		return $output;
 			
 	}

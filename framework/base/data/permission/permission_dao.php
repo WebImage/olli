@@ -14,7 +14,7 @@ FrameworkManager::loadStruct('permission');
 
 class PermissionDAO extends DataAccessObject {
 	var $modelName = 'PermissionStruct';
-	var $updateFields = array('created','created_by','site_id','updated','updated_by');
+	var $updateFields = array('created','created_by','description','updated','updated_by');
 	var $primaryKey = 'permission';
 	
 	function __construct() {

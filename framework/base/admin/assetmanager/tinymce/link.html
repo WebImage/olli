@@ -8,10 +8,11 @@
 	<script type="text/javascript" src="<?php echo ConfigurationManager::get('DIR_WS_GASSETS_JS') ?>tinymce/utils/validate.js"></script>
 	<script type="text/javascript" src="<?php echo ConfigurationManager::get('DIR_WS_GASSETS_JS') ?>tinymce/themes/advanced/js/link.js"></script>
 	<script type="text/javascript" langauge="javascript">
-		function assetManagerInsertImage(asset_id, asset_src, asset_width, asset_height) {
+		/*function assetManagerInsertImage(asset_id, asset_src, asset_width, asset_height) {*/
+		function assetManagerInsertImage(asset) {
 			//alert(asset_src);
 			//document.getElementById('asset_id').value = asset_id;
-			document.getElementById('href').value = asset_src;
+			document.getElementById('href').value = asset.getFileSrc();
 			//document.getElementById('width').value = asset_width;
 			//document.getElementById('height').value = asset_height;
 			
@@ -29,7 +30,7 @@
 	<div class="tabs">
 		<ul>
 			<li id="general_tab" class="current"><span><a href="javascript:mcTabs.displayTab('general_tab','general_panel');" onmousedown="return false;">{#advanced_dlg.link_title}</a></span></li>
-			<li id="general_tab2"><span><a href="#" onclick="window.open('<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>assetmanager/?type=0&callback='+escape('window.opener.assetManagerInsertImage(asset_id, asset_src, asset_width, asset_height)'), 'assetmanager', 'width=740,height=400,scrollbars=1,resizeable=1');return false;">Asset Manager</a></span></li>
+			<li id="general_tab2"><span><a href="#" onclick="window.open('<?php echo ConfigurationManager::get('DIR_WS_ADMIN') ?>assetmanager/?type=0&callback='+escape('window.opener.assetManagerInsertImage'), 'assetmanager', 'width=740,height=400,scrollbars=1,resizeable=1');return false;">Asset Manager</a></span></li>
 		</ul>
 	</div>
 
@@ -63,7 +64,7 @@
 				</tr>
 				<tr>
 					<td><label for="class_list">{#class_name}</label></td>
-					<td><select id="class_list" name="class_list"></select></td>
+					<td><input id="class_list" name="class_list"></select></td>
 				</tr>
 			</table>
 		</div>

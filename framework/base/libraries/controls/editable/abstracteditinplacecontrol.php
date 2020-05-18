@@ -564,7 +564,7 @@ abstract class CWI_CONTROLS_EDITABLE_AbstractEditInPlaceControl extends CWI_CONT
 						
 						#$output .= '<div class="editable-control-bar" style="background-color:#bfdff0;padding:8px;"><!--Content Section -->';
 		
-								#$output .= '<a href="' . ConfigurationManager::get('DIR_WS_ADMIN') .'pagecontrols/edit.html?pagecontrolid=' . $this->getPageControlWrapper()->getPageControlId() . '" class="button"><span>Edit Content</span></a>';
+								#$output .= '<a href="' . ConfigurationManager::get('DIR_WS_ADMIN') .'pagecontrols/edit.html?pagecontrolid=' . $this->getPageControlWrapper()->getFormPageControlId() . '" class="button"><span>Edit Content</span></a>';
 								#$output .= '<a href="#" onclick="' . $this->getOuterId().'.removePageControl();return false;"><img src="' . ConfigurationManager::get('DIR_WS_ADMIN_ASSETS_IMG') . 'icons/i_delete.gif" width="16" height="16" border="0" alt="Delete" /></a>';
 		
 							

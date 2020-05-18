@@ -21,16 +21,26 @@ if (Page::isPostBack()) {
 	if (empty($site_struct->domain)) ErrorManager::addError('Domain is required.');
 	if (empty($site_struct->environment)) ErrorManager::addError('Environment is required.');
 	if (empty($site_struct->key)) ErrorManager::addError('Key is required.');
-	else $site_struct->key = strtoupper($site_struct->key);
+	else $site_struct->key = strtolower($site_struct->key);
 	if (strlen($site_struct->is_remote) == 0) $site_struct->is_remote = 0;
 	
 	// Models should only be installed if table prefix is specified
 	$install_models = false;
 	
-	// If table_prefix is defined, check that all of the required directories are in place.
-	if (!ErrorManager::anyDisplayErrors() && $table_prefix = Page::get('table_prefix')) {
+	$create_www_alias = false;
+	
+/* Replaced by $site_struct->key: 	// If table_prefix is defined, check that all of the required directories are in place. */
+#	if (!ErrorManager::anyDisplayErrors() && $table_prefix = Page::get('table_prefix')) {
+	if (!ErrorManager::anyDisplayErrors() && !empty($site_struct->key)) {
+		
+		$site_struct->domain = strtolower($site_struct->domain);
+		
+		$table_prefix = $site_struct->key . '_';
 		if (!is_writable($dir_fs_sites)) ErrorManager::addError('The sites directory (' . $dir_fs_sites . ') is not writable.');
 		else {
+			
+			$create_www_alias = (count(explode('.', $site_struct->domain)) == 2);
+			
 			$xml_config = new CWI_XML_Traversal('config', null, array('version'=>1));
 			$xml_database = new CWI_XML_Traversal('database');
 			$xml_tables = new CWI_XML_Traversal('tables', null, array('prefix'=>$table_prefix));
@@ -46,18 +56,45 @@ if (Page::isPostBack()) {
 				#if (empty($os_user) || empty($os_group)) ErrorManager::addError('If table_prefix is specified, an OS user/group needs to be specified for the site\'s directory that will be created.');
 				
 				// Site/config directory values
-				$site_dir		= $dir_fs_sites . strtolower($site_struct->key) . '/';
+				#$site_dir		= $dir_fs_sites . strtolower($site_struct->key) . '/';
+				$site_dir		= $dir_fs_sites . $site_struct->domain . '/';
 				$config_dir		= $site_dir . 'config/';
+				$assets_dir		= $site_dir . 'assets/';
 				$config_file		= $config_dir . 'config.xml';
 				$config_contents	= $xml_config->render();
+				$tmp_dir		= $site_dir . 'tmp/';
+				$cache_dir		= $site_dir . 'tmp/cache/';
 
 				if (!file_exists($site_dir)) {
 					if (!@mkdir($site_dir,0777)) ErrorManager::addError('Could not create site directory at ' . $site_dir . '.');
 					@chmod($site_dir, 0777);
 				}
-				if (!ErrorManager::anyDisplayErrors() && !file_exists($config_dir)) {
-					if (!@mkdir($config_dir,0777,true)) ErrorManager::addError('Could not create config directory at ' . $config_dir . '.');
-					@chmod($site_dir, 0777); // Ensure the 
+				// Create symbollic linked directory for www subdomain 
+				if ($create_www_alias) {
+					$link = $dir_fs_sites . 'www.' . $site_struct->domain;
+					$symlink_result = symlink($site_dir, $link);
+					var_dump($symlink_result);
+					@chmod($link, 0777);
+				}
+				if (!ErrorManager::anyDisplayErrors()) {
+				
+					if (!file_exists($config_dir)) {
+						if (!@mkdir($config_dir,0777,true)) ErrorManager::addError('Could not create config directory at ' . $config_dir . '.');
+						@chmod($site_dir, 0770); // Ensure the 
+					}
+					
+					if (!file_exists($assets_dir)) {
+						if (!@mkdir($assets_dir, 0777, true)) ErrorManager::addError('Could not create assets directory at ' . $assets_dir . '.');
+						@chmod($assets_dir, 0775);
+					}
+					
+					// Create cache and tmp directory simultaneously
+					if (!file_exists($cache_dir)) {
+						if (!@mkdir($cache_dir, 0777, true)) ErrorManager::addError('Could not create cache directory at ' . $cache_dir . '.');
+						@chmod($cache_dir, 0777);
+						@chmod($tmp_dir, 0777);
+					}
+					
 				}
 				if (!ErrorManager::anyDisplayErrors() && !file_exists($config_file)) if (!@file_put_contents($config_file, $config_contents)) ErrorManager::addError('Could not create config file at ' . $config_file . '.');
 				
@@ -79,6 +116,20 @@ if (Page::isPostBack()) {
 		
 		$site_struct = SiteLogic::save($site_struct);
 		
+		if ($create_www_alias) {
+			
+			$www_alias = 'www.' . $site_struct->domain;
+			
+			if (!$www_alias_site_struct = SiteLogic::getSiteByDomain($www_alias)) {
+				
+				$www_alias_site_struct = clone $site_struct;
+				$www_alias_site_struct->id = null;
+				SiteLogic::save($www_alias_site_struct);
+				
+			}
+			
+		}
+		
 		$required_models = array('asset_categories', 'asset_types', 'assets', 'content', 'controls', 'membership_parameters', 'memberships', 'memberships_roles', 'page_control_assets', 'page_controls', 'page_parameters', 'pages', 'permissions', 'roles', 'roles_permissions', 'sites', 'templates', 'object_templates');
 		
 		if ($install_models) {
@@ -90,9 +141,9 @@ if (Page::isPostBack()) {
 					break;
 				}
 				
-				$table_creator = CWI_DB_TableCreatorFactory::createWithModel($model_plugin->getModel());
+				$table_creator = CWI_DB_TableCreatorFactory::createFromModel($model_plugin->getModel());
 				
-				$table_name = $table_prefix . $model_plugin->getModel()->getTableName();
+				$table_name = $table_prefix . $model_plugin->getModel()->getName();
 				
 				//not necessary: $xml_tables->addChild( new CWI_XML_Traversal('add', null, array('name'=>$model_plugin->getModel()->getTableName(), 'value'=>$model_plugin->getModel()->getTableName())) );
 				
