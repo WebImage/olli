@@ -2,10 +2,13 @@
 
 <cms:Content placeHolderId="ph_shell_main">
 	<form method="post" style="margin: 0; padding: 20px;">
-		<script type="text/javascript">
-
-		</script>
-
+		<?php if (ErrorManager::anyDisplayErrors()): ?>
+			<ul style="color: red;">
+				<?php foreach(ErrorManager::getDisplayErrors() as $error): ?>
+				<li><?= htmlentities($error) ?></li>
+				<?php endforeach; ?>
+			</ul>
+		<?php endif; ?>
 		<?php /*
  		<div style="margin: 30px 0;">
 			<h2>By Phone</h2>
@@ -22,6 +25,10 @@
 			<div class="panel-body text-center">
 				<p>Enter your email to receive a login link</p>
 				<cms:Input type="text" id="email" class="input" size="40" />
+
+				<div class="form-row">
+					<input type="checkbox" name="agree_terms" value="true"<?= (Page::get('agree_terms')=='true' ? ' checked="checked"': '') ?> /> I have read and agree to the <a href="/terms.html" target="_blank">Terms and Conditions</a>
+				</div>
 				<p><input type="submit" value="Send Link" class="btn"/></p>
 			</div>
 		</div>

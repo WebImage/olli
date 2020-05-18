@@ -47,9 +47,7 @@
 				<div class="left-nav-section">
 					<img src="<?php echo $img_path ?>tmpl/h_login.png" width="180" height="38" border="0" alt="Returning OLLI Members" /><br />
 					<div class="left-nav-section-content">
-						<cms:Login />
-                        <a href="/members/forgotusername.html">Forgot Username?</a><br />
-                        <a href="/members/forgotpassword.html">Forgot Password?</a>
+						<a href="/login/">Login</a>
 					</div>
 				</div>
 				<?php } ?>

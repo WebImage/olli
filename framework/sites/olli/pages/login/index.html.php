@@ -11,13 +11,16 @@ FrameworkManager::loadLogic('loginmembership');
 $code_sent = false;
 $code = Page::get('code');
 $email = Page::get('email');
-
+ini_set('display_errors', 1); error_reporting(E_ALL);
 if (Page::isPostBack()) {
 	$email = Page::get('email');
 	$phone = Page::get('phone');
+	$agree_terms = (Page::get('agree_terms') == 'true');
 
 	if (!empty($email) && !empty($phone)) {
 		ErrorManager::addError('You must enter an email or phone number but not both');
+	} else if (!$agree_terms) {
+		ErrorManager::addError('You must agree to the Terms and Conditions in order to continue');
 	} else {
 		if (!empty($phone)) {
 			$phone = preg_replace('/[^0-9]+/', '', $phone);
