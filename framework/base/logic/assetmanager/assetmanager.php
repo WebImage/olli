@@ -30,7 +30,7 @@ class AssetManagerLogic {
 		
 	}
 	
-	public function addSearchFolder(DAOSearch $search, $folder_id) {
+	public static function addSearchFolder(DAOSearch $search, $folder_id) {
 		
 		if ($folder_id == 0) { // Assume that any asset with a folder of zero or null belongs to a root folder
 			
@@ -58,7 +58,7 @@ class AssetManagerLogic {
 	 * @param array $variation_keys An indexed or associative array. An indexed array will cause the function to generate a db friendly column name base for the JOINed asset record/variation.  An associative array (in the format array('variation'=>'alias')) allows a table alias to be specified
 	 * @return array An associative array with the variation key as the key and a table alias base as the value, e.g. array('my-key'=>'my_key')
 	 **/
-	public function addSearchVariations(DAOSearch $search, array $variation_keys) {
+	public static function addSearchVariations(DAOSearch $search, array $variation_keys) {
 		
 		$variation_table_aliases = array();
 		
