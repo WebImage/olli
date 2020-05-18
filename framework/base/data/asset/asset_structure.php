@@ -9,7 +9,7 @@
  */
 class AssetStruct {
 	#var $asset_type_id, $caption, $category_id, $config, $created, $created_by, $description, $display_date, $file_src, $folder_id, $id, $manageable, $options, $original_file_name, $properties, $type_id, $updated, $updated_by;
-	var $caption, $category_id, $created, $created_by, $description, $enable, $file_src, $folder_id, $id, $manageable, $original_file_name, $parent_id, $properties, $updated, $updated_by, $variation_key, $version;
+	var $caption, $category_id, $created, $created_by, $description, $enable=1, $file_src, $folder_id=0, $id, $manageable, $original_file_name, $parent_id=0, $properties, $updated, $updated_by, $variation_key='', $version;
 
 	#var $height, $width; // <-- Need to be deprecated (moved to parameters/options)
 	#var $category_name; // AssetCategory
