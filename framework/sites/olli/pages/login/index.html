@@ -20,21 +20,29 @@
 		</div>
  		*/ ?>
 
-        <div class="panel">
-			<div class="panel-heading"><div class="panel-title">Email Login</div></div>
-			<div class="panel-body text-center">
-				<p>Enter your email to receive a login link</p>
-				<cms:Input type="text" id="email" class="input" size="40" />
+		<h1 class="text-center">Member log in</h1>
+		<p class="text-center">Choose an option:</p>
+		<div style="display: flex;">
+			<div class="panel" style="flex-grow: 1; flex-basis: 1px; margin-right: 20px;">
+				<div class="panel-heading"><div class="panel-title">Option #1 - No Password Required (NEW!)</div></div>
+				<div class="panel-body text-center">
+					<p>You will receive an email with a log in link:</p>
+					<cms:Input type="text" id="email" class="input" style="width: 100%; box-sizing: border-box" placeholder="Your email address" />
 
-				<div class="form-row">
-					<input type="checkbox" name="agree_terms" value="true"<?= (Page::get('agree_terms')=='true' ? ' checked="checked"': '') ?> /> I have read and agree to the <a href="/terms.html" target="_blank">Terms and Conditions</a>
+					<div class="form-row">
+						<input type="checkbox" name="agree_terms" value="true"<?= (Page::get('agree_terms')=='true' ? ' checked="checked"': '') ?> /> I have read and agree to the <a href="/terms.html" target="_blank">Terms and Conditions</a>
+					</div>
+					<p><input type="submit" value="Send Link" class="btn"/></p>
 				</div>
-				<p><input type="submit" value="Send Link" class="btn"/></p>
 			</div>
-		</div>
 
-		<div style="margin: 30px 0; border-top: 1px solid #ccc; padding-top: 10px;">
-			Want to login with your email and password instead?  <a href="/login.html?usepassword=true">Login here</a>.
+			<div class="panel" style="flex-grow: 1; flex-basis: 1px;">
+				<div class="panel-heading"><div class="panel-title">Option #2 - Password Required</div></div>
+				<div class="panel-body text-center">
+					<p>Use your email / password to log in:</p>
+					<p style="margin-top: 30px;"><a href="/login.html?usepassword=true" class="btn">Use email / password</a></p>
+				</div>
+			</div>
 		</div>
 	</form>
 </cms:Content>
