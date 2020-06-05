@@ -1,6 +1,8 @@
 <?php
 
+FrameworkManager::loadLibrary('db.daosearch');
 FrameworkManager::loadLibrary('db.datehelper');
+
 FrameworkManager::loadLogic('donation');
 
 // Get fields
@@ -54,40 +56,46 @@ $cbo_end_year->setData($rs_years);
 $rs_donations = new ResultSet();
 if (!checkdate($start_month, $start_day, $start_year)) ErrorManager::addError('The selected start date is invalid.');
 if (!checkdate($end_month, $end_day, $end_year)) ErrorManager::addError('The selected end date is invalid.');
-	
+
 if (!ErrorManager::anyDisplayErrors()) {
 	$filter_start = date('Y-m-d H:i:s', mktime(0, 0, 0, $start_month, $start_day, $start_year));
 	$filter_end = date('Y-m-d H:i:s', mktime(23, 59, 59, $end_month, $end_day, $end_year));
 
-	#$rs_donations = DonationLogic::getDonations($filter_start, $filter_end);//, Page::get('p', 1), 1);
 	$rs_donations = DonationLogic::getDonations($filter_start, $filter_end, 1, 1000000);
+	$missing_donations = DonationLogic::getMissingDonations($filter_start, $filter_end);
+
+	while ($missing_donation = $missing_donations->getNext()) {
+		ErrorManager::addError('A donation record was missing from order ' . $missing_donation->order_id . '. It has been manually injected into the report below');
+	}
+	$rs_donations->merge($missing_donations);
 
 	$dg_donations = Page::getControlById('dg_donations');
 	$dg_donations->setData($rs_donations);
-	
+
 	if (Page::get('export') == 1) {
 		$lines = array();
 		$lines[] = 'Filter Start: ' . $filter_start;
 		$lines[] = 'Filter End: ' . $filter_end;
 		$export_output = '';
 		$export_fields = array(
-			'Created'		=> 'created',
-			'FirstName'		=> 'first_name',
-			'LastName'		=> 'last_name',
-			'Phone'			=> 'phone1',
-			'IsCorporation'		=> 'is_corporation',
-			'IsAnonymous'		=> 'is_anonymous',
-			'Address1'		=> 'address1',
-			'Address2'		=> 'address2',
-			'City'			=> 'city',
-			'State'			=> 'state',
-			'Zip'			=> 'zip',
-			'TributeName'		=> 'tribute_name',
-			'TributeType'		=> 'tribute_type',
-			'TributeDescription'	=> 'tribute_description',
-			'Comments'		=> 'comments',
-			'Amount'		=> 'amount'
+			'Created'            => 'created',
+			'FirstName'          => 'first_name',
+			'LastName'           => 'last_name',
+			'Phone'              => 'phone1',
+			'IsCorporation'      => 'is_corporation',
+			'IsAnonymous'        => 'is_anonymous',
+			'Address1'           => 'address1',
+			'Address2'           => 'address2',
+			'City'               => 'city',
+			'State'              => 'state',
+			'Zip'                => 'zip',
+			'TributeName'        => 'tribute_name',
+			'TributeType'        => 'tribute_type',
+			'TributeDescription' => 'tribute_description',
+			'Comments'           => 'comments',
+			'Amount'             => 'amount'
 		);
+
 		$headers = array();
 		foreach($export_fields as $label=>$field) {
 			$headers[] = '"' . str_replace('"', '""', $label) . '"';
@@ -96,8 +104,9 @@ if (!ErrorManager::anyDisplayErrors()) {
 		
 		while ($donation = $rs_donations->getNext()) {
 			$fields = array();
-			foreach($export_fields as $label=>$field_name) {
-				$fields[] = '"' . str_replace('"', '""', $donation->$field_name). '"';
+			foreach($export_fields as $label => $field_name) {
+				$value = isset($donation->$field_name) ? $donation->$field_name : '';
+				$fields[] = '"' . str_replace('"', '""', $value). '"';
 			}
 			$lines[] = implode(',', $fields);
 		}
@@ -116,14 +125,15 @@ while ($donation = $rs_donations->getNext()) {
 	$total_donations += $donation->amount;
 	
 	$summary = array();
-	if (!empty($donation->tribute_name)) $summary[] = $donation->tribute_name;
-	if (!empty($donation->tribute_type)) $summary[] = $donation->tribute_type;
-	if (!empty($donation->tribute_description)) $summary[] = $donation->tribute_description;
+	if (isset($donation->tribute_name) && !empty($donation->tribute_name)) $summary[] = $donation->tribute_name;
+	if (isset($donation->tribute_type) && !empty($donation->tribute_type)) $summary[] = $donation->tribute_type;
+	if (isset($donation->tribute_description) && !empty($donation->tribute_description)) $summary[] = $donation->tribute_description;
 	$donation->tribute_summary = implode('<br />', $summary);
 	
 	$designations = array();
-	if ($donation->is_anonymous == 1) $designations[] = 'Anonymous';
-	if ($donation->is_corporation == 1) $designations[] = 'Corporate';
+	if (isset($donation->is_anonymous) && $donation->is_anonymous == 1) $designations[] = 'Anonymous';
+	if (isset($donation->is_corporation) && $donation->is_corporation == 1) $designations[] = 'Corporate';
+	if (!isset($donation->is_anonymous) && !isset($donation->is_corporation)) $designations[] = 'Order mismatch (manual)';
 	$donation->designations = implode(', ', $designations);
 	
 	$person = array();
@@ -139,7 +149,6 @@ while ($donation = $rs_donations->getNext()) {
 	if (!empty($donation->phone1)) $person[] = $donation->phone1;
 	
 	$donation->donor_summary = implode('<br />', $person);
-	
 }
 
 $export_link = Page::getControlById('export_link');
@@ -156,4 +165,3 @@ Page::set('start_year', $start_year);
 Page::set('end_month', $end_month);
 Page::set('end_day', $end_day);
 Page::set('end_year', $end_year);
-?>

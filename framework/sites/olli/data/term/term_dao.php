@@ -172,5 +172,15 @@ class TermDAO extends DataAccessObject {
 		}
 		return $rs_terms;
 	}
-	
+
+	function getTerms($oldest_first=true) {
+		$sql_select = "
+			SELECT *
+			FROM `" . $this->tableName . "`
+			WHERE enable = 1
+			ORDER BY term_start";
+		if (!$oldest_first) $sql_select .= " DESC";
+
+		return $this->selectQuery($sql_select, $this->modelName);
+	}
 }

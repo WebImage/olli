@@ -69,8 +69,8 @@ class CourseSkuOrderSku extends OrderSku {
 					$member_profile->lname	= $guest_last_name;
 					$member_profile->membership_id = $guest_membership_id;
 					MemberProfileLogic::save($member_profile);
-					
 				}
+
 				############
 				if (!empty($order_struct->email)) {
 					

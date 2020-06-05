@@ -1,18 +1,39 @@
 <?php
 
+FrameworkManager::loadStruct('cartparameter');
+
 class CourseSkuShoppingCartItem extends ShoppingCartItem {
 	/**
 	 * Temporarily holds membership information such as whether the user is a member or about to become a member, and how many courses they receive if they are a member
 	 */
 	private $membershipInfoCache;
-	
+
+	function getParameters()
+	{
+		$parameters = parent::getParameters();
+
+//		$credit_applied = $this->getCreditApplied();
+
+//		if ($credit_applied) {
+			$credit_param = new CartParameterStruct();
+			$credit_param->cart_id = $this->getId();
+			$credit_param->parameter = 'course_credit_id';
+			$credit_param->value = 123;
+
+			$parameters[] = $credit_param;
+//		}
+
+		return $parameters;
+	}
+
+
 	/** 
 	 * @returns Dictionary of parameters
 	 */
 	private function getCourseCartParameterDictionary($for_shopping_cart_item) {
 		$arr_parameters = $for_shopping_cart_item->getParameters();
 		$parameters = new Dictionary();
-		
+
 		foreach($arr_parameters as $parameter) {
 			$parameters->set($parameter->parameter, $parameter->value);
 		}
@@ -63,7 +84,6 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 							 * so that we can get the total number of courses registered for during the terms 
 							 * that the student is already enrolled in
 							 */
-							#$member_terms = MemberTermLogic::getMemberTermsByOrderSkuId($member_term_struct->order_sku_id);
 
 							// Iterate through current member's semesters/terms
 							#while ($member_term = $member_terms->getNext()) {
@@ -84,9 +104,7 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 												
 										// If the course counts against the membership, then decrement the number of allowed free courses by 1
 										$num_free_courses --;
-										
 									}
-									
 								}
 
 								/**
@@ -174,12 +192,41 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 			}
 			
 		}
-		
-#		echo '<pre>';
-#		print_r(get_class_methods($this));exit;
+
+		$credit_applied = $this->getCreditApplied();
+
+		if ($credit_applied) $name .= ' (credit applied: ' . $credit_applied->name . ')';
+
 		return $name;
 	}
-	
+
+	/**
+	 * @return CourseCreditStruct|void
+	 */
+	private function getCreditApplied() {
+		$mf_term_id = $this->getSku()->getMetaField('term_id');
+		if (!$mf_term_id) return;
+
+		$term_id = $mf_term_id->getValue();
+
+		$membership_id = $this->getShoppingCart()->getMembershipId();
+		if (!$membership_id) return;
+
+		$membership_info = $this->getMembershipInformation($membership_id, $term_id);
+		$is_member = $membership_info->is_member;
+		$num_free_courses = $membership_info->num_free_courses;
+
+		// Get all course skus in the cart, descending ordered by price, to see if this course should receive a discount
+		$course_items = $this->getCartCoursesByMostExpensive($is_member);
+		$course_item_ix = $this->getCourseItemIndexByMostExpensive($course_items);
+
+		$credit_ix = $course_item_ix - $num_free_courses;
+		/** @var CourseCreditStruct[] $course_credits */
+		$course_credits = CourseCreditLogic::getAvailableCredits($membership_id);
+
+		if ($credit_ix < count($course_credits)) return $course_credits[$credit_ix];
+	}
+
 	private function getUnitPriceFromCourseSku($sku, $is_member=false) {
 		$price = $sku->getPrice();
 		
@@ -232,16 +279,12 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 		 * Get the price for this course
 		 */
 		$price = $this->getUnitPriceFromCourseSku($sku);
-		/**
-		 *  Whether the user is a member - or if they are purchasing a membership
-		 */
-		$is_member = false;
-		
+
 		/**
 		 * Check if this is for a guest - courses purchased for guests do not receive purchasing member's discount
 		 */
 		$parameters = $this->getCourseCartParameterDictionary($this);
-		
+
 		if ($parameters->get('for_guest') != 1) { // Only courses not purchased for a guest are eligible for a member's free courses
 			/**
 			 * Get the term for this course
@@ -252,9 +295,6 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 	
 				$term_id = $mf_term_id->getValue();
 			
-				// Default number of free courses should be zero (0)
-				$num_free_courses = 0;
-				
 				if ($membership_id = $shopping_cart->getMembershipId()) {
 					
 					/** 
@@ -264,51 +304,53 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 					
 					$is_member = $membership_info->is_member;
 					$num_free_courses = $membership_info->num_free_courses;				
-					
+
 					// Update price to reflect free membership tuition/fees
 					if ($is_member) {
 						$price = $this->getUnitPriceFromCourseSku($sku, $is_member);
 					}
-					/**
-					 * Check if the number of free courses > 0 so that we can check if this course should receive a discount
-					 */
-					if ($num_free_courses > 0) {
-						
-						/**
-						 * Get all course skus in the cart, descending ordered by price, to see if this course should receive a discount
-						 */
-						$course_items = $this->getCartCoursesByMostExpensive($num_free_courses, $is_member);
-						
-						/**
-						 * Iterate through the most expensive course skus in the cart to see if this course is among them.  If so, apply discount
-						 */
-						foreach($course_items as $course_item) {
-							// If this cart item's ID is within the most expensive course skus in the cart, apply the discount
-							if ($this->getId() == $course_item->getId()) {
-								/**
-								 * Don't wait to continue, the price will be zero dollars
-								 */
-								return 0;
-							}
-						}
-					}
+
+					// Get all course skus in the cart, descending ordered by price, to see if this course should receive a discount
+					$course_items = $this->getCartCoursesByMostExpensive($is_member);
+					$course_item_ix = $this->getCourseItemIndexByMostExpensive($course_items);
+
+					// Check if this course is elible as a free member course
+					if ($course_item_ix < min(count($course_items), $num_free_courses)) return 0;
+
+					// Apply course credits
+//					$course_credits = CourseCreditLogic::getAvailableCredits($membership_id);
+//					if ($course_item_ix - $num_free_courses < count($course_credits)) return 0;
+					$credit_applied = $this->getCreditApplied();
+					if ($credit_applied) return 0;
 				}
-				
 			}
 		}
+
 		return $price;
+	}
+
+	/**
+	 * Get the position of this course within all cart items
+	 * @param array $course_items
+	 * @return int The index of the found item (-1 for not found)
+	 */
+	private function getCourseItemIndexByMostExpensive(array $course_items) {
+		for ($i=0, $j=count($course_items); $i < $j; $i++) {
+			if ($course_items[$i]->getId() == $this->getId()) return $i;
+		}
+
+		return -1;
 	}
 	
 	/**
 	 * Gets the most expensive items in the cart - NOT including course purchases for guests
 	 */
-	private function getCartCoursesByMostExpensive($max_results=null, $is_member=false) {
+	private function getCartCoursesByMostExpensive($is_member=false) {
 		$return_course_items = array();
-		
-	
+
 		$shopping_cart = $this->getShoppingCart();
 		$shopping_cart_items = $shopping_cart->getCartItems();
-		
+
 		foreach($shopping_cart_items as $shopping_cart_item) {
 			$sku = $shopping_cart_item->getSku();
 
@@ -316,6 +358,7 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 
 			// Check if this purchase is for a guest and exclude it from the list if so
 			$parameters = $this->getCourseCartParameterDictionary($shopping_cart_item);
+
 			if ($parameters->get('for_guest') == 1) $is_excluded = true;
 
 			// Check for coures only
@@ -350,10 +393,7 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 				}
 			}
 		}
-		/**
-		 * Trim number of results to $max_results, if necessary
-		 */
-		if (count($return_course_items) > $max_results) $return_course_items = array_slice($return_course_items, 0, $max_results);
+
 		return $return_course_items;
 	}
 

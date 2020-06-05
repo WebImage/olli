@@ -6,7 +6,23 @@
 			<cms:WrapOutput wrapClassId="panel-title">Browse Users</cms:WrapOutput>
 		</cms:WrapOutput>
 		<cms:WrapOutput wrapClassId="panel-body">
-			<table cellspacing="0" cellpadding="0" border="0" id="results-table" class="datagrid">
+            <div style="margin: 10px;">
+                <table border="0" >
+                    <tr>
+                        <td style="padding: 5px">Took course in term: </td>
+                        <td style="padding: 5px"><cms:Select id="coursetermid" onchange="delayedFilter();"/></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 5px">Membership type:</td>
+                        <td style="padding: 5px">
+							<cms:Select id="membertype" onchange="delayedFilter();"/>
+							in term
+							<cms:Select id="membertermid" onchange="delayedFilter();"/>
+						</td>
+                    </tr>
+                </table>
+            </div>
+			<table cellspacing="0" cellpadding="0" border="0" id="results-table" class="table table-striped">
 					<tr>
 						<th width="50">ID</th>
 						<th width="150">First Name</th>
@@ -16,58 +32,226 @@
 						<th>Location</th>
 						<th>Username</th>
 						<th>Email</th>
+						<th>Credits</th>
 						<th>Actions</th>
 					</tr>
 					<tr>
-						<td class="filter">&nbsp;</td>
-						<td width="150" class="filter"><input type="text" id="search_first" style="border:1px solid #767676;background-color:#fff;padding:2px;" onkeyup="checkRunFilter()" onkeydown="checkRunFilter()" style="width:100px" /></td>
-						<td width="150" class="filter"><input type="text" id="search_last" style="border:1px solid #767676;background-color:#fff;padding:2px;" onkeyup="checkRunFilter()" onkeydown="checkRunFilter()" style="width:100px" /></td>
-						<td class="filter" colspan="4">&nbsp;</td>
-						<td class="filter"><input type="text" id="search_email" style="border:1px solid #767676;background-color:#fff;padding:2px;" onkeyup="checkRunFilter()" onkeydown="checkRunFilter()" style="width:100px" /></td>
-						<td class="filter">&nbsp;</td>
+						<td class="filter"><input type="checkbox" onchange="toggleAllStudents(this);"/></td>
+						<td width="150" class="filter"><cms:Input type="text" id="search_first" style="border:1px solid #767676;background-color:#fff;padding:2px;width:100px" onkeyup="delayedFilter()" /></td>
+						<td width="150" class="filter"><cms:Input type="text" id="search_last" style="border:1px solid #767676;background-color:#fff;padding:2px;width:100px;" onkeyup="delayedFilter()" /></td>
+						<td class="filter">&nbsp;</td><!-- Age -->
+						<td class="filter">&nbsp;</td><!-- Phone -->
+						<td class="filter">&nbsp;</td><!-- Location -->
+						<td class="filter">&nbsp;</td><!-- Username -->
+						<td class="filter"><cms:Input type="text" id="search_email" style="border:1px solid #767676;background-color:#fff;padding:2px;width:200px" onkeyup="delayedFilter()" /></td>
+						<td class="filter">&nbsp;</td><!-- Credits -->
+						<td class="filter">&nbsp;</td><!-- Actions -->
 					</tr>
 				</table>
 			<script type="text/javascript">
+                var lastSearch = {};
+                var selectedMemberIds = [];
+
 				var timer0 = null;
 				var last_first_name_value = null;
 				var last_last_name_value = null;
 				var last_email_value = null;
-		
-				function checkRunFilter() {
+				var last_course_term = null;
+				var last_member_term = null;
+				var last_member_type = null;
+
+				function toggleAllStudents(chk) {
+				    chk.checked = false;
+				    var $toggleMember = $('.toggle-member');
+				    // alert($toggleMember.length + $toggleMember)
+                    var anyChecked = $toggleMember.filter(function(ix, checkbox) { return checkbox.checked; }).length > 0;
+                    selectedMemberIds = [];
+
+                    $toggleMember.each(function(ix, checkbox) {
+                        checkbox.checked = !anyChecked;
+                        if (checkbox.checked) selectedMemberIds.push(checkbox.getAttribute('data-member-id'));
+                    });
+                    updateCreditDialog();
+                }
+
+				function updateCreditDialog() {
+				    var $credits = $('#credits');
+				    var $no_students = $('#credits-no-students');
+				    var $dialog = $('#credits-students');
+				    var $creditStudentCount = $('#credit-student-count');
+                    $creditStudentCount.text(selectedMemberIds.length);
+				    if (selectedMemberIds.length > 0) {
+				        $no_students.hide();
+				        $dialog.show();
+                    } else {
+                        $no_students.show();
+                        $dialog.hide();
+                    }
+
+				    var $toast = $('<div/>').css({backgroundColor: 'rgba(0, 0, 0, 0.8)', position: 'fixed', top: 0, left: 0, right: 0, color: '#fff'}).text('').appendTo($('body'));
+
+                }
+
+				function delayedFilter() {
+                    var $resultsTable = jQuery('#results-table');
+                    var search_first_name_value = jQuery('#search_first').val();
+                    var search_last_name_value = jQuery('#search_last').val();
+                    var search_email_value = jQuery('#search_email').val();
+                    var search_course_term = jQuery('#coursetermid').val()
+                    var search_member_term = jQuery('#membertermid').val();
+                    var search_member_type = jQuery('#membertype').val();
+
+                    // Don't update results if nothing has changed
+                    if (search_first_name_value == last_first_name_value &&
+                        search_last_name_value == last_last_name_value &&
+                        search_email_value == last_email_value &&
+                        search_course_term == last_course_term &&
+                        search_member_term == last_member_term &&
+                        search_member_type == last_member_type) {
+                    	return;
+                    }
+
+                    $resultsTable.find('.data').remove();
+                    selectedMemberIds = [];
+
+                    $resultsTable.append('<tr class="data"><td colspan="10">Searching...</td></tr>');
 					if (timer0) clearTimeout(timer0);
 					timer0 = setTimeout('filterMembers()', 500);
 				}
+
 				function filterMembers() {
-					var search_first_name_value = jQuery('#search_first').attr('value');
-					var search_last_name_value = jQuery('#search_last').attr('value');
-					var search_email_value = jQuery('#search_email').attr('value');
-		
-					if (search_first_name_value != last_first_name_value || search_last_name_value != last_last_name_value || search_email_value != last_email_value) {
-						
-						last_first_name_value = search_first_name_value;
-						last_last_name_value = search_last_name_value;
-						last_email_value = search_email_value;
-						
-						display_message = '';
-										
-						jQuery('#results-table tr.data').remove();
-						
-						if (search_first_name_value.length == 0 && search_last_name_value.length == 0 && search_email_value.length == 0) {
-							jQuery('#results-table').append('<tr class="data"><td colspan="8">Please enter a first name and/or last name to begin searching...</td></tr>');
-						} else {
-							jQuery('#results-table').append('<tr class="data"><td colspan="8">Loading dynamic results...</td></tr>');
-							
-							jQuery.get('ajax_viewall.html?first='+search_first_name_value+'&last='+search_last_name_value+'&email='+search_email_value, function(content) {
-								jQuery('#results-table tr.data').remove();
-								jQuery('#results-table').append(content);
-							});
-						}
-					}
+                    var $resultsTable = $('#results-table');
+
+					var search_first_name_value = jQuery('#search_first').val();
+					var search_last_name_value = jQuery('#search_last').val();
+					var search_email_value = jQuery('#search_email').val();
+					var search_course_term = jQuery('#coursetermid').val()
+					var search_member_term = jQuery('#membertermid').val();
+					var search_member_type = jQuery('#membertype').val();
+
+                    $resultsTable.find('tr.data').remove();
+
+                    if (search_first_name_value.length == 0 && search_last_name_value.length == 0 && search_email_value.length == 0 && search_course_term.length == 0 && search_member_term.length == 0 && search_member_type == 0) {
+                        $resultsTable.append('<tr class="data"><td colspan="10">Enter search criteria to begin searching...</td></tr>');
+                    } else {
+                        $resultsTable.append('<tr class="data"><td colspan="10">Loading dynamic results...</td></tr>');
+                        lastSearch = {
+                            first: search_first_name_value,
+                            last: search_last_name_value,
+                            email: search_email_value,
+                            coursetermid: search_course_term,
+                            membertermid: search_member_term,
+                            membertype: search_member_type
+                        };
+                        jQuery.get('ajax_viewall.html', lastSearch, function(results) {
+
+                            $resultsTable.find('tr.data').remove();
+
+                            if (results.length > 0) {
+                                for(var i=0, j=results.length; i < j; i++) {
+                                    var result = results[i];
+
+                                    var $tr = $('<tr/>').addClass('data');
+                                    var $checkbox = $('<input/>').attr({type: 'checkbox', 'data-member-id': result.membership_id}).addClass('toggle-member').css({marginRight: 5}).on('change', function(ev) {
+                                        var membershipId = $(this).attr('data-member-id');
+                                        var ix = selectedMemberIds.indexOf(membershipId);
+                                        if ($(this).get(0).checked) {
+                                            if (ix < 0) selectedMemberIds.push(membershipId);
+                                        } else {
+                                            if (ix >= 0) selectedMemberIds.splice(ix, 1);
+                                        }
+                                        updateCreditDialog();
+                                    });
+
+                                    $tr.append($('<td/>').attr('nowrap', 'nowrap').text(result.membership_id).prepend($checkbox));
+                                    $tr.append($('<td/>').append(
+                                        $('<a/>').attr('href', 'view.html?membershipid=' + result.membership_id).append($('<img/>').attr({src: '/assets/admin/img/icons/i_useredit.gif', width:16, height: 16, border: 0})),
+                                        $('<a/>').attr('href', 'view.html?membershipid=' + result.membership_id).append($('<strong/>').text(result.fname))
+                                    ));
+                                    $tr.append($('<td/>').attr('width', '100').append(
+                                        $('<a/>').attr('href', 'view.html?membershipid=' + result.membership_id).append($('<strong/>').text(result.lname))
+                                    ));
+                                    $tr.append($('<td/>').text(result.age === null ? '' : result.age));
+                                    $tr.append($('<td/>').text(result.phone1_formatted));
+                                    $tr.append($('<td/>').text(result.city + ', ' + result.state));
+                                    $tr.append($('<td/>').text(result.username));
+                                    $tr.append($('<td/>').append(
+                                        $('<a/>').attr('href', 'mailto:'+ result.membership_email).text(result.membership_email)
+                                    ));
+                                    $tr.append($('<td/>').text(result.num_credits));
+                                    $tr.append($('<td/>').addClass('actions').attr('width', 200).append(
+                                        $('<a/>').attr('href', 'view.html?membershipid='+result.membership_id).text('View Student'),
+                                        ' ',
+                                        $('<a/>').attr('href', 'orders/createnew.html?membershipid='+result.membership_id).text('Create Order'),
+                                    ));
+                                    $resultsTable.append($tr);
+                                }
+                            } else {
+                                $resultsTable.append('<tr class="data"><td colspan="10">No results matched your search</td></tr>');
+                            }
+                        });
+                    }
 				}
+
+				function handleAddCreditsClick() {
+				    var numCredits = document.getElementById('num_credits').value;
+				    var description = document.getElementById('credit_description').value;
+				    if (description.length == 0) {
+                        alert('Description is required');
+                        return;
+					}
+                    var applyCredits = {
+                        action: 'addcredits',
+                        numcredits: numCredits,
+                        description: description,
+                        members: selectedMemberIds.join(',')
+                    };
+
+				    var $creditStatus = $('#credit-status');
+				    $creditStatus.text('Adding credits...');
+                    jQuery.post('ajax_credits.html', applyCredits, function(response) {
+                        if (response.success) {
+                            $creditStatus.text('Successfully applied credits');
+                            $('.toggle-member').each(function(ix, checkbox) {
+                                checkbox.checked = false;
+                            });
+                            setTimeout(function() {
+                                $creditStatus.text('');
+							}, 3000);
+                        } else {
+                            var errors = response.errors ? response.errors : ['Unknown error'];
+
+                            $creditStatus.html('The following errors occurred: ' + errors.join('; '));
+						}
+                    });
+				}
+
 				jQuery(document).ready(function(){
 					filterMembers();
 				});
 			</script>
+            <div id="credits" style="display: block; padding: 20px; background-color: #dfd; box-shadow: 0 0 5px rgba(0, 0, 0, .5);">
+				<div id="credit-status" style="background-color: #ffa; padding: 2px;"></div>
+                <strong>Add Credits (<span id="credit-student-count">0</span> students selected)</strong>
+                <div id="credits-no-students">Select students above to add credits</div>
+                <div id="credits-students" style="display: none;">
+                    <div style="margin: 10px 0;">
+                        Add <select id="num_credits">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select> credits
+                    </div>
+                    <div style="margin: 10px 0;">
+                        Description: <cms:Input type="text" id="credit_description"/> (appears in students shopping cart during checkout)
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="handleAddCreditsClick()">Add</button>
+                </div>
+            </div>
+
 		</cms:WrapOutput>
 	</cms:WrapOutput>
 </cms:Content>

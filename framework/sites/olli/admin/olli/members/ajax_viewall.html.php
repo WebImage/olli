@@ -1,4 +1,5 @@
 <?php
+FrameworkManager::loadLibrary('db.daosearch');
 
 function normalize_student_phone_number($phone) {
 	$phone = preg_replace('/[^0-9]+/', '', $phone);
@@ -14,41 +15,122 @@ function normalize_student_phone_number($phone) {
 FrameworkManager::loadLogic('membership');
 FrameworkManager::loadLogic('memberprofile');
 
-$first_name = Page::get('first');
-$last_name = Page::get('last');
-$email = Page::get('email');
+$first_name      = Page::get('first');
+$last_name       = Page::get('last');
+$email           = Page::get('email');
+$course_term_id  = Page::get('coursetermid');
+$member_term_id  = Page::get('membertermid');
+$membership_type = Page::get('membertype');
+
+// Save values so that they can be retrieved vy viewall.html.php
+SessionManager::set('search_first_name', $first_name);
+SessionManager::set('search_last_name', $last_name);
+SessionManager::set('search_email', $email);
+SessionManager::set('search_course_term', $course_term_id);
+SessionManager::set('search_member_term', $member_term_id);
+SessionManager::set('search_membership_type', $membership_type);
 
 $dl_member_profiles = Page::getControlById('dl_member_profiles');
 
+$dao = new DataAccessObject();
+
+$search = new DAOSearch('member_profiles');
+$search->addJoin(new DAOJoin('memberships', DAOJoin::JOIN_INNER, ['memberships.id' => 'member_profiles.membership_id'], ['email' => 'membership_email', 'username']));
+
 if (!empty($first_name) || !empty($last_name)) {
-	$rs_member_profiles = MemberProfileLogic::getMemberProfilesByFirstNameAndLastName($first_name, $last_name);
-} else {
-	$rs_member_profiles = new ResultSet();
+	$name_group = new DAOSearchGroup();
+	if (!empty($first_name)) $name_group->addSearchField(new DAOSearchFieldWildcard('member_profiles', 'fname', $first_name));
+	if (!empty($last_name)) $name_group->addSearchField(new DAOSearchFieldWildcard('member_profiles', 'lname', $last_name));
+	$search->addSearchField($name_group);
 }
 
 if (!empty($email)) {
-	$memberships = MembershipLogic::getMembershipsByUsernameOrEmail($email);
-	while ($membership = $memberships->getNext()) {
-		$member_profile = MemberProfileLogic::getMemberProfileByMembershipId($membership->id);
-		$rs_member_profiles->add($member_profile);
+	$user_group = new DAOSearchOrGroup();
+	$user_group->addSearchField(new DAOSearchFieldWildcard('memberships', 'email', $email));
+	$user_group->addSearchField(new DAOSearchFieldWildcard('memberships', 'username', $email));
+	$search->addSearchField($user_group);
+}
+
+$filter_membership_ids = null;
+
+/**
+ * Filter users by course term enrollment
+ */
+if (!empty($course_term_id)) {
+	$search_course_registrations = new DAOSearch('courses_members');
+	$search_course_registrations->addSelect('member_id');
+	$search_course_registrations->addSearchField(new DAOSearchField('courses_members', 'term_id', $course_term_id));
+	$search_course_registrations->addSearchField(new DAOSearchField('courses_members', 'dropped', 0));
+	$results = $dao->search($search_course_registrations);
+
+	$course_term_member_ids = [];
+	foreach($results as $result) {
+		$course_term_member_ids[] = $result->member_id;
+	}
+	if ($filter_membership_ids === null) {
+		$filter_membership_ids = $course_term_member_ids;
+	} else {
+		$filter_membership_ids = array_intersect($filter_membership_ids, $course_term_member_ids);
 	}
 }
 
-$dl_member_profiles->setData($rs_member_profiles);
+/**
+ * Filter users by membership types and periods
+ */
+if (!empty($membership_type) || !empty($member_term_id)) {
 
-/*
-FrameworkManager::loadLogic('course');
-$search_id = Page::get('id');
-$search_name = Page::get('name');
-$search_description = Page::get('description'); // Not implemented
+	$search_memberships = new DAOSearch('members_terms');
+	$search_memberships->addSelect('membership_id');
+	$search_memberships->addJoin(new DAOJoin('order_skus', 'INNER', ['order_skus.id' => 'members_terms.order_sku_id']));
+	if (!empty($membership_type)) $search_memberships->addSearchField(new DAOSearchField('order_skus', 'sku_id', $membership_type));
+	if (!empty($member_term_id)) $search_memberships->addSearchField(new DAOSearchField('members_terms', 'term_id', $member_term_id));
+	$results = $dao->search($search_memberships);
 
-if ($search_id || $search_name) {
-	$courses = CourseLogic::searchCoursesByIdAndName($search_id, $search_name, $search_description);
-} else {
-	$courses = CourseLogic::getCourses();
+	$term_member_ids = [];
+	foreach($results as $result) {
+		$term_member_ids[] = $result->membership_id;
+	}
+
+	if ($filter_membership_ids === null) {
+		$filter_membership_ids = $term_member_ids;
+	} else {
+		$filter_membership_ids = array_intersect($filter_membership_ids, $term_member_ids);
+	}
 }
 
-$dg_courses = Page::getControlById('dg_courses');
-$dg_courses->setData($courses);
-*/
-?>
+$member_profiles = new ResultSet();
+
+if (is_array($filter_membership_ids)) $search->addSearchField(new DAOSearchFieldValues('member_profiles', 'membership_id', $filter_membership_ids));
+
+if ($filter_membership_ids === null || count($filter_membership_ids) > 0) {
+	$member_profiles = $dao->search($search);
+}
+
+$membership_ids  = [];
+
+while ($member = $member_profiles->getNext()) {
+	$membership_ids[] = $member->membership_id;
+}
+
+$credit_search = new DAOSearch('course_credits');
+$credit_search->addSelect('membership_id');
+$credit_search->addSelect('COUNT(*) AS total');
+$credit_search->addSearchField(new DAOSearchFieldValues('course_credits', 'membership_id', $membership_ids));
+$credit_search->addSearchField(new DAOSearchField('course_credits', 'deleted', 0));
+$credit_search->addSearchField(new DAOSearchField('course_credits', 'used', 0));
+$credit_search->addGroup('course_credits', 'membership_id');
+$credit_results = $dao->search($credit_search);
+
+$credit_lookup = new \WebImage\Core\Dictionary();
+foreach($credit_results as $result) {
+	$credit_lookup->set($result->membership_id, $result->total);
+}
+
+while ($member = $member_profiles->getNext()) {
+	$member->num_credits = $credit_lookup->isDefined($member->membership_id) ? $credit_lookup->get($member->membership_id) : 0;
+	$member->phone1_formatted = normalize_student_phone_number($member->phone1);
+}
+
+header('Content-type: application/json');
+echo json_encode($member_profiles->getAll());
+exit;

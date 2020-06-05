@@ -15,7 +15,12 @@ class TermLogic {
 		$term_dao = new TermDAO();
 		return $term_dao->loadAll();
 	}
-	
+
+	public static function getTerms($oldest_first=true) {
+		$term_dao = new TermDAO();
+		return $term_dao->getTerms($oldest_first);
+	}
+
 	public static function getTermsByAcademicYear($academic_year) {
 		$term_dao = new TermDAO();
 		return $term_dao->getTermsByAcademicYear($academic_year);
