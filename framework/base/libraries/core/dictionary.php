@@ -8,8 +8,9 @@ class Dictionary implements Countable, Iterator, ArrayAccess { // extends  IDict
 	}
 	
 	function isDefined($key) {
-		return isset($this->lst[$key]);
+		return array_key_exists($key, $this->lst);
 	}
+
 	function set($key, $value) {
 		$this->lst[$key] = $value;
 	}

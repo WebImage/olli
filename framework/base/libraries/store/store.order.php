@@ -317,6 +317,10 @@ class OrderSku {
 	private $_discounts = array();
 	
 	function getOrder() { return $this->_order; }
+
+	/**
+	 * @return OrderSkuStruct
+	 */
 	function getOrderSkuStruct() { return $this->_orderSkuStruct; }
 	function getParameters() { return $this->_parameters; }
 	/**

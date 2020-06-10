@@ -158,7 +158,7 @@ class ShoppingCartItem {
 	var $_quantity;
 	var $_errors = array(); // Keep track of any errors that might occur
 	
-	var $_parameters = array();
+	var $_parameters = array(); // Never make private in case sub-classes need to directly manipulate this value
 	/*var $_addresses = array();*/
 	
 	function canChangeQuantity() { return true; }

@@ -160,8 +160,10 @@ class Control {
 		if (!is_a($this->parameters, 'Dictionary')) {
 			#echo 'Invalid<pre>';print_r($this);exit;
 		}
-		if ($parameter = $this->parameters->get($name)) return $parameter; # New
+
+		if ($this->parameters->isDefined($name)) return $this->parameters->get($name); # New
 		# New / Legagy - Return false if parameter is not found
+
 		return false;
 	}
 	#function getParams() { return $this->m_params; } # Legacy
@@ -428,7 +430,7 @@ class Control {
 
 		foreach($pass_thrus as $param) {
 			$value = $this->getValueForParamString($param);
-			if ($value) {
+			if ($value !== false) {
 				$s_params .= sprintf(' %s="%s"', $param, $value);
 			}
 		}

@@ -84,5 +84,3 @@ $cbo_roles->setData($rs_roles);
 
 Page::setStruct('sku', $sku);
 Page::setStruct('membersku', $member_sku);
-
-?>
