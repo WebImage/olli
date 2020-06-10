@@ -221,6 +221,13 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 		if ($num_free_courses < 0) $num_free_courses = 0;
 		// Get all course skus in the cart, descending ordered by price, to see if this course should receive a discount
 		$course_items = $this->getCartCoursesByMostExpensive($is_member);
+
+		// Filter out free courses from consideration since credits should not be applied to them
+		$course_items = array_filter($course_items, function(ShoppingCartItem $item) {
+			$price = $this->getUnitPriceFromCourseSku($item->getSku());
+			return $price > 0;
+		});
+
 		$course_item_ix = $this->getCourseItemIndexByMostExpensive($course_items);
 
 		$credit_ix = $course_item_ix - $num_free_courses;
