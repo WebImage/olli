@@ -29,6 +29,7 @@ class CourseSkuOrderSku extends OrderSku {
 				$for_guest = ($this->getParam('for_guest') == 1);
 				$guest_first_name = $this->getParam('guest_first_name');
 				$guest_last_name = $this->getParam('guest_last_name');
+				$course_credit_id = $this->getParam('course_credit_id');
 				#$guest_email
 				$guest_membership_id = 0;
 				
@@ -69,6 +70,19 @@ class CourseSkuOrderSku extends OrderSku {
 					$member_profile->lname	= $guest_last_name;
 					$member_profile->membership_id = $guest_membership_id;
 					MemberProfileLogic::save($member_profile);
+				}
+
+				// Check if any course credits are associated with this record so that they can get flagged as used
+				if ($course_credit_id) {
+					$course_credit = CourseCreditLogic::getCourseCreditById($course_credit_id);
+
+					if ($course_credit) { // This should ALWAYS be set, but we'll check to prevent errors from popping up
+						$course_credit->used = 1;
+						$course_credit->used_date = date('Y-m-d H:i:s');
+						$course_credit->order_sku_id = $order_sku_struct->id;
+
+						CourseCreditLogic::save($course_credit);
+					}
 				}
 
 				############

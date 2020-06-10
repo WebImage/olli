@@ -7,21 +7,24 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 	 * Temporarily holds membership information such as whether the user is a member or about to become a member, and how many courses they receive if they are a member
 	 */
 	private $membershipInfoCache;
+	private $isCreditApplied = null; // ?boolean
+	private $creditApplied = null; // CourseCreditStruct
 
 	function getParameters()
 	{
 		$parameters = parent::getParameters();
 
-//		$credit_applied = $this->getCreditApplied();
+		$credit_applied = $this->getCreditApplied();
 
-//		if ($credit_applied) {
+		// Add reference to course credit ID
+		if ($credit_applied) {
 			$credit_param = new CartParameterStruct();
 			$credit_param->cart_id = $this->getId();
 			$credit_param->parameter = 'course_credit_id';
-			$credit_param->value = 123;
+			$credit_param->value = $credit_applied->id;
 
 			$parameters[] = $credit_param;
-//		}
+		}
 
 		return $parameters;
 	}
@@ -57,7 +60,7 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 			 * Check if the user is already OLLI member for the course being registered for (in other words, a previously purchased OLLI Plum Membership
 			 */
 			if ($member_term_struct = MemberTermLogic::getMemberInTerm($membership_id, $term_id)) {
-				
+
 				// Mark the user as a current member
 				$is_member = true;
 				
@@ -68,7 +71,7 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 					if ($mf_num_free_courses = $purchased_membership_sku->getMetaField('num_free_courses')) {
 						
 						$num_free_courses_value = $mf_num_free_courses->getValue();
-						
+
 						/**
 						 * Make sure that the returned number of courses is numeric
 						 */
@@ -94,7 +97,7 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 								 * Retrieve the courses that the student is actually registered for within the current membership
 								 **/
 								$term_courses = CourseMemberLogic::getCoursesForMemberByTermId($membership_id, $term_id);
-								 	
+
 								#$num_free_courses -= $term_courses->getCount(); // <!-- Old counting method, which did not take courses that should not count against a membership into consideration
 								while ($term_course = $term_courses->getNext()) {
 									
@@ -215,7 +218,7 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 		$membership_info = $this->getMembershipInformation($membership_id, $term_id);
 		$is_member = $membership_info->is_member;
 		$num_free_courses = $membership_info->num_free_courses;
-
+		if ($num_free_courses < 0) $num_free_courses = 0;
 		// Get all course skus in the cart, descending ordered by price, to see if this course should receive a discount
 		$course_items = $this->getCartCoursesByMostExpensive($is_member);
 		$course_item_ix = $this->getCourseItemIndexByMostExpensive($course_items);
@@ -283,9 +286,10 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 		/**
 		 * Check if this is for a guest - courses purchased for guests do not receive purchasing member's discount
 		 */
-		$parameters = $this->getCourseCartParameterDictionary($this);
 
-		if ($parameters->get('for_guest') != 1) { // Only courses not purchased for a guest are eligible for a member's free courses
+		if (!$this->isForGuest($this)) {
+//		$parameters = $this->getCourseCartParameterDictionary($this);
+//		if ($parameters->get('for_guest') != 1) { // Only courses not purchased for a guest are eligible for a member's free courses
 			/**
 			 * Get the term for this course
 			 */
@@ -329,6 +333,13 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 		return $price;
 	}
 
+	private function isForGuest(ShoppingCartItem $item) {
+		foreach($item->_parameters as $parameter) {
+			if ($parameter->parameter == 'for_guest' && $parameter->value == 1) return true;
+		}
+
+		return false;
+	}
 	/**
 	 * Get the position of this course within all cart items
 	 * @param array $course_items
@@ -357,9 +368,7 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 			$is_excluded = false; // Whether this course can count as one of the free courses
 
 			// Check if this purchase is for a guest and exclude it from the list if so
-			$parameters = $this->getCourseCartParameterDictionary($shopping_cart_item);
-
-			if ($parameters->get('for_guest') == 1) $is_excluded = true;
+			if ($this->isForGuest($shopping_cart_item)) $is_excluded = true;
 
 			// Check for coures only
 			if (!$is_excluded && $sku->getMetaClassName() == 'CourseSku') {

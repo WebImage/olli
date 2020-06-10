@@ -22,6 +22,17 @@ class CourseCreditDAO extends DataAccessObject {
 		$sql .= "deleted = 0 AND ";
 		$sql .= "used = 0 AND ";
 		$sql .= "(expiration IS NULL OR expiration >= '" . date('Y-m-d H:i:s') . "') ";
+		$sql .= "ORDER BY created";
+
+		return $this->selectQuery($sql, $this->modelName);
+	}
+
+	public function getCreditHistory($membership_id) {
+		$sql = "SELECT * ";
+		$sql .= "FROM `" . $this->tableName . "` ";
+		$sql .= "WHERE ";
+		$sql .= "membership_id = '" . self::safeString($membership_id) . "' ";
+		$sql .= "ORDER BY created";
 
 		return $this->selectQuery($sql, $this->modelName);
 	}

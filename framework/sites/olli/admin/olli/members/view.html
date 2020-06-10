@@ -37,13 +37,13 @@
 												<cms:Literal id="name" /><br />
 											</div>
 
+											<strong>Available Credits: </strong> <span class="label label-success" style="font-size: 14px;"><?= number_format($num_available_credits) ?></span><br />
+
 											<strong>Age: </strong> <cms:Literal id="age" /><br />
 
 											<strong>Gender: </strong> <cms:Literal id="gender" /><br />
 
 											<strong>Created: </strong> <cms:Literal id="created" default="N/A" /><br />
-
-
 										</td>
 									</tr></table>
 							</div>
@@ -225,6 +225,34 @@
 				</cms:DataList>
 			</div>
 		</div>
+
+		<?php if ($course_credits->getCount() > 0): ?>
+			<div class="panel panel-default">
+				<div class="panel-heading">
+					<div class="panel-title">Course Credits</div>
+				</div>
+				<div class="panel-body">
+					<table class="table table-striped">
+						<thead>
+						<tr>
+							<th>Created</th>
+							<th>Name</th>
+							<th>Status</th>
+						</tr>
+						</thead>
+						<tbody>
+						<?php while ($credit = $course_credits->getNext()): ?>
+						<tr class="<?php if ($credit->available): ?>text-success<?php else: ?>text-danger<?php endif ?>">
+							<td><?= date('m/d/Y', strtotime($credit->created)) ?></td>
+							<td><?= htmlentities($credit->name) ?></td>
+							<td><?= htmlentities($credit->status) ?></td>
+						</tr>
+						<?php endwhile ?>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		<?php endif ?>
 
 		<div class="panel panel-default">
 			<div class="panel-heading">

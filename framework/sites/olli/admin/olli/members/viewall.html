@@ -102,12 +102,12 @@
                     var search_member_type = jQuery('#membertype').val();
 
                     // Don't update results if nothing has changed
-                    if (search_first_name_value == last_first_name_value &&
-                        search_last_name_value == last_last_name_value &&
-                        search_email_value == last_email_value &&
-                        search_course_term == last_course_term &&
-                        search_member_term == last_member_term &&
-                        search_member_type == last_member_type) {
+                    if (search_first_name_value == lastSearch.first &&
+                        search_last_name_value == lastSearch.last &&
+                        search_email_value == lastSearch.email &&
+                        search_course_term == lastSearch.coursetermid &&
+                        search_member_term == lastSearch.membertermid &&
+                        search_member_type == lastSearch.membertype) {
                     	return;
                     }
 
@@ -208,15 +208,16 @@
                     };
 
 				    var $creditStatus = $('#credit-status');
-				    $creditStatus.text('Adding credits...');
+				    $creditStatus.show().text('Adding credits...');
                     jQuery.post('ajax_credits.html', applyCredits, function(response) {
                         if (response.success) {
                             $creditStatus.text('Successfully applied credits');
                             $('.toggle-member').each(function(ix, checkbox) {
                                 checkbox.checked = false;
                             });
+                            filterMembers();
                             setTimeout(function() {
-                                $creditStatus.text('');
+                                $creditStatus.hide().text('');
 							}, 3000);
                         } else {
                             var errors = response.errors ? response.errors : ['Unknown error'];
@@ -231,7 +232,7 @@
 				});
 			</script>
             <div id="credits" style="display: block; padding: 20px; background-color: #dfd; box-shadow: 0 0 5px rgba(0, 0, 0, .5);">
-				<div id="credit-status" style="background-color: #ffa; padding: 2px;"></div>
+				<div id="credit-status" style="display: none; background-color: #ffa; padding: 2px;"></div>
                 <strong>Add Credits (<span id="credit-student-count">0</span> students selected)</strong>
                 <div id="credits-no-students">Select students above to add credits</div>
                 <div id="credits-students" style="display: none;">

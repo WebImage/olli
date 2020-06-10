@@ -5,6 +5,7 @@ FrameworkManager::loadLibrary('store');
 FrameworkManager::loadLogic('memberprofile');
 FrameworkManager::loadLogic('memberterm');
 FrameworkManager::loadLogic('coursemember');
+FrameworkManager::loadLogic('coursecredit');
 FrameworkManager::loadLogic('order');
 FrameworkManager::loadLogic('term');
 FrameworkManager::loadLogic('course');
@@ -62,6 +63,27 @@ if ($action = Page::get('action')) {
 
 $profile = MemberProfileLogic::getMemberProfileByMembershipId($membership_id);
 
+$course_credits = CourseCreditLogic::getCreditHistory($membership_id);
+$num_available_credits = 0;
+/** @var CourseCreditStruct $credit */
+while($credit = $course_credits->getNext()) {
+	$status = 'Unknown';
+	$credit->available = false;
+	if ($credit->used == 1) {
+		$status = 'Used' . (empty($credit->used_date) ? '' : ' ' . date('m/d/Y', strtotime($credit->used_date)));
+	} else if ($credit->deleted == 1) {
+		$status = 'Deleted';
+	} else if (!empty($credit->expiration) && time() > 0 && strtotime($credit->expiration) < time()) {
+		$status = 'Expired ' . date('m/d/Y', strtotime($credit->expiration));
+	} else {
+		$status = 'Available' . (empty($credit->expiration) ? '' : ' (expires ' . date('m/d/Y', strtotime($credit->expiration)) . ')');
+		$num_available_credits++;
+		$credit->available = true;
+	}
+
+	$credit->status = $status;
+}
+
 $name = '';
 if ($profile) {
 	$name = $profile->fname;
@@ -71,14 +93,14 @@ if ($profile) {
 
 Page::setTitle('View Profile: ' . $name);
 
-$lbl_name	= Page::getControlById('name');
-$lbl_gender	= Page::getControlById('gender');
-$lbl_age	= Page::getControlById('age');
-$lbl_created	= Page::getControlById('created');
-$lbl_address1	= Page::getControlById('address');
-$lbl_phone1	= Page::getControlById('phone1');
-$lbl_username	= Page::getControlById('username');
-$lbl_email	= Page::getControlById('email');
+$lbl_name     = Page::getControlById('name');
+$lbl_gender   = Page::getControlById('gender');
+$lbl_age      = Page::getControlById('age');
+$lbl_created  = Page::getControlById('created');
+$lbl_address1 = Page::getControlById('address');
+$lbl_phone1   = Page::getControlById('phone1');
+$lbl_username = Page::getControlById('username');
+$lbl_email    = Page::getControlById('email');
 
 if (empty($profile->admin_notes)) {
 	Page::getControlById('panel-notes')->visible(false);
