@@ -70,7 +70,8 @@ class LoginMembershipLogic {
 	}
 
 	/**
-	 * @param $code
+	 * @param string $code
+	 * @param string $email
 	 *
 	 * @return false|LoginMembershipStruct
 	 */
@@ -80,16 +81,26 @@ class LoginMembershipLogic {
 		return $dao->getMemberhipByLoginCodeAndEmail($code, $email);
 	}
 
+	/**
+	 * @param string $code
+	 * @param string $phone
+	 *
+	 * @return false|LoginMembershipStruct
+	 */
+	public static function getMemberhipByLoginCodeAndPhone($code, $phone) {
+		return self::getMembershipsByPhone($phone, $code)->getAt(0);
+	}
+
 	public static function getMembershipsByEmail($email) {
 		$dao = new LoginMembershipDAO();
 
 		return $dao->getMembershipsByEmail($email);
 	}
 
-	public static function getMembershipsByPhone($phone) {
+	public static function getMembershipsByPhone($phone, $limit_code='') {
 		$dao = new LoginMembershipDAO();
 
-		return $dao->getMembershipsByPhone($phone);
+		return $dao->getMembershipsByPhone($phone, $limit_code);
 	}
 
 	public static function save(LoginMembershipStruct $membership) {

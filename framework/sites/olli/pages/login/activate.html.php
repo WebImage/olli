@@ -11,30 +11,37 @@ if ($type == 'ajax') {
 
 FrameworkManager::loadLogic('loginmember');
 
-$membership = LoginMembershipLogic::getMemberhipByLoginCodeAndEmail($code, $email);
-
 $error = '';
 if (empty($code)) {
 	$error = 'Missing code';
-} else if ($membership) {
-	$expiration = strtotime($membership->login_code_expiration);
-
-	if (time() > $expiration) {
-		$error = 'The login code you entered has expired';
-	} else if ($membership->login_code_activated == 1) {
-		$error = 'This login code has already been used';
-	} else {
-		$membership->login_code_activated = 1;
-		LoginMembershipLogic::save($membership);
-		Membership::loginAs($membership->id);
-
-		if ($type == 'ajax') {
-			echo json_encode(['success' => true]);
-			exit;
-		}
-	}
+} else if (empty($phone) && empty($email)) {
+	$error = 'Missing phone or email';
 } else {
-	$error = 'The login code you entered is invalid.  If you tried to login more than one time please use the most recent message received.';
+
+	if (!empty($phone)) $membership = LoginMembershipLogic::getMemberhipByLoginCodeAndPhone($code, $phone);
+	else if (!empty($email)) $membership = LoginMembershipLogic::getMemberhipByLoginCodeAndEmail($code, $email);
+
+	if ($membership) {
+
+		$expiration = strtotime($membership->login_code_expiration);
+
+		if (time() > $expiration) {
+			$error = 'The login code you entered has expired';
+		} else if ($membership->login_code_activated == 1) {
+			$error = 'This login code has already been used';
+		} else {
+			$membership->login_code_activated = 1;
+			LoginMembershipLogic::save($membership);
+			Membership::loginAs($membership->id);
+
+			if ($type == 'ajax') {
+				echo json_encode(['success' => true]);
+				exit;
+			}
+		}
+	} else {
+		$error = 'The login code you entered is invalid.  If you tried to login more than one time please use the most recent message received.';
+	}
 }
 
 if (!empty($error)) {

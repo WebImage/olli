@@ -8,7 +8,12 @@
 			'DIR_FS_FRAMEWORK_APP' => __DIR__ . '/../',
 			'DIR_WS_ASSETS' => '/assets/olli/',
 			'DIR_FS_ASSETS_WMS' => '%DIR_FS_ASSETS%olli/'
-        ]
+        ],
+		'plivo' => array(
+			'authId' => getenv('PLIVO_AUTH_ID'),
+			'authToken' => getenv('PLIVO_AUTH_TOKEN'),
+			'from' => getenv('PLIVO_FROM')
+		),
 	],
 	'database' => [
 		'tables' => [
@@ -24,6 +29,11 @@
 				'path' => '/courses/view/.+?-([0-9]+)\.html',
 				'translate' => '/courses/detail.html?course=$1'
 			]
+		]
+	],
+	'serviceManager' => [
+		'factories' => [
+			'OLLI\TextMessage\Service' => 'OLLI\TextMessage\Providers\PlivoFactory',
 		]
 	]
 ];

@@ -23,24 +23,62 @@
 		<h1 class="text-center">Member log in</h1>
 		<p class="text-center">Choose an option:</p>
 		<div style="display: flex;">
-			<div class="panel" style="flex-grow: 1; flex-basis: 1px; margin-right: 20px;">
-				<div class="panel-heading"><div class="panel-title">Option #1 - No Password Required (NEW!)</div></div>
+			<div class="panel" style="flex-grow: 1; flex-basis: 1px; position: relative; margin-right: 20px;">
+				<div class="panel-heading">
+					<div class="panel-title text-center">
+						<span style="font-size: 1.4em;">Email</span><br/>
+						<em style="font-weight: normal">No Password Required</em>
+					</div>
+				</div>
 				<div class="panel-body text-center">
-					<p>You will receive an email with a log in link:</p>
-					<cms:Input type="text" id="email" class="input" style="width: 100%; box-sizing: border-box" placeholder="Your email address" />
+					<p>We will email you a login link</p>
+					<div style="margin: 20px 0;"><cms:Input type="text" id="email" class="input" style="width: 100%; box-sizing: border-box" placeholder="Your email address"/></div>
 
 					<div class="form-row">
-						<input type="checkbox" name="agree_terms" value="true"<?= (Page::get('agree_terms')=='true' ? ' checked="checked"': '') ?> /> I have read and agree to the <a href="/terms.html" target="_blank">Terms and Conditions</a>
+						<input type="checkbox" name="agree_terms" value="true"<?= (Page::get('agree_terms') == 'true' ? ' checked="checked"' : '') ?> />
+						I have read and agree to the <a href="/terms.html" target="_blank">Terms and Conditions</a>
 					</div>
 					<p><input type="submit" value="Send Link" class="btn"/></p>
 				</div>
+				<div style="position: absolute; top: -20px; left:50%; transform: translateX(-50%); background-color: #ff0; padding: 5px; border-radius: 5px;">
+					NEW!
+				</div>
 			</div>
 
-			<div class="panel" style="flex-grow: 1; flex-basis: 1px;">
-				<div class="panel-heading"><div class="panel-title">Option #2 - Password Required</div></div>
+			<div class="panel" style="flex-grow: 1; flex-basis: 1px; position: relative; margin-right: 20px;">
+				<div class="panel-heading">
+					<div class="panel-title text-center">
+						<span style="font-size: 1.4em;">Mobile Phone</span><br/>
+						<em style="font-weight: normal">No Password Required</em>
+					</div>
+				</div>
 				<div class="panel-body text-center">
-					<p>Use your email / password to log in:</p>
-					<p style="margin-top: 30px;"><a href="/login.html?usepassword=true" class="btn">Use email / password</a></p>
+					<p>We will text you a login link</p>
+
+					<div style="margin: 20px 0;"><cms:Input type="text" id="phone" class="input" style="width: 100%; box-sizing: border-box" placeholder="Your cell phone number"/></div>
+
+					<div class="form-row">
+						<input type="checkbox" name="agree_terms" value="true"<?= (Page::get('agree_terms') == 'true' ? ' checked="checked"' : '') ?> />
+						I have read and agree to the <a href="/terms.html" target="_blank">Terms and Conditions</a>
+					</div>
+					<p><input type="submit" value="Send Link" class="btn"/></p>
+				</div>
+				<div style="position: absolute; top: -20px; left:50%; transform: translateX(-50%); background-color: #ff0; padding: 5px; border-radius: 5px;">
+					NEW!
+				</div>
+			</div>
+
+			<div class="panel" style="flex-grow: 1; flex-basis: 1px; position: relative; background-color: #f0f0f0;">
+				<div class="panel-heading">
+					<div class="panel-title text-center">
+						<span style="font-size: 1.4em;">Email + Password</span><br/>
+						<em style="font-weight: normal">Use your email and password</em>
+					</div>
+				</div>
+				<div class="panel-body text-center">
+					Want to use the old username/password login:<br/>
+					<p style="margin-top: 30px;"><a href="/login.html?usepassword=true" class="btn">Use email /
+							password</a></p>
 				</div>
 			</div>
 		</div>

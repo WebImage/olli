@@ -33,7 +33,26 @@ if (Page::isPostBack()) {
 				} else {
 					SessionManager::set('login_code', $code);
 					SessionManager::set('login_phone', $phone);
-					Page::redirect('/login/pending.html');
+
+					/** @var \OLLI\TextMessage\IService $textService */
+					$textService = FrameworkManager::getApplication()->getServiceManager()->get('OLLI\TextMessage\Service');
+
+					$response = $textService->sendMessage([$phone], 'OLLI Login', 'Your login code is ' . $code);
+
+					if ($response->success()) {
+						Page::redirect('/login/pending.html');
+					} else {
+						ErrorManager::addError('There was an error sending your login code.  Please try another login message');
+						foreach($response->getMessages() as $error) {
+							ErrorManager::addError($error);
+						}
+						$message = new MailMessage();
+						$message->setFrom(ConfigurationManager::get('EMAIL_FROM'));
+						$message->addRecipient('rjones@corporatewebimage.com');
+						$message->setSubject('OLLI Text Login Error');
+						$message->setBody(implode("\n", $response->getMessages()));
+						$message->send();
+					}
 				}
 			}
 		}
@@ -49,6 +68,8 @@ if (Page::isPostBack()) {
 					$message->setFrom(ConfigurationManager::get('EMAIL_FROM'));
 					$message->addRecipient($email);
 					$message->setSubject('OLLI Login');
+
+
 
 					$link = new Url((string)Page::getRequestedUrl());
 					$link->setQueryString('');

@@ -30,25 +30,28 @@ class LoginMembershipDAO extends MembershipDAO {
 	public function getMemberhipByLoginCodeAndEmail($code, $email) {
 		if (empty($code) || empty($email)) return false;
 
-		return $this->getMembershipsByX('email', $email, $code)->getAt(0);
+		return $this->getMembershipsByX('memberships.email', $email, $code)->getAt(0);
 	}
 
 	public function getMembershipsByEmail($email, $limit_code='') {
-		return $this->getMembershipsByX('email', $email, $limit_code);
+		return $this->getMembershipsByX('memberships.email', $email, $limit_code);
 	}
 
 	public function getMembershipsByPhone($phone, $limit_code='') {
-		return $this->getMembershipsByX('phone', $phone, $limit_code);
+		return $this->getMembershipsByX('profiles.phone1', $phone, $limit_code);
 	}
 
 	private function getMembershipsByX($field_name, $value, $limit_code='') {
 		if (empty($value)) return new ResultSet();
 
-		$sql = "SELECT approved, approved_by, comment, created, created_by, email, enable, failed_login_attempts, id, last_activity, last_login, last_password_changed, login_code, login_code_attempts, login_code_activated, login_code_expiration, login_key, password, password_answer, password_question, site_id, updated, updated_by, username, verify_key, visitor_id
-		FROM `" . $this->tableName . "`
-		WHERE username = '" . self::safeString($value) . "' OR $field_name = '" . self::safeString($value) . "'";
+		$sql = "SELECT memberships.approved, memberships.approved_by, memberships.comment, memberships.created, memberships.created_by, memberships.email, memberships.enable, memberships.failed_login_attempts, memberships.id, memberships.last_activity, memberships.last_login, memberships.last_password_changed, memberships.login_code, memberships.login_code_attempts, memberships.login_code_activated, memberships.login_code_expiration, memberships.login_key, memberships.password, memberships.password_answer, memberships.password_question, memberships.site_id, memberships.updated, memberships.updated_by, memberships.username, memberships.verify_key, memberships.visitor_id
+		FROM `" . $this->tableName . "` memberships
+		LEFT JOIN `" . DatabaseManager::getTable('member_profiles') . "` profiles ON profiles.membership_id = memberships.id
+		WHERE memberships.username = '" . self::safeString($value) . "' OR $field_name = '" . self::safeString($value) . "' ";
 
-		if ($limit_code) $sql .= " AND login_code = '" . self::safeString($limit_code) . "'";
+		if ($limit_code) $sql .= " AND login_code = '" . self::safeString($limit_code) . "' ";
+
+		$sql .= "GROUP BY memberships.approved, memberships.approved_by, memberships.comment, memberships.created, memberships.created_by, memberships.email, memberships.enable, memberships.failed_login_attempts, memberships.id, memberships.last_activity, memberships.last_login, memberships.last_password_changed, memberships.login_code, memberships.login_code_attempts, memberships.login_code_activated, memberships.login_code_expiration, memberships.login_key, memberships.password, memberships.password_answer, memberships.password_question, memberships.site_id, memberships.updated, memberships.updated_by, memberships.username, memberships.verify_key, memberships.visitor_id";
 
 		return $this->selectQuery($sql, $this->modelName);
 	}
