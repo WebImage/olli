@@ -60,29 +60,32 @@ if (Page::isPostBack()) {
 }
 
 $requirements = array(
-	DISCOUNTREQUIREMENTS_NONE				=> 'None',
-	DISCOUNTREQUIREMENTS_PURCHASEDALLSKUS			=> 'Must purchase all of these SKUs',
-	DISCOUNTREQUIREMENTS_PURCHASEDALLSKUSAFTERDATE		=> 'Had purchased all of these SKUs on or after',
-	DISCOUNTREQUIREMENTS_PURCHASEDALLSKUSWITHINNDAYS	=> 'Had purchased all of these SKUs within n days',
-	DISCOUNTREQUIREMENTS_PURCHASEDONEOFSKUS			=> 'Must purchase one of these SKUs',
-	DISCOUNTREQUIREMENTS_PURCHASEDONEOFSKUAFTERDATE		=> 'Had purchased one of these SKUs on or after',
-	DISCOUNTREQUIREMENTS_PURCHASEDONEOFSKUWITHINNDAYS	=> 'Had purchased one of these SKUs within n days',
-	DISCOUNTREQUIREMENTS_CUSTOMERASSIGNED			=> 'Discount must be assigned to customer',
-	DISCOUNTREQUIREMENTS_CATEGORYASSIGNED			=> 'Discount must be assigned to category');
+	DISCOUNTREQUIREMENTS_NONE                         => 'None',
+	DISCOUNTREQUIREMENTS_PURCHASEDALLSKUS             => 'Must purchase all of these SKUs',
+	DISCOUNTREQUIREMENTS_PURCHASEDALLSKUSAFTERDATE    => 'Had purchased all of these SKUs on or after',
+	DISCOUNTREQUIREMENTS_PURCHASEDALLSKUSWITHINNDAYS  => 'Had purchased all of these SKUs within n days',
+	DISCOUNTREQUIREMENTS_PURCHASEDONEOFSKUS           => 'Must purchase one of these SKUs',
+	DISCOUNTREQUIREMENTS_PURCHASEDONEOFSKUAFTERDATE   => 'Had purchased one of these SKUs on or after',
+	DISCOUNTREQUIREMENTS_PURCHASEDONEOFSKUWITHINNDAYS => 'Had purchased one of these SKUs within n days',
+	DISCOUNTREQUIREMENTS_CUSTOMERASSIGNED             => 'Discount must be assigned to customer',
+	DISCOUNTREQUIREMENTS_CATEGORYASSIGNED             => 'Discount must be assigned to category'
+);
 
 $discounts = array(
-	DISCOUNTTYPE_WHOLEORDER					=> 'Whole Order',
-	DISCOUNTTYPE_WHOLEORDEREXCEPTSKUS			=> 'Whole Order Except these SKUs',
-	DISCOUNTTYPE_MOSTEXPENSIVESKU				=> 'One of these SKUs (most expensive)',
-	DISCOUNTTYPE_ALLSKUS					=> 'All of these SKUs',
-	DISCOUNTTYPE_FREESHIPPING				=> 'Free Shipping',
-	DISCOUNTTYPE_CATEGORYASSIGNED				=> 'Assigned category(s)');	
+	DISCOUNTTYPE_WHOLEORDER           => 'Whole Order',
+	DISCOUNTTYPE_WHOLEORDEREXCEPTSKUS => 'Whole Order Except these SKUs',
+	DISCOUNTTYPE_MOSTEXPENSIVESKU     => 'One of these SKUs (most expensive)',
+	DISCOUNTTYPE_ALLSKUS              => 'All of these SKUs',
+	DISCOUNTTYPE_FREESHIPPING         => 'Free Shipping',
+	DISCOUNTTYPE_CATEGORYASSIGNED     => 'Assigned category(s)'
+);
 
 $limits = array(
-	DISCOUNTLIMIT_UNLIMITED					=> 'Unlimited',
-	DISCOUNTLIMIT_ONETIMEONLY				=> 'One time only',
-	DISCOUNTLIMIT_ONETIMEPERCUSTOMER			=> 'One time per customer',
-	DISCOUNTLIMIT_FIRSTNCUSTOMERS				=> 'First n customers');
+	DISCOUNTLIMIT_UNLIMITED          => 'Unlimited',
+	DISCOUNTLIMIT_ONETIMEONLY        => 'One time only',
+	DISCOUNTLIMIT_ONETIMEPERCUSTOMER => 'One time per customer',
+	DISCOUNTLIMIT_FIRSTNCUSTOMERS    => 'First n customers'
+);
 
 switch ($discount_restriction->restriction_type_id) {
 	case DISCOUNTREQUIREMENTS_NONE:
@@ -116,6 +119,7 @@ switch ($discount_restriction->restriction_type_id) {
 		$restriction_category_assigned->visible(true);
 		break;
 }
+
 switch ($discount->discount_type_id) {
 	case DISCOUNTTYPE_MOSTEXPENSIVESKU:
 	case DISCOUNTTYPE_MOSTEXPENSIVESKU:
@@ -142,5 +146,3 @@ $discount_category_assigned->visible(false);
 */
 Page::setStruct('discount', $discount);
 Page::setStruct('discountrestriction', $discount_restriction);
-
-?>
