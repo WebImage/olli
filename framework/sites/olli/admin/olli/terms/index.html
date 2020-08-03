@@ -10,7 +10,7 @@
 		</cms:WrapOutput>
 	
 		<cms:WrapOutput wrapClassId="panel-body">
-			<cms:DataGrid id="dg_active" class="datagrid">
+			<cms:DataGrid id="dg_active" tableClass="table table-striped">
 				<Columns rowClass=",altrow1">
 					<Column headerText="Academic Year"><![CDATA[
 						<img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>admin/i_schoolhouse.png" align="absmiddle" /> <a href="viewterms.html?y=<Data field="name" />" title="View semesters for <Data field="name" />"><Data field="name" /></a>
@@ -29,7 +29,7 @@
 		</cms:WrapOutput>
 	
 		<cms:WrapOutput wrapClassId="panel-body">
-			<cms:DataGrid id="dg_inactive" class="datagrid">
+			<cms:DataGrid id="dg_inactive" tableClass="table table-striped">
 				<Columns rowClass=",altrow1">
 					<Column headerText="Academic Year"><![CDATA[
 						<img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>admin/i_schoolhouse.png" align="absmiddle" /> <a href="viewterms.html?y=<Data field="name" />" title="View semesters for <Data field="name" />"><Data field="name" /></a>

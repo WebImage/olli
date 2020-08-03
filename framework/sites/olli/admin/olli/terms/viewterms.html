@@ -5,16 +5,21 @@
 </cms:Content>
 
 <cms:Content placeHolderId="ph_admin_main">
-	<cms:WrapOutput wrapClassId="actionbar">
-		<cms:WrapOutput wrapClassId="actionbar-action"><a href="editterm.html?y=<?php echo Page::get('y') ?>">Add Semester</a></cms:WrapOutput>
-	</cms:WrapOutput>
+	<ul class="nav nav-page-actions">
+		<li><a href="index.html">Back to Years</a></li>
+		<li><a href="editterm.html?y=<?php echo Page::get('y') ?>">Add Semester</a></li>
+	</ul>
+	<div class="page-header">
+		<h1>Semester List</h1>
+	</div>
+
 	
 	<cms:WrapOutput wrapClassId="panel">
 		<cms:WrapOutput wrapClassId="panel-header">
 			<cms:WrapOutput wrapClassId="panel-title">Semester List</cms:WrapOutput>
 		</cms:WrapOutput>
 		<cms:WrapOutput wrapClassId="panel-body">
-			<cms:DataGrid id="dg_terms" class="datagrid">
+			<cms:DataGrid id="dg_terms" tableClass="table table-striped">
 				<Columns rowClass=",altrow1">
 					<Column headerText="Semester"><![CDATA[
 						<img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>admin/i_schoolhouse.png" align="absmiddle" /> <a href="editterm.html?t=<Data field="id" />" title="Edit <Data field="name" />"><Data field="name" /></a>

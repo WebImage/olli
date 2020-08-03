@@ -16,6 +16,7 @@ class AcademicYearDAO extends DataAccessObject {
 	var $modelName = 'AcademicYearStruct';
 	var $updateFields = array('enable');
 	var $primaryKey = 'name';
+
 	function __construct() {
 		$this->tableName = DatabaseManager::getTable('academic_years');
 	}
@@ -24,9 +25,7 @@ class AcademicYearDAO extends DataAccessObject {
 		$sql_select = "
 			SELECT enable, name
 			FROM `" . $this->tableName . "`
-			ORDER BY name";
+			ORDER BY name DESC";
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
 }
-
-?>

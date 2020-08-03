@@ -22,8 +22,6 @@ if ($action = Page::get('a')) {
 	}
 }
 
-$academic_years = AcademicYearLogic::getAllAcademicYears();
-
 $active_academic_year = 0;
 if ($active_term = TermLogic::getActiveRegistrationTerm()) {
 	$active_academic_year = $active_term->academic_year;
@@ -35,16 +33,41 @@ if ($active_term = TermLogic::getActiveRegistrationTerm()) {
 	$active_academic_year = $active_term->academic_year;
 }
 
+// Note current and next year to ensure these records exist
+$required_years = [
+	($year = date('Y')) . '-' . ++$year, // This year
+	$year . '-' . ++$year // Next year
+];
+$found_years = [];
+
+$academic_years = AcademicYearLogic::getAllAcademicYears();
 $active_years = new ResultSet();
 $inactive_years = new ResultSet();
 
 // Sort by active and inactive years
 while ($year = $academic_years->getNext()) {
-	#if ($year->enable == 1) {
+	if (in_array($year->name, $required_years) && !in_array($year->name, $found_years)) $found_years[] = $year->name;
+
 	if ($year->name == $active_academic_year) {
 		$active_years->add($year);
 	} else {
 		$inactive_years->add($year);
+	}
+}
+
+// Add any missing academic years
+foreach($required_years as $academic_year) {
+	if (!in_array($academic_year, $found_years)) {
+		$year = new AcademicYearStruct();
+		$year->enable = 0;
+		$year->name = $academic_year;
+		AcademicYearLogic::create($year);
+
+		if ($year->name == $active_academic_year) {
+			$active_years->insert($year);
+		} else {
+			$inactive_years->insert($year);
+		}
 	}
 }
 
@@ -53,5 +76,3 @@ $dg_active->setData($active_years);
 
 $dg_inactive = Page::getControlById('dg_inactive');
 $dg_inactive->setData($inactive_years);
-
-?>
