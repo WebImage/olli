@@ -1,6 +1,6 @@
 <?php return [
 	'settings' => [
-		'general '=> [
+		'general'=> [
 			'DIR_WS_ADMIN' => '/admin/',
 			'DIR_WS_ADMIN_CONTENT' => '%DIR_WS_ADMIN%content/',
 			'DIR_WS_HOME' => '/',
