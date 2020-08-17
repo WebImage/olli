@@ -25,7 +25,7 @@ class LoginControl extends WebControl {
 	var $m_loginButtonImageWidth	= '';
 	var $m_loginButtonImageHeight	= '';
 
-	var $m_titleText		= 'Please log in';
+	var $m_titleText		= ''; //Please log in';
 	var $m_usernameText		= 'Username: <br />';
 	var $m_passwordText		= 'Password: <br />';
 
@@ -48,8 +48,8 @@ class LoginControl extends WebControl {
 
 		$form_html = '<form id="login-form" method="post" action="' . $this->m_formAction . '">';
 		$form_html .= '<div id="login-title">'.$this->m_titleText .'</div>';
-		$form_html .= '<div class="form-row"><label for="' . $id_user . '">' . $this->m_usernameText . '</label><input type="text" id="' . $id_user . '" name="auto[membership][username]" value="' . htmlentities($user_val) . '" /></div>';
-		$form_html .= '<div class="form-row"><label for="' . $id_pass . '">' . $this->m_passwordText . '</label><input type="password" id="' . $id_pass .'" name="auto[membership][password]" value="' . htmlentities($pass_val) . '" /></div>';
+		$form_html .= '<div class="form-row"><label for="' . $id_user . '">' . $this->m_usernameText . '</label><input type="text" id="' . $id_user . '" name="auto[membership][username]" value="' . htmlentities($user_val) . '" class="input" /></div>';
+		$form_html .= '<div class="form-row"><label for="' . $id_pass . '">' . $this->m_passwordText . '</label><input type="password" id="' . $id_pass .'" name="auto[membership][password]" value="' . htmlentities($pass_val) . '" class="input" /></div>';
 
 		if ($return_path = Page::get('returnpath')) {
 			$form_html .= '<input type="hidden" name="returnpath" value="' . $return_path . '" />';
