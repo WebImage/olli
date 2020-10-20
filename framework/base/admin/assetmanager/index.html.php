@@ -322,7 +322,7 @@ $js_asset_template = '<div class="asset-box pull-left" data-id="<Data field="id"
 	</div>
 	<div class="thumbnail-actions">
 		<a href="upload.html?assetid=<Data field="id" />" class="btn"><i class="glyphicon glyphicon-pencil"></i></a> 
-		<a href="index.html?delete=<Data field="id" />" class="btn btn-danger"><i class="glyphicon glyphicon-trash"></i></a>
+		<a href="index.html?action=deleteasset&assetid=<Data field="id" />" class="btn btn-danger"><i class="glyphicon glyphicon-trash"></i></a>
 	</div>
 </div>';
 				
