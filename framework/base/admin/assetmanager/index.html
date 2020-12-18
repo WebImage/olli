@@ -348,25 +348,10 @@ onUploadFile(file) - Triggered once for every file upload that starts.
 						<span class="dimensions"><Data field="dimensions" /></span>
 					</div>
 					<div class="thumbnail-actions">
-						<a href="upload.html?assetid=<Data field="id" />" class="btn"><i class="glyphicon glyphicon-pencil"></i></a> 
-						<a href="index.html?delete=<Data field="id" />" class="btn btn-danger"><i class="glyphicon glyphicon-trash"></i></a>
+						<a href="upload.html?assetid=<Data field="id" />" class="btn"><i class="glyphicon glyphicon-pencil"></i></a>
+						<a href="index.html?action=deleteasset&assetid=<Data field="id" />" class="btn btn-danger"><i class="glyphicon glyphicon-trash"></i></a>
 					</div>
 				</div>
-				<!--
-				<div class="asset-box">
-					<div class="thumbnail-image" style="width:<Data field="width" />px;margin:0 auto;">
-						<a href="#" onclick="insertImage('<Data field="id" />', '<Data field="file_src" />', '<Data field="width" />', '<Data field="height" />');return false;" title="<Data field="original_file_name" />"><img src="<Data field="thumbnail_image" />" width="<Data field="thumbnail_width" />" border="0" alt="<Data field="original_file_name" />" class="preview" /></a>
-					</div>
-					<div class="thumbnail-info">
-						<span class="name"><Data field="display_file_name" /></span><br />
-						<span class="dimensions"><Data field="dimensions" /></span>
-					</div>
-					<div class="thumbnail-actions">
-						<a href="upload.html?assetid=<Data field="id" />" class="btn"><i class="glyphicon glyphicon-pencil"></i></a> 
-						<a href="index.html?delete=<Data field="id" />" class="btn btn-danger"><i class="glyphicon glyphicon-trash"></i></a>
-					</div>
-				</div>
-				-->
 			]]></ItemTemplate>
 		</Template>
 	</cms:DataList>
