@@ -403,16 +403,24 @@ div .error .errordesc {
 	box-shadow: inset 0 0 1px 1px #ebeff4;
 	color: #326180;
 	cursor: pointer;
-	font-size: 13px;
+	font-size: 14px;
 	font-weight: bold;
 	padding: 6px 14px;
 	margin: 0;
-	line-height: 13px;
+	line-height: 14px;
 	outline: none;
+	text-decoration: none;
 	vertical-align: middle;
 }
 
 .btn:hover {
 	background-color: #326180;
 	color: #d9e2ea;
+}
+
+.btn.primary {
+	background-color: #5c8aab;
+	border: 1px solid #1c5f8a;
+	box-shadow: none;
+	color: #fff;
 }

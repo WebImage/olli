@@ -2,14 +2,14 @@
 <cms:Content placeHolderId="ph_store_main">
 	<div class="cart-content">
 		<h1>Your Cart</h1>
-		
+
 		<cms:Content id="content_cart_items_noresults" visible="false">
-			<p><a href="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>courses/"><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/b_viewmorecourses.gif" alt="Browser courses" border="0" /></a></p>
+			<p><a href="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>courses/" class="primary btn">View More Courses</a> <a href="/donate/" class="btn"><img src="/assets/olli/img/i_gift.png"> Make a Donation</a></p>
 			<p>There are not currently any items in your cart.</p>
 		</cms:Content>
 		
 		<cms:Content id="content_cart_items" visible="false">
-			<p><a href="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>courses/"><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/b_viewmorecourses.gif" alt="Browser courses" border="0" /></a></p>
+			<p><a href="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>courses/" class="primary btn">View More Courses</a> <a href="/donate/" class="btn"><img src="/assets/olli/img/i_gift.png"> Make a Donation</a></p>
 			<form method="post" action="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>members/cart/">
 			<input type="hidden" name="checkout" value="1" />
 			<table cellspacing="0" cellpadding="4" border="0" width="100%" class="cart">
