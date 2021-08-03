@@ -1,8 +1,9 @@
 <@Page masterPageFile="~/templates/default.tpl">
 <cms:Content placeHolderId="ph_main">
 	<h1>Welcome to OLLI at CSUMB</h1>
-	<p>Take advantage of the following information to enjoy being part of the OLLI learning community</p>
-	<p><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>i_course.png" width="17" height="16" border="0" align="absmiddle" /> <a href="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>members/courses/">My Registered Courses</a></p>
+	<!--<p>Take advantage of the following information to enjoy being part of the OLLI learning community</p>-->
+	<p><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>i_course.png" width="17" height="16" border="0" align="absmiddle" /> <a href="/courses/">Register for Courses</a></p>
+	<p><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>i_course.png" width="17" height="16" border="0" align="absmiddle" /> <a href="/members/courses/">My Courses</a></p>
 
     <?php if ($credits->getCount() > 0): ?>
 		<p class="text-center" style="background-color: #ccdaff; padding: 10px;">
