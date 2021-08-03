@@ -1,3 +1,4 @@
 .env
 vendor/
+html/.well-known/
 framework/sites/global/config/setup.php
