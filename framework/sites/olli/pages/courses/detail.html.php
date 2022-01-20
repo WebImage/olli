@@ -85,6 +85,7 @@ if ($active_term = TermLogic::getActiveRegistrationTerm()) {
 
             if (intval($course_sku_struct->fee) == 0 && intval($course_sku_struct->price) == 0) $require_membership = false;
             Page::set('option', $course_sku_id);
+	        Page::set('option2', $course_sku_id);
         }
     }
 

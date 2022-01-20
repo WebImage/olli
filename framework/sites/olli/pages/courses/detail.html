@@ -87,7 +87,7 @@
 
                 <?php if (!$is_registration_disabled && !$is_using_waitlist): ?>
                     <form method="post" action="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>courses/addguest.html">
-                        <cms:Input type="hidden" id="option" />
+                        <cms:Input type="hidden" name="option" id="option2" />
                         <p><input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>b_registerguest.png" width="150" height="28" border="0" alt="Register Guest" /></p>
                     </form>
                 <?php endif; ?>
