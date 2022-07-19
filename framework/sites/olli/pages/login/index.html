@@ -1,41 +1,43 @@
 <@Page masterPageFile="~/templates/shell.tpl">
 
 <cms:Content placeHolderId="ph_shell_main">
+    <div class="container">
+		<?php if (ErrorManager::anyDisplayErrors()): ?>
+            <ul style="color: red;">
+				<?php foreach (ErrorManager::getDisplayErrors() as $error): ?>
+                    <li><?= htmlentities($error) ?></li>
+				<?php endforeach; ?>
+            </ul>
+		<?php endif; ?>
 
-	<?php if (ErrorManager::anyDisplayErrors()): ?>
-		<ul style="color: red;">
-			<?php foreach(ErrorManager::getDisplayErrors() as $error): ?>
-			<li><?= htmlentities($error) ?></li>
-			<?php endforeach; ?>
-		</ul>
-	<?php endif; ?>
+        <div style="padding: 20px;">
+            <h1 class="text-center">Returning Member log in</h1>
+            <p class="text-center">Choose an option:</p>
 
-	<div style="padding: 20px;">
-		<h1 class="text-center">Returning Member log in</h1>
-		<p class="text-center">Choose an option:</p>
+            <h2>A. Enter Your Username + Password</h2>
 
-		<h2>A. Enter Your Username + Password</h2>
+            <cms:Login/>
 
-		<cms:Login/>
+            <div style="margin-top:20px;">
+                <a href="/members/forgotusername.html">Forgot Username?</a><br/>
+                <a href="/members/forgotpassword.html">Forgot Password?</a>
+            </div>
+        </div>
 
-		<div style="margin-top:20px;">
-			<a href="/members/forgotusername.html">Forgot Username?</a><br />
-			<a href="/members/forgotpassword.html">Forgot Password?</a>
-		</div>
-	</div>
+        <hr/>
 
-	<hr/>
+        <form method="post" style="margin: 0; padding: 20px;">
+            <h2>B. <span style="text-decoration:underline;">OR</span> Enter Your Email to Receive a Login Link</h2>
+            <cms:Input type="text" id="email" class="input" placeholder="Your email address"/>
 
-	<form method="post" style="margin: 0; padding: 20px;">
-		<h2>B. <span style="text-decoration:underline;">OR</span> Enter Your Email to Receive a Login Link</h2>
-		<cms:Input type="text" id="email" class="input" placeholder="Your email address"/>
+            <div class="form-row">
+                <input type="checkbox" name="agree_terms"
+                       value="true"<?= (Page::get('agree_terms') == 'true' ? ' checked="checked"' : '') ?> />
+                I have read and agree to the <a href="/terms.html" target="_blank">Terms and Conditions</a>
+            </div>
+            <p style="color: red;">Please check your SPAM folder if you do not receive the email in your inbox.</p>
+            <p><input type="submit" value="Send Link" class="btn"/></p>
 
-		<div class="form-row">
-			<input type="checkbox" name="agree_terms" value="true"<?= (Page::get('agree_terms') == 'true' ? ' checked="checked"' : '') ?> />
-			I have read and agree to the <a href="/terms.html" target="_blank">Terms and Conditions</a>
-		</div>
-		<p style="color: red;">Please check your SPAM folder if you do not receive the email in your inbox.</p>
-		<p><input type="submit" value="Send Link" class="btn"/></p>
-
-	</form>
+        </form>
+    </div>
 </cms:Content>

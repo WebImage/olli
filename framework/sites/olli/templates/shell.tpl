@@ -1,19 +1,15 @@
 <?php
-	$img_path = ConfigurationManager::get('DIR_WS_ASSETS_IMG');
-	if (Page::isSecure()) $img_path = str_replace('http://', 'https://', $img_path);
-	
-	$css_path = ConfigurationManager::get('DIR_WS_ASSETS_CSS');
-	if (Page::isSecure()) $css_path = str_replace('http://', 'https://', $css_path);
-
 	$today = SessionManager::get('overridetoday', date('m/d/Y'));
 	$display_today = date('m/d/Y', strtotime($today));
 	$is_day_overidden = $display_today != date('m/d/Y');
+    $membership = Membership::getUser();
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <!--<title>Osher Lifelong Learning Institute</title>-->
-<?php Page::addStylesheetToTop($css_path . 'default.css?updated=20201216'); ?>
+
+<?php Page::addStylesheetToTop('/assets/olli/css/default.css?updated=20220719'); ?>
     <?php if (Roles::isUserInRole('AdmBase')): ?>
         <?php Page::addStylesheetToTop('/assets/olli/js/jquery/jquery-ui.min.css'); ?>
         <?php Page::addStylesheetToTop('/assets/olli/js/jquery/jquery-ui.theme.css'); ?>
@@ -22,8 +18,10 @@
     <?php endif; ?>
 <?php Page::addScript('/assets/olli/js/global.js'); ?>
 <?php echo Page::renderHeader(true); ?>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
 <div id="site">
     <?php if (Roles::isUserInRole('AdmBase')): ?>
@@ -47,33 +45,59 @@
         </div>
     <?php endif; ?>
 
-    <div id="header">
-        <a href="/"><img src="/assets/olli/wms/bg_header.jpg?updated=20180808" width="800" height="181" border="0" alt="Osher Lifelong Learning Institute" /></a>
-<!--		<div id="header-logos">-->
-<!--			<div id="olli-logo"><a href="<cms:ConfigValue name="DIR_WS_HOME" />"><img src="--><?php //echo $img_path ?><!--tmpl/logo_olli3.png" width="114" height="108" border="0" alt="Osher Lifelong Learning Institute Logo" /></a></div>-->
-<!--			<div id="csumb-logo"><a href="http://www.csumb.edu/" target="_blank"><img src="--><?php //echo $img_path ?><!--tmpl/logo_csumb3.png" border="0" alt="CSUMB Logo" /></a></div>-->
-<!--		</div>-->
-		<div id="nav">
-			<ul>
-				<li><cms:Link href="~/"><img src="<?php echo $img_path ?>tmpl/nav/b_home.png" width="69" height="30" alt="Home" border="0" /></cms:Link></li>
-				<li><cms:Link href="~/courses/" ><img src="<?php echo $img_path ?>tmpl/nav/b_courseschedule.png" width="148" height="30" alt="Education" border="0" /></cms:Link></li>
-				<li><cms:Link href="~/about/more-info.html"><img src="<?php echo $img_path ?>tmpl/nav/b_moreinfo.png" width="101" height="30" alt="More Info" border="0" /></cms:Link></li>
-				<li><cms:Link href="~/news/"><img src="<?php echo $img_path ?>tmpl/nav/b_ollinews.png" width="100" height="30" alt="News" border="0" /></cms:Link></li>
-				<li><cms:Link href="~/volunteers/"><img src="<?php echo $img_path ?>tmpl/nav/b_volunteers.png" width="159" height="30" alt="Volunteers &amp; Donors" border="0" /></cms:Link></li>
-				<li><cms:Link href="~/about/directions.html"><img src="<?php echo $img_path ?>tmpl/nav/b_directions.png" width="99" height="30" alt="Directions" border="0" /></cms:Link></li>
-				<li><cms:Link href="~/about/contact.html"><img src="<?php echo $img_path ?>tmpl/nav/b_contact.png" width="98" height="30" alt="Contact" border="0" /></cms:Link></li>
-			</ul>
-		</div>
-	</div>
+    <header id="header">
+        <div class="flex container">
+            <!--        <a href="/"><img src="/assets/olli/wms/bg_header.jpg?updated=20180808" width="800" height="181" border="0" alt="Osher Lifelong Learning Institute" /></a>-->
+            <div id="brand">
+                <a href="/"><img src="/assets/olli/img/tmpl/logo_olli2.png"/></a>
+            </div>
+            <div id="header-nav">
+                <ul id="account-nav">
+			        <?php if ($membership): ?>
+                        <li><a href="/members/">Member Home</a></li>
+                        <li><a href="/login.html?logout=1">Log Out</a></li>
+			        <?php else: ?>
+                        <li><a href="/login/">Login</a></li>
+			        <?php endif ?>
+                </ul>
+                <a href="/"><img src="/assets/olli/img/tmpl/csumb-logo-white.svg" id="logo"></a>
+                <div id="nav">
+                    <ul>
+                        <li>
+                            <cms:Link href="~/courses/">Courses</cms:Link>
+                        </li>
+                        <li>
+                            <cms:Link href="~/about/more-info.html">FAQ</cms:Link>
+                        </li>
+                        <li>
+                            <cms:Link href="~/news/">OLLI News</cms:Link>
+                        </li>
+                        <li>
+                            <cms:Link href="~/volunteers/">Volunteers &amp; Donors</cms:Link>
+                        </li>
+                        <li>
+                            <cms:Link href="~/about/directions.html">Directions</cms:Link>
+                        </li>
+                        <li>
+                            <cms:Link href="~/about/contact.html">Contact</cms:Link>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
 	<div id="body">
-		<div align="right" style="margin-right:10px;">
-			<a href="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>members/cart/"><img src="<?php echo $img_path ?>tmpl/b_viewshoppingcart.png" width="179" height="39" border="0" alt="View Shopping Cart" /></a>
-		</div>
+        <div class="container">
+            <div class="text-right">
+                <div class="cart-hanger">
+                    <a href="/members/cart/" class="cart btn">View Shopping Cart</a>
+                </div>
+            </div>
+        </div>
 		<cms:PlaceHolder id="ph_shell_main" />
 		
 		<div id="footer">
-			<cms:Link href="~/">Home</cms:Link> | 
-			<cms:Link href="~/courses/">Course Schedule</cms:Link> | 
+			<cms:Link href="~/courses/">Course Schedule</cms:Link> |
 			<cms:Link href="~/news/">News</cms:Link> | 
 			<cms:Link href="~/volunteers/">Volunteers &amp; Donors</cms:Link> | 
 			<cms:Link href="~/members/cart/">Shopping Cart</cms:Link> | 
