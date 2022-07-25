@@ -48,9 +48,6 @@
     <header id="header">
         <div class="flex container">
             <!--        <a href="/"><img src="/assets/olli/wms/bg_header.jpg?updated=20180808" width="800" height="181" border="0" alt="Osher Lifelong Learning Institute" /></a>-->
-            <div id="brand">
-                <a href="/"><img src="/assets/olli/img/tmpl/logo_olli2.png"/></a>
-            </div>
             <div id="header-nav">
                 <ul id="account-nav">
 			        <?php if ($membership): ?>
@@ -82,6 +79,11 @@
                             <cms:Link href="~/about/contact.html">Contact</cms:Link>
                         </li>
                     </ul>
+                </div>
+            </div>
+            <div>
+                <div id="brand">
+                    <a href="/"><img src="/assets/olli/img/tmpl/logo_olli4.png"/></a>
                 </div>
             </div>
         </div>
