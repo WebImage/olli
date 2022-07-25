@@ -494,6 +494,7 @@ div .error .errordesc {
 	background-color: #0071bc;
 	display: inline-block;
 	border-radius: 3px;
+	border: none;
 	color: #fff;
 	cursor: pointer;
 	font-weight: bold;
