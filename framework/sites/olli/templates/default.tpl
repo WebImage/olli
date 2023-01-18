@@ -2,7 +2,7 @@
 <cms:Content placeHolderId="ph_shell_main">
 <div class="container">
     <?php if (Membership::getUser()): ?>
-        Welcome OLLI Member!
+        <?php /* Welcome OLLI Member! */ ?>
     <?php endif ?>
     <div class="row">
         <div class="col3">
