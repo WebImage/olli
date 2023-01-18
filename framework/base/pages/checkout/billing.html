@@ -32,8 +32,9 @@
 		font-size:10px;
 		}
 	.fieldgroup {
-		background-color:#ddeeff;
-		border:1px solid #ccddff;
+		background-color:#fff;
+		border:1px solid #0071bc;
+        border-radius: 3px;
 		margin-top:12px;
 		padding:8px;
 	}
@@ -94,12 +95,13 @@
 		</tr>
 		</table>
 	</div>
+
+    <div class="fieldgroup">
+        <p><strong>Payment Method</strong></p>
+        <cms:PlaceHolder id="ph_payment" />
+    </div>
 	
-	<p><strong>Payment Method</strong></p>
-		
-	<cms:PlaceHolder id="ph_payment" class="fieldgroup" />
-	
-	<p><input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/b_continue.gif" alt="Continue" /></p>
+	<p><input type="submit" value="Continue" class="primary btn"></p>
 	
 	</form>
 </cms:Content>

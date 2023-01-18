@@ -48,14 +48,17 @@ class LoginControl extends WebControl {
 
 		$form_html = '<form id="login-form" method="post" action="' . $this->m_formAction . '">';
 		$form_html .= '<div id="login-title">'.$this->m_titleText .'</div>';
-		$form_html .= '<div class="form-row"><label for="' . $id_user . '">' . $this->m_usernameText . '</label><input type="text" id="' . $id_user . '" name="auto[membership][username]" value="' . htmlentities($user_val) . '" class="input" /></div>';
-		$form_html .= '<div class="form-row"><label for="' . $id_pass . '">' . $this->m_passwordText . '</label><input type="password" id="' . $id_pass .'" name="auto[membership][password]" value="' . htmlentities($pass_val) . '" class="input" /></div>';
+		$form_html .= '<div class="form-row"><label for="' . $id_user . '" class="input">' . $this->m_usernameText . '</label><input type="text" id="' . $id_user . '" name="auto[membership][username]" value="' . htmlentities($user_val) . '" class="input" /></div>';
+		$form_html .= '<div class="form-row"><label for="' . $id_pass . '" class="input">' . $this->m_passwordText . '</label><input type="password" id="' . $id_pass .'" name="auto[membership][password]" value="' . htmlentities($pass_val) . '" class="input" /></div>';
 
 		if ($return_path = Page::get('returnpath')) {
 			$form_html .= '<input type="hidden" name="returnpath" value="' . $return_path . '" />';
 		}
 
-		$form_html .= '<div class="form-row"><input type="checkbox" name="agree_terms" value="true"' . (Page::get('agree_terms')=='true' ? ' checked="checked"': '') . ' /> I have read and agree to the <a href="/terms.html" target="_blank">Terms and Conditions</a></div>';
+		$form_html .= '<div class="form-row">';
+		$form_html .= '<input type="checkbox" name="agree_terms" id="agree_terms_login" value="true"' . (Page::get('agree_terms')=='true' ? ' checked="checked"': '') . ' /> ';
+		$form_html .= '<label for="agree_terms_login">I have read and agree to the <a href="/terms.html" target="_blank">Terms and Conditions</a></label>';
+		$form_html .= '</div>';
 
 		if (empty($this->m_loginButtonImage)) { // Standard form button
 			$form_html .= '<div class="form-row"><input type="submit" value="'.$this->m_loginButtonText.'" /></div>';

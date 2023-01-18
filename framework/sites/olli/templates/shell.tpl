@@ -9,7 +9,7 @@
 <head>
 <!--<title>Osher Lifelong Learning Institute</title>-->
 
-<?php Page::addStylesheetToTop('/assets/olli/css/default.css?updated=20220725'); ?>
+<?php Page::addStylesheetToTop('/assets/olli/css/default.css?updated=20230118'); ?>
     <?php if (Roles::isUserInRole('AdmBase')): ?>
         <?php Page::addStylesheetToTop('/assets/olli/js/jquery/jquery-ui.min.css'); ?>
         <?php Page::addStylesheetToTop('/assets/olli/js/jquery/jquery-ui.theme.css'); ?>

@@ -133,5 +133,3 @@ Page::setStruct('customeraddress', $customer_address);
  */
 
 PaymentInterfaceHelper::attachPaymentOptionsToControlByName('ph_payment', $order);
-
-?>

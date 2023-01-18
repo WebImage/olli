@@ -31,9 +31,9 @@
             <cms:Input type="text" id="email" class="input" placeholder="Your email address"/>
 
             <div class="form-row">
-                <input type="checkbox" name="agree_terms"
+                <input type="checkbox" id="agree_terms" name="agree_terms"
                        value="true"<?= (Page::get('agree_terms') == 'true' ? ' checked="checked"' : '') ?> />
-                I have read and agree to the <a href="/terms.html" target="_blank">Terms and Conditions</a>
+                <label for="agree_terms">I have read and agree to the <a href="/terms.html" target="_blank">Terms and Conditions</a></label>
             </div>
             <p style="color: red;">Please check your SPAM folder if you do not receive the email in your inbox.</p>
             <p><input type="submit" value="Send Link" class="btn"/></p>

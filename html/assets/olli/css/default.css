@@ -102,7 +102,7 @@ fieldset legend {
 	width: 200px;
 }
 a {
-	color:#5c8aab;
+	color:#0071bc;
 	font-weight:bold;
 	}
 a.active {
@@ -423,7 +423,7 @@ div .error .errordesc {
 	font-weight: bold;
 	border-bottom: 1px solid #ccc;
 }
-#login-form label {
+#login-form label.input {
 	display: block;
 	margin-bottom:1px;
 	text-align: left;
@@ -491,11 +491,11 @@ div .error .errordesc {
 }
 
 .btn {
-	background-color: #0071bc;
+	background-color: #fff;
 	display: inline-block;
 	border-radius: 3px;
-	border: none;
-	color: #fff;
+	border: 1px solid #0071bc;
+	color: #0071bc;
 	cursor: pointer;
 	font-weight: bold;
 	padding: .5rem 1.5rem;
@@ -503,6 +503,12 @@ div .error .errordesc {
 	text-align: center;
 	text-decoration: none;
 	vertical-align: middle;
+}
+
+.primary.btn {
+	background-color: #0071bc;
+	border: 1px solid #0071bc;
+	color: #fff;
 }
 
 .full.btn {

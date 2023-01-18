@@ -90,7 +90,6 @@ class PaymentInterfaceHelper {
 			$has_option = false;
 
 			if ($payment_option = PaymentManager::getPaymentOption($available_payment_option)) {
-
 				$payment_option_struct = $payment_option->getPaymentOption();
 				
 				if (isset($payment) && $payment_option_struct->id == $payment->payment_option_id) {
@@ -99,7 +98,7 @@ class PaymentInterfaceHelper {
 				}
 				
 				$payment_option_interface = $payment_option->getInterface();
-		
+
 				$payment_method_control = new LiteralControl(array('class'=>'payment-option', 'style'=>'border:1px solid #ccc;'));
 				$payment_method_control->setWrapOutput('<div%s>%s</div>');
 				$payment_method_control->setId($payment_option_id);
@@ -143,10 +142,9 @@ class PaymentInterfaceHelper {
 			if ($has_option) {
 				$wrap_payment_method->addControl($payment_method_control);
 			}
-			
+
 			// Add payment option to payment option list
 			$placeholder_object->addControl($wrap_payment_method);
-		
 		}
 	}
 }
@@ -352,9 +350,8 @@ class PaymentManager {
 						
 						return $payment_option;					
 					}
-					
 				}
-			
+
 			}
 		}
 		

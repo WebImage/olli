@@ -36,16 +36,20 @@
 				</Template>
 			</cms:DataList>
 			<tr>
-				<td><input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/b_update.gif" name="action" value="Update Quantity" alt="Update Quantity" /></td>
+				<td>
+                    <?php /* <input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/b_update.gif" name="action" value="Update Quantity" alt="Update Quantity" /> */ ?>
+                    <input type="submit" value="Update" name="action" class="btn"/>
+                </td>
 				<td colspan="3"><hr /></td>
 			</tr>
 			<tr>
-				<td colspan="3" align="right" class="carttally">Sub Total:</td>
-				<td align="right" class="carttally">$<cms:Literal id="lbl_sub_total" /></td>
+				<td colspan="3" style="text-align: right">Sub Total:</td>
+				<td style="text-align: right">$<cms:Literal id="lbl_sub_total" /></td>
 			</tr>
 			<tr>
-				<td align="right" colspan="4">
-					<input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/b_checkout.gif" name="action" value="Proceed to Checkout" alt="Proceed to Checkout" />
+				<td colspan="4" style="text-align: right">
+					<?php /* <input type="image" src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/b_checkout.gif" name="action" value="Proceed to Checkout" alt="Proceed to Checkout" /> */ ?>
+					<input type="submit" value="Checkout" name="action" class="primary btn"/>
 				</td>
 			</tr>
 			</table>
