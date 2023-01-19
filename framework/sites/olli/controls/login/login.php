@@ -61,7 +61,7 @@ class LoginControl extends WebControl {
 		$form_html .= '</div>';
 
 		if (empty($this->m_loginButtonImage)) { // Standard form button
-			$form_html .= '<div class="form-row"><input type="submit" value="'.$this->m_loginButtonText.'" /></div>';
+			$form_html .= '<div class="form-row"><input type="submit" value="'.$this->m_loginButtonText.'" class="primary btn" /></div>';
 		} else {
 			$image_html = '<div class="form-row"><input type="image" src="' . ConfigurationManager::getValueFromString($this->m_loginButtonImage) . '"';
 			if (!empty($this->m_loginButtonImageWidth)) $image_html .= ' width="' . $this->m_loginButtonImageWidth . '"';

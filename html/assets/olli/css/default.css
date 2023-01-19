@@ -438,17 +438,17 @@ div .error .errordesc {
 	font-size: 1.1rem;
 	width: 100%;
 }
-#login-form input[type="submit"] {
-	background-color: #5c8aab;
-	border: 1px solid #5c8aab;
-	border-radius: 5px;
-	box-shadow: 3px 3px 5px #ccc;
-	color: #fff;
-	cursor: pointer;
-	display: block;
-	padding: 5px;
-	width: 100%;
-}
+/*#login-form input[type="submit"] {*/
+/*	background-color: #5c8aab;*/
+/*	border: 1px solid #5c8aab;*/
+/*	border-radius: 5px;*/
+/*	box-shadow: 3px 3px 5px #ccc;*/
+/*	color: #fff;*/
+/*	cursor: pointer;*/
+/*	display: block;*/
+/*	padding: 5px;*/
+/*	width: 100%;*/
+/*}*/
 #login-form input[type="submit"]:hover {
 	background-color: #469;
 }
