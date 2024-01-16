@@ -25,21 +25,21 @@ class HtmlAltMessageBody extends MessageBody {
 		$alt_boundary = 'alt-' . $boundary;
 		$message_string = '';
 		$message_string .= 'Content-Type: multi-part/alternative; boundary="' . $alt_boundary . '"' . "\n";
-		
+
 		// PLAIN TEXT
 		$message_string .= "\n";
 		$message_string .= '--' . $alt_boundary . "\n";
 		$message_string .= 'Content-Type: text/plain; charset=UTF-8' . "\n";
 		$message_string .= 'Content-Transfer-Encoding: 8bit' . "\n\n";
 		$message_string .= $this->text . "\n\n";
-		
+
 		// HTML
-		
+
 		$message_string .= '--' . $alt_boundary . "\n";
 		$message_string .= 'Content-Type: text/html; charset=UTF-8' . "\n";
 		$message_string .= 'Content-Transfer-Encoding: 8bit' . "\n\n";
 		$message_string .= $this->html . "\n\n";
-		
+
 		$message_string .= '--' . $alt_boundary . '--';
 		return $message_string;
 	}
@@ -47,7 +47,7 @@ class HtmlAltMessageBody extends MessageBody {
 
 class MailAttachment implements IMailMessagePart {
 	public $fileContents, $fileName, $mimeType, $disposition;
-	
+
 	function __construct($file_contents=null, $file_name=null, $mime_type=null, $disposition=null) {
 		if (empty($mime_type)) $mime_type = 'application/octet-stream';
 		if (empty($disposition)) $disposition = 'attachment';
@@ -61,18 +61,18 @@ class MailAttachment implements IMailMessagePart {
 		$attachment_string .= 'Content-Type: ' . $this->getMimeType() . '; name="' . $this->getFileName() . '"' . "\n";
 		$attachment_string .= 'Content-Transfer-Encoding: base64' . "\n";
 		$attachment_string .= 'Content-Disposition: ' . $this->getDisposition() . '; filename="' . $this->getFileName() . '"' . "\n\n";
-		
+
 		$attachment_string .= chunk_split(base64_encode( $this->getFileContents() ));
 		return $attachment_string;
 	}
-	
+
 	function getMimeType() { return $this->mimeType; }
 	function getDisposition() { return $this->disposition; }
-	function getFileContents() { 
+	function getFileContents() {
 		return $this->fileContents;
 	}
 	function getFileName() { return $this->fileName; }
-	
+
 	function setFileContents($file_contents) {
 		$this->fileContents = $file_contents;
 	}
@@ -83,12 +83,12 @@ class MailAttachment implements IMailMessagePart {
 
 class MailFileAttachment extends MailAttachment {
 	public $filePath, $fileName;
-	
+
 	function __construct($file_path, $file_name=null, $mime_type=null, $disposition=null) {
 		$this->setFilePath($file_path); // Full path, including file name
-		
+
 		$contents = file_get_contents($this->getFilePath());
-		
+
 		parent::__construct($contents, $file_name, $mime_type, $disposition);
 		/*
 		$this->setfileName 	= $file_name; // An alternative file name that overrides the value derived from filePath
@@ -96,10 +96,10 @@ class MailFileAttachment extends MailAttachment {
 		$this->disposition	= $disposition;
 		*/
 	}
-	
+
 	function getFilePath() { return $this->filePath; }
 	function getFileName() {
-		$file_name = $this->fileName; 
+		$file_name = $this->fileName;
 		if (!empty($file_name)) return $file_name;
 		else return basename($this->getFilePath());
 	}
@@ -131,18 +131,23 @@ class MailMessage {
 	private $recipientsCc = array();
 	private $recipientsBcc = array();
 	private $mailBoundaries = array();
-	
-	private $from, $replyTo, $subject, $receipt;
-	
+
+	/**
+	 * @var MailPerson $from
+	 * @var MailPerson $replyTo
+	 */
+	private $from, $replyTo;
+	private $subject, $receipt;
+
 	// Message Sections / Parts (not including attachments)
 	private $bodySections = array();
 	private $bodyPlain;
 	private $bodyHtml;
-	
+
 	// Attachments
 	private $attachments = array();
-	
-	/** 
+
+	/**
 	 * Message Priority
 	 * 1 = Highest
 	 * 2 = High
@@ -151,11 +156,11 @@ class MailMessage {
 	 * 5 = Lowest
 	 */
 	private $priority = 3;
-	
+
 	function __construct() {
 		$this->setFrom(new MailPerson('', ''));
 	}
-	
+
 	// Getters
 	public function getRecipients() { return $this->recipients; }
 	public function getRecipientsString() {
@@ -166,60 +171,54 @@ class MailMessage {
 		}
 		return implode(', ', $recipient_string_parts);
 	}
-	
+
 	public function getCcRecipients() { return $this->recipientsCc; }
 	public function getBccRecipients() { return $this->recipientsBcc; }
-	
+
 	public function getFromString() { return $this->from->toString(); }
-	
+
 	public function getReplyToString() {
-		$reply_to = '';
-		if (is_object($this->replyTo) && is_a($this->replyTo, 'MailPerson')) {
-			$reply_to = $this->replyTo->toString();
-		}
-		if (!empty($reply_to)) return $reply_to;
-		else return $this->getFromString();
+		$reply_to = $this->replyTo === null ? $this->from : $this->replyTo;
+		return $reply_to->toString();
 	}
-	
+
 	public function getSubject() { return $this->subject; }
-	
+
 	public function getAttachments() { return $this->attachments; }
 	public function getNumAttachments() {
 		$attachments = $this->getAttachments();
 		return count($attachments);
 	}
 	public function hasAttachments() { return ($this->getNumAttachments() > 0); }
-	
+
 	public function getBodySections() { return $this->bodySections; }
 	public function getNumBodySections() {
 		$parts = $this->getBodySections();
 		return count($parts);
 	}
 	public function hasMultipleBodySections() { return ($this->getNumBodySections() > 1); }
-	
+
 	// Utility
 	private function getMailPerson($mail_person_obj) {
-		if (is_object($mail_person_obj)) {
-			if (is_a($mail_person_obj, 'MailPerson')) {
-				return $mail_person_obj;
-			}
+		if (is_object($mail_person_obj) && is_a($mail_person_obj, 'MailPerson')) {
+			return $mail_person_obj;
 		} else if (is_string($mail_person_obj)) {
 			return new MailPerson($mail_person_obj);
 		}
 		return false;
 	}
-	
+
 	// Setters
 
 	public function addRecipient($mail_person_obj) {
 		if ($mail_person = $this->getMailPerson($mail_person_obj)) array_push($this->recipients, $mail_person);
 		else return false;
 	}
-	
+
 	public function resetRecipients() {
 		$this->recipients = array();
 	}
-	
+
 	public function addCcRecipient($mail_person_obj) {
 		if ($mail_person = $this->getMailPerson($mail_person_obj)) array_push($this->recipientsCc, $mail_person);
 		else return false;
@@ -228,41 +227,39 @@ class MailMessage {
 		if ($mail_person = $this->getMailPerson($mail_person_obj)) array_push($this->recipientsBcc, $mail_person);
 		else return false;
 	}
-	
+
 	public function setFrom($mail_person_obj) {
 		if ($mail_person = $this->getMailPerson($mail_person_obj)) $this->from = $mail_person;
 		else return false;
 	}
 	public function setReplyTo($mail_person_obj) {
-		if (is_object($mail_person_obj) && is_a($mail_person_obj, 'MailPerson')) {
-			$this->replyTo = $mail_person_obj;
-		}
+		if ($mail_person = $this->getMailPerson($mail_person_obj)) $this->replyTo = $mail_person;
 	}
-	
+
 	public function setSubject($subject) { $this->subject = $subject; }
-	
+
 	public function addAttachmentByObject($mail_attachment_obj) {
 		array_push($this->attachments, $mail_attachment_obj);
 	}
 	public function addAttachment($attachment_path, $file_name=null, $mime_type=null, $disposition=null) {
 		$this->addAttachmentByObject(new MailFileAttachment($attachment_path, $file_name, $mime_type, $disposition));
 	}
-	
+
 	public function getMailBoundary($boundary_key='default') {
 		if (empty($this->mailBoundaries[$boundary_key])) $this->mailBoundaries[$boundary_key] = md5(uniqid(time()));
 		return $this->mailBoundaries[$boundary_key];
 	}
-	
+
 	private function getAttachmentString() {
 		$attachments = $this->getAttachments();
 		$attachment_string = '';
-		
+
 		foreach($attachments as $attachment) {
 			$attachment_string .= $attachment->toString( $this->getMailBoundary() ) . "\n";
 		}
 		return $attachment_string;
 	}
-	
+
 	private function getBodySectionString() {
 		$message_parts = $this->getBodySections();
 		$message_body = '';
@@ -271,40 +268,40 @@ class MailMessage {
 		}
 		return $message_body;
 	}
-	
+
 	public function getPlainTextBody() { return $this->bodyPlain; }
 	public function getHtmlBody() { return $this->bodyHtml; }
-	
+
 	public function setPlainTextBody($plain_text) { $this->bodyPlain = $plain_text; }
 	public function setHtmlBody($html_text) { $this->bodyHtml = $html_text; }
 	public function setBody($plain_text, $html='') {
 		$this->setPlainTextBody($plain_text);
 		$this->setHtmlBody($html);
 	}
-	
+
 	public function hasHtmlBody() {
 		$html = $this->getHtmlBody();
 		return (!empty($html));
 	}
-	
+
 	public function send() {
 		$message = '';
-		$headers = 'From: ' . $this->getFromString() . "\n" . 'Reply-To: ' . $this->getReplyToString(); 
-		
+		$headers = 'From: ' . $this->getFromString() . "\n" . 'Reply-To: ' . $this->getReplyToString();
+
 		// Email w/ attachment(s)
 		if ($this->hasAttachments()) {
-			$headers .= "\nContent-Type: multipart/mixed; boundary=\"".$this->getMailBoundary()."\""; 
+			$headers .= "\nContent-Type: multipart/mixed; boundary=\"".$this->getMailBoundary()."\"";
 			$message .= '--' . $this->getMailBoundary() . "\n";
-			
+
 			// HTML email w/ attachment(s)
 			if ($this->hasHtmlBody()) {
 				$message .= 'Content-Type: multipart/alternative; boundary="PHP-alt-' . $this->getMailBoundary(). '"' . "\n";
 			}
-			
+
 		// Email with HTML and plain text (but no attachments)
 		} else if ($this->hasHtmlBody()) {
 			$headers .= "\n" . 'Content-Type: multipart/alternative; boundary="PHP-alt-' . $this->getMailBoundary(). '"';
-		
+
 		// Plain text email (no attachments)
 		} else {
 			$headers .= "\n" . 'Content-Type: text/plain; charset="iso-8859-1" ' . "\n";
@@ -333,16 +330,16 @@ class MailMessage {
 			$message .= "\n";
 			$message .= '--PHP-alt-' . $this->getMailBoundary() . '--' . "\n";
 		}
-		
+
 		if ($this->hasAttachments()) {
 			$message .= "\n\n";
 			$message .= $this->getAttachmentString();
 			$message .= '--' . $this->getMailBoundary() . '--' . "\n";
 		}
-		$mail_sent = @mail($this->getRecipientsString(), $this->getSubject(), $message, $headers ); 
+		$mail_sent = @mail($this->getRecipientsString(), $this->getSubject(), $message, $headers, '-f ' . $this->from->email);
 		return $mail_sent;
 	}
-	
+
 }
 
 ?>
