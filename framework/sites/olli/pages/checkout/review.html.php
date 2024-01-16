@@ -79,6 +79,7 @@ if ($order = OrderHelper::getFromCart($error_message)) {
 
 				$mail = new MailMessage();
 				$mail->setFrom('no-reply@olli.csumb.edu');
+				$mail->setReplyTo('no-reply@olli.csumb.edu');
 				$mail->setSubject('OLLI Order #' . $order->getId() . ' confirmation');
 				$mail->addRecipient($order->getEmail());
 				$mail->setHtmlBody($html_email);

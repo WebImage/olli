@@ -48,6 +48,7 @@ if (Page::isPostBack()) {
 						}
 						$message = new MailMessage();
 						$message->setFrom(ConfigurationManager::get('EMAIL_FROM'));
+						$message->setReplyTo(ConfigurationManager::get('EMAIL_FROM'));
 						$message->addRecipient('rjones@corporatewebimage.com');
 						$message->setSubject('OLLI Text Login Error');
 						$message->setBody(implode("\n", $response->getMessages()));
@@ -66,6 +67,7 @@ if (Page::isPostBack()) {
 				} else {
 					$message = new MailMessage();
 					$message->setFrom(ConfigurationManager::get('EMAIL_FROM'));
+					$message->setReplyTo(ConfigurationManager::get('EMAIL_FROM'));
 					$message->addRecipient($email);
 					$message->setSubject('OLLI Login');
 

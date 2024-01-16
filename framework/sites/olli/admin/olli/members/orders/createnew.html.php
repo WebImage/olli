@@ -28,15 +28,15 @@ $selected_courses = Page::get('courses', array());
 if (Page::isPostBack()) {
 	$order_items = array();
 	$order_total = 0;
-	
+
 	if (empty($selected_member_type) && count($selected_courses) == 0) ErrorManager::addError('An order cannot be created without at least one membership type or course selected.');
-	
+
 	if (!ErrorManager::anyDisplayErrors()) {
 		$order_struct = new OrderStruct();
 		$order_struct->customer_id = $membership_id;
 		$order_struct->email = $user->getEmail();
 		$order_struct->total = 0;
-		
+
 		if (!empty($selected_member_type)) {
 			$order_sku_struct = new OrderSkuStruct();
 			$order_sku_struct->sku_id = $selected_member_type;
@@ -62,18 +62,19 @@ if (Page::isPostBack()) {
 			array_push($order_items, $order_sku_struct);
 			$order_struct->total += $order_sku_struct->price;
 		}
-		
+
 		$order = new Order($order_struct);
 		foreach($order_items as $order_item) {
 			$order->addOrderItem($order_item);
 		}
-		
+
 		$order->complete();
-		
+
 		$html_email = OrderHelper::getConfirmationHtmlEmail($order);
 
 		$mail = new MailMessage();
 		$mail->setFrom('no-reply@olli.csumb.edu');
+		$mail->setReplyTo('no-reply@olli.csumb.edu');
 		$mail->setSubject('OLLI Order #' . $order->getId() . ' confirmation');
 		$mail->addRecipient($order->getEmail());
 		$mail->setHtmlBody($html_email);
@@ -93,7 +94,7 @@ $member_types = MemberSkuLogic::getAvailableMemberTypes();
 if ($member_types->getCount() > 0) {
 
 	$term = TermLogic::getActiveRegistrationTerm();
-	
+
 	if (!MemberTermLogic::isMemberInTerm($membership_id, $term->id)) { // Make sure the user is not already a member - what would be the point of purchasing a membership if they are already a member
 		$rs_member_types = new ResultSet();
 		while ($member_type = $member_types->getNext()) {
@@ -103,7 +104,7 @@ if ($member_types->getCount() > 0) {
 		}
 		$dl_member_types = Page::getControlById('dl_member_types');
 		$dl_member_types->setData($rs_member_types);
-	}	
+	}
 }
 
 

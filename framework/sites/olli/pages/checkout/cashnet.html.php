@@ -25,11 +25,11 @@ $index = 1;
 $order_id = 0;
 $logs->log('Incoming request');
 while ($ref_type = Page::get('ref' . $index . 'type1')) {
-	
+
 	$value = Page::get('ref' . $index . 'val1');
-	
+
 	$logs->log($ref_type . ' = ' . $value);;
-		
+
 	if ($ref_type == 'HIR2_ORDER_ID') {
 		$order_id = $value;
 		break;
@@ -37,9 +37,9 @@ while ($ref_type = Page::get('ref' . $index . 'type1')) {
 		$order_id = $value;
 		break;
 	}
-	
+
 	$index ++;
-	
+
 }
 
 $logs->log('Order: ' . $order_id . '; Response: ' . $response_message);;
@@ -47,22 +47,22 @@ $logs->log('Order: ' . $order_id . '; Response: ' . $response_message);;
 $pmt_amt = Page::get('amount1');
 
 if ($response_message == 'success' && $order_id != 0) {
-	
+
 	$logs->log('Order: ' . $order_id . ': Success');
-	
+
 	if ($order = OrderHelper::getFromOrderId($order_id)) {
 
 		$logs->log('Order: ' . $order_id . ': Found');
-		
+
 		$order_struct = $order->getOrderStruct();
 		$order_status = OrderLogic::getOrderStatusById($order_struct->order_status_id);
 		$order_status_key = $order_status->key;
 		if ($order_status_key == 'incomplete' && number_format($order_struct->total, 2) == number_format($pmt_amt, 2) ) {
-			
+
 			$logs->log('Order: ' . $order_id . ': Status Valid, Updating to New');
-			
+
 			$order->changeStatus('new');
-			
+
 			$customer = Membership::getProvider();
 			$customer->emptyCart();
 
@@ -70,6 +70,7 @@ if ($response_message == 'success' && $order_id != 0) {
 
 			$mail = new MailMessage();
 			$mail->setFrom('no-reply@olli.csumb.edu');
+			$mail->setReplyTo('no-reply@olli.csumb.edu');
 			$mail->setSubject('OLLI Order #' . $order->getId() . ' confirmation');
 			$mail->addRecipient($order->getEmail());
 			$mail->setHtmlBody($html_email);
@@ -77,17 +78,17 @@ if ($response_message == 'success' && $order_id != 0) {
 
 
 		} else {
-			
+
 			$logs->log('Order: ' . $order_id . ': Status Invalid? order_status_key = ' . $order_status_key . '; Order Total: ' . number_format($order_struct->total, 2) . ' == ' . number_format($pmt_amt, 2));
-			
+
 		}
-			
+
 	} else {
-		
+
 		$logs->log('Order: ' . $order_id . ': Invalid');
 		#die("INVALID ORDER");
 	}
-	
+
 } else {
 	$logs->log('Not Found');
 	$logs->log('GET count: ' . count($_GET));
