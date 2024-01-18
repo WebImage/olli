@@ -52,4 +52,37 @@
             </div>
 		</cms:WrapOutput>
 	</cms:WrapOutput>
+
+    <?php
+
+    $sent = [
+        'unsent' => [],
+        'sent' => []
+    ];
+
+    foreach($resets as $reset) {
+        if ($reset->sent == 1) $sent['sent'][] = $reset;
+        else $sent['unsent'][] = $reset;
+    }
+    ?>
+    <?php foreach($sent as $key => $sent_resets): ?>
+        <h2><?php if ($key == 'sent'): ?>Password Resets Already Sent<?php else: ?>Password Resets Requested<?php endif ?></h2>
+        <?php if (count($sent_resets) == 0): ?><p><em>None</em></p><?php endif ?>
+        <?php foreach($sent_resets as $sent_reset): ?>
+        <div style="border: 1px solid #ccc; padding: 20px; margin: 10px 0;">
+            <?= $sent_reset->email ?>
+            <a href="#" onclick="$(this).parent().find('.reset-message').toggle();return false;">Show Password Reset Email</a>
+            <?php if ($sent_reset->sent == 0): ?>
+                &nbsp;&nbsp;|&nbsp;&nbsp;
+
+                <a href="<?= ConfigurationManager::get('DIR_WS_ADMIN') ?>?marksent=<?= $sent_reset->id ?>">Mark Sent</a>
+            <?php endif ?>
+
+            <div class="reset-message" style="display: none; border: 1px solid #000;">
+                <?= nl2br(htmlentities($sent_reset->message)) ?>
+            </div>
+        </div>
+        <?php endforeach ?>
+    <?php endforeach ?>
+
 </cms:Content>

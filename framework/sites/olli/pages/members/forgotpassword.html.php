@@ -1,6 +1,7 @@
 <?php
 
 FrameworkManager::loadLogic('membership');
+FrameworkManager::loadDAO('passwordreset');
 
 $email		= Page::get('email'); // Retrieve form only
 $conf_email	= Page::get('confemail'); // Retrieve form only
@@ -25,12 +26,12 @@ $passwordreset->visible(false);
 
 switch ($form_mode) {
 	case 'reset':
-	
+
 		// Make sure all required fields are present
 		if (empty($conf_email) || empty($verify)) Page::redirect(ConfigurationManager::get('DIR_WS_HOME'));
 
 		$resetpassword->visible(true);
-		
+
 		$memberships = MembershipLogic::searchMemberships(null, $conf_email);
 		if ($memberships->getCount() != 1) Page::redirect(ConfigurationManager::get('DIR_WS_HOME'));;
 		$check_membership = $memberships->getAt(0);
@@ -39,23 +40,23 @@ switch ($form_mode) {
 		if (Page::isPostBack()) {
 			if (strlen($pass) < 6) ErrorManager::addError('Your password must be at least 6 characters.');
 			else if ($conf_pass != $pass) ErrorManager::addError('The confirmation password you entered did not match.');
-			
+
 			if (!ErrorManager::anyDisplayErrors()) {
 				$user = Membership::getUser($check_membership->id);
 				$user->changePassword($pass);
-				
+
 				Membership::updateUser($user);
-				
+
 				$resetpassword->visible(false);
 				$passwordreset->visible(true);
 			}
 		}
-		
+
 		break;
-		
+
 	case 'retrieve':
 		$retrievepassword->visible(true);
-		
+
 		if (Page::isPostBack()) {
 			if (empty($email)) ErrorManager::addError('Please specify an email account.');
 			else {
@@ -64,11 +65,11 @@ switch ($form_mode) {
 			if (!ErrorManager::anyDisplayErrors()) {
 				$memberships = MembershipLogic::searchMemberships(null, $email);
 				$count_memberships = $memberships->getCount();
-				
+
 				if ($count_memberships == 0) {
 					ErrorManager::addError('We could not locate an account with the email address you entered.  Please try again.');
 				} else if ($count_memberships == 1) {
-	
+					/** @var MembershipStruct $check_membership */
 					$check_membership = $memberships->getAt(0);
 					$login_key = $check_membership->login_key;
 					$body = '* * * * * * * * * * * * * * * * * * * * * * 
@@ -86,14 +87,16 @@ Please DO NOT RESPOND to this automated message as it is not a manned account.';
 					mail($email, 'OLLI Password Reset', $body, 'From:noreply@'. ConfigurationManager::get('DOMAIN'));
 					$emailsent->visible(true);
 					$retrievepassword->visible(false);
+					$reset_dao = new PasswordResetDAO();
+					$reset_dao->createEntry($check_membership->id, $check_membership->email, $body);
 				} else if ($count_memberships > 1) {
 					ErrorManager::addError('There was more than one account associated with the email address you entered.  Please contact us to help fix this problem.');
 				}
-				
+
 				// If the email sent content is not shown, show the password retrieval form
 			}
 		}
-		
+
 		break;
 }
 
