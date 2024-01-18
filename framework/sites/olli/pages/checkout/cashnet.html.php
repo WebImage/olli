@@ -69,8 +69,8 @@ if ($response_message == 'success' && $order_id != 0) {
 			$html_email = OrderHelper::getConfirmationHtmlEmail($order);
 
 			$mail = new MailMessage();
-			$mail->setFrom('no-reply@olli.csumb.edu');
-			$mail->setReplyTo('no-reply@olli.csumb.edu');
+			$mail->setFrom('no-reply@csumb.edu');
+			$mail->setReplyTo('no-reply@csumb.edu');
 			$mail->setSubject('OLLI Order #' . $order->getId() . ' confirmation');
 			$mail->addRecipient($order->getEmail());
 			$mail->setHtmlBody($html_email);
