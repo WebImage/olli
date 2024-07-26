@@ -4,7 +4,7 @@
 /*
 #112E51
  */
-body { 
+body {
 	margin:0;
 	padding: 0;
 	font-size: 1.2rem;
@@ -13,7 +13,7 @@ body, td {
 	font-family: 'Hind', sans-serif;
 	color:#2d271f;
 	}
-h1 { 
+h1 {
 	font-size: 2rem;
 	}
 h2 {
@@ -46,12 +46,12 @@ fieldset legend {
 	}
 .codenote { color:#006600; }
 
-#site {
-	/*width: 800px;*/
-	/*padding: 0 25px;*/
-	/*margin: 0 auto;*/
-	/*background: url(../img/tmpl/bg_sides.jpg) no-repeat;;*/
+#site {}
+#admin-bar {
+	background-color: #ccc;
+	margin-bottom: 20px;
 }
+
 .text-left {
 	text-align: left;
 }
@@ -81,25 +81,30 @@ fieldset legend {
 }
 
 #header {
-	/*background:url('../img/tmpl/headers/bg_10YearLogo1.jpg') no-repeat;*/
-	background-color: #112e51;
 }
 #header #brand {
+	display: inline-block;
+	border-top: 2px solid #022a4d;
+	border-bottom: 2px solid #022a4d;
+	margin: 5px 0;
+	padding: 6%;
 	background-color: #fff;
 }
 #header #brand img {
-	width: 150px;
+	width: 100px;
 }
-#header #header-nav {
-	color: #fff;
+#header #header-logo {
+	/*background-color: #c00;*/
+	/*color: #fff;*/
 	flex-grow: 1;
+	padding: 30px 20px;
 }
 /*	display: flex;*/
 /*	flex-direction: column;*/
 /*	margin-right: 10px;*/
 /*}*/
 #logo {
-	width: 200px;
+	width: 300px;
 }
 a {
 	color:#0071bc;
@@ -108,7 +113,7 @@ a {
 a.active {
 	color:#990000;
 	}
-#account-nav {
+#account-logo {
 	margin: 0 20px 0 0;
 	padding: 0;
 	display: flex;
@@ -117,27 +122,29 @@ a.active {
 	justify-content: flex-end;
 	gap: 20px;
 }
-#account-nav a {
-	color: #fff;
+#account-logo a {
+	color: #215493;
 	font-size: 0.8rem;
 	font-weight: 500;
 	text-decoration: none;
 }
 #nav {
+	background-color: #215493;
+	padding: 5px;
 	}
 #nav ul {
 	/*background-color:#b6b6b6;*/
 	/*height:30px;*/
 	display:flex;
-	list-style:none;
-	margin:0;
-	margin-left:10px;
-	padding:0;
+	list-style: none;
+	margin: 0;
+	margin-left: 10px;
+	padding: 0;
 	gap: 20px;
 	}
 #nav li {
 	}
-#nav li a { 
+#nav li a {
 	font-weight:600;
 	color: #fff;
 	font-size: 1rem;
@@ -149,7 +156,11 @@ a.active {
 	border-bottom: 2px solid #fff;
 }
 
-#body { 
+#nav li.slide-right {
+	margin-left: auto;
+}
+
+#body {
 	background-color:#fff;
 
 	}
@@ -165,7 +176,7 @@ a.active {
 	padding:10px;
 	width:780px;
 	}
-#footer { 
+#footer {
 	background-color:#112e51;
 	margin:50px 0 0;
 	padding:15px 20px;
@@ -252,11 +263,11 @@ a.active {
 	padding:5px;
 	}
 p.error {
-	color:#cc0000; 
+	color:#cc0000;
 	font-weight:bold;
 	margin:5px 0;
 	}
-ul.error li { 
+ul.error li {
 	color:#993333;
 	font-weight:normal;
 	}
@@ -271,7 +282,7 @@ ul.error li {
 	margin:10px;
 	padding:20px;
 	}
-.form-section .highlight-question { 
+.form-section .highlight-question {
 	color:#5c8aab;
 	font-weight:bold;
 	}
@@ -318,7 +329,7 @@ table.datagrid td.disabled {
 	background-color:#ffd0d0;
 	}
 
-.navlink { 
+.navlink {
 	border-bottom:1px solid #e1e1e1;
 	padding:5px 0;
 	}
@@ -491,11 +502,10 @@ div .error .errordesc {
 }
 
 .btn {
-	background-color: #fff;
+	background-color: #0071bc;
 	display: inline-block;
 	border-radius: 3px;
-	border: 1px solid #0071bc;
-	color: #0071bc;
+	color: #fff;
 	cursor: pointer;
 	font-weight: bold;
 	padding: .5rem 1.5rem;
@@ -504,6 +514,11 @@ div .error .errordesc {
 	text-decoration: none;
 	vertical-align: middle;
 }
+
+.btn:hover {
+	background-color: #112e51;
+}
+
 
 .primary.btn {
 	background-color: #0071bc;

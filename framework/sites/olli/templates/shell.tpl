@@ -25,18 +25,20 @@
 <body>
 <div id="site">
     <?php if (Roles::isUserInRole('AdmBase')): ?>
-        <div style="padding:5px;">
-            <div style="float:right"><a href="/admin/">Back to Admin</a> | <a href="/login.html?logout=true&returnpath=<?= urlencode(Page::getPath()) ?>">Log out</a></div>
-            <form method="get">
-                Override current date: <input type="text" id="overridetoday" name="overridetoday" value="<?php echo $display_today; ?>" size="14" /> (affects you only)
-                <input type="submit" value="Update" />
+        <div id="admin-bar">
+            <div class="container" style="padding:5px;">
+                <div style="float:right"><a href="/admin/">Back to Admin</a></div>
+                <form method="get">
+                    Override current date: <input type="text" id="overridetoday" name="overridetoday" value="<?php echo $display_today; ?>" size="14" /> (affects you only)
+                    <input type="submit" value="Update" />
 
-                <script type="text/javascript">
-                    $(document).ready(function() {
-                        $('#overridetoday').datepicker();
-                    });
-                </script>
-            </form>
+                    <script type="text/javascript">
+                        $(document).ready(function() {
+                            $('#overridetoday').datepicker();
+                        });
+                    </script>
+                </form>
+            </div>
         </div>
     <?php elseif ($is_day_overidden): ?>
         <div style="padding: 5px; background-color: #fff0f0; position: absolute; top: 0; left: 0; right: 0; text-align: center;">
@@ -47,44 +49,31 @@
 
     <header id="header">
         <div class="flex container">
-            <!--        <a href="/"><img src="/assets/olli/wms/bg_header.jpg?updated=20180808" width="800" height="181" border="0" alt="Osher Lifelong Learning Institute" /></a>-->
-            <div id="header-nav">
-                <ul id="account-nav">
-			        <?php if ($membership): ?>
-                        <li><a href="/members/">Member Home</a></li>
-                        <li><a href="/login.html?logout=1">Log Out</a></li>
-			        <?php else: ?>
-                        <li><a href="/login/">Login</a></li>
-			        <?php endif ?>
-                </ul>
-                <a href="/"><img src="/assets/olli/img/tmpl/csumb-logo-white.svg" id="logo"></a>
-                <div id="nav">
-                    <ul>
-                        <li>
-                            <cms:Link href="~/courses/">Courses</cms:Link>
-                        </li>
-                        <li>
-                            <cms:Link href="~/about/more-info.html">FAQ</cms:Link>
-                        </li>
-                        <li>
-                            <cms:Link href="~/news/">OLLI News</cms:Link>
-                        </li>
-                        <li>
-                            <cms:Link href="~/volunteers/">Volunteers &amp; Donors</cms:Link>
-                        </li>
-                        <li>
-                            <cms:Link href="~/about/directions.html">Directions</cms:Link>
-                        </li>
-                        <li>
-                            <cms:Link href="~/about/contact.html">Contact</cms:Link>
-                        </li>
-                    </ul>
-                </div>
+            <div id="header-logo">
+                <a href="/"><img src="/assets/olli/img/tmpl/CSUMB_wordmark_color.png" id="logo"></a>
             </div>
             <div>
                 <div id="brand">
-                    <a href="/"><img src="/assets/olli/img/tmpl/logo_olli4.png"/></a>
+                    <a href="/"><img src="/assets/olli/img/tmpl/logo_olli5.png"/></a>
                 </div>
+            </div>
+        </div>
+        <div id="nav">
+            <div class="container">
+                <ul>
+                    <li><cms:Link href="~/courses/">Courses</cms:Link></li>
+                    <li><cms:Link href="~/about/more-info.html">FAQ</cms:Link></li>
+                    <li><cms:Link href="~/news/">OLLI News</cms:Link></li>
+                    <li><cms:Link href="~/volunteers/">Volunteers &amp; Donors</cms:Link></li>
+                    <li><cms:Link href="~/about/directions.html">Directions</cms:Link></li>
+                    <li><cms:Link href="~/about/contact.html">Contact</cms:Link></li>
+                    <?php if ($membership): ?>
+                    <li class="slide-right"><a href="/members/">Member Home</a></li>
+                    <li><a href="/login.html?logout=1">Log Out</a></li>
+                    <?php else: ?>
+                    <li class="slide-right"><a href="/login/">Login</a></li>
+                    <?php endif ?>
+                </ul>
             </div>
         </div>
     </header>
@@ -97,12 +86,12 @@
             </div>
         </div>
 		<cms:PlaceHolder id="ph_shell_main" />
-		
+
 		<div id="footer">
 			<cms:Link href="~/courses/">Course Schedule</cms:Link> |
-			<cms:Link href="~/news/">News</cms:Link> | 
-			<cms:Link href="~/volunteers/">Volunteers &amp; Donors</cms:Link> | 
-			<cms:Link href="~/members/cart/">Shopping Cart</cms:Link> | 
+			<cms:Link href="~/news/">News</cms:Link> |
+			<cms:Link href="~/volunteers/">Volunteers &amp; Donors</cms:Link> |
+			<cms:Link href="~/members/cart/">Shopping Cart</cms:Link> |
 			<cms:Link href="~/about/directions.html">Directions</cms:Link>
 		</div>
         <div id="created-by"><a href="https://www.corporatewebimage.com">E-Commerce and Website Design by Corporate Web Image, Inc.</a></div>

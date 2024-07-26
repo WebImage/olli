@@ -27,8 +27,7 @@
 <body>
 <div id="site">
     <div id="header" class="plain">
-        <!-- <a href="/"><img src="/assets/olli/wms/bg_header.jpg?updated=20180808" width="800" height="181" border="0" alt="Osher Lifelong Learning Institute" /></a> -->
-        <img src="<?= $img_path ?>tmpl/logo_csumb3.png" border="0" alt="CSUMB Logo" /></a>
+        <img src="<?= $img_path ?>tmpl/CSUMB_wordmark_color.png" border="0" alt="CSUMB Logo" id="logo"/></a>
     </div>
     <div id="body">
         <cms:Error/>
