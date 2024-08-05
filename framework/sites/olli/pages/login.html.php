@@ -1,5 +1,4 @@
 <?php
-NotificationManager::addMessage('Please check your SPAM folder if you do not receive the email in your inbox.');
 
 if (Page::isPostBack()) {
 	$login = Page::getStruct('membership');
