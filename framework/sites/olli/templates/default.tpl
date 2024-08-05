@@ -6,11 +6,11 @@
     <?php endif ?>
     <div class="row">
         <div class="col3">
-            <p><a href="/members/about/" class="full btn">Membership</a></p>
-            <p><a href="/courses/" class="full btn">Take a Class or Join OLLI Now</a></p>
+            <p><a href="/members/about/" class="full btn">About Membership</a></p>
+            <p><a href="/courses/" class="full btn">Register for Courses</a></p>
             <p><a href="/donate/" class="full btn">Donate to OLLI</a></p>
         </div>
-	
+
         <div class="col9">
             <cms:Notification />
             <cms:Error />
