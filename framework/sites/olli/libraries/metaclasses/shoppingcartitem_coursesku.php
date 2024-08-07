@@ -30,7 +30,7 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 	}
 
 
-	/** 
+	/**
 	 * @returns Dictionary of parameters
 	 */
 	private function getCourseCartParameterDictionary($for_shopping_cart_item) {
@@ -40,21 +40,21 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 		foreach($arr_parameters as $parameter) {
 			$parameters->set($parameter->parameter, $parameter->value);
 		}
-		
+
 		return $parameters;
 	}
-	
+
 	private function getMembershipInformation($membership_id, $term_id) {
-			
-		// If null then we need to generate the 
+
+		// If null then we need to generate the
 		if (is_null($this->membershipInfoCache)) {
-			
+
 			$num_free_courses = 0;
-			
+
 			$return = new stdClass();
 			$return->num_free_courses = 0;
 			$is_member = false;
-			
+
 			#######################
 			/**
 			 * Check if the user is already OLLI member for the course being registered for (in other words, a previously purchased OLLI Plum Membership
@@ -63,36 +63,36 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 
 				// Mark the user as a current member
 				$is_member = true;
-				
+
 				FrameworkManager::loadLogic('product');
-				
+
 				if ($purchased_membership_sku = ProductLogic::getSkuBaseById($member_term_struct->sku_id)) {
-					
+
 					if ($mf_num_free_courses = $purchased_membership_sku->getMetaField('num_free_courses')) {
-						
+
 						$num_free_courses_value = $mf_num_free_courses->getValue();
 
 						/**
 						 * Make sure that the returned number of courses is numeric
 						 */
 						if (is_numeric($num_free_courses_value)) {
-							
+
 							/**
 							 * Set the total number of free courses allowed based on the membership sku
 							 */
 							$num_free_courses = $num_free_courses_value;
-							
+
 							/**
 							 * Get all terms for which the user is a member (based on the active membership)
-							 * so that we can get the total number of courses registered for during the terms 
+							 * so that we can get the total number of courses registered for during the terms
 							 * that the student is already enrolled in
 							 */
 
 							// Iterate through current member's semesters/terms
 							#while ($member_term = $member_terms->getNext()) {
-								
+
 								#$check_term_id = $member_term->term_id;
-								
+
 								/**
 								 * Retrieve the courses that the student is actually registered for within the current membership
 								 **/
@@ -100,18 +100,18 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 
 								#$num_free_courses -= $term_courses->getCount(); // <!-- Old counting method, which did not take courses that should not count against a membership into consideration
 								while ($term_course = $term_courses->getNext()) {
-									
+
 									$counts_towards_membership = CourseMemberLogic::doesCourseMemberStructCountAgainstMembership($term_course);
-									
+
 									if ($counts_towards_membership) {
-												
+
 										// If the course counts against the membership, then decrement the number of allowed free courses by 1
 										$num_free_courses --;
 									}
 								}
 
 								/**
-								 * Check to see if the number of courses in this semester/term would put the total number of free 
+								 * Check to see if the number of courses in this semester/term would put the total number of free
 								 * courses at or below zero.   Break if so, because there is no point in continuing to count courses
 								 */
 								/* Commented out since we are not longer using the outer loop
@@ -123,8 +123,8 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 						}
 					}
 				}
-				
-				
+
+
 			/**
 			 * Not currently a member, so check the cart items to see if the user is purchasing a membership
 			 */
@@ -132,16 +132,16 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 				// Get all cart items in the cart
 				$shopping_cart = $this->getShoppingCart();
 				$cart_items = $shopping_cart->getCartItems();
-				
+
 				foreach($cart_items as $cart_item) {
 					$product = $cart_item->getProduct();
 					// Check if the sku belongs to the product MEMBERSHIP
 					if ($product->getCode() == 'MEMBERSHIP') {
 						$membership_sku = $cart_item->getSku();
-						
+
 						// Mark the user as a member (since they are purchasing a membership as part of this order)
 						$is_member = true;
-				
+
 						// Get meta key
 						if ($membership_mf_num_free_courses = $membership_sku->getMetaField('num_free_courses')) {
 							// Get value
@@ -154,7 +154,7 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 					}
 				}
 			}
-			
+
 			$return->is_member = $is_member;
 			$return->num_free_courses = $num_free_courses;
 
@@ -167,23 +167,23 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 			return $this->membershipInfoCache;
 		}
 	}
-	
+
 	function canChangeQuantity() { return false; }
-	
+
 	function getDisplayName() {
 		$product = $this->getProduct();
 		$name = '';
 		if (is_object($product)) {
 			$name .= $product->getName();
-			
+
 			$sku = $this->getSku();
 			if (is_object($product)) {
 				$name .= ' - ' . $sku->getName();
 			}
 		}
-		
+
 		$parameters = $this->getCourseCartParameterDictionary($this);
-		
+
 		if ($parameters->get('for_guest') == 1) {
 			$first	= $parameters->get('guest_first_name');
 			$last	= $parameters->get('guest_last_name');
@@ -193,7 +193,7 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 			} else {
 				$name .= ' (for ' . $first . ' ' . $last . ')';
 			}
-			
+
 		}
 
 		$credit_applied = $this->getCreditApplied();
@@ -237,9 +237,10 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 		if ($credit_ix < count($course_credits)) return $course_credits[$credit_ix];
 	}
 
-	private function getUnitPriceFromCourseSku($sku, $is_member=false) {
+	private function getTuitionPriceFromCourseSku($sku, $is_member = false)
+	{
 		$price = $sku->getPrice();
-		
+
 		if ($is_member) {
 			/**
 			 * Determine whether members need to pay the tuition cost
@@ -251,15 +252,21 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 				}
 			}
 		}
-		
-		/** 
+
+		return $price;
+	}
+
+	private function getCourseFeeFromCourseSku($sku, $is_member = false)
+	{
+		$price = 0;
+		/**
 		 * Get the Course Fee and add it to the base course price
 		 */
 		if ($mf_fee = $sku->getMetaField('fee')) { // Meta field fee
 			$fee = $mf_fee->getValue();
 			if (is_numeric($fee)) {
-				
-				/** 
+
+				/**
 				 * Determine whether members need to pay the fee
 				 */
 				$is_fee_free = false;
@@ -268,19 +275,28 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 						$is_fee_free = ($mf_fee_free->getValue() == 1);
 					}
 				}
-				
+
 				// Only add free if it has not been marked as free for members
 				if (!$is_fee_free) {
 					$price += $fee;
 				}
 			}
 		}
+
 		return $price;
 	}
-	
+
+	private function getUnitPriceFromCourseSku($sku, $is_member=false) {
+		$price = 0;
+		$price += $this->getTuitionPriceFromCourseSku($sku, $is_member);
+		$price += $this->getCourseFeeFromCourseSku($sku, $is_member);
+
+		return $price;
+	}
+
 	function getUnitPrice() {
 		$shopping_cart = $this->getShoppingCart();
-		
+
 		/**
 		 * Get Sku Base object
 		 */
@@ -303,18 +319,18 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 			if ($mf_term_id = $sku->getMetaField('term_id')) {
 				FrameworkManager::loadLogic('memberterm');
 				FrameworkManager::loadLogic('coursemember');
-	
+
 				$term_id = $mf_term_id->getValue();
-			
+
 				if ($membership_id = $shopping_cart->getMembershipId()) {
-					
-					/** 
+
+					/**
 					 * Get membership info - is_member and num_free_courses
 					 */
 					$membership_info = $this->getMembershipInformation($membership_id, $term_id);
-					
+
 					$is_member = $membership_info->is_member;
-					$num_free_courses = $membership_info->num_free_courses;				
+					$num_free_courses = $membership_info->num_free_courses;
 
 					// Update price to reflect free membership tuition/fees
 					if ($is_member) {
@@ -325,17 +341,25 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 					$course_items = $this->getCartCoursesByMostExpensive($is_member);
 					$course_item_ix = $this->getCourseItemIndexByMostExpensive($course_items);
 
-					// Check if this course is elible as a free member course
-					if ($course_item_ix < min(count($course_items), $num_free_courses)) return 0;
+					// Check if this course is eligible as a free member course
+					if ($course_item_ix < min(count($course_items), $num_free_courses)) {
+						$price = $this->getCourseFeeFromCourseSku($sku, $is_member);
+						goto RETURN_PRICE;
+					}
 
 					// Apply course credits
 //					$course_credits = CourseCreditLogic::getAvailableCredits($membership_id);
 //					if ($course_item_ix - $num_free_courses < count($course_credits)) return 0;
 					$credit_applied = $this->getCreditApplied();
-					if ($credit_applied) return 0;
+					if ($credit_applied) {
+//						$price = $this->getCourseFeeFromCourseSku($sku, $is_member);
+						$price = 0;
+						goto RETURN_PRICE;
+					}
 				}
 			}
 		}
+		RETURN_PRICE:
 
 		return $price;
 	}
@@ -359,7 +383,7 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 
 		return -1;
 	}
-	
+
 	/**
 	 * Gets the most expensive items in the cart - NOT including course purchases for guests
 	 */
@@ -385,21 +409,21 @@ class CourseSkuShoppingCartItem extends ShoppingCartItem {
 				} else {
 					$is_excluded = true;
 				}
-				
+
 				if ($is_excluded) continue;
-				
+
 				// Iterate through existing cart items to see where this cart item should be placed
 				if (count($return_course_items) == 0) {
 					array_push($return_course_items, $shopping_cart_item);
 				} else {
 					$found = false;
-					
+
 					// Iterate through already added course skus to check price
 					for ($i=0; $i < count($return_course_items); $i++) {
 						$return_course_item_sku = $return_course_items[$i]->getSku();
 						if ($this->getUnitPriceFromCourseSku($sku, $is_member) > $this->getUnitPriceFromCourseSku($return_course_item_sku, $is_member)) {
 							$found = true;
-							// Insert sku into 
+							// Insert sku into
 							array_splice($return_course_items, $i, 0, array($shopping_cart_item));
 							break;
 						}
