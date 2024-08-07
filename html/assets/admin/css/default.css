@@ -1,6 +1,6 @@
 /* CSS Document */
 
-body { 
+body {
 	color:#333;
 	padding:0;
 	}
@@ -41,12 +41,12 @@ h1 { font-size:30px; }
 .col-fs-hpanel-l { left:0; }
 .col-fs-hpanel-r { right:0; }
 .col-fs-hpanel-full { position:absolute; top:0; right:0; bottom:0; left:0; }
-.col-fs.col-fs-loffset-1 { left:100px; } /* hpanel-1 on left */ 
+.col-fs.col-fs-loffset-1 { left:100px; } /* hpanel-1 on left */
 .col-fs.col-fs-loffset-2 { left:200px; } /* hpanel-2 on left */
 .col-fs.col-fs-loffset-3 { left:300px; } /* hpanel-3 on left */
 .col-fs.col-fs-loffset-4 { left:400px; } /* hpanel-4 on left */
 .col-fs.col-fs-rpanel { left:auto; } /* hpanel-1 on right */
-.col-fs.col-fs-roffset-1 { right:100px; } /* hpanel-1 on right */ 
+.col-fs.col-fs-roffset-1 { right:100px; } /* hpanel-1 on right */
 .col-fs.col-fs-roffset-2 { right:200px; } /* hpanel-2 on right */
 .col-fs.col-fs-roffset-3 { right:300px; } /* hpanel-3 on right */
 .col-fs.col-fs-roffset-4 { right:400px; } /* hpanel-4 on right */
@@ -110,7 +110,7 @@ h1 { font-size:30px; }
 	/*background-color:#fff;*/
 	/*border:none;*/
 }
-.tag { 
+.tag {
 	background-color:#039be5;/* 069bde 1c3f89 ed487c*/
 	border-radius:18px;
 	color:#fff;
@@ -129,3 +129,32 @@ h1 { font-size:30px; }
 .page-list li { margin:0; }
 .page-list .page-info { padding:10px; background-color:#fff; }
 .page-list .page-info:hover { background-color:#f0f0f0; }
+
+.detaileditview-sidebyside {
+	border-spacing: 10px;
+}
+
+.detaileditview tr.field-row td {
+	border-top: 1px solid #e1e1e1;
+	border-bottom: 1px solid #e1e1e1;
+	padding: 10px;
+}
+
+.detaileditview .field {
+	font-weight: bold;
+}
+
+.detaileditview tr.altrow {
+	background-color: #fafafa;
+}
+
+.section-title {
+	font-weight: bold;
+	font-size: 1.2em;
+	padding:2px;
+	border-bottom: 1px solid #e1e1e1;
+	margin-bottom: 10px;
+}
+.section-body {
+	padding: 20px 0;
+}

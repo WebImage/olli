@@ -49,11 +49,11 @@
                                 <div class="section-title">Semester Details</div>
                                 <div class="section-body">
                                     <table cellspacing="0" cellpadding="0" border="0" class="detaileditview" width="100%">
-                                        <tr>
+                                        <tr class="field-row">
                                             <td width="100" class="field divider-bottom">Term:</td>
                                             <td class="value divider-bottom"><cms:Select id="skus_course_term_id" struct="coursesku" structKey="term_id" defaultText="-- Select Term --" /></td>
                                         </tr>
-                                        <tr>
+                                        <tr class="field-row altrow">
                                             <td width="100" class="field divider-bottom">Enable: </td>
                                             <td class="value divider-bottom">
                                                 <label><cms:Input type="checkbox" value="1" id="sku_enable" struct="sku" structKey="enable" onchange="checkShowDisableRegistration(this);" /> Enable</label><br>
@@ -65,7 +65,7 @@
                                                 <label><nobr><cms:Input type="checkbox" value="1" struct="coursesku" structKey="using_waitlist" /> Use Waitlist - Force use of waitless, even if capacity has not been met</nobr></label><br>
                                             </td>
                                         </tr>
-                                        <tr>
+                                        <tr class="field-row">
                                             <td width="100" class="field divider-bottom">Tuition: </td>
                                             <td class="value divider-bottom">
                                                 <cms:Input type="text" struct="sku" structKey="price" size="5" />
@@ -74,7 +74,7 @@
                                                 <cms:Input type="checkbox" struct="coursesku" structKey="free_member_tuition" value="1" /> Don't charge members tuition.
                                             </td>
                                         </tr>
-                                        <tr>
+                                        <tr class="field-row altrow">
                                             <td width="100" class="field divider-bottom">Fee: </td>
                                             <td class="value divider-bottom">
                                                 <cms:Input type="text" struct="coursesku" structKey="fee" size="5" />
@@ -83,11 +83,11 @@
                                                 <cms:Input type="checkbox" struct="coursesku" structKey="free_member_fee" value="1" /> Exclude members from this fee
                                             </td>
                                         </tr>
-                                        <tr>
+                                        <tr class="field-row">
                                             <td width="100" class="field divider-bottom">Class Size: </td>
                                             <td class="value divider-bottom"><cms:Input type="text" struct="sku" structKey="stock_qty" size="5" /><div class="description">Maximum number of students allowed per class.</div></td>
                                         </tr>
-                                        <tr>
+                                        <tr class="field-row altrow">
                                             <td width="100" class="field">Exclude from Free: </td>
                                             <td class="value">
                                                 <cms:Input type="checkbox" struct="coursesku" structKey="exclude_free" value="1" />
@@ -102,16 +102,15 @@
                                 <div class="section-title">Semester Description</div>
                                 <div class="section-body">
                                     <table cellspacing="0" cellpadding="0" border="0" class="detaileditview" width="100%">
-                                        <tr>
+                                        <tr class="field-row">
                                             <td width="100" class="field divider-bottom">Day/Time:</td>
                                             <td class="value divider-bottom"><cms:Input type="textarea" struct="coursesku" structKey="day_info" class="semester-description-edit" /></td>
                                         </tr>
-                                        <tr>
+                                        <tr class="field-row">
                                             <td width="100"  class="field divider-bottom">Facilitator:</td>
                                             <td class="value divider-bottom"><cms:Input type="textarea" struct="coursesku" structKey="facilitator" class="semester-description-edit" /></td>
                                         </tr>
-
-                                        <tr>
+                                        <tr class="field-row">
                                             <td width="100"  class="field">Location: </td>
                                             <td class="value"><cms:Input type="textarea" struct="coursesku" structKey="location" class="semester-description-edit" /></td>
                                         </tr>
