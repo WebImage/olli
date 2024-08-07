@@ -1,7 +1,7 @@
 <?php
 
 FrameworkManager::loadDAO('coursemember');
-FrameworkManager::loadStruct('coursemember'); 
+FrameworkManager::loadStruct('coursemember');
 class CourseMemberLogic {
 	/*public static function getAllCourseMembers() {
 		$course_member_dao = new CourseMemberDAO();
@@ -15,17 +15,17 @@ class CourseMemberLogic {
 		$course_member_dao = new CourseMemberDAO();
 		return $course_member_dao->save($course_member_struct);
 	}
-	
+
 	public static function getCoursesForMemberByTermId($member_id, $term_id) {
 		$course_member_dao = new CourseMemberDAO();
 		return $course_member_dao->getCoursesForMemberByTermId($member_id, $term_id);
 	}
-	
+
 	public static function getCoursesByMembershipId($membership_id, $include_dropped=false) {
 		$course_member_dao = new CourseMemberDAO();
 		return $course_member_dao->getCoursesByMembershipId($membership_id, $include_dropped);
 	}
-	
+
 	public static function getCourseMembersByCourseSkuId($course_sku_id) {
 		$course_member_dao = new CourseMemberDAO();
 		return $course_member_dao->getCourseMembersByCourseSkuId($course_sku_id);
@@ -70,24 +70,24 @@ class CourseMemberLogic {
 		$course_member_dao = new CourseMemberDAO();
 		return $course_member_dao->dropMembershipFromCourse($membership_id, $course_term_id, $note);
 	}
-	/** 
+	/**
 	 * Checks a CourseMemberStruct record and determines whether it should be counted against a member's free course
 	 * @param CourseMemberStruct $course_member_struct The working database record
 	 * @return boolean TRUE if this CourseMemberStruct should be counted against the member's free courses and FALSE if not
 	 **/
 	public static function doesCourseMemberStructCountAgainstMembership(CourseMemberStruct $course_member_struct) {
-		
+
 		// If a course has been excluded from being able to be counted towards a member's free courses, then return true
 		if ($course_member_struct->exclude_free == 1) return false;
-		
+
 		// If a course is free for members then do not count this course against the allowed free courses
 		if ($course_member_struct->free_member_tuition == 1) return false;
-		
+
 		// If the price the member paid was zero (order_sku_price), and the course was free (sku_price) then do not count against a member's free course
 		if (floatval($course_member_struct->order_sku_price) == 0 && floatval($course_member_struct->sku_price) == 0) return false;
-		
+
 		return true;
-		
+
 	}
 
 	/**
@@ -107,7 +107,7 @@ class CourseMemberLogic {
 			$n = $num_enrolled_lookup->get($course_sku->object_id);
 			if ($n) $num_registered = $n;
 		} else {
-			$num_registered = CourseMemberLogic::getNumCourseMembersRegisteredForCourseSkuId($course_sku->id);
+			$num_registered = CourseMemberLogic::getNumCourseMembersRegisteredForCourseSkuId($course_sku->object_id);
 		}
 
 		return ($num_registered >= $course_sku->stock_qty);
