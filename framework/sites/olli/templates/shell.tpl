@@ -9,7 +9,7 @@
 <head>
 <!--<title>Osher Lifelong Learning Institute</title>-->
 
-<?php Page::addStylesheetToTop('/assets/olli/css/default.css?updated=20240726'); ?>
+<?php Page::addStylesheetToTop('/assets/olli/css/default.css?updated=20240828'); ?>
     <?php if (Roles::isUserInRole('AdmBase')): ?>
         <?php Page::addStylesheetToTop('/assets/olli/js/jquery/jquery-ui.min.css'); ?>
         <?php Page::addStylesheetToTop('/assets/olli/js/jquery/jquery-ui.theme.css'); ?>
@@ -24,6 +24,11 @@
 </head>
 <body>
 <div id="site">
+    <?php if (ConfigurationManager::get('enabled', 'maintenance')): ?>
+    <div class="maintenance-alert">
+        <?php echo htmlentities(ConfigurationManager::get('alert', 'maintenance')) ?>
+    </div>
+    <?php endif ?>
     <?php if (Roles::isUserInRole('AdmBase')): ?>
         <div id="admin-bar">
             <div class="container" style="padding:5px;">
@@ -67,17 +72,20 @@
                     <li><cms:Link href="~/volunteers/">Volunteers &amp; Donors</cms:Link></li>
                     <li><cms:Link href="~/about/directions.html">Directions</cms:Link></li>
                     <li><cms:Link href="~/about/contact.html">Contact</cms:Link></li>
-                    <?php if ($membership): ?>
-                    <li class="slide-right"><a href="/members/">Member Home</a></li>
-                    <li><a href="/login.html?logout=1">Log Out</a></li>
-                    <?php else: ?>
-                    <li class="slide-right"><a href="/login/">Login</a></li>
+                    <?php if (!ConfigurationManager::get('enabled', 'maintenance')): ?>
+                        <?php if ($membership): ?>
+                        <li class="slide-right"><a href="/members/">Member Home</a></li>
+                        <li><a href="/login.html?logout=1">Log Out</a></li>
+                        <?php else: ?>
+                        <li class="slide-right"><a href="/login/">Login</a></li>
+                        <?php endif ?>
                     <?php endif ?>
                 </ul>
             </div>
         </div>
     </header>
 	<div id="body">
+        <?php if (!ConfigurationManager::get('enabled', 'maintenance')): ?>
         <div class="container">
             <div class="text-right">
                 <div class="cart-hanger">
@@ -85,6 +93,7 @@
                 </div>
             </div>
         </div>
+        <?php endif ?>
 		<cms:PlaceHolder id="ph_shell_main" />
 
 		<div id="footer">

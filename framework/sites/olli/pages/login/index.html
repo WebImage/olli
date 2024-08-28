@@ -11,6 +11,9 @@
 		<?php endif; ?>
 
         <div style="padding: 20px;">
+            <?php if (ConfigurationManager::get('enabled', 'maintenance')): ?>
+            <p class="maintenance-message"><?= ConfigurationManager::get('message', 'maintenance') ?></p>
+            <?php endif ?>
             <h1 class="text-center">Returning Member log in</h1>
             <?php /*
             <p class="text-center">Choose an option:</p>

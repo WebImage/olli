@@ -5,10 +5,13 @@
         <?php /* Welcome OLLI Member! */ ?>
     <?php endif ?>
     <div class="row">
+
         <div class="col3">
-            <p><a href="/members/about/" class="full btn">About Membership</a></p>
-            <p><a href="/courses/" class="full btn">Register for Courses</a></p>
-            <p><a href="/donate/" class="full btn">Donate to OLLI</a></p>
+            <?php if (!ConfigurationManager::get('enabled', 'maintenance')): ?>
+                <p><a href="/members/about/" class="full btn">About Membership</a></p>
+                <p><a href="/courses/" class="full btn">Register for Courses</a></p>
+                <p><a href="/donate/" class="full btn">Donate to OLLI</a></p>
+            <?php endif ?>
         </div>
 
         <div class="col9">

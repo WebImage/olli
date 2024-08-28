@@ -550,6 +550,19 @@ div .error .errordesc {
 	font-size: 1rem;
 	padding: 8px;
 }
+
+.maintenance-alert {
+	background-color: #ffc;
+	font-size: 14px;
+	padding: 5px;
+	text-align: center;
+}
+
+.maintenance-message {
+	background-color: #ffc;
+	font-size: 14px;
+	padding: 5px;
+}
 /*.btn:hover {*/
 /*	background-color: #326180;*/
 /*	color: #d9e2ea;*/

@@ -1,0 +1,10 @@
+<@Page masterPageFile="~/templates/default.tpl">
+
+<cms:Content placeHolderId="ph_main">
+    <h1>Maintenance</h1>
+    <?php if (ConfigurationManager::get('enabled', 'maintenance')): ?>
+		<?= htmlentities(ConfigurationManager::get('message', 'maintenance')) ?>
+    <?php else: ?>
+        <p>Maintenance has ended.  Please feel free to continue browsing the site <a href="/">Home Page</a>.</p>
+    <?php endif ?>
+</cms:Content>

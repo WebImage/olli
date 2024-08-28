@@ -1,11 +1,15 @@
 <?php
 FrameworkManager::loadLibrary('string.helper');
 /**
- * Created 7/7/2009 by Robert Jones II 
+ * Created 7/7/2009 by Robert Jones II
  * Copyright (c) 2009 Corporate Web Image, Inc.
  */
 class CourseControl extends WebControl {
 	function prepareContent() {
+		if (ConfigurationManager::get('enabled', 'maintenance')) {
+			$this->setRenderedContent(ConfigurationManager::get('message', 'maintenance'));
+			return null;
+		}
 		FrameworkManager::loadLogic('course');
 
 		$courses = CourseLogic::getActiveRegistrationCourses();
@@ -29,7 +33,7 @@ class CourseControl extends WebControl {
 			}
 
 			$dl = new DataListControl();
-			
+
 			#$dl->setHeaderTemplate('<table cellspacing="0" cellpadding="0" border="0" width="100%">');
 			/*
 			$dl->setHeaderTemplate('<table cellspacing="0" cellpadding="0" border="0" class="datagrid" width="100%">
@@ -56,7 +60,7 @@ class CourseControl extends WebControl {
 				<Data field="day_info" /></p>
 			');
 			#$dl->setFooterTemplate('</table>');
-			
+
 #var $created, $created_by, $day_info, $facilitator, $fee, $id, $location, $object_id, $term_id, $updated, $updated_by;
 // Optional
 #var $code, $name, $price; // Sku
