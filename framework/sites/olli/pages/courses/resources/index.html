@@ -1,0 +1,18 @@
+<?php
+/**
+ * @var CourseSkuStruct[] $courses
+ */
+?>
+<@Page masterPageFile="~/templates/default.tpl">
+
+<cms:Content placeHolderId="ph_main">
+    <h1>Course Resources</h1>
+	<?php if (count($courses) == 0): ?>
+        <p>There are not currently any course resources available.</p>
+	<?php else: ?>
+        <p>Select the course that you are enrolled in below to view resources for that class.</p>
+		<?php foreach ($courses as $course): ?>
+        <p><a href="/courses/resources/view.html?c=<?= $course->sku_id ?>"><?= htmlentities($course->course_name) ?> - <?= htmlentities($course->name) ?></a></p>
+		<?php endforeach ?>
+	<?php endif ?>
+</cms:Content>

@@ -11,7 +11,7 @@ class ProductCourseStruct {
 }
 #FrameworkManager::loadStruct('sku');
 class CourseSkuStruct {
-	var $auto_waitlist, $created, $created_by, $day_info, $exclude_free, $disable_registration, $facilitator, $fee, $free_member_tuition, $free_member_fee, $id, $location, $object_id, $term_id, $updated, $updated_by, $using_waitlist;
+	var $auto_waitlist, $created, $created_by, $day_info, $exclude_free, $disable_registration, $facilitator, $fee, $free_member_tuition, $free_member_fee, $id, $location, $object_id, $resources, $show_resources, $term_id, $updated, $updated_by, $using_waitlist;
 	// Optional
 	var $code, $name, $price, $product_id, $sku_id, $stock_qty; // Sku
 	var $term_name; // Terms
@@ -25,7 +25,7 @@ class CourseDAO extends DataAccessObject {
 	function __construct() {
 		$this->tableName = DatabaseManager::getTable('courses');
 	}
-	
+
 	function getCourses($id=null, $name=null) {
 		FrameworkManager::loadLogic('meta');
 		$meta_class = MetaLogic::getMetaClassByName('CourseProduct');
@@ -47,7 +47,7 @@ class CourseDAO extends DataAccessObject {
 
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
-	
+
 	function getCourseById($course_id) {
 		$sql_select = "
 			SELECT 
@@ -68,7 +68,7 @@ class ProductCourseDAO extends DataAccessObject {
 	}
 }
 class CourseSkuDAO extends DataAccessObject {
-	var $updateFields  = array('auto_waitlist', 'created', 'created_by', 'day_info', 'disable_registration', 'exclude_free', 'facilitator', 'fee', 'free_member_tuition', 'free_member_fee', 'location', 'object_id', 'term_id', 'updated', 'updated_by', 'using_waitlist');
+	var $updateFields  = array('auto_waitlist', 'created', 'created_by', 'day_info', 'disable_registration', 'exclude_free', 'facilitator', 'fee', 'free_member_tuition', 'free_member_fee', 'location', 'object_id', 'resources', 'show_resources', 'term_id', 'updated', 'updated_by', 'using_waitlist');
 	var $modelName = 'CourseSkuStruct';
 	function __construct() {
 		$this->tableName = DatabaseManager::getTable('skus_courses');
@@ -93,12 +93,12 @@ class CourseSkuDAO extends DataAccessObject {
 		$query = $this->selectQuery($sql_select, $this->modelName);
 		return $query->getAt(0);
 	}
-	
+
 	// Alias for getCourseSkuByObjectId($object_id)
 	function getCourseSkuBySkuId($sku_id) {
 		return $this->getCourseSkuByObjectId($sku_id);
 	}
-	
+
 	function getTermsByCourseId($course_id) {
 		$sql_select = "
 			SELECT
@@ -123,7 +123,7 @@ class CourseSkuDAO extends DataAccessObject {
 				LEFT JOIN `" . $this->tableName . "` skus_courses ON skus_courses.object_id = skus.id
 				LEFT JOIN `" . DatabaseManager::getTable('terms') . "` terms ON terms.id = skus_courses.term_id
 			WHERE skus.id = '" . $id . "'";
-		
+
 		$query = $this->selectQuery($sql_select, $this->modelName);
 
 		return $query->getAt(0);
@@ -140,7 +140,7 @@ class CourseSkuDAO extends DataAccessObject {
 			WHERE skus.product_id = '" . $course_id . "'";
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
-	function getCoursesByTermId($term_id) {
+	function getCoursesByTermId($term_id, bool $only_with_resources = false) {
 		$sql_select = "
 			SELECT
 				skus_courses.*,
@@ -154,10 +154,14 @@ class CourseSkuDAO extends DataAccessObject {
 			WHERE 
 				skus.enable = 1 AND
 				courses.enable = 1 AND 
-				skus_courses.term_id = '" . $term_id . "'
+				skus_courses.term_id = '" . $term_id . "'";
+		if ($only_with_resources) {
+			$sql_select .= " AND skus_courses.show_resources = 1";
+		}
+		$sql_select .= "
 			ORDER BY courses.name";
 		return $this->selectQuery($sql_select, $this->modelName);
-	}	
+	}
 }
 class CourseSkuLogic {
 	public static function getCourseSkuByObjectId($object_id) {
@@ -170,7 +174,7 @@ class CourseSkuLogic {
 	}
 }
 class CourseLogic {
-	
+
 	/**
 	 * Get all enabled courses
 	 */
@@ -178,12 +182,12 @@ class CourseLogic {
 		$course_dao = new CourseDAO();
 		return $course_dao->getCourses();
 	}
-	
+
 	public static function searchCoursesByIdAndName($id, $name) {
 		$course_dao = new CourseDAO();
 		return $course_dao->getCourses($id, $name);
 	}
-	
+
 	/**
 	 * Get a course by a specific ID
 	 */
@@ -191,26 +195,27 @@ class CourseLogic {
 		$course_dao = new CourseDAO();
 		return $course_dao->getCourseById($course_id);
 	}
-	
+
 	/**
 	 * Get all enabled courses that are part of the active registration period.  If there is not na active registration period then return false;
 	 * @return ResultSet
 	 */
 	public static function getActiveRegistrationCourses() {
 		FrameworkManager::loadLogic('term');
-		if (!$active_term = TermLogic::getActiveRegistrationTerm()) {
-			/**
-			 * There are no active registration terms, return empty ResultSet
-			 */
-			return new ResultSet();
-		} else {
-			/**
-			 * Get courses based on the current active term's id
-			 */
-			return CourseLogic::getCoursesByTermId($active_term->id);
-		}
+		$active_term = TermLogic::getActiveRegistrationTerm();
+		if (!$active_term) return new ResultSet();
+
+		return CourseLogic::getCoursesByTermId($active_term->id);
 	}
-	
+
+	public static function getActiveRegistrationCoursesWithResources() {
+		FrameworkManager::loadLogic('term');
+		$active_term = TermLogic::getActiveRegistrationTerm();
+		if (!$active_term) return new ResultSet();
+
+		return CourseLogic::getCoursesWithResourcesByTermId($active_term->id);
+	}
+
 	/**
 	 * Get courses by specific term id
 	 */
@@ -218,7 +223,15 @@ class CourseLogic {
 		$course_sku_dao = new CourseSkuDAO();
 		return $course_sku_dao->getCoursesByTermId($term_id);
 	}
-	
+
+	/**
+	 * Get courses with resources by specific term id
+	 */
+	public static function getCoursesWithResourcesByTermId($term_id) {
+		$course_sku_dao = new CourseSkuDAO();
+		return $course_sku_dao->getCoursesByTermId($term_id, true);
+	}
+
 	/**
 	 * Get the all of the available semesters for a course
 	 */
@@ -226,7 +239,7 @@ class CourseLogic {
 		$course_sku_dao = new CourseSkuDAO();
 		return $course_sku_dao->getTermsByCourseId($course_id);
 	}
-	
+
 	/**
 	 * Get a Term by it's ID
 	 */
@@ -246,19 +259,19 @@ class CourseLogic {
 		$product_course_struct = new ProductCourseStruct();
 		$product_course_struct->id = $course_struct->product_course_id;
 		$product_course_struct->object_id = $course_struct->id;
-		
+
 		$product_course_dao = new ProductCourseDAO();
 		$product_course_dao->save($product_course_struct);
-		
+
 		$course_struct->product_course_id = $product_course_struct->id;
 		return $course_struct;
 	}
-	
+
 	/**
 	 * Check to see if a member is enrolled in a specific course.
-	 * 
+	 *
 	 * If a student has been previously dropped from the course this will return false, indicating that they are not actively registered.
-	 * 
+	 *
 	 * @param int $member_id The member of the member to be checked
 	 * @param int $course_term_id The specific course/term that we are checking
 	 * @return boolean Whether or not student is already actively enrolled
@@ -269,7 +282,7 @@ class CourseLogic {
 		if ($active_enrollments = $course_member_dao->getActiveMemberInCourse($member_id, $course_term_id)) {
 			return ($active_enrollments->getCount() > 0);
 		} else return false;
-		
+
 	}
 	/**
 	 * Add a member to a specific course/term
@@ -283,13 +296,13 @@ class CourseLogic {
 		FrameworkManager::loadDAO('coursemember');
 		FrameworkManager::loadStruct('coursemember');
 		if (empty($registration_date)) $registration_date = date('Y-m-d');
-		
+
 		/**
 		 * First check whether member is already in the course, if not, add
 		 */
 		if (!CourseLogic::isMemberInCourse($member_id, $course_term_id)) {
 			$course_sku_struct = CourseLogic::getCourseSkuBySkuId($course_term_id);
-			
+
 			$struct = new CourseMemberStruct();
 			$struct->member_id		= $member_id;
 			$struct->course_term_id		= $course_term_id;
@@ -297,11 +310,11 @@ class CourseLogic {
 			$struct->order_sku_id		= $order_sku_id;
 			$struct->register_date		= $registration_date;
 			$struct->term_id 		= $course_sku_struct->term_id;
-			
+
 			$member_course_dao = new CourseMemberDAO();
 			return $member_course_dao->save($struct);
 		} else return false;
-		
+
 	}
 
     /**
@@ -312,5 +325,30 @@ class CourseLogic {
 		$course_sku_dao = new CourseSkuDAO();
 		return $course_sku_dao->getCourseSkuBySkuId($sku_id);
 	}
-	
+
+	public static function renderCourseResourcesAsHtml(CourseSkuStruct $course_sku) {
+		$resources = $course_sku->resources;
+		$links = [];
+		// Temporarily replace all links so that other HTML can be HTML encoded
+		if (preg_match_all('#https?://[^ \r\n]+#', $resources, $matches)) {
+			$num_matches = count($matches[0]);
+			$len = strlen((string)$num_matches);
+
+			foreach ($matches[0] as $ix => $match) {
+				$linkKey = '{link:' . str_pad($ix, '0', STR_PAD_LEFT) . '}';
+				$resources = str_replace($match, $linkKey, $resources);
+				$links[$linkKey] = $match;
+			}
+		}
+		$resources = htmlentities($resources);
+		$resources = nl2br($resources);
+
+		// Re add links now that the rest of the HTML has been encoded
+		foreach($links as $linkKey => $linkUrl) {
+			$link = '<a href="' . $linkUrl . '" rel="noreferrer nofollow">' . $linkUrl . '</a>';
+			$resources = str_replace($linkKey, $link, $resources);
+		}
+
+		return $resources;
+	}
 }

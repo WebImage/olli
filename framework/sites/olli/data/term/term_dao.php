@@ -2,8 +2,8 @@
 
 /**
  * DataAccessObject for Terms
- * 
- * @author Robert Jones II 
+ *
+ * @author Robert Jones II
  * @copyright Copyright (c) 2007 Corporate Web Image, Inc.
  * @package DataAccessObject
  * @version 1.0 (06/12/2009), Athena_v1.0
@@ -14,7 +14,7 @@ FrameworkManager::loadStruct('term');
 
 class TermDAO extends DataAccessObject {
 	var $modelName = 'TermStruct';
-	var $updateFields = array('academic_year','enable','name','registration_start','registration_end','term_start','term_end');
+	var $updateFields = array('academic_year','enable','name','registration_start','registration_end', 'term_start','term_end');
 	function __construct() {
 		$this->tableName = DatabaseManager::getTable('terms');
 	}
@@ -41,7 +41,7 @@ class TermDAO extends DataAccessObject {
 
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
-	
+
 	/*
 	function getAllActive() {
 		return $this->findAll('Term.enable = 1 AND AcademicYear.enable = 1', null, 'Term.term_start');
@@ -66,7 +66,7 @@ class TermDAO extends DataAccessObject {
 
 		return $query->getAt(0);
 	}
-	
+
 	function getCurrentAndPreviousRegistrationTerms($today=null) {
 	    $today = $this->getToday($today);
 		$sql_select = "
@@ -78,7 +78,7 @@ class TermDAO extends DataAccessObject {
 
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
-	
+
 	function getActiveRegistrationTerm($today=null) {
         $today = $this->getToday($today);
 		$sql_select = "
@@ -93,7 +93,7 @@ class TermDAO extends DataAccessObject {
 
 		return $query->getAt(0);
 	}
-	
+
 	function getNextActiveTerm($today=null) {
 		if ($active = $this->getActiveTerm($today)) {
 			$sql_select = "
@@ -109,7 +109,7 @@ class TermDAO extends DataAccessObject {
 
 		return false;
 	}
-	
+
 	function getNextActiveTermInAcademicYear($today=null) {
 		if ($active = $this->getActiveTerm($today)) {
 			$active_end = $active->term_end;
@@ -127,7 +127,7 @@ class TermDAO extends DataAccessObject {
 		}
 		return false;
 	}
-	
+
 	function getNextActiveRegistrationTerm($today=null) {
         $today = $this->getToday($today);
 		$sql_select = "
@@ -154,7 +154,7 @@ class TermDAO extends DataAccessObject {
 
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
-	
+
 	function getRemainingActiveRegistrationTerms($today=null) {
 		$rs_terms = new ResultSet();
 		if ($active = $this->getActiveRegistrationTerm($today)) {

@@ -114,6 +114,18 @@
                                             <td width="100"  class="field">Location: </td>
                                             <td class="value"><cms:Input type="textarea" struct="coursesku" structKey="location" class="semester-description-edit" /></td>
                                         </tr>
+                                        <tr class="fieldrow">
+                                            <td class="field">Resources:</td>
+                                            <td class="value">
+                                                <cms:Input type="checkbox" struct="coursesku" structKey="show_resources" value="1" /> Visible?<br/>
+                                                <ul>
+                                                    <li>Information that appears on course resources page.</li>
+                                                    <li>Only displayed when &quot;visible&quot; is checked.</li>
+                                                    <li>Links that start with http:// or https:// will be clickable.</li>
+                                                </ul>
+                                                <cms:Input type="textarea" struct="coursesku" structKey="resources" class="semester-description-edit" /><br/>
+                                            </td>
+                                        </tr>
                                     </table>
                                 </div>
                             </td>

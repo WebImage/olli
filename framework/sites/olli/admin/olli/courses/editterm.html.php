@@ -9,8 +9,9 @@ FrameworkManager::loadStruct('sku');
 $course_id = Page::get('cid');
 if (empty($course_id)) Page::redirect('index.html');
 
-/** @var SkuStrct $sku_struct */
+/** @var SkuSttruct $sku_struct */
 $sku_struct = Page::getStruct('sku');
+/** @var CourseSkuStruct $course_sku_struct */
 $course_sku_struct = Page::getStruct('coursesku');
 $is_new = (Page::get('new') == 'true');
 
@@ -24,12 +25,12 @@ if (Page::isPostBack()) {
 
 	if (strlen($sku_struct->price) == 0) ErrorManager::addError('You must specify a price for this course.');
 	else if (!is_numeric($sku_struct->price)) ErrorManager::addError('The price must be a numeric value.');
-	
+
 	if (strlen($course_sku_struct->fee) > 0 && !is_numeric($course_sku_struct->fee)) ErrorManager::addError('The fee must be a numeric value.');
 	if (strlen($sku_struct->enable) == 0) $sku_struct->enable = 1;
-	
+
 	if (strlen($sku_struct->stock_qty) > 0 && preg_match('/[^0-9]+/', $sku_struct->stock_qty)) ErrorManager::addError('Class size should be a numeric value.');
-	
+
 	$meta_class = MetaLogic::getMetaClassByName('CourseSku');
 	$sku_struct->meta_class_id = $meta_class->id;
 	$sku_struct->out_of_stock_visible = 1;
@@ -48,7 +49,8 @@ if (Page::isPostBack()) {
 		$course_sku_struct->disable_registration = ($course_sku_struct->disable_registration == 1) ? $course_sku_struct->disable_registration : 0;
 		$course_sku_struct->exclude_free = ($course_sku_struct->exclude_free == 1) ? $course_sku_struct->exclude_free : 0;
 		$course_sku_struct->free_member_tuition = ($course_sku_struct->free_member_tuition == 1) ? $course_sku_struct->free_member_tuition : 0;
-		$course_sku_struct->free_member_fee = ($course_sku_struct->free_member_fee == 1) ? $course_sku_struct->free_member_fee : 0;		
+		$course_sku_struct->free_member_fee = ($course_sku_struct->free_member_fee == 1) ? $course_sku_struct->free_member_fee : 0;
+		$course_sku_struct->show_resources = ($course_sku_struct->show_resources == 1) ? $course_sku_struct->show_resources : 0;
 
 		$course_sku_struct->auto_waitlist = ($course_sku_struct->auto_waitlist == 1) ? $course_sku_struct->auto_waitlist : 0;
 		$course_sku_struct->using_waitlist = ($course_sku_struct->using_waitlist == 1) ? $course_sku_struct->using_waitlist : 0;
@@ -58,7 +60,7 @@ if (Page::isPostBack()) {
 
 		Page::redirect('view.html?cid=' . $course_id);
 	}
-	
+
 } else {
 	if ($term_id = Page::get('t')) {
 		$sku_struct = SkuLogic::getSkuById($term_id);
