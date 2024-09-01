@@ -24,9 +24,9 @@
 </head>
 <body>
 <div id="site">
-    <?php if (ConfigurationManager::get('enabled', 'maintenance')): ?>
+    <?php if (($alertMessage = ConfigurationManager::get('alert', 'maintenance')) && !empty($alertMessage)): ?>
     <div class="maintenance-alert">
-        <?php echo htmlentities(ConfigurationManager::get('alert', 'maintenance')) ?>
+        <?php echo htmlentities($alertMessage) ?>
     </div>
     <?php endif ?>
     <?php if (Roles::isUserInRole('AdmBase')): ?>
