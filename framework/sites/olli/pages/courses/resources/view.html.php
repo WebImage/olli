@@ -14,3 +14,16 @@ if ($course_sku) {
 	}
 	$course = CourseLogic::getCourseById($course_sku->product_id);
 }
+
+/**
+ * Make sure the user is registered or has "registered" for the resources
+ */
+/** @var MembershipUser|null $user */
+$user = Membership::getUser();
+if ($user) {
+	$resource_email = $user->getEmail();
+} else {
+	$resource_email = SessionManager::get('resource_email_' . $course_sku->id);
+}
+
+if (empty($resource_email)) Page::redirect('/courses/resources/register.html?c=' . $courseId);

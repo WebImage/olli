@@ -1,0 +1,29 @@
+<?php
+/**
+ * @var ResourceEmailStruct[] $resource_emails
+ */
+?>
+<@Page templateId="admin-default">
+
+<cms:Content placeHolderId="ph_admin_main">
+    <div class="page-header">
+        <h1>Resource Request Emails</h1>
+    </div>
+
+    <div class="wrap">
+        <table class="table table-striped">
+            <tr>
+                <th>Date</th>
+                <th>Email</th>
+                <th>Course</th>
+            </tr>
+            <?php foreach ($resource_emails as $email): ?>
+                <tr>
+                    <td><?= date('m/d/Y', strtotime($email->created)) ?></td>
+                    <td><?= htmlentities($email->email) ?></td>
+                    <td><?= htmlentities($email->course_name) ?> - <?= htmlentities($email->term_name) ?></td>
+                </tr>
+            <?php endforeach ?>
+        </table>
+    </div>
+</cms:Content>

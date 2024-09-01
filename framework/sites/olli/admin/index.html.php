@@ -16,3 +16,5 @@ if ($mark_sent) {
 }
 
 $resets = $reset_dao->getRecent();
+
+$resource_emails = ResourceEmailLogic::getCurrentResourceEmails();

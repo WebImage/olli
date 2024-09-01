@@ -1,0 +1,17 @@
+<?php
+/**
+ * @var CourseSkuStruct $courseSku
+ * @var CourseStruct $course
+ */
+?>
+<@Page masterPageFile="~/templates/default.tpl">
+
+<cms:Content placeHolderId="ph_main">
+	<h1><?= htmlentities($course->name) ?> Resources</h1>
+	<form method="post">
+		<cms:Input type="hidden" id="c" />
+        <p>Use the email you used to register for &quot;<?= htmlentities($course->name) ?>&quot;.</p>
+        Email: <cms:Input type="text" id="email" class="input" style="width: 300px; max-width: 100%;"/>
+        <input type="submit" value="Register" class="btn btn-primary"/>
+	</form>
+</cms:Content>

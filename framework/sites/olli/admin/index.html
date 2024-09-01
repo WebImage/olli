@@ -1,3 +1,8 @@
+<?php
+/**
+ * @var ResultSet|ResourceEmailStruct $resource_emails
+ */
+?>
 <@Page templateId="admin-default" title="Site Administration" metaTagDescription="Administer site content">
 <cms:Content id="main-content" placeHolderId="ph_admin_main">
     <style type="text/css">
@@ -52,6 +57,10 @@
             </div>
 		</cms:WrapOutput>
 	</cms:WrapOutput>
+
+    <?php if (count($resource_emails) > 0): ?>
+        <p><a href="/admin/resourcerequests.html"><?= number_format(count($resource_emails)) ?> Email Requests</a></p>
+    <?php endif ?>
 
     <?php
 
