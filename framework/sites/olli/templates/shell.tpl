@@ -66,7 +66,7 @@
         <div id="nav">
             <div class="container">
                 <ul>
-                    <li><cms:Link href="~/courses/">Courses</cms:Link></li>
+                    <li><cms:Link href="~/courses/resources/">Course Information</cms:Link></li>
                     <li><cms:Link href="~/about/more-info.html">FAQ</cms:Link></li>
                     <li><cms:Link href="~/news/">OLLI News</cms:Link></li>
                     <li><cms:Link href="~/volunteers/">Volunteers &amp; Donors</cms:Link></li>

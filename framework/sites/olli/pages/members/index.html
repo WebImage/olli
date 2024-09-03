@@ -3,11 +3,11 @@
 	<h1>Welcome to OLLI at CSUMB</h1>
 	<!--<p>Take advantage of the following information to enjoy being part of the OLLI learning community</p>-->
 	<p><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>i_course.png" width="17" height="16" border="0" align="absmiddle" /> <a href="/courses/">Register for Courses</a></p>
-	<p><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>i_course.png" width="17" height="16" border="0" align="absmiddle" /> <a href="/members/courses/">My Courses</a></p>
+	<?php /* <p><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>i_course.png" width="17" height="16" border="0" align="absmiddle" /> <a href="/members/courses/">My Courses</a></p> */ ?>
 
-    <?php if ($credits->getCount() > 0): ?>
-		<p class="text-center" style="background-color: #ccdaff; padding: 10px;">
+    <?php /* if ($credits->getCount() > 0): ?>
+ 		<p class="text-center" style="background-color: #ccdaff; padding: 10px;">
 			You have <span style="display: inline-block; padding: 3px 6px; border-radius: 5px; border: 1px solid #99c;"><?= $credits->getCount() ?></span> course credits available for use.<br/>
 			Course credits are applied automatically during checkout</p>
-	<?php endif ?>
+	<?php endif */ ?>
 </cms:Content>

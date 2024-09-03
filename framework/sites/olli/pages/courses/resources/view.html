@@ -10,7 +10,7 @@
     <p><a href="/courses/resources/">&laquo; All Courses</a></p>
 	<?php if ($course): ?>
         <h1><?= htmlentities($course->name) ?></h1>
-        <h2>Course Resources</h2>
+        <h2>Course Information</h2>
 		<?= CourseLogic::renderCourseResourcesAsHtml($course_sku) /** Already HTML safe.  Do not escape */ ?>
         <div style="margin-top: 50px;">
             <h2>Day/Time</h2>
@@ -21,6 +21,6 @@
 			<?= htmlentities($course_sku->facilitator) ?>
         </div>
 	<?php else: ?>
-        <p>There are not currently any course resources available.</p>
+        <p>There is not currently any course information available.</p>
 	<?php endif ?>
 </cms:Content>
