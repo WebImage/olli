@@ -1,3 +1,0 @@
-<?php
-
-$courses = CourseLogic::getActiveRegistrationCoursesWithResources();
