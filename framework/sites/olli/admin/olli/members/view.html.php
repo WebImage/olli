@@ -15,24 +15,26 @@ if (!$membership_user = Membership::getUser($membership_id)) Page::redirect('ind
 if (Page::get('debug') == 1) {
 	FrameworkManager::loadLibrary('store');
 	FrameworkManager::loadLogic('cart');
-	
+
 	$cart_items = CartLogic::getCartByCustomerId($membership_user->getId());
-	
+
 	$shopping_cart = new ShoppingCart();
 	$shopping_cart->setMembershipId($membership_user->getId());
-	
+
 	while ($cart_item = $cart_items->getNext()) {
-		
+
 		$parameters = array();
 		$rs_params = CartLogic::getCartParametersByCartId($cart_item->id);
 		while ($parameter = $rs_params->getNext()) {
 			array_push($parameters, $parameter);
 		}
-		
+
 		$shopping_cart->addCartItemByStruct($cart_item, $parameters);
 	}
-	
+
+	echo 'Count: ' . count($shopping_cart->getCartItems()) . '<br/>' . PHP_EOL;
 	$cart_items = $shopping_cart->getCartItems();
+	echo 'Count: ' . $cart_items->getCount() . '<br/>' . PHP_EOL;
 	echo '<pre>';
 	#$cart = $membership_user->getCart();
 	foreach($cart_items as $cart_item) {
@@ -41,12 +43,12 @@ if (Page::get('debug') == 1) {
 		echo '<pre>';
 		print_r($parameters);
 
-		
+
 	}
 
 	exit;
 }
-/** 
+/**
  * Process any requested actions
  */
 if ($action = Page::get('action')) {
@@ -160,16 +162,18 @@ $dl_enrolled_courses->setData($rs_member_courses);
 
 $rs_order_items = new ResultSet();
 
-$orders = OrderLogic::getOrdersByCustomerId($membership_user->getId());
+$orders = OrderLogic::getOrdersByCustomerIdAndStatusKeys($membership_user->getId(), ['new', 'processing', 'shipped', 'complete']);
+//$orders = OrderLogic::getOrdersByCustomerId($membership_user->getId());
+
 while ($order = $orders->getNext()) {
 	$order_info = OrderHelper::getFromOrderId($order->id);
 
 	$line_items = $order_info->getOrderItems();
 	$payments = $order_info->getPayments();
-	
+
 	$payment = false;
 	if (isset($payments[0])) $payment = $payments[0];
-	
+
 	foreach($line_items as $line_item) {
 		$line_item_struct = $line_item['order_item_struct'];
 
@@ -180,7 +184,7 @@ while ($order = $orders->getNext()) {
 		if ($payment) {
 			$line_item_struct->billing_address	= $payment->billing_address1;
 			if (!empty($payment->billing_address2)) $line_item_struct->billing_address .= '<br />' . $payment->billing_address2;
-	
+
 			$line_item_struct->billing_city		= $payment->billing_city;
 			$line_item_struct->billing_company	= $payment->billing_company;
 			$line_item_struct->billing_phone1	= $payment->billing_phone1;
@@ -190,25 +194,25 @@ while ($order = $orders->getNext()) {
 			$line_item_struct->billing_state_name	= $payment->billing_state_name;
 		}
 		$line_item_struct->display_name			= $line_item_struct->product_name . ' - ' . $line_item_struct->sku_name;
-	
+
 		$parameters = new Dictionary();
-	
+
 		foreach($line_item['parameters'] as $parameter) {
 			$parameters->set($parameter->parameter, $parameter->value);
 		}
-	
+
 		if ($parameters->get('is_gift') == 1 || $parameters->get('for_guest') == 1) {
 			$line_item_struct->display_name			= '<img src="' . ConfigurationManager::get('DIR_WS_ASSETS_IMG') . 'icons/i_cake.gif" width="16" height="16" border="0" align="absmiddle" /> ' . $line_item_struct->display_name;
-			
+
 			$line_item_struct->display_name .= '<br />';
-			
+
 			if ($parameters->get('is_gift') == 1) {
 				FrameworkManager::loadLogic('memberterm');
-				
+
 				$gift_terms = MemberTermLogic::getMemberTermsByOrderSkuId($line_item_struct->id);
-				
+
 				$gift_name = $parameters->get('first_name') . ' ' . $parameters->get('last_name');
-				
+
 				if ($gift_term = $gift_terms->getAt(0)) {
 					if (!empty($gift_term->membership_id)) {
 						$gift_name = '<a href="' . ConfigurationManager::get('DIR_WS_ADMIN') . 'olli/members/view.html?membershipid=' . $gift_term->membership_id . '">' . $gift_name . '</a>';
@@ -219,10 +223,10 @@ while ($order = $orders->getNext()) {
 				$line_item_struct->display_name .= '&rarr; <em>Purchased for guest ' . $parameters->get('guest_first_name') . ' ' . $parameters->get('guest_last_name') . '</em>';
 			}
 		}
-		
+
 		$rs_order_items->add($line_item_struct);
 	}
-	
+
 }
 
 $dl_order_items = Page::getControlById('dl_order_items');
