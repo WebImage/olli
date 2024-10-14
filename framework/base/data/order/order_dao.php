@@ -1,7 +1,7 @@
 <?php
 /**
  * DataAccessObject for Orders
- * 
+ *
  * @author Robert Jones II <support@corporatewebimage.com>
  * @copyright Copyright (c) 2007 Corporate Web Image, Inc.
  * @package DataAccessObject
@@ -19,7 +19,7 @@ class OrderDAO extends DataAccessObject {
 	function __construct() {
 		$this->tableName = DatabaseManager::getTable('orders');
 	}
-	
+
 	function getOrderById($id) {
 		$sql_select = "
 			SELECT o.*, s.friendly_name AS order_status
@@ -29,17 +29,21 @@ class OrderDAO extends DataAccessObject {
 		$query = $this->selectQuery($sql_select, $this->modelName);
 		return $query->getAt(0);
 	}
-	
-	function getOrdersByCustomerId($customer_id) {
+
+	function getOrdersByCustomerId($customer_id, array $status_ids=[]) {
 		$sql_select = "
 			SELECT o.*, s.friendly_name AS order_status
 			FROM " . $this->tableName . " o
 				LEFT JOIN " . DatabaseManager::getTable('order_status') . " s ON s.id = o.order_status_id
-			WHERE o.customer_id = '" . $customer_id . "'
+			WHERE o.customer_id = '" . $customer_id . "'";
+		if (count($status_ids) > 0) {
+			$sql_select .= " AND o.order_status_id IN ('" . implode("', '", $status_ids) . "')";
+		}
+		$sql_select .= "
 			ORDER BY o.created DESC";
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
-	
+
 	function searchOrders($order_id=null, $order_total_low=null, $order_total_high=null, $created_start=null, $created_end=null, $status_id=null, $keywords=null, $current_page=null, $results_per_page=null) {
 		$sql_select = "
 			SELECT 
@@ -48,7 +52,7 @@ class OrderDAO extends DataAccessObject {
 			FROM " . DatabaseManager::getTable('orders') ." AS orders
 				LEFT JOIN " . DatabaseManager::getTable('order_status') . " order_status ON order_status.id = orders.order_status_id
 			WHERE 1=1 ";
-			
+
 		if (!empty($order_id)) {
 			if (is_array($order_id)) {
 				$sql_select .= " AND orders.id IN ('" . implode("', '", $order_id) . "') ";
@@ -56,7 +60,7 @@ class OrderDAO extends DataAccessObject {
 				$sql_select .= " AND orders.id = '" . $order_id . "' ";
 			}
 		}
-		
+
 		if (!empty($order_total_low) && !empty($order_total_high)) {
 			$sql_select .= " AND (orders.total >=  " . $order_total_low . " AND orders.total <= " . $order_total_high . ") ";
 		} else if (!empty($order_total_low)) {
@@ -64,7 +68,7 @@ class OrderDAO extends DataAccessObject {
 		} else if (!empty($order_total_high)) {
 			$sql_select .= " AND orders.total <= '" . $order_total_high . "' ";
 		}
-		
+
 		if (!empty($created_start) && !empty($created_end)) {
 			$sql_select .= " AND orders.created BETWEEN ( " . $created_start . " AND " . $created_end . " ) ";
 		} else if (!empty($created_start)) {
@@ -72,11 +76,11 @@ class OrderDAO extends DataAccessObject {
 		} else if (!empty($created_end)) {
 			$sql_select .= " AND orders.created <= '" . $created_end . "' ";
 		}
-		
+
 		if (!empty($status_id)) {
 			$sql_select .= " AND orders.order_status_id = '" . $status_id . "'";
 		}
-		
+
 		if (!empty($keywords)) {
 			$sql_select .= " 
 			AND (
@@ -87,10 +91,10 @@ class OrderDAO extends DataAccessObject {
 		if (!empty($current_page) && !empty($results_per_page)) {
 			$this->paginate($current_page, $results_per_page);
 		}
-		
+
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
-	
+
 }
 
 ?>

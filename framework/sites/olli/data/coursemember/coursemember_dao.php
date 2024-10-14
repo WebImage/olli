@@ -2,8 +2,8 @@
 
 /**
  * DataAccessObject for CourseMembership
- * 
- * @author Robert Jones II 
+ *
+ * @author Robert Jones II
  * @copyright Copyright (c) 2007 Corporate Web Image, Inc.
  * @package DataAccessObject
  * @version 1.0 (06/12/2009), Athena_v1.0
@@ -18,7 +18,7 @@ class CourseMemberDAO extends DataAccessObject {
 	public function __construct() {
 		$this->tableName = DatabaseManager::getTable('courses_members');
 	}
-	
+
 	public function getActiveMemberInCourse($member_id, $course_term_id) {
 		$sql_select = "
 			SELECT * 
@@ -27,9 +27,9 @@ class CourseMemberDAO extends DataAccessObject {
 				dropped = 0 AND
 				course_term_id = '" . $this->safeString($course_term_id) . "' AND
 				member_id = '" . $this->safeString($member_id) . "'";
-		return $this->selectQuery($sql_select, $this->modelName);	
+		return $this->selectQuery($sql_select, $this->modelName);
 	}
-	
+
 	public function getCoursesByMembershipId($membership_id, $include_dropped=false) {
 		$sql_select = "
 			SELECT 
@@ -48,9 +48,9 @@ class CourseMemberDAO extends DataAccessObject {
 		$sql_select .= "
 				course_members.member_id = '" . $this->safeString($membership_id) . "'";
 
-		return $this->selectQuery($sql_select, $this->modelName);	
+		return $this->selectQuery($sql_select, $this->modelName);
 	}
-	
+
 	/**
 	 * Returns courses that a member is registered for in a specific term.
 	 * Does not include courses that the student has been dropped from.
@@ -71,15 +71,15 @@ class CourseMemberDAO extends DataAccessObject {
 				course_members.dropped = 0 AND
 				course_members.member_id = '" . $this->safeString($member_id) . "' AND
 				course_members.term_id = '" . $this->safeString($term_id) . "'";
-				
+
 		return $this->selectQuery($sql_select, $this->modelName);
-		
+
 	}
-	
+
 	public function getCourseMembersByCourseSkuId($course_sku_id) {
 		$sql_select = "
 			SELECT 
-				courses_members.*,
+				courses_members.course_term_id, courses_members.dropped, courses_members.id, courses_members.member_id, courses_members.note, courses_members.order_sku_id, courses_members.register_date, courses_members.term_id,
 				memberships.email,
 				member_profiles.fname AS first_name, member_profiles.lname AS last_name,
 				member_profiles.addr1 AS address1, member_profiles.addr2 AS address2, member_profiles.city, member_profiles.state, member_profiles.zip,
@@ -92,7 +92,16 @@ class CourseMemberDAO extends DataAccessObject {
 				LEFT JOIN `" . DatabaseManager::getTable('members_terms') . "` members_terms ON members_terms.membership_id = memberships.id AND members_terms.term_id = courses_members.term_id
 				LEFT JOIN `" . DatabaseManager::getTable('order_skus') . "` order_skus ON order_skus.id = members_terms.order_sku_id
 				LEFT JOIN `" . DatabaseManager::getTable('skus') . "` skus ON skus.id = order_skus.sku_id
-			WHERE courses_members.dropped = 0 AND courses_members.course_term_id = '" . $this->safeString($course_sku_id) . "'";
+			WHERE courses_members.dropped = 0 AND courses_members.course_term_id = '" . $this->safeString($course_sku_id) . "'
+			GROUP BY courses_members.course_term_id, courses_members.dropped, courses_members.id, courses_members.member_id, courses_members.note, courses_members.order_sku_id, courses_members.register_date, courses_members.term_id,
+				memberships.email,
+				member_profiles.fname, member_profiles.lname,
+				member_profiles.addr1, member_profiles.addr2, member_profiles.city, member_profiles.state, member_profiles.zip,
+				member_profiles.phone1,
+				NOT ISNULL(members_terms.membership_id),
+				skus.name
+			ORDER BY first_name, last_name";
+
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
 

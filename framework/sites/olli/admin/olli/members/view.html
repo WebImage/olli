@@ -10,7 +10,7 @@
 		<cms:Content id="panel-notes" class="panel panel-default">
 			<div class="panel-heading"><div class="panel-title">Notes:</div></div>
 			<div class="panel-body">
-				<a href="edit.html?membershipid=' . Page::get('membershipid') . '">Edit Profile/Notes</a><br/>
+				<a href="edit.html?membershipid=<?= Page::get('membershipid') ?>">Edit Profile/Notes</a><br/>
 				<cms:Literal id="lbl_notes" />
 			</div>
 		</cms:Content>
@@ -197,8 +197,9 @@
 
 											</td>
 											<td valign="top">
-												<table cellspacing="0" cellpadding="0" border="0" class="datagrid">
+												<table cellspacing="0" cellpadding="0" border="0" class="table">
 													<tr>
+														<th>ID</th>
 														<th>Product</th>
 														<th width="100">Quantity</th>
 														<th width="100">Price</th>
@@ -213,6 +214,7 @@
 							]]></GroupItemTemplate>
 						<ItemTemplate><![CDATA[
 							<tr>
+                                <td style="width:0; padding-right: 5px;"><Data field="id" /></td>
 								<td><Data field="display_name" /></td>
 								<td><Data field="quantity" /></td>
 								<td>$<Data field="total_price" format="number_format('%field', 2)" /></td>
