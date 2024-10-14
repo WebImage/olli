@@ -11,13 +11,13 @@
 						<form method="get"><strong>Change Term: </strong><cms:Select id="termid" defaultText="-- Select Term --" /> <cms:Select id="filter" defaultText="-- No Filter --" /> <input type="submit" value="Update" /></form>
 					</cms:WrapOutput>
 				</cms:WrapOutput>
-				
+
 				<cms:WrapOutput wrapClassId="panel-header2">
 					<cms:WrapOutput wrapClassId="panel-title">PLUM vs. Standard Members</cms:WrapOutput>
 				</cms:WrapOutput>
-			
+
 				<cms:WrapOutput wrapClassId="panel-body-content">
-						<div align="center">
+						<div style="text-align: center;">
 							<cms:Literal id="member_nonmember_chart" /><br>
 							<strong>Total Users: <cms:Literal id="lbl_total_users" /></strong><br />
 							<em>Based on students that actually registered for courses.</em><br />
@@ -26,14 +26,14 @@
 				</cms:WrapOutput>
 
 				<cms:WrapOutput wrapClassId="panel-body-content">
-						<div align="center">
+						<div style="text-align: center;">
 							<cms:Literal id="avg_courses_chart" /><br>
 							<a href="index.html?termid=<?php echo $term_id; ?>&export=avgcourses"><span style="font-size:1.8em;">Export Summary</span></a>
 						</div>
 				</cms:WrapOutput>
 
 				<cms:WrapOutput wrapClassId="panel-body">
-					<cms:DataGrid id="dg_summary" class="datagrid">
+					<cms:DataGrid id="dg_summary" tableClass="table">
 						<Columns rowClass=",altrow1">
 							<Column headerText="Membership Type" field="member_type" />
 							<Column headerText="# Students" field="num_students" />
@@ -44,7 +44,7 @@
 				</cms:WrapOutput>
 
 				<cms:WrapOutput wrapClassId="panel-body">
-						<cms:DataGrid id="dg_members" class="datagrid">
+						<cms:DataGrid id="dg_members" tableClass="table">
 							<Columns rowClass=",altrow1">
 								<Column headerText="Membership ID" width="100"><![CDATA[
 									<a href="../members/view.html?membershipid=<Data field="membership_id" />"><Data field="membership_id" /></a>
@@ -57,10 +57,10 @@
 							</Columns>
 						</cms:DataGrid>
 				</cms:WrapOutput>
-		
+
 			</cms:WrapOutput>
 <!--			</td>
-		
+
 			<td width="30%" valign="top">
 			Right
 			</td>

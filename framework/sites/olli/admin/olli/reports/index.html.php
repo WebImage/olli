@@ -38,7 +38,7 @@ $cbo_filter->setData( ResultSetHelper::buildResultSetFromArray(array(
 /**
  * Get statistics for member vs. non-members
  */
- 
+
 // Data Object
 $dao = new DataAccessObject();
 $rs_term_members = new ResultSet();
@@ -59,7 +59,7 @@ $sql_select = "
 		LEFT JOIN products p ON p.id = s.product_id
 		LEFT JOIN memberships m ON m.id = t.membership_id
 		LEFT JOIN member_profiles mp ON mp.membership_id = t.membership_id
-	WHERE t.term_id = '" . $term_id . "'
+	WHERE t.membership_id > 0 AND t.term_id = '" . $term_id . "'
 	ORDER BY s.sortorder, mp.fname, mp.lname";
 // Query statistics
 $query_members = $dao->selectQuery($sql_select);
@@ -73,13 +73,13 @@ while ($member = $query_members->getNext()) {
 		array_push($duplicate_ids, $member->membership_id);
 	} else {
 		$term_members[$member->membership_id] = new stdClass();
-		
+
 		$term_members[$member->membership_id]->term_id		= $member->term_id;
-		
+
 		$term_members[$member->membership_id]->membership_id	= $member->membership_id;
 		$term_members[$member->membership_id]->membership_type	= $member->sku_name;
 		$term_members[$member->membership_id]->name		= $member->fname . ' ' . $member->lname;
-		
+
 		$term_members[$member->membership_id]->first_name	= $member->fname;
 		$term_members[$member->membership_id]->last_name	= $member->lname;
 		$term_members[$member->membership_id]->address1		= $member->address1;
@@ -88,11 +88,11 @@ while ($member = $query_members->getNext()) {
 		$term_members[$member->membership_id]->state		= $member->state;
 		$term_members[$member->membership_id]->zip		= $member->zip;
 		$term_members[$member->membership_id]->phone1		= $member->phone1;
-		
+
 		$term_members[$member->membership_id]->email		= $member->email;
 		$term_members[$member->membership_id]->num_courses	= 0;
-		
-		$rs_term_members->add($term_members[$member->membership_id]);	
+
+		$rs_term_members->add($term_members[$member->membership_id]);
 	}
 }
 if (count($duplicate_ids)> 0) ErrorManager::addError('The following membership ids appear to have duplicate memberships for this term: ' . implode(', ', $duplicate_ids) . '.  For the sake of this report, only the original record is kept.');
@@ -114,7 +114,7 @@ $sql_select = "
 	GROUP BY m.member_id, mp.fname, mp.lname
 	ORDER BY mp.fname, mp.lname";
 // Execute query
-$query_users = $dao->selectQuery($sql_select);	
+$query_users = $dao->selectQuery($sql_select);
 
 while ($user = $query_users->getNext()) {
 
@@ -128,7 +128,7 @@ while ($user = $query_users->getNext()) {
 		$term_members[$user->member_id]->email			= $user->email;
 		$term_members[$user->member_id]->name			= $user->fname . ' ' . $user->lname;
 		$term_members[$user->member_id]->num_courses		= $user->num_courses;
-		
+
 		$term_members[$user->member_id]->first_name		= $user->fname;
 		$term_members[$user->member_id]->last_name		= $user->lname;
 		$term_members[$user->member_id]->address1		= $user->address1;
@@ -137,7 +137,7 @@ while ($user = $query_users->getNext()) {
 		$term_members[$user->member_id]->state			= $user->state;
 		$term_members[$user->member_id]->zip			= $user->zip;
 		$term_members[$user->member_id]->phone1			= $user->phone1;
-		
+
 		$rs_term_members->add($term_members[$user->member_id]);
 	}
 }
@@ -147,7 +147,7 @@ while ($user = $query_users->getNext()) {
  **/
 $temp_term_members = new ResultSet();
 $member_type_stats = array(MEMBER_TYPE_STANDARD => array('num_students' => 0, 'num_courses' => 0, 'avg_courses_per_student' => 'N/A'));
-	
+
 while ($member = $rs_term_members->getNext()) {
 	if ( ! isset($member_type_stats[$member->membership_type])) {
 		$member_type_stats[$member->membership_type] = array(
@@ -156,7 +156,7 @@ while ($member = $rs_term_members->getNext()) {
 			'avg_courses_per_student' => 'N/A'
 		);
 	}
-	
+
 	// Apply the appropriate filter
 	if (
 		empty($filter) ||
@@ -188,7 +188,7 @@ foreach($member_type_stats as $member_type=>$stats) {
 	// Membership Pie Chart
 	array_push($chart_label_array, $member_type . ' (' . $stats['num_students'] . ')');
 	array_push($chart_data_array, $stats['num_students']);
-	
+
 	// Course Average Chart
 	array_push($chart_mem_type_label, $member_type . '(' . $stats['avg_courses_per_student'] . ' per student)');
 	array_push($chart_mem_type_data, $stats['avg_courses_per_student']);
@@ -212,9 +212,9 @@ $chart_labels = implode('|', $chart_label_array);
 
 $member_nonmember_chart = Page::getControlById('member_nonmember_chart');
 if (count($chart_data_array) > 0) {
-	$member_nonmember_chart->setText('<img src="http://chart.apis.google.com/chart?cht=' . GOOGLE_CHART_PIE . '&chd=t:' . $chart_data . '&chs=500x180&chl=' . $chart_labels . '&chco=19607f&chf=bg,s,ffffff00" border="0" width="500" height="180" />');
+//	$member_nonmember_chart->setText('<img src="http://chart.apis.google.com/chart?cht=' . GOOGLE_CHART_PIE . '&chd=t:' . $chart_data . '&chs=500x180&chl=' . $chart_labels . '&chco=19607f&chf=bg,s,ffffff00" border="0" width="500" height="180" />');
 } else {
-	$member_nonmember_chart->setText('No chart available.  Select a different term.');
+//	$member_nonmember_chart->setText('No chart available.  Select a different term.');
 }
 /**
  * Avg Courses Bar Chart
@@ -224,9 +224,9 @@ $chart_labels = implode('|', array_map(function($label) {return urlencode($label
 
 $avg_courses_chart = Page::getControlById('avg_courses_chart');
 if (count($chart_mem_type_data) > 0) {
-	$avg_courses_chart->setText('<img src="http://chart.apis.google.com/chart?cht=' . GOOGLE_CHART_PIE . '&chd=t:' . $chart_data . '&chs=600x180&chma=0,0,0,0&chl=' . $chart_labels . '&chco=19607f&chf=bg,s,ffffff00" border="0" />');
+//	$avg_courses_chart->setText('<img src="http://chart.apis.google.com/chart?cht=' . GOOGLE_CHART_PIE . '&chd=t:' . $chart_data . '&chs=600x180&chma=0,0,0,0&chl=' . $chart_labels . '&chco=19607f&chf=bg,s,ffffff00" border="0" />');
 } else {
-	$avg_courses_chart->setText('No chart available.  Select a different term.');
+//	$avg_courses_chart->setText('No chart available.  Select a different term.');
 }
 
 $dg_members = Page::getControlById('dg_members');
@@ -258,7 +258,7 @@ if ($export) {
 			$fields[] = $member->zip;
 			$fields[] = $member->num_courses;
 			$fields[] = $member->membership_type;
-			
+
 			$lines[] = implode(',', $fields);
 		}
 
@@ -286,7 +286,7 @@ if ($export) {
 	}
 
 	$output = implode("\r\n", $lines);
-	
+
 	FrameworkManager::loadLibrary('file.filedownload');
 	$file_download = CWI_FILE_FileDownload::initWithFileContents($output, $export_file_name);
 	#$file_download->setMimeType('application/vnd.ms-excel');
