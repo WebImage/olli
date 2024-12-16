@@ -22,6 +22,7 @@ class ResourceEmailLogic
 		$term = TermLogic::getActiveTerm();
 		// If that doesn't work, look for the active registration period
 		if (!$term) $term = TermLogic::getActiveRegistrationTerm();
+		if (!$term) return new ResultSet();
 
 		return self::getResourceEmailsByTermId($term->id);
 	}
