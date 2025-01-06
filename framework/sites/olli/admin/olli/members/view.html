@@ -2,268 +2,307 @@
 
 <cms:Content placeHolderId="ph_admin_main">
 
-	<ul class="nav nav-page-actionsn">
-		<li><a href="index.html"><i class="glyphicon glyphicon-arrow-left"></i> Back to Members</a></li>
-	</ul>
+    <ul class="nav nav-page-actions">
+        <li><a href="index.html"><i class="glyphicon glyphicon-arrow-left"></i> Back to Members</a></li>
+    </ul>
+    <div class="page-header">
+        <h1>
+            <cms:Literal id="name"/><br/>
+            <a href="edit.html?membershipid=<?php echo Page::get('membershipid'); ?>" class="btn btn-primary">Edit Profile</a>
+        </h1>
+    </div>
 
-	<div class="wrap">
-		<cms:Content id="panel-notes" class="panel panel-default">
-			<div class="panel-heading"><div class="panel-title">Notes:</div></div>
-			<div class="panel-body">
-				<a href="edit.html?membershipid=<?= Page::get('membershipid') ?>">Edit Profile/Notes</a><br/>
-				<cms:Literal id="lbl_notes" />
-			</div>
-		</cms:Content>
+    <div class="wrap">
+        <cms:Content id="panel-notes" class="panel panel-default">
+            <div class="panel-heading">
+                <div class="panel-title">Notes:</div>
+            </div>
+            <div class="panel-body">
+                <a href="edit.html?membershipid=<?= Page::get('membershipid') ?>">Edit Profile/Notes</a><br/>
+                <cms:Literal id="lbl_notes"/>
+            </div>
+        </cms:Content>
+        <div class="row">
+            <div class="col-md-2">
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <div class="section-title">User Information</div>
+                        <div class="section-body">
 
-		<div class="panel panel-default">
-			<div class="panel-heading">
-				<div class="panel-title">General Information</div>
-			</div>
+                            <strong>Available Credits: </strong>
+                            <span class="label label-success" style="font-size: 14px;"><?= number_format($num_available_credits) ?></span><br/>
 
-			<div class="panel-body">
-				<table cellspacing="7" cellpadding="0" border="0" class="detaileditview-sidebyside" width="100%">
-					<tr>
-						<td width="33%" valign="top" class="sidebyside-cell sidebyside-left">
-							<div class="section-title">User Information</div>
-							<div class="section-body">
-								<table cellspacing="0" cellpadding="0" border="0"><tr>
-										<td valign="middle" style="padding-right:10px;">
-											<img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>admin/person.png" width="50" height="64" border="0" /><br />
-											<a href="edit.html?membershipid=<?php echo Page::get('membershipid'); ?>">Edit Profile</a>
-										</td>
-										<td valign="middle">
-											<div style="margin-bottom:8px;">
-												<strong><span style="font-size:1.4em;">Name:</span></strong>
-												<cms:Literal id="name" /><br />
-											</div>
+                            <strong>Age: </strong>
+                            <cms:Literal id="age"/>
+                            <br/>
 
-											<strong>Available Credits: </strong> <span class="label label-success" style="font-size: 14px;"><?= number_format($num_available_credits) ?></span><br />
+                            <strong>Gender: </strong>
+                            <cms:Literal id="gender"/>
+                            <br/>
 
-											<strong>Age: </strong> <cms:Literal id="age" /><br />
+                            <strong>Created: </strong>
+                            <cms:Literal id="created" default="N/A"/>
 
-											<strong>Gender: </strong> <cms:Literal id="gender" /><br />
+                        </div>
+                    </div>
+                </div>
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <div class="section-title">Contact Information</div>
+                        <div class="section-body">
+                            <div style="margin-bottom:8px;">
+                                <strong><span style="font-size:1.4em">Address: </span></strong><br/>
+                                <cms:Literal id="address"/>
+                            </div>
 
-											<strong>Created: </strong> <cms:Literal id="created" default="N/A" /><br />
-										</td>
-									</tr></table>
-							</div>
-						</td>
-						<td width="34%" valign="top" class="sidebyside-cell">
-							<div class="section-title">Contact Information</div>
-							<div class="section-body">
-								<table cellspacing="0" cellpadding="0" border="0"><tr>
-										<td valign="middle" style="padding-right:10px;">
-											<img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>admin/envelope.png" width="64" height="35" border="0" /><br />
-											<a href="edit.html?membershipid=<?php echo Page::get('membershipid'); ?>">Edit Profile</a>
-										</td>
-										<td valign="middle">
-											<div style="margin-bottom:8px;">
-												<strong><span style="font-size:1.4em">Address: </span></strong><br />
-												<cms:Literal id="address" />
-											</div>
+                            <strong>Phone: </strong>
+                            <cms:Literal id="phone1"/>
+                            <br/>
 
-											<strong>Phone: </strong>
-											<cms:Literal id="phone1" /><br />
+                            <strong>Email: </strong>
+                            <cms:Literal id="email"/>
+                            <br/>
 
-											<strong>Email: </strong>
-											<cms:Literal id="email" />
-										</td>
-									</tr></table>
-							</div>
-						</td>
-						<td width="33%" valign="top" class="sidebyside-cell sidebyside-right">
-							<div class="section-title">Login Settings</div>
-							<div class="section-body">
-								<table cellspacing="0" cellpadding="0" border="0"><tr>
-										<td valign="middle" style="padding-right:10px;">
-											<img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>admin/lock.png" width="64" height="56" border="0" /><br />
-											<a href="edit.html?membershipid=<?php echo Page::get('membershipid'); ?>">Edit Profile</a>
-										</td>
-										<td valign="middle">
-											<strong><span style="font-size:1.4em">Username:</span></strong><br />
-											<cms:Literal id="username" />
+                        </div>
+                    </div>
+                </div>
+                <div class="panel panel-default">
+                    <div class="panel-body">
+                        <div class="section-title">Login Settings</div>
+                        <div class="section-body">
+                            <strong><span style="font-size:1.4em">Username:</span></strong><br/>
+                            <cms:Literal id="username"/>
+                            <br/>
 
-											<p><strong>Password: </strong><br />
-												********<br />(encrypted)<br />
-											</p>
-										</td>
-									</tr></table>
-							</div>
-						</td>
-					</tr>
-				</table>
-			</div>
-		</div>
-		<div class="panel panel-default">
-			<div class="panel-heading">
-				<div class="panel-title">Membership Terms</div>
-			</div>
-			<cms:Content class="panel-body">
-				<cms:DataList id="dl_purchased_memberships">
-					<Template>
-						<HeaderTemplate><![CDATA[
-							<table cellspacing="0" cellpadding="0" border="0" class="table table-striped">
-								<tr>
-									<th>Term</th>
-									<th>Membership Type</th>
-									<th>Created</th>
-								</tr>
-								]]></HeaderTemplate>
-						<ItemTemplate><![CDATA[
-							<tr>
-								<td><a href="../reports/?termid=<Data field="term_id" />"><Data field="academic_year" /> <Data field="term_name" /></a></td>
-								<td><Data field="sku_name" /></td>
-								<td><Data field="created" format="database_format_date('m/d/Y', '%field')" /></td>
-							</tr>
-							]]></ItemTemplate>
-						<EmptyTemplate><![CDATA[
-							This user does not have any purchased memberships.
-							]]></EmptyTemplate>
-						<FooterTemplate><![CDATA[
-							</table>
-							]]></FooterTemplate>
-					</Template>
-				</cms:DataList>
-			</cms:Content>
-		</div>
+                            <strong>Password: </strong><br/>
+                            ********<br/>(encrypted)<br/>
+                            <a href="edit.html?membershipid=<?php echo Page::get('membershipid'); ?>">Edit Profile</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-10">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <div class="panel-title">Enrolled Courses</div>
+                        <div class="panel-description">Course List by Semester</div>
+                    </div>
+                    <cms:DataList id="dl_enrolled_courses">
+                        <Template>
+                            <HeaderTemplate><![CDATA[
+                                <table cellspacing="0" cellpadding="0" border="0" class="table table-striped">
+                                    <tr>
+                                        <th>Course Name</th>
+                                        <th>Date Registered</th>
+                                        <th>Note(s)</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                    ]]>
+                            </HeaderTemplate>
+                            <GroupItemTemplate groupBy="term_name"><![CDATA[
+                                <tr>
+                                    <td colspan="4" class="section">
+                                        <Data field="term_name"/>
+                                        <Data field="academic_year"/>
+                                    </td>
+                                </tr>
+                                %s
+                                ]]>
+                            </GroupItemTemplate>
+                            <ItemTemplate><![CDATA[
+                                <tr>
+                                    <td style="padding-left: 25px;">
+                                        <a href="../reports/courses/?t=<Data field=" course_term_id" />">
+                                        <Data field="course_name"/>
+                                        </a></td>
+                                    <td>
+                                        <Data field="register_date"/>
+                                    </td>
+                                    <td>
+                                        <Data field="notes"/>
+                                    </td>
+                                    <td width="100">
+                                        <a href="view.html?membershipid=<?php echo Page::get('membershipid') ?>&coursetermid=<Data field=" course_term_id" />&action=dropcourse" title="Drop selected student from
+                                        <Data field="course_name"/>
+                                        ">Drop</a></td>
+                                </tr>
+                                ]]>
+                            </ItemTemplate>
+                            <EmptyTemplate><![CDATA[
+                                <div class="panel-body panel-content">This user is not currently registered in any courses.</div>
+                                ]]>
+                            </EmptyTemplate>
+                            <FooterTemplate><![CDATA[
+                                </table>
+                                ]]>
+                            </FooterTemplate>
+                        </Template>
+                    </cms:DataList>
+                </div>
 
-		<div class="panel panel-default">
-			<div class="panel-heading">
-				<div class="panel-title">Enrolled Courses</div>
-				<div class="panel-description">Course List by Semester</div>
-			</div>
-			<div class="panel-body">
-				<cms:DataList id="dl_enrolled_courses">
-					<Template>
-						<HeaderTemplate><![CDATA[
-							<table cellspacing="0" cellpadding="0" border="0" class="table table-striped">
-								<tr>
-									<th>Course Name</th>
-									<th>Date Registered</th>
-									<th>Note(s)</th>
-									<th>Actions</th>
-								</tr>
-						]]></HeaderTemplate>
-						<GroupItemTemplate groupBy="term_name"><![CDATA[
-							<tr><td colspan="4" class="section"><Data field="term_name" /> <Data field="academic_year" /></td></tr>
-							%s
-							]]></GroupItemTemplate>
-						<ItemTemplate><![CDATA[
-							<tr>
-								<td style="padding-left: 25px;"><a href="../reports/courses/?t=<Data field="course_term_id" />"><Data field="course_name" /></a></td>
-								<td><Data field="register_date" /></td>
-								<td><Data field="notes" /></td>
-								<td width="100"><a href="view.html?membershipid=<?php echo Page::get('membershipid') ?>&coursetermid=<Data field="course_term_id" />&action=dropcourse" title="Drop selected student from <Data field="course_name" />">Drop</a></td>
-							</tr>
-							]]></ItemTemplate>
-						<EmptyTemplate><![CDATA[
-							<div class="panel-body panel-content">This user is not currently registered in any courses.</div>
-							]]></EmptyTemplate>
-						<FooterTemplate><![CDATA[
-							</table>
-						]]></FooterTemplate>
-					</Template>
-				</cms:DataList>
-			</div>
-		</div>
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <div class="panel-title">Order History</div>
+                    </div>
+                    <div class="panel-body">
+                        <p><a href="orders/createnew.html?membershipid=<?php echo Page::get('membershipid'); ?>" class="btn btn-primary"><i class="glyphicon glyphicon-plus"></i> Create Order</a></p>
 
-		<div class="panel panel-default">
-			<div class="panel-heading">
-				<div class="panel-title">Order History</div>
-			</div>
-			<div class="panel-body">
-				<a href="orders/createnew.html?membershipid=<?php echo Page::get('membershipid'); ?>" class="btn btn-primary"><i class="glyphicon glyphicon-plus"></i> Create Order</a>
+                        <cms:DataList id="dl_order_items">
+                            <Template>
+                                <GroupItemTemplate groupBy="order_id"><![CDATA[
+                                    <div class="panel panel-default panel-spacetop">
+                                        <div class="panel-body">
+                                            <span style="font-size:large;">Order #<a href="http://olli.csumb.edu/admin/olli/reports/orders/details.html?orderid=<Data field=" order_id" />"><Data field="order_id"/>
+                                                </a></span>
 
-				<cms:DataList id="dl_order_items">
-					<Template>
-						<GroupItemTemplate groupBy="order_id"><![CDATA[
-							<div class="panel panel-default panel-spacetop">
-								<div class="panel-body">
-									<span style="font-size:large;">Order #<a href="http://olli.csumb.edu/admin/olli/reports/orders/details.html?orderid=<Data field="order_id" />"><Data field="order_id" /></a></span>
+                                            <table cellspacing="0" cellpadding="0" border="0">
+                                                <tr>
+                                                    <td valign="top" style="padding-right:40px;">
+                                                        <Data field="order_created" format="database_format_date('F d, Y', '%field')"/>
+                                                        <br/>
+                                                        Total:
+                                                        <Data field="order_total" format="number_format('%field', 2)"/>
+                                                        <br/>
+                                                        Status:
+                                                        <Data field="order_status"/>
 
-									<table cellspacing="0" cellpadding="0" border="0">
-										<tr>
-											<td valign="top" style="padding-right:40px;">
-												<Data field="order_created" format="database_format_date('F d, Y', '%field')" /><br />
-												Total: <Data field="order_total" format="number_format('%field', 2)" /><br />
-												Status: <Data field="order_status" />
+                                                        <p><strong>Billing Information: </strong><br/>
+                                                            <Data field="billing_name"/>
+                                                            <br/>
+                                                            <Data field="billing_address"/>
+                                                            <br/>
+                                                            <Data field="billing_city"/>
+                                                            ,
+                                                            <Data field="billing_state_abbrev"/>
+                                                            <Data field="billing_zip"/>
+                                                            <br/>
+                                                            <Data field="billing_phone1"/>
+                                                            <br/>
+                                                        </p>
 
-												<p><strong>Billing Information: </strong><br />
-													<Data field="billing_name" /><br />
-													<Data field="billing_address" /><br />
-													<Data field="billing_city" />, <Data field="billing_state_abbrev" /> <Data field="billing_zip" /><br />
-													<Data field="billing_phone1" /><br />
-												</p>
+                                                    </td>
+                                                    <td valign="top">
+                                                        <table cellspacing="0" cellpadding="0" border="0" class="table">
+                                                            <tr>
+                                                                <th>ID</th>
+                                                                <th>Product</th>
+                                                                <th width="100">Quantity</th>
+                                                                <th width="100">Price</th>
+                                                            </tr>
+                                                            %s
+                                                        </table>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    ]]>
+                                </GroupItemTemplate>
+                                <ItemTemplate><![CDATA[
+                                    <tr>
+                                        <td style="width:0; padding-right: 5px;">
+                                            <Data field="id"/>
+                                        </td>
+                                        <td>
+                                            <Data field="display_name"/>
+                                        </td>
+                                        <td>
+                                            <Data field="quantity"/>
+                                        </td>
+                                        <td>$
+                                            <Data field="total_price" format="number_format('%field', 2)"/>
+                                        </td>
+                                    </tr>
+                                    ]]>
+                                </ItemTemplate>
+                                <EmptyTemplate><![CDATA[
+                                    This user does not currently have any placed orders.
+                                    ]]>
+                                </EmptyTemplate>
+                            </Template>
+                        </cms:DataList>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-											</td>
-											<td valign="top">
-												<table cellspacing="0" cellpadding="0" border="0" class="table">
-													<tr>
-														<th>ID</th>
-														<th>Product</th>
-														<th width="100">Quantity</th>
-														<th width="100">Price</th>
-													</tr>
-													%s
-												</table>
-											</td>
-										</tr>
-									</table>
-								</div>
-							</div>
-							]]></GroupItemTemplate>
-						<ItemTemplate><![CDATA[
-							<tr>
-                                <td style="width:0; padding-right: 5px;"><Data field="id" /></td>
-								<td><Data field="display_name" /></td>
-								<td><Data field="quantity" /></td>
-								<td>$<Data field="total_price" format="number_format('%field', 2)" /></td>
-							</tr>
-							]]></ItemTemplate>
-						<EmptyTemplate><![CDATA[
-							This user does not currently have any placed orders.
-							]]></EmptyTemplate>
-					</Template>
-				</cms:DataList>
-			</div>
-		</div>
+
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <div class="panel-title">Membership Terms</div>
+            </div>
+            <cms:DataList id="dl_purchased_memberships">
+                <Template>
+                    <HeaderTemplate><![CDATA[
+                        <table class="table table-striped">
+                            <tr>
+                                <th>Term</th>
+                                <th>Membership Type</th>
+                                <th>Created</th>
+                            </tr>
+                            ]]>
+                    </HeaderTemplate>
+                    <ItemTemplate><![CDATA[
+                        <tr>
+                            <td><a href="../reports/?termid=<Data field=" term_id" />">
+                                <Data field="academic_year"/>
+                                <Data field="term_name"/>
+                                </a></td>
+                            <td>
+                                <Data field="sku_name"/>
+                            </td>
+                            <td>
+                                <Data field="created" format="database_format_date('m/d/Y', '%field')"/>
+                            </td>
+                        </tr>
+                        ]]>
+                    </ItemTemplate>
+                    <EmptyTemplate><![CDATA[
+                        This user does not have any purchased memberships.
+                        ]]>
+                    </EmptyTemplate>
+                    <FooterTemplate><![CDATA[
+                        </table>
+                        ]]>
+                    </FooterTemplate>
+                </Template>
+            </cms:DataList>
+        </div>
 
 		<?php if ($course_credits->getCount() > 0): ?>
-			<div class="panel panel-default">
-				<div class="panel-heading">
-					<div class="panel-title">Course Credits</div>
-				</div>
-				<div class="panel-body">
-					<table class="table table-striped">
-						<thead>
-						<tr>
-							<th>Created</th>
-							<th>Name</th>
-							<th>Status</th>
-						</tr>
-						</thead>
-						<tbody>
-						<?php while ($credit = $course_credits->getNext()): ?>
-						<tr class="<?php if ($credit->available): ?>text-success<?php else: ?>text-danger<?php endif ?>">
-							<td><?= date('m/d/Y', strtotime($credit->created)) ?></td>
-							<td><?= htmlentities($credit->name) ?></td>
-							<td><?= htmlentities($credit->status) ?></td>
-						</tr>
-						<?php endwhile ?>
-						</tbody>
-					</table>
-				</div>
-			</div>
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <div class="panel-title">Course Credits</div>
+                </div>
+                <table class="table table-striped">
+                    <thead>
+                    <tr>
+                        <th>Created</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <?php while ($credit = $course_credits->getNext()): ?>
+                        <tr class="<?php if ($credit->available): ?>text-success<?php else: ?>text-danger<?php endif ?>">
+                            <td><?= date('m/d/Y', strtotime($credit->created)) ?></td>
+                            <td><?= htmlentities($credit->name) ?></td>
+                            <td><?= htmlentities($credit->status) ?></td>
+                        </tr>
+                    <?php endwhile ?>
+                    </tbody>
+                </table>
+            </div>
 		<?php endif ?>
 
-		<div class="panel panel-default">
-			<div class="panel-heading">
-				<div class="panel-title">Referral History</div>
-			</div>
-			<div class="panel-body">
-				Importing Data
-				<cms:DataList id="dg_order_referrals" />
-			</div>
-		</div>
-	</div>
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <div class="panel-title">Referral History</div>
+            </div>
+            <div class="panel-body">
+                Importing Data
+                <cms:DataList id="dg_order_referrals"/>
+            </div>
+        </div>
+    </div>
 </cms:Content>
