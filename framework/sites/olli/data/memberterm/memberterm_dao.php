@@ -2,8 +2,8 @@
 
 /**
  * DataAccessObject for MemberTerms
- * 
- * @author Robert Jones II 
+ *
+ * @author Robert Jones II
  * @copyright Copyright (c) 2007 Corporate Web Image, Inc.
  * @package DataAccessObject
  * @version 1.0 (06/12/2009), Athena_v1.0
@@ -19,7 +19,7 @@ class MemberTermDAO extends DataAccessObject {
 	function __construct() {
 		$this->tableName = DatabaseManager::getTable('members_terms');
 	}
-	
+
 	function getMemberInTerm($membership_id, $term_id) {
 		$sql_select = "
 			SELECT 
@@ -33,7 +33,7 @@ class MemberTermDAO extends DataAccessObject {
 
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
-	
+
 	function getMemberTermsByOrderSkuId($order_sku_id) {
 		$sql_select = "
 			SELECT 
@@ -48,7 +48,7 @@ class MemberTermDAO extends DataAccessObject {
 
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
-	
+
 	function getMemberTermsByMembershipId($membership_id) {
 		$sql_select = "
 			SELECT 
@@ -62,10 +62,9 @@ class MemberTermDAO extends DataAccessObject {
 				LEFT JOIN `" . DatabaseManager::getTable('skus') . "` skus ON skus.id = order_skus.sku_id
 				LEFT JOIN `" . DatabaseManager::getTable('products') . "` products ON products.id = skus.product_id
 				LEFT JOIN `" . DatabaseManager::getTable('orders') . "` orders ON orders.id = order_skus.order_id
-			WHERE members_terms.membership_id = '" . $this->safeString($membership_id) . "'";
+			WHERE members_terms.membership_id = '" . $this->safeString($membership_id) . "'
+			ORDER BY terms.academic_year DESC, terms.name, products.name";
 		return $this->selectQuery($sql_select, $this->modelName);
 
 	}
 }
-
-?>

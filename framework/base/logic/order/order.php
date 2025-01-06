@@ -19,14 +19,14 @@ class OrderLogic {
 		return $order_dao->getOrdersByCustomerId($customer_id);
 	}
 
-	public static function getOrdersByCustomerIdAndStatusKeys($customer_id, array $status_keys): ResultSet {
+	public static function getOrdersByCustomerIdAndStatusKeys($customer_id, array $status_keys, string $since_date=null): ResultSet {
 		$lookup = self::getOrderStatusIdsByKeys($status_keys);
 		$status_ids = array_map(function($key) use ($lookup) {
 			return $lookup->get($key);
 		}, $status_keys);
 
 		$dao = new OrderDAO();
-		return $dao->getOrdersByCustomerId($customer_id, $status_ids);
+		return $dao->getOrdersByCustomerId($customer_id, $status_ids, $since_date);
 	}
 
 	private static function getOrderStatusIdsByKeys(array $status_keys): Dictionary {

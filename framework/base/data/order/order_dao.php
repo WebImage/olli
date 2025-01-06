@@ -30,7 +30,7 @@ class OrderDAO extends DataAccessObject {
 		return $query->getAt(0);
 	}
 
-	function getOrdersByCustomerId($customer_id, array $status_ids=[]) {
+	function getOrdersByCustomerId($customer_id, array $status_ids=[], string $since_date=null) {
 		$sql_select = "
 			SELECT o.*, s.friendly_name AS order_status
 			FROM " . $this->tableName . " o
@@ -39,6 +39,10 @@ class OrderDAO extends DataAccessObject {
 		if (count($status_ids) > 0) {
 			$sql_select .= " AND o.order_status_id IN ('" . implode("', '", $status_ids) . "')";
 		}
+		if ($since_date !== null) {
+			$sql_select .= " AND o.created >= '" . $since_date . "'";
+		}
+
 		$sql_select .= "
 			ORDER BY o.created DESC";
 		return $this->selectQuery($sql_select, $this->modelName);

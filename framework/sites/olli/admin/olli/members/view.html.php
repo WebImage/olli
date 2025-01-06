@@ -10,6 +10,8 @@ FrameworkManager::loadLogic('order');
 FrameworkManager::loadLogic('term');
 FrameworkManager::loadLogic('course');
 
+$active_term = TermLogic::getActiveRegistrationTerm();
+
 if (!$membership_id = Page::get('membershipid')) Page::redirect('index.html');
 if (!$membership_user = Membership::getUser($membership_id)) Page::redirect('index.html');
 if (Page::get('debug') == 1) {
@@ -105,7 +107,7 @@ $lbl_username = Page::getControlById('username');
 $lbl_email    = Page::getControlById('email');
 
 if (empty($profile->admin_notes)) {
-	Page::getControlById('panel-notes')->visible(false);
+//	Page::getControlById('panel-notes')->visible(false);
 } else {
 	$lbl_notes = Page::getControlById('lbl_notes');
 	$lbl_notes->setText(empty($profile->admin_notes) ? 'None' : $profile->admin_notes);
@@ -155,14 +157,15 @@ $rs_member_terms = MemberTermLogic::getMemberTermsByMembershipId($membership_id)
 $dl_purchased_memberships = Page::getControlById('dl_purchased_memberships');
 $dl_purchased_memberships->setData($rs_member_terms);
 
-$rs_member_courses = CourseMemberLogic::getCoursesByMembershipId($membership_id);
+$rs_member_courses = CourseMemberLogic::getCoursesByMembershipId($membership_id, false, [$active_term->id]);
 
 $dl_enrolled_courses = Page::getControlById('dl_enrolled_courses');
 $dl_enrolled_courses->setData($rs_member_courses);
 
 $rs_order_items = new ResultSet();
 
-$orders = OrderLogic::getOrdersByCustomerIdAndStatusKeys($membership_user->getId(), ['new', 'processing', 'shipped', 'complete']);
+$since_date = date('Y-m-d H:i:s', strtotime('-2 years'));
+$orders = OrderLogic::getOrdersByCustomerIdAndStatusKeys($membership_user->getId(), ['new', 'processing', 'shipped', 'complete'], $since_date);
 //$orders = OrderLogic::getOrdersByCustomerId($membership_user->getId());
 
 while ($order = $orders->getNext()) {

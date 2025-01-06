@@ -30,7 +30,9 @@ class CourseMemberDAO extends DataAccessObject {
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
 
-	public function getCoursesByMembershipId($membership_id, $include_dropped=false) {
+	public function getCoursesByMembershipId($membership_id, $include_dropped=false, array $limit_academic_term_ids=null) {
+		if ($limit_academic_term_ids !== null && count($limit_academic_term_ids) == 0) return new ResultSet();
+
 		$sql_select = "
 			SELECT 
 				course_members.* ,
@@ -47,6 +49,13 @@ class CourseMemberDAO extends DataAccessObject {
 		}
 		$sql_select .= "
 				course_members.member_id = '" . $this->safeString($membership_id) . "'";
+
+		if ($limit_academic_term_ids !== null) {
+			$sql_select .= " AND course_members.term_id IN ('" . implode("','", $limit_academic_term_ids) . "')";
+		}
+
+		$sql_select .= "
+		ORDER BY terms.academic_year DESC, terms.name ASC, products.name ASC";
 
 		return $this->selectQuery($sql_select, $this->modelName);
 	}

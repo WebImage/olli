@@ -21,9 +21,9 @@ class CourseMemberLogic {
 		return $course_member_dao->getCoursesForMemberByTermId($member_id, $term_id);
 	}
 
-	public static function getCoursesByMembershipId($membership_id, $include_dropped=false) {
+	public static function getCoursesByMembershipId($membership_id, $include_dropped=false, array $limit_academic_terms=null) {
 		$course_member_dao = new CourseMemberDAO();
-		return $course_member_dao->getCoursesByMembershipId($membership_id, $include_dropped);
+		return $course_member_dao->getCoursesByMembershipId($membership_id, $include_dropped, $limit_academic_terms);
 	}
 
 	public static function getCourseMembersByCourseSkuId($course_sku_id) {
