@@ -1,9 +1,10 @@
-<?php return [
+<?php
+return [
     'settings' => [
 		'maintenance' => [
-			'enabled' => getenv('MAINTENANCE') && getenv('MAINTENANCE') == 'true',
-			'message' => getenv('MAINTENANCE_MESSAGE') ? getenv('MAINTENANCE_MESSAGE') : 'We are currently performing maintenance.  Please check back later.',
-			'alert' => getenv('MAINTENANCE_ALERT') ? getenv('MAINTENANCE_ALERT') : 'We are currently performing maintenance.  The site may not be fully functional.',
+			'enabled' => getenv('MAINTENANCE') !== false && getenv('MAINTENANCE') == 'true',
+			'message' => getenv('MAINTENANCE_MESSAGE') !== false ? getenv('MAINTENANCE_MESSAGE') : 'We are currently performing maintenance.  Please check back later.',
+			'alert' => getenv('MAINTENANCE_ALERT') !== false ? getenv('MAINTENANCE_ALERT') : 'We are currently performing maintenance.  The site may not be fully functional.',
 		],
 		'general' => [
 			'MAINTENANCE_MODE' => 'SECOND OK',
