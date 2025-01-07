@@ -4,16 +4,16 @@ class Membership {
 	// Common to all
 	var $m_defaultProvider;
 	var $m_providers = array();
-	
+
 	private $providers;
-	
+
 	// Membership specific
 	var $m_loginUrl;
 	var $m_requireSSL;
 	var $m_slidingExpiration;
-	
+
 	private $isInitialized = false;
-	
+
 	// Common methods
 	public static function getInstance() {
 		$instance = Singleton::getInstance('Membership');
@@ -24,22 +24,22 @@ class Membership {
 		}
 		return $instance;
 	}
-	
+
 	public static function addProvider($config) {
 		$_this = Membership::getInstance();
 		$name = $config->get('name');
 		$_this->providers->set($name, new LazyProvider($config));
 		return true;
-		
+
 		$class_name = $config->get('className');
 		$provider = new $class_name;
 		$provider->config = $config;
 		$_this->m_providers[$name] = $provider;
-		
+
 		$provider->config = $config;
 		$_this->m_providers[$name] = $provider;
 	}
-	
+
 	public static function setDefaultProvider($provider) {
 		$_this = Membership::getInstance();
 		$_this->m_defaultProvider = $provider;
@@ -48,42 +48,43 @@ class Membership {
 		$_this = Membership::getInstance();
 		return $_this->m_defaultProvider;
 	}
+
+	/**
+	 * @param $provider_name
+	 * @return false|MembershipProvider
+	 */
 	public static function getProvider($provider_name=null) {
-		
+
 		$_this = Membership::getInstance();
 
-		if (is_null($provider_name)) $provider_name = Membership::getDefaultProvider(); 
+		if (is_null($provider_name)) $provider_name = Membership::getDefaultProvider();
 
 		if ($provider_wrapper = $_this->providers->get($provider_name)) {
-
 			if ($provider = $provider_wrapper->getInitializedClass()) {
-
 				return $provider;
-				
 			}
-			
 		}
-		
+
 		return false;
 	}
-	
+
 	public static function getProviders() {
 		$_this = Membership::getInstance();
-		
+
 		$providers = $_this->providers->getAll();
 		$return = new ProviderDictionary();
-		
+
 		while ($provider = $providers->getNext()) {
 
 			$return->set($provider->getKey(), $provider->getDefinition()->getInitializedClass());
-			
+
 		}
-		
+
 		return $return;
 	}
 	public static function isStarted() {
 	}
-	
+
 	// Membership specific methods
 	public static function createUser($membership_struct=null) { // Creates a new user.
 		$provider = Membership::getProvider();
@@ -108,14 +109,29 @@ class Membership {
 		$provider = Membership::getProvider();
 		return $provider->getMembershipUserFromMembershipStruct($membership_struct);
 	}
+
+	/**
+	 * @param $user_id
+	 * @return null|MembershipUser
+	 */
 	public static function getUser($user_id=null) { // Get user
 		$provider = Membership::getProvider();
 		return $provider->getUser($user_id);
 	}
+
+	/**
+	 * @param $email_or_username
+	 * @return null|MembershipUser[]
+	 */
 	public static function getUsers($email_or_username) { // Returns a list of users.  OR Searches for users by username or e-mail address.
 		$provider = Membership::getProvider();
 		return $provider->getUsers($email_or_username);
 	}
+
+	/**
+	 * @param $name
+	 * @return null|MembershipUser
+	 */
 	public static function findUserByName($name) { // Finds a user by name or e-mail.
 		$provider = Membership::getProvider();
 		return $provider->findUserByName($name);

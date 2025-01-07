@@ -1,34 +1,34 @@
 <?php
 
 /* Need a way to cut down on these loads, they add a huge chunk to memory usage (~1.5mb on last check) */
-FrameworkManager::loadLibrary('store'); 
+FrameworkManager::loadLibrary('store');
 FrameworkManager::loadLogic('cart');
 FrameworkManager::loadStruct('cart');
 include('sqlmembershipprovider.php');
 
-class SqlCartMembershipProvider extends SqlMembershipProvider {	
+class SqlCartMembershipProvider extends SqlMembershipProvider {
 	protected $cart;
-	
-	function _sessionToCustomer($membership_user) {
+
+	public function _sessionToCustomer($membership_user) {
 		$session_key = SessionManager::getId();
 		CartLogic::sessionToCustomer($session_key, $membership_user->getId());
 	}
-	
+
 	/*function createUser($user_obj) {
 		if ($membership_user = SqlMembershipProvider::createUser($user_obj)) {
 			SqlCartMembershipProvider_transferSessionCart($membership_user);
 			return $membership_user;
 		} else return false;
 	}*/
-	
-	function createUserAndLogin($user_obj) {
+
+	public function createUserAndLogin($user_obj) {
 		if ($membership_user = SqlMembershipProvider::createUserAndLogin($user_obj)) {
 			SqlCartMembershipProvider::_sessionToCustomer($membership_user);
 			return $membership_user;
 		} else return false;
 	}
-	
-	function validateUser($username, $password) {
+
+	public function validateUser($username, $password) {
 		$session_key = SessionManager::getId();
 		if ($membership_user = SqlMembershipProvider::validateUser($username, $password)) {
 			CartLogic::sessionToCustomer($session_key, $membership_user->getId());
@@ -36,7 +36,7 @@ class SqlCartMembershipProvider extends SqlMembershipProvider {
 		} else return false;
 	}
 
-	function getCart() {
+	public function getCart() {
 		$_this = Singleton::getInstance('SqlCartMembershipProvider');
 		if (is_null($_this->cart)) {
 			$_this->cart = SqlCartMembershipProvider::refreshCart();
@@ -45,27 +45,27 @@ class SqlCartMembershipProvider extends SqlMembershipProvider {
 			return $_this->cart;
 		}
 	}
-	
-	function refreshCart() {
-		
+
+	public function refreshCart() {
+
 		$cart_items = SqlCartMembershipProvider::getCartItems();
 		$shopping_cart = new ShoppingCart();
-		
+
 		if ($user = SqlCartMembershipProvider::getUser()) {
 			$shopping_cart->setMembershipId($user->getId());
 		}
-		
+
 		while ($cart_item = $cart_items->getNext()) {
 			$parameters = SqlCartMembershipProvider::_getCartItemParameters($cart_item->id);
 			$shopping_cart->addCartItemByStruct($cart_item, $parameters);
 		}
-		
+
 		// Validate cart items
-		
+
 		$shopping_cart_items = $shopping_cart->getCartItems();
 
 		foreach($shopping_cart_items as $shopping_cart_item) {
-			
+
 			if (!$shopping_cart_item->isValid()) {
 				CartLogic::deleteCartItemById($shopping_cart_item->getId());
 
@@ -75,16 +75,16 @@ class SqlCartMembershipProvider extends SqlMembershipProvider {
 
 		return $this->cart = $shopping_cart;
 	}
-	
-	function getCartItems() {
+
+	public function getCartItems() {
 		if ($user = SqlCartMembershipProvider::getUser()) {
 			return CartLogic::getCartByCustomerId($user->getId());
 		} else {
 			return CartLogic::getCartBySessionKey(SessionManager::getId());
 		}
 	}
-	
-	function _getCartItemParameters($cart_id) {
+
+	protected function _getCartItemParameters($cart_id) {
 		$return = array();
 		$parameters = CartLogic::getCartParametersByCartId($cart_id);
 		while ($parameter = $parameters->getNext()) {
@@ -92,7 +92,7 @@ class SqlCartMembershipProvider extends SqlMembershipProvider {
 		}
 		return $return;
 	}
-	function _getCartItemAddresses($cart_id) {
+	protected function _getCartItemAddresses($cart_id) {
 		$return = array();
 		$addresses = CartLogic::getCartAddressesByCartId($cart_id);
 		while ($address = $addresses->getNext()) {
@@ -101,23 +101,23 @@ class SqlCartMembershipProvider extends SqlMembershipProvider {
 		}
 		return $return;
 	}
-	
-	function getCartTotalItems() {
+
+	public function getCartTotalItems() {
 		if ($user = SqlCartMembershipProvider::getUser()) {
 			return CartLogic::getCartTotalItemsByCustomerId($user->getId());
 		} else {
 			return CartLogic::getCartTotalItemsBySessionKey(SessionManager::getId());
 		}
 	}
-	function getCartItemBySkuId($sku_id) {
+	public function getCartItemBySkuId($sku_id) {
 		if ($user = SqlCartMembershipProvider::getUser()) {
 			return CartLogic::getCartItemByCustomerIdAndSkuId($user->getId(), $sku_id);
 		} else {
 			return CartLogic::getCartItemBySessionKeyAndSkuId(SessionManager::getId(), $sku_id);
 		}
 	}
-	
-	function addCartItem($sku_struct, $quantity=1, &$message=null, $merge_item=true) {
+
+	public function addCartItem($sku_struct, $quantity=1, &$message=null, $merge_item=true) {
 		/**
 		 * $merge_item determines whether we should merge $sku_struct with cart items that might already
 		 */
@@ -128,11 +128,11 @@ class SqlCartMembershipProvider extends SqlMembershipProvider {
 		if (empty($cart_item)) {
 			$cart_item = new CartStruct();
 		}
-		
+
 		if (!empty($quantity) && is_numeric($quantity) && $quantity > 0) {
 			$cart_item->quantity = $quantity;
 			$cart_item->sku_id = $sku_struct->id;
-			
+
 			if ($user = SqlCartMembershipProvider::getUser()) {
 				$cart_item->customer_id = $user->getId();
 			} else {
@@ -146,13 +146,13 @@ class SqlCartMembershipProvider extends SqlMembershipProvider {
 			return false;
 		}
 	}
-	
-	function updateCartItemById($cart_id, $quantity=1) {
+
+	public function updateCartItemById($cart_id, $quantity=1) {
 		$is_valid = true;
-		
+
 		if ($cart_item = CartLogic::getCartItemById($cart_id)) {
 			$cart_item->quantity = $quantity;
-			
+
 			if ($user = SqlCartMembershipProvider::getUser()) {
 				if ($cart_item->customer_id != $user->getId()) $is_valid = false;
 			} else {
@@ -161,7 +161,7 @@ class SqlCartMembershipProvider extends SqlMembershipProvider {
 			if ($is_valid) {
 				FrameworkManager::loadLogic('customercartshipment');
 				$addresses = CustomerCartShipmentLogic::getCartAddressesByCartId($cart_id);
-				
+
 				if (is_numeric($quantity) && $quantity > 0) {
 					if ($addresses->getCount() == 1) {
 						$address = $addresses->getAt(0);
@@ -181,17 +181,17 @@ class SqlCartMembershipProvider extends SqlMembershipProvider {
 		}
 		return false;
 	}
-		
-	function addCartItemAddress($sku_id, $address_id, $quantity) {
+
+	public function addCartItemAddress($sku_id, $address_id, $quantity) {
 		$cart_item = $this->getCartItemBySkuId($sku_id);
-		
+
 		if ($user = SqlCartMembershipProvider::getUser()) {
 
 			CartLogic::setCartItemAddressId($user->getId(), $cart_item->id, $address_id, $quantity);
-			
+
 		}
 	}
-		
+
 	/*
 	function quantityInCart($item_id=null) {
 		if ($user = SqlCartMembershipProvider::getUser()) {
@@ -201,16 +201,17 @@ class SqlCartMembershipProvider extends SqlMembershipProvider {
 		}
 	}
 	*/
-	
-	function removeCartItem($sku_struct) {
-	
+
+	public function removeCartItem($sku_struct) {
+
 	}
-	
-	function updateCartItem($sku_struct, $quantity=1) {
-	
+
+	public function updateCartItem($sku_struct, $quantity=1) {
+
 	}
-	
-	function emptyCart() {
+
+	public function emptyCart(): bool
+	{
 		if ($user = SqlCartMembershipProvider::getUser()) {
 			CartLogic::deleteCartByCustomerId($user->getId());
 		} else {
@@ -221,5 +222,3 @@ class SqlCartMembershipProvider extends SqlMembershipProvider {
 		return true;
 	}
 }
-
-?>
