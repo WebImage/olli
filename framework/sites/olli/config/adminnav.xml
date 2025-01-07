@@ -14,6 +14,7 @@
 			<siteMapNode title="Most Recent Users" url="%DIR_WS_ADMIN%olli/members/" description="Manage registered site users" />
 			<siteMapNode title="Search All Users" url="%DIR_WS_ADMIN%olli/members/viewall.html" description="Manage registered site users" />
 			<siteMapNode title="Resource Registrations" url="%DIR_WS_ADMIN%resourcerequests.html" description="Manage resource registrations" />
+			<siteMapNode title="Archive Settings" url="%DIR_WS_ADMIN%olli/members/settings.html" description="Manage archived users" />
 		</siteMapNode>
 		<siteMapNode title="Academic Terms">
 			<siteMapNode title="Terms" url="%DIR_WS_ADMIN%olli/terms/" description="Add and edit academic terms" />

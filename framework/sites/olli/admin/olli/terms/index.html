@@ -1,42 +1,40 @@
 <@Page templateId="admin-default" title="Academic Years">
 <cms:Content placeHolderId="ph_admin_main">
 	<p>Click any academic year to edit the academic terms (Fall, Spring, etc.)</p>
-	
+
 	<cms:WrapOutput wrapClassId="panel">
-		<cms:WrapOutput wrapClassId="panel-header">
-			<cms:WrapOutput wrapClassId="panel-title">
-				Active Academic Years
-			</cms:WrapOutput>
-		</cms:WrapOutput>
-	
+        <h2>Active Academic Years</h2>
+
 		<cms:WrapOutput wrapClassId="panel-body">
 			<cms:DataGrid id="dg_active" tableClass="table table-striped">
 				<Columns rowClass=",altrow1">
 					<Column headerText="Academic Year"><![CDATA[
 						<img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>admin/i_schoolhouse.png" align="absmiddle" /> <a href="viewterms.html?y=<Data field="name" />" title="View semesters for <Data field="name" />"><Data field="name" /></a>
 					]]></Column>
-					<!--<Column headerText="Actions" width="100"><![CDATA[
-						<a href="index.html?a=makeinactive&y=<Data field="name" />" title="Click to make this academic year inactive">Make Inactive</a>
-					]]></Column>-->
+					<Column headerText="Actions" width="100"><![CDATA[
+						<a href="index.html?a=deactivate&y=<Data field="name" />" title="Click to make this academic year inactive">Deactivate</a>
+					]]></Column>
+                    <NoResults><![CDATA[
+                        <div class="panel-body">There are not currently any active academic terms.</div>
+                    ]]></NoResults>
 				</Columns>
 			</cms:DataGrid>
 		</cms:WrapOutput>
-		
-		<cms:WrapOutput wrapClassId="panel-header2">
-			<cms:WrapOutput wrapClassId="panel-title">
-				Inactive Academic Years
-			</cms:WrapOutput>
-		</cms:WrapOutput>
-	
+
+        <h2>Inactive Academic Years</h2>
+
 		<cms:WrapOutput wrapClassId="panel-body">
 			<cms:DataGrid id="dg_inactive" tableClass="table table-striped">
 				<Columns rowClass=",altrow1">
 					<Column headerText="Academic Year"><![CDATA[
 						<img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>admin/i_schoolhouse.png" align="absmiddle" /> <a href="viewterms.html?y=<Data field="name" />" title="View semesters for <Data field="name" />"><Data field="name" /></a>
 					]]></Column>
-					<!--<Column headerText="Actions" width="100"><![CDATA[
-						<a href="index.html?a=makeactive&y=<Data field="name" />" title="Click to make this academic year active">Make Active</a>
-					]]></Column>-->
+					<Column headerText="Actions" width="100"><![CDATA[
+						<a href="index.html?a=activate&y=<Data field="name" />" title="Click to make this academic year active">Activate</a>
+					]]></Column>
+                    <NoResults><![CDATA[
+                        <div class="panel-body">There are not currently any inactive academic terms.</div>
+                        ]]></NoResults>
 				</Columns>
 			</cms:DataGrid>
 		</cms:WrapOutput>

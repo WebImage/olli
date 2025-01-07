@@ -14,7 +14,17 @@ FrameworkManager::loadLogic('memberprofile');
 $most_recent = Page::get('mostrecent', 30);
 if (!is_numeric($most_recent)) $most_recent = 30;
 
-$member_profiles = MemberProfileLogic::getRecentMemberProfiles($most_recent);
+/**
+ * Establish date before which members will be excluded based on login history
+ */
+$days = ConfigurationManager::get('days', 'archive');
+$exclude_older_than = null;
+if (!empty($days)) {
+	$exclude_older_than = new DateTime();
+	$exclude_older_than->sub(new DateInterval('P' . $days . 'D'));
+}
+
+$member_profiles = MemberProfileLogic::getRecentMemberProfiles($most_recent, $exclude_older_than);
 $time1 = FrameworkManager::getTime();
 
 while ($member_profile = $member_profiles->getNext()) {
@@ -22,12 +32,10 @@ while ($member_profile = $member_profiles->getNext()) {
 
 	if (!empty($member_profile->city) && !empty($member_profiles->state)) $location .= ', ' . $member_profile->state;
 	if (empty($location)) $location = 'N/A';
-	
+
 	$member_profile->location = $location;
 	$member_profiles->setAt($member_profiles->getCurrentIndex(), $member_profile);
 }
 
 $dg_member_profiles = Page::getControlById('dg_member_profiles');
 $dg_member_profiles->setData($member_profiles);
-
-?>

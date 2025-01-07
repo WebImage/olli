@@ -9,7 +9,7 @@ FrameworkManager::loadStruct('sku');
 $course_id = Page::get('cid');
 if (empty($course_id)) Page::redirect('index.html');
 
-/** @var SkuSttruct $sku_struct */
+/** @var SkuStruct $sku_struct */
 $sku_struct = Page::getStruct('sku');
 /** @var CourseSkuStruct $course_sku_struct */
 $course_sku_struct = Page::getStruct('coursesku');
@@ -88,12 +88,14 @@ $lbl_course_description->setText($course_description);
  * Set Terms Select Box
  */
 $terms = TermLogic::getAllTerms();
+
 $rs_terms = new ResultSet();
 while ($term = $terms->getNext()) {
+	if ($term->enable == 0 && $term->id != $course_sku_struct->term_id) continue; // If not an active term or the currently assigned term, skip it
 	$term_struct = new stdClass();
 	$term_struct->id = $term->id;
 	$term_struct->name = $term->name . ' (' . $term->academic_year . ')';
-	$term_struct->name =$term->academic_year . ' - ' .  $term->name;
+	$term_struct->name = $term->academic_year . ' - ' .  $term->name;
 	$rs_terms->add($term_struct);
 }
 $cbo_skus_course_term_id = Page::getControlById('skus_course_term_id');

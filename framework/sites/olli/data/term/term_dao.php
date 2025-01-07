@@ -34,10 +34,12 @@ class TermDAO extends DataAccessObject {
 
 	function getTermsByAcademicYear($academic_year) {
 		$sql_select = "
-			SELECT *
-			FROM `" . $this->tableName . "`
-			WHERE enable = 1 AND academic_year = '" . $this->safeString($academic_year) . "'
-			ORDER BY term_start";
+			SELECT t.*
+			FROM `" . $this->tableName . "` t
+			INNER JOIN `" . DatabaseManager::getTable('academic_years') . "` y
+				ON t.academic_year = y.name
+			WHERE y.enable = 1 AND t.enable = 1 AND t.academic_year = '" . $this->safeString($academic_year) . "'
+			ORDER BY t.term_start";
 
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
@@ -56,12 +58,15 @@ class TermDAO extends DataAccessObject {
 	function getActiveTerm($today=null) {
 	    $today = $this->getToday($today);
 		$sql_select = "
-			SELECT *
-			FROM `" . $this->tableName . "`
+			SELECT t.*
+			FROM `" . $this->tableName . "` t
+			INNER JOIN `" . DatabaseManager::getTable('academic_years') . "` y
+				ON t.academic_year = y.name
 			WHERE 
-				enable = 1 AND
-				term_start <= '" . $today . "' AND
-				term_end >= '" . $today . "'";
+				y.enable = 1 AND 
+				t.enable = 1 AND
+				t.term_start <= '" . $today . "' AND
+				t.term_end >= '" . $today . "'";
 		$query = $this->selectQuery($sql_select, $this->modelName);
 
 		return $query->getAt(0);
@@ -70,11 +75,14 @@ class TermDAO extends DataAccessObject {
 	function getCurrentAndPreviousRegistrationTerms($today=null) {
 	    $today = $this->getToday($today);
 		$sql_select = "
-			SELECT *
-			FROM `" . $this->tableName . "`
+			SELECT t.*
+			FROM `" . $this->tableName . "` t
+			INNER JOIN `" . DatabaseManager::getTable('academic_years') . "` y
+				ON t.academic_year = y.name
 			WHERE 
-				enable = 1 AND
-				registration_start <= '" . $today . "'";
+				y.enable = 1 AND 
+				t.enable = 1 AND
+				t.registration_end <= '" . $today . "'";
 
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
@@ -82,12 +90,15 @@ class TermDAO extends DataAccessObject {
 	function getActiveRegistrationTerm($today=null) {
         $today = $this->getToday($today);
 		$sql_select = "
-			SELECT *
-			FROM `" . $this->tableName . "`
+			SELECT t.*
+			FROM `" . $this->tableName . "` t
+			INNER JOIN `" . DatabaseManager::getTable('academic_years') . "` y
+				ON t.academic_year = y.name
 			WHERE 
-				enable = 1 AND
-				registration_start <= '" . $today . "' AND
-				registration_end >= '" . $today . "'";
+				y.enable = 1 AND 
+				t.enable = 1 AND
+				t.registration_start <= '" . $today . "' AND
+				t.registration_end >= '" . $today . "'";
 
 		$query = $this->selectQuery($sql_select, $this->modelName);
 
@@ -97,11 +108,14 @@ class TermDAO extends DataAccessObject {
 	function getNextActiveTerm($today=null) {
 		if ($active = $this->getActiveTerm($today)) {
 			$sql_select = "
-				SELECT *
-				FROM `" . $this->tableName . "`
+				SELECT t.*
+				FROM `" . $this->tableName . "` t
+				INNER JOIN `" . DatabaseManager::getTable('academic_years') . "` y
+					ON t.academic_year = y.name
 				WHERE 
-					enable = 1 AND 
-					term_start >= '" . $active->term_end. "'";
+					y.enable = 1 AND
+					t.enable = 1 AND 
+					t.term_start >= '" . $active->term_end. "'";
 			$query = $this->selectQuery($sql_select, $this->modelName);
 
 			return $query->getAt(0);
@@ -115,12 +129,15 @@ class TermDAO extends DataAccessObject {
 			$active_end = $active->term_end;
 			$academic_year = $active->academic_year;
 			$sql_select = "
-				SELECT *
-				FROM `" . $this->tableName . "`
+				SELECT t.*
+				FROM `" . $this->tableName . "` t
+				INNER JOIN `" . DatabaseManager::getTable('academic_years') . "` y
+					ON t.academic_year = y.name
 				WHERE 
-					enable = 1 AND 
-					term_start >= '" . $active_end . "' AND
-					academic_year = '" . $academic_year . "'";
+					y.enable = 1 AND
+					t.enable = 1 AND 
+					t.term_start >= '" . $active_end . "' AND
+					t.academic_year = '" . $academic_year . "'";
 			$query = $this->selectQuery($sql_select, $this->modelName);
 
 			return $query->getAt(0);
@@ -131,11 +148,14 @@ class TermDAO extends DataAccessObject {
 	function getNextActiveRegistrationTerm($today=null) {
         $today = $this->getToday($today);
 		$sql_select = "
-			SELECT *
-			FROM `" . $this->tableName . "`
+			SELECT t.*
+			FROM `" . $this->tableName . "` t
+			INNER JOIN `" . DatabaseManager::getTable('academic_years') . "` y
+				ON t.academic_year = y.name
 			WHERE 
-				enable = 1 AND
-				registration_start >= '" . $today . "'
+				y.enable = 1 AND
+				t.enable = 1 AND
+				t.registration_start >= '" . $today . "'
 			ORDER BY registration_start";
 		$query = $this->selectQuery($sql_select, $this->modelName);
 		return $query->getAt(0);
@@ -144,11 +164,14 @@ class TermDAO extends DataAccessObject {
 	function getNextNActiveRegistrationTerms($num_terms, $today=null) {
 	    $today = $this->getToday($today);
 		$sql_select = "
-			SELECT *
-			FROM `" . $this->tableName . "`
+			SELECT t.*
+			FROM `" . $this->tableName . "` t
+			INNER JOIN `" . DatabaseManager::getTable('academic_years') . "` y
+				ON t.academic_year = y.name
 			WHERE
-				enable = 1 AND 
-				registration_end >= '" . $today . "'
+				y.enable = 1 AND
+				t.enable = 1 AND 
+				t.registration_end >= '" . $today . "'
 			ORDER BY registration_start
 			LIMIT 0, " . $num_terms;
 
@@ -162,23 +185,28 @@ class TermDAO extends DataAccessObject {
 			$academic_year = $active->academic_year;
 
 			$sql_select = "
-				SELECT *
-				FROM `" . $this->tableName . "`
+				SELECT t.*
+				FROM `" . $this->tableName . "` t
+				INNER JOIN `" . DatabaseManager::getTable('academic_years') . "` y
+					ON t.academic_year = y.name
 				WHERE 
-					enable = 1 AND 
-					term_start >= '" . $active_start . "' AND
-					academic_year = '" . $academic_year . "'";
+					y.enable = 1 AND
+					t.enable = 1 AND 
+					t.term_start >= '" . $active_start . "' AND
+					t.academic_year = '" . $academic_year . "'";
 			return $this->selectQuery($sql_select, $this->modelName);
 		}
 		return $rs_terms;
 	}
 
-	function getTerms($oldest_first=true) {
+	function getTerms(bool $oldest_first = true) {
 		$sql_select = "
-			SELECT *
-			FROM `" . $this->tableName . "`
-			WHERE enable = 1
-			ORDER BY term_start";
+			SELECT t.*
+			FROM `" . $this->tableName . "` t
+			INNER JOIN `" . DatabaseManager::getTable('academic_years') . "` y
+				ON t.academic_year = y.name
+			WHERE y.enable = 1 AND t.enable = 1
+			ORDER BY t.term_start";
 		if (!$oldest_first) $sql_select .= " DESC";
 
 		return $this->selectQuery($sql_select, $this->modelName);

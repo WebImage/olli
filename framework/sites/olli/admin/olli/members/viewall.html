@@ -10,7 +10,9 @@
                 <table border="0" >
                     <tr>
                         <td style="padding: 5px">Took course in term: </td>
-                        <td style="padding: 5px"><cms:Select id="coursetermid" onchange="delayedFilter();"/></td>
+                        <td style="padding: 5px">
+                            <cms:Select id="coursetermid" onchange="delayedFilter();"/>
+                        </td>
                     </tr>
                     <tr>
                         <td style="padding: 5px">Membership type:</td>
@@ -19,6 +21,11 @@
 							in term
 							<cms:Select id="membertermid" onchange="delayedFilter();"/>
 						</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="padding: 5px;">
+                            <label><input type="checkbox" name="includearchived" value="1" onchange="delayedFilter()" /> Include archived members</label>
+                        </td>
                     </tr>
                 </table>
             </div>
@@ -100,6 +107,7 @@
                     var search_course_term = jQuery('#coursetermid').val()
                     var search_member_term = jQuery('#membertermid').val();
                     var search_member_type = jQuery('#membertype').val();
+                    var search_include_archived = jQuery('input[name="includearchived"]').get(0).checked;
 
                     // Don't update results if nothing has changed
                     if (search_first_name_value == lastSearch.first &&
@@ -128,6 +136,7 @@
 					var search_course_term = jQuery('#coursetermid').val()
 					var search_member_term = jQuery('#membertermid').val();
 					var search_member_type = jQuery('#membertype').val();
+                    var search_include_archived = jQuery('input[name="includearchived"]').get(0).checked;
 
                     $resultsTable.find('tr.data').remove();
 
@@ -141,7 +150,8 @@
                             email: search_email_value,
                             coursetermid: search_course_term,
                             membertermid: search_member_term,
-                            membertype: search_member_type
+                            membertype: search_member_type,
+                            archived: search_include_archived ? 1 : 0
                         };
                         jQuery.get('ajax_viewall.html', lastSearch, function(results) {
 
@@ -248,7 +258,7 @@
                     <div style="margin: 10px 0;">
                         Description: <cms:Input type="text" id="credit_description"/> (appears in students shopping cart during checkout)
                     </div>
-                    
+
                     <button class="btn btn-primary" onclick="handleAddCreditsClick()">Add</button>
                 </div>
             </div>

@@ -7,22 +7,28 @@ class MemberProfileLogic {
 		$query = $member_profile_dao->getMemberProfiles();
 		return $member_profile_dao->getMemberProfiles();
 	}
-	public static function getRecentMemberProfiles($num_to_retrieve=20) {
+
+	/**
+	 * @param $num_to_retrieve
+	 * @param DateTime|null $exclude_older_than
+	 * @return ResultSet|null
+	 */
+	public static function getRecentMemberProfiles($num_to_retrieve = 20, DateTime $exclude_older_than = null) {
 		if (!is_numeric($num_to_retrieve)) $num_to_retrieve = 20;
 		$member_profile_dao = new MemberProfileDAO();
-		return $member_profile_dao->getMemberProfiles($num_to_retrieve);
+		return $member_profile_dao->getMemberProfiles($num_to_retrieve, $exclude_older_than);
 	}
-	
+
 	public static function getMemberProfilesByFirstNameAndLastName($first_name, $last_name) {
 		$member_profile_dao = new MemberProfileDAO();
 		return $member_profile_dao->getMemberProfilesByFirstNameAndLastName($first_name, $last_name);
 	}
-		
+
 	public static function getMemberProfileById($id) {
 		$member_profile_dao = new MemberProfileDAO();
 		return $member_profile_dao->load($id);
 	}
-	
+
 	public static function getMemberProfileByMembershipId($membership_id) {
 		$member_profile_dao = new MemberProfileDAO();
 		return $member_profile_dao->getMemberProfileByMembershipId($membership_id);
@@ -36,9 +42,9 @@ class MemberProfileLogic {
 	public static function save($member_profile_struct) {
 		/**
 		 * Check if membership_id is defined but no id.
-		 * Member profiles have a 1:1 relationship with memberships, 
+		 * Member profiles have a 1:1 relationship with memberships,
 		 * therefore if membership_id is not empty but id is then
-		 * we should double check that this user does not already have a 
+		 * we should double check that this user does not already have a
 		 * membership_profile record.
 		 */
 		if (strlen($member_profile_struct->id) == 0 && strlen($member_profile_struct->membership_id) > 0) {

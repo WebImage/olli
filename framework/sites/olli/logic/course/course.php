@@ -26,7 +26,7 @@ class CourseDAO extends DataAccessObject {
 		$this->tableName = DatabaseManager::getTable('courses');
 	}
 
-	function getCourses($id=null, $name=null) {
+	function getCourses($id = null, $name = null, bool $include_archived = false) {
 		FrameworkManager::loadLogic('meta');
 		$meta_class = MetaLogic::getMetaClassByName('CourseProduct');
 		$sql_select = "
@@ -41,6 +41,10 @@ class CourseDAO extends DataAccessObject {
 		}
 		if ($id !=null) {
 			$sql_select .= " AND courses.id LIKE '%" . $id . "%' ";
+		}
+		if (!$include_archived) {
+//			$sql_select .= " AND courses.id IN (SELECT s.product_id FROM skus_courses sc INNER JOIN skus s ON s.id = sc.object_id WHERE sc.archived = 0)";
+			$sql_select .= " AND courses.id IN (SELECT s.product_id FROM skus_courses sc INNER JOIN terms t ON t.id = sc.term_id INNER JOIN skus s ON s.id = sc.object_id WHERE t.enable = 1)";
 		}
 		$sql_select .= "
 			ORDER BY courses.name";
@@ -178,9 +182,9 @@ class CourseLogic {
 	/**
 	 * Get all enabled courses
 	 */
-	public static function getCourses() {
+	public static function getCourses(bool $include_archived = false) {
 		$course_dao = new CourseDAO();
-		return $course_dao->getCourses();
+		return $course_dao->getCourses(null, null, $include_archived);
 	}
 
 	public static function searchCoursesByIdAndName($id, $name) {
@@ -203,6 +207,7 @@ class CourseLogic {
 	public static function getActiveRegistrationCourses() {
 		FrameworkManager::loadLogic('term');
 		$active_term = TermLogic::getActiveRegistrationTerm();
+
 		if (!$active_term) return new ResultSet();
 
 		return CourseLogic::getCoursesByTermId($active_term->id);

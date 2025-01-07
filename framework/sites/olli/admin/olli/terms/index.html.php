@@ -9,14 +9,14 @@ if ($action = Page::get('a')) {
 	$academic_year_struct = AcademicYearLogic::getAcademicYearByName($academic_year);
 	if (!empty($academic_year_struct->name)) {
 		switch ($action) {
-			case 'makeactive':
-				$academic_year_struct->enable = 1;
-				AcademicYearLogic::save($academic_year_struct);
-				
+			case 'activate':
+				AcademicYearLogic::activate($academic_year_struct);
+//				echo '<pre>';print_r($academic_year_struct); die(__FILE__ . ':' . __LINE__ . PHP_EOL);
+//				die(__FILE__ . ':' . __LINE__ . '<br />' . PHP_EOL);
+
 				break;
-			case 'makeinactive':
-				$academic_year_struct->enable = 0;
-				AcademicYearLogic::save($academic_year_struct);
+			case 'deactivate':
+				AcademicYearLogic::deactivate($academic_year_struct);
 				break;
 		}
 	}
@@ -48,7 +48,7 @@ $inactive_years = new ResultSet();
 while ($year = $academic_years->getNext()) {
 	if (in_array($year->name, $required_years) && !in_array($year->name, $found_years)) $found_years[] = $year->name;
 
-	if ($year->name == $active_academic_year) {
+	if ($year->enable == 1) {
 		$active_years->add($year);
 	} else {
 		$inactive_years->add($year);

@@ -21,6 +21,7 @@ $email           = Page::get('email');
 $course_term_id  = Page::get('coursetermid');
 $member_term_id  = Page::get('membertermid');
 $membership_type = Page::get('membertype');
+$include_archived = Page::get('archived', 0) == 1;
 
 // Save values so that they can be retrieved vy viewall.html.php
 SessionManager::set('search_first_name', $first_name);
@@ -49,6 +50,12 @@ if (!empty($email)) {
 	$user_group->addSearchField(new DAOSearchFieldWildcard('memberships', 'email', $email));
 	$user_group->addSearchField(new DAOSearchFieldWildcard('memberships', 'username', $email));
 	$search->addSearchField($user_group);
+}
+
+$archive_days = ConfigurationManager::get('days', 'archive');
+if (!$include_archived && !empty($archive_days)) {
+	$archive_date = date('Y-m-d H:i:s', strtotime(sprintf('-%d years', $archive_days)));
+	$search->addSearchField(new DAOSearchFieldLessThan('memberships', 'last_login', $archive_date));
 }
 
 $filter_membership_ids = null;

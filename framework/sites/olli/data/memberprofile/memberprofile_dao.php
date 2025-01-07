@@ -2,8 +2,8 @@
 
 /**
  * DataAccessObject for MemberProfiles
- * 
- * @author Robert Jones II 
+ *
+ * @author Robert Jones II
  * @copyright Copyright (c) 2007 Corporate Web Image, Inc.
  * @package DataAccessObject
  * @version 1.0 (07/14/2009), Athena_v1.0
@@ -18,13 +18,18 @@ class MemberProfileDAO extends DataAccessObject {
 
 	function __construct() {
 		$this->tableName = DatabaseManager::getTable('member_profiles');
-		
+
 		// These fields are being added for temporary support of the old system
 		$temp_update_fields = array('createdate', 'olli_member', 'olli_member_active', 'olli_member_enddate', 'olli_member_gift', 'olli_member_since', 'olli_member_startdate', 'olli_member_type', 'password', 'username');
 		$this->updateFields = array_merge($this->updateFields, $temp_update_fields);
 	}
-	
-	public function getMemberProfiles($num_of_most_recent=null) {
+
+	/**
+	 * @param int|null $num_of_most_recent
+	 * @param DateTime|null $exclude_older_than If defined, members older than this date will be excluded
+	 * @return ResultSet|void
+	 */
+	public function getMemberProfiles(int $num_of_most_recent = null, DateTime $exclude_older_than = null) {
 		$sql_select = "
 			SELECT 
 				member_profiles.active, member_profiles.addr1, member_profiles.addr2, member_profiles.admin_notes, member_profiles.age, member_profiles.birth_month, member_profiles.children, member_profiles.children_ages, 
@@ -37,7 +42,14 @@ class MemberProfileDAO extends DataAccessObject {
 			FROM `" . $this->tableName . "` member_profiles
 				RIGHT JOIN `" . DatabaseManager::getTable('memberships') . "` memberships ON memberships.id = member_profiles.membership_id
 			WHERE memberships.enable = 1
-			ORDER BY memberships.created ";
+			 ";
+
+		if ($exclude_older_than != null) {
+			$sql_select .= " AND member_profiles.last_login >= '" . $exclude_older_than->format('Y-m-d H:i:s') . "' ";
+		}
+
+		$sql_select .= "ORDER BY memberships.created ";
+
 		if (!empty($num_of_most_recent)) $sql_select .= ' DESC LIMIT 0, ' . $num_of_most_recent;
 		return $this->selectQuery($sql_select, $this->modelName);
 	}
