@@ -3,12 +3,12 @@
 FrameworkManager::loadDAO('sku');
 
 class SkuLogic {
-	
+
 	public static function getSkuByCode($code) {
 		$sku_dao = new SkuDAO();
 		return $sku_dao->getSkuByCode($code);
 	}
-	
+
 	public static function getSkuById($sku_id) {
 		$sku_dao = new SkuDAO();
 		return $sku_dao->load($sku_id);
@@ -17,32 +17,32 @@ class SkuLogic {
 		$sku_dao = new SkuDAO();
 		return $sku_dao->save($sku_struct);
 	}
-	
+
 	//
 	// Cross Selling
 	//
 	public static function getCrossSellsBySkuId($sku_id) {
-		
+
 		$dao = new CrosSellDAO();
 		return $dao->getCrossSellsBySkuId($sku_id);
-		
+
 	}
 	public static function getCrossSellRelationship($sku_id, $related_sku_id) {
-		
+
 		$dao = new CrosSellDAO();
 		return $dao->getCrossSellRelationship($sku_id, $related_sku_id);
-		
+
 	}
 	public static function removeCrossSell($sku_id, $related_sku_id) {
-		
+
 		$dao = new CrosSellDAO();
 		return $dao->delete($sku_id, $related_sku_id);
-		
+
 	}
 	public static function addProductXSell($sku_id, $related_sku_id, $sortorder) {
-		
+
 		$dao = new CrosSellDAO();
-		
+
 		// Check if relationship exists
 		if ($cross_sell_struct = SkuLogic::getCrossSellRelationship($sku_id, $related_sku_id)) {
 			// If it does, but sortorder has not changed then we can exit
@@ -51,7 +51,7 @@ class SkuLogic {
 			}
 		} else {
 			$dao->setForceInsert(true);
-			
+
 			$cross_sell_struct = new CrossSellStruct();
 			$cross_sell_struct->sku_id = $sku_id;
 			$cross_sell_struct->related_sku_id = $related_sku_id;
@@ -59,7 +59,7 @@ class SkuLogic {
 		}
 		return $dao->save($cross_sell_struct);
 	}
-	
+
 }
 class CrossSellDAO extends DataAccessObject {
 	var $modelName = 'CrossSellStruct';
@@ -70,7 +70,7 @@ class CrossSellDAO extends DataAccessObject {
 	}
 
 	public function getCrossSellsBySkuId($sku_id) {
-		
+
 		$sql_select = "
 			SELECT 
 				cross_sells.sku_id, cross_sells.related_sku_id, cross_sells.sortorder,
@@ -85,34 +85,21 @@ class CrossSellDAO extends DataAccessObject {
 				products.enable = 1 AND 
 				skus.visible = 1
 			ORDER BY cross_sells.sortorder, skus.sortorder";
-		
+
 		return $this->selectQuery($sql_select);
-		
+
 	}
 
 	public function getCrossSellRelationship($sku_id, $related_sku_id) {
-		
+
 		$sql_select = "
 			SELECT *
 			FROM `" . $this->tableName . "` cross_sells
 			WHERE 
 				sku_id = '" . $this->safeString($sku_id) . "' AND 
 				related_sku_id = '" . $this->safeString($related_sku_id) . "'";
-		
-		return $this->selectQuery($sql_select, 'CrossSellStruct')->getAt(0);
-		
-	}
 
-	public function delete($sku_id, $related_sku_id) {
-		
-		$sql_command = "
-			DELETE *
-			FROM `" . $this->tableName . "` cross_sells
-			WHERE 
-				sku_id = '" . $this->safeString($sku_id) . "' AND 
-				related_sku_id = '" . $this->safeString($related_sku_id) . "'";
-		
-		return $this->commandQuery($sql_command);
+		return $this->selectQuery($sql_select, 'CrossSellStruct')->getAt(0);
+
 	}
 }
-?>
