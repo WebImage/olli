@@ -1,4 +1,7 @@
 <siteMap>
+	<siteMapNode title="System" enable="false" />
+	<siteMapNode title="Store" enable="false" />
+	<siteMapNode title="Orders" enable="false" />
 	<siteMapNode title="Pages">
 		<siteMapNode title="Page Elements">
 			<siteMapNode title="Page Header" url="%DIR_WS_ADMIN%olli/page/" />
