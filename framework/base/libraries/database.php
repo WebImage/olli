@@ -119,7 +119,7 @@ class DataAccessObject {
 
 	var $tableName;
 	var $modelName = 'stdClass';
-	var $primaryKey = 'name';
+	var $primaryKey = 'id';
 	var $updateFields = array(); // Fields to use from passed structure to update in database
 	private $separateResultTables = false; // Whether results should be split into separate objects based on the provided table alias
 	#var $searchJoins = array();
