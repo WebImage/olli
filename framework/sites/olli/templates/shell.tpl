@@ -77,7 +77,7 @@
                         <li class="slide-right"><a href="/members/">Member Home</a></li>
                         <li><a href="/login.html?logout=1">Log Out</a></li>
                         <?php else: ?>
-                        <li class="slide-right"><a href="/login/">Login</a></li>
+                        <li class="slide-right"><a href="/login/?returnpath=<?= urlencode(PathManager::getPath()) ?>">Login</a></li>
                         <?php endif ?>
                     <?php endif ?>
                 </ul>
