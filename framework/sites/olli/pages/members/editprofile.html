@@ -1,0 +1,58 @@
+<@Page masterPageFile="~/templates/default.tpl">
+
+<cms:Content placeHolderId="ph_main">
+	<h1>Update Profile</h1>
+    <form method="post" action="/members/editprofile.html">
+        <table class="form">
+            <tr>
+                <td width="140" class="field-name"><label for="first_name">First Name:</label></td>
+                <td class="field-value"><cms:Input value="" type="text" struct="memberprofile" structKey="fname" /></td>
+            </tr>
+            <tr class="altrow">
+                <td width="140" class="field-name"><label for="middle_initial">Middle Initial:</label></td>
+                <td class="field-value"><cms:Input size="1" maxlength="1" value="" type="text" struct="memberprofile" structKey="mname" /></td>
+            </tr>
+            <tr>
+                <td width="140" class="field-name"><label for="last_name">Last Name:</label></td>
+                <td class="field-value"><cms:Input value="" type="text" struct="memberprofile" structKey="lname" /></td>
+            </tr>
+            <tr class="altrow">
+                <td width="140" class="field-name"><label>Gender:</label></td>
+                <td class="field-value">
+                    <cms:Input type="radio" name="gender" struct="memberprofile" structKey="gender" value="M" /> Male<br/>
+                    <cms:Input type="radio" name="gender" struct="memberprofile" structKey="gender" value="F"  /> Female<br/>
+                    <cms:Input type="radio" name="gender" struct="memberprofile" structKey="gender" value="N"  /> Prefer not to say
+                </td>
+            </tr>
+            <tr>
+                <td width="140" class="field-name"><label for="age">Age:</label></td>
+                <td class="field-value"><cms:Input size="2" maxlength="3" value="" type="text" struct="memberprofile" structKey="age" /></td>
+            </tr>
+            <tr class="altrow">
+                <td width="140" class="field-name"><label for="birth_month">Month of Birthday: </label></td>
+                <td class="field-value"><cms:Select struct="memberprofile" structKey="birth_month" id="birth_month" /></td>
+            </tr>
+            <tr>
+                <td width="140" class="field-name"><label for="addr1">Street:</label></td>
+                <td class="field-value"><cms:Input size="30" maxlength="50" value="" type="text" struct="memberprofile" structKey="addr1" /></td>
+            </tr>
+            <tr>
+                <td width="140" class="field-name"><label for="addr2">Street 2:</label></td>
+                <td class="field-value"><cms:Input size="30" maxlength="50" value="" type="text" struct="memberprofile" structKey="addr2" /></td>
+            </tr>
+            <tr class="altrow">
+                <td width="140" class="field-name"><label for="city">City</label>, <label for="state">State</label> <label struct="memberprofile" structKey="zip">Zip</label></td>
+                <td class="field-value">
+                    <cms:Input size="15" maxlength="30" value="" type="text" struct="memberprofile" structKey="city" />,
+                    <cms:Input size="2" maxlength="3" value="" type="text" struct="memberprofile" structKey="state" />
+                    <cms:Input size="5" maxlength="10" value="" type="text" struct="memberprofile" structKey="zip" />
+                </td>
+            </tr>
+            <tr>
+                <td width="140" class="field-name"><label for="phone1">Phone:</label></td>
+                <td class="field-value"><cms:Input size="15" maxlength="18" value="" type="text" struct="memberprofile" structKey="phone1" /> (ex. 123-456-7890)</td>
+            </tr>
+        </table>
+        <input type="submit" value="Save" class="btn"/>
+    </form>
+</cms:Content>
