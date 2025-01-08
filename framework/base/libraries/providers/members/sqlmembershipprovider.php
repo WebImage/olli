@@ -162,22 +162,24 @@ class SqlMembershipProvider extends MembershipProvider {
 		}
 
 		#if ( (!empty($membership->verify_key)) ? (md5($membership->verify_key . $password) == $membership->password) : ($password == $membership->password || md5($password) == $membership->password) ) {
-		if ($valid) {
+		if (!$valid) return false;
 
-			$membership->login_key = self::_getLoginKeyFromMembershipStruct($membership);
+		return self::getMembershipUserFromMembershipStruct($membership);
+	}
 
-			$return_membership = self::getMembershipUserFromMembershipStruct($membership);
+	function validateUserAndLogin($username, $password)  // Validates (authenticates) a user.
+	{
+		if (!($user = $this->validateUser($username, $password))) return false;
 
-			// Save Login Key
-			$membership_dao->save($membership);
+		$membership_dao = new MembershipDAO();
+		if (!$membership = $membership_dao->getMembershipByUsernameOrEmail($username)) return false;
+		$membership->login_key = self::_getLoginKeyFromMembershipStruct($membership);
+		$return_membership = self::getMembershipUserFromMembershipStruct($membership);
+		// Save Login Key
+		$membership_dao->save($membership);
+		self::_initSession($return_membership);
 
-			self::_initSession($return_membership);
-
-			return $return_membership;
-		}
-
-		//Shouldn't ever get here, but just in case:
-		return false;
+		return $user;
 	}
 
 	function _initSession($membership_user) {

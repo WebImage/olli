@@ -140,6 +140,11 @@ class Membership {
 		$provider = Membership::getProvider();
 		return $provider->findUserByEmail($email);
 	}
+
+	/**
+	 * @param $user_id
+	 * @return bool|MembershipUser|null
+	 */
 	public static function loginAs($user_id) {
 		$provider = Membership::getProvider();
 		return $provider->loginAs($user_id);
@@ -147,6 +152,10 @@ class Membership {
 	public static function validateUser($email_or_username, $password) { // Validates (authenticates) a user.
 		$provider = Membership::getProvider();
 		return $provider->validateUser($email_or_username, $password);
+	}
+	public static function validateUserAndLogin($email_or_username, $password) { // Validates (authenticates) a user.
+		$provider = Membership::getProvider();
+		return $provider->validateUserAndLogin($email_or_username, $password);
 	}
 	public static function getUsersByOnline() { // Gets the number of users online
 		$provider = Membership::getProvider();

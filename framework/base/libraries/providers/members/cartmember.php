@@ -29,11 +29,18 @@ class SqlCartMembershipProvider extends SqlMembershipProvider {
 	}
 
 	public function validateUser($username, $password) {
+		if (!($membership_user = SqlMembershipProvider::validateUser($username, $password))) return false;
+
+		return $membership_user;
+	}
+
+	public function validateUserAndLogin($username, $password) {
+		if (!($user = SqlMembershipProvider::validateUserAndLogin($username, $password))) return false;
+
 		$session_key = SessionManager::getId();
-		if ($membership_user = SqlMembershipProvider::validateUser($username, $password)) {
-			CartLogic::sessionToCustomer($session_key, $membership_user->getId());
-			return $membership_user;
-		} else return false;
+		CartLogic::sessionToCustomer($session_key, $user->getId());
+
+		return $user;
 	}
 
 	public function getCart() {

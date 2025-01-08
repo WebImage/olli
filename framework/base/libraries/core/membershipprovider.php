@@ -21,7 +21,19 @@ class MembershipProvider extends ProviderBase {
 	 */
 	public function findUserByName($name) {} // Finds a user by name or e-mail.
 	public function findUserByEmail($email) {}
+
+	/**
+	 * @param $username
+	 * @param $password
+	 * @return MembershipUser|false|void
+	 */
 	public function validateUser($username, $password) {} // Validates (authenticates) a user.
+	public function validateUserAndLogin($username, $password) {} // Validates (authenticates) a user.
+
+	/**
+	 * @param $user_id
+	 * @return MembershipUser|void|bool|null
+	 */
 	public function loginAs($user_id) {}
 	public function getUsersByOnline() {} // Gets the number of users online
 	public function getParameter($parameter, $user_id=null) { return false; } // Get User Parameter
