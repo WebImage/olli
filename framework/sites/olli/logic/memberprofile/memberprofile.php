@@ -29,6 +29,10 @@ class MemberProfileLogic {
 		return $member_profile_dao->load($id);
 	}
 
+	/**
+	 * @param $membership_id
+	 * @return false|MemberProfileStruct
+	 */
 	public static function getMemberProfileByMembershipId($membership_id) {
 		$member_profile_dao = new MemberProfileDAO();
 		return $member_profile_dao->getMemberProfileByMembershipId($membership_id);
@@ -59,7 +63,7 @@ class MemberProfileLogic {
 
 		// Save the record
 		$member_profile_dao = new MemberProfileDAO();
-		$member_profile_struct->phone1 = preg_replace('/^[0-9]+/', '', $member_profile_struct->phone1);
+		$member_profile_struct->phone1 = preg_replace('/[^0-9]+/', '', $member_profile_struct->phone1);
 
 		return $member_profile_dao->save($member_profile_struct);
 	}
