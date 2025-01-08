@@ -84,7 +84,7 @@ class MemberProfileDAO extends DataAccessObject {
 		$sql_select = "
 			SELECT * 
 			FROM `" . $this->tableName . "`
-			WHERE membership_id = '" . $this->safeString($membership_id) . "'";
+			WHERE enable = 1 AND membership_id = '" . $this->safeString($membership_id) . "'";
 		$query = $this->selectQuery($sql_select, $this->modelName);
 		return $query->getAt(0);
 	}
