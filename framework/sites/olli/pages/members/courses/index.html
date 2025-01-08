@@ -1,7 +1,7 @@
 <@Page masterPageFile="~/templates/default.tpl">
 <cms:Content placeHolderId="ph_main">
 	<h1>Enrolled Courses</h1>
-	<p><a href="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>courses/"><img src="<?php echo ConfigurationManager::get('DIR_WS_ASSETS_IMG') ?>store/b_viewmorecourses.gif" alt="Browser courses" border="0" /></a></p>
+	<p><a href="<?php echo ConfigurationManager::get('DIR_WS_HOME') ?>courses/" class="btn">View More Courses</a></p>
 	<cms:DataList id="dl_courses">
 		<Template>
 			<HeaderTemplate><![CDATA[
