@@ -1,5 +1,7 @@
 <?php
 
+use WebImage\String\Url;
+
 if (Page::isPostBack()) {
 	$login = Page::getStruct('membership');
 	$username = $login->username;
@@ -7,16 +9,37 @@ if (Page::isPostBack()) {
 
 	$agree_terms = (Page::get('agree_terms') == 'true');
 
-	if (!$agree_terms) {
-		ErrorManager::addError('You must agree to the Terms and Conditions in order to continue');
-	} else {
-
-		if ($membership = Membership::validateUser($username, $password)) {
-			$first_agree_terms = Membership::getParameter('first_agree_terms');
+//	if (!$agree_terms) {
+//		ErrorManager::addError('You must agree to the Terms and Conditions in order to continue');
+//	} else {
+	if ($membership = Membership::validateUser($username, $password)) {
+		// Require user to agree to terms - except for admin users
+		if (!Roles::isUserInRole('AdmBase', $membership->getId()) && !$agree_terms) {
+			ErrorManager::addError('You must agree to the Terms and Conditions in order to continue');
+		} else {
+			$first_agree_terms = Membership::getParameter('first_agree_terms', $membership->getId());
 			if (!$first_agree_terms) {
-				Membership::setParameter('first_agree_terms', date('Y-m-d H:i:s'));
+				Membership::setParameter('first_agree_terms', date('Y-m-d H:i:s'), $membership->getId());
 			}
-			Membership::setParameter('agree_terms', date('Y-m-d H:i:s'));
+			Membership::setParameter('agree_terms', date('Y-m-d H:i:s'), $membership->getId());
+
+			$last_login = $membership->getLastLogin();
+
+			$tm_last_login = empty($last_login) ? null : strtotime($last_login);
+			$tm_require_update = strtotime('-1 year'); // The user must verify their profile information if they have not logged in since this date.
+			$require_profile_update = $tm_last_login === null || $tm_last_login < $tm_require_update;
+			if ($require_profile_update) {
+				$return_path = Page::get('returnpath');
+				if (SessionManager::get('returnpath')) $return_path = SessionManager::get('returnpath');
+				if (empty($return_path)) $return_path = '/';
+				if (!empty($return_path)) SessionManager::set('returnpath', $return_path);
+
+				SessionManager::set('updateprofile', $membership->getId());
+				Page::redirect('/members/editprofile.html');
+			}
+
+			// Now that we have a valid user, log them in and update $membership with logged in version of membership
+			$membership = Membership::loginAs($membership->getId());
 
 			$goto = ConfigurationManager::get('DIR_WS_HOME') . 'account/';
 
@@ -31,9 +54,9 @@ if (Page::isPostBack()) {
 			}
 
 			Page::redirect($goto);
-		} else {
-			ErrorManager::addError('Invalid username/password credentials');
 		}
+	} else {
+		ErrorManager::addError('Invalid username/password credentials');
 	}
 } else if (Page::get('logout')) {
 	NotificationManager::addMessage('You have been successfully logged out.');
