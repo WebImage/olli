@@ -1,0 +1,77 @@
+<@Page masterPageFile="~/templates/default.tpl">
+<cms:Content placeHolderId="ph_main">
+	<h1>Register</h1>
+
+	<form action="register.html" method="post">
+		<cms:Content id="profile_fields">
+			<hr />
+			<h2>General Information</h2>
+			<style type="text/css">
+                table.form {}
+                table.form td.field-name, table.form td.field-value { padding:10px 0; }
+                table.form td.field-name { padding-right:10px; }
+                table.form tr { _background-color:#efefef; }
+                table.form tr.altrow { background-color:#fff; }
+			</style>
+			<table cellspacing="0" cellpadding="0" border="0" width="530" class="form">
+				<tr>
+					<td width="140" class="field-name"><label for="first_name">First Name:</label></td>
+					<td class="field-value"><cms:Input type="text" struct="memberprofile" structKey="fname" class="input" /></td>
+				</tr>
+				<tr class="altrow">
+					<td width="140" class="field-name"><label for="middle_initial">Middle Initial:</label></td>
+					<td class="field-value"><cms:Input size="1" maxlength="1" type="text" struct="memberprofile" structKey="mname" class="input" /></td>
+				</tr>
+				<tr>
+					<td width="140" class="field-name"><label for="last_name">Last Name:</label></td>
+					<td class="field-value"><cms:Input type="text" struct="memberprofile" structKey="lname" class="input" /></td>
+				</tr>
+				<tr>
+					<td width="140" class="field-name"><label for="address1">Address:</label></td>
+					<td class="field-value"><cms:Input size="30" maxlength="50" type="text" struct="memberprofile" structKey="addr1" class="input" /></td>
+				</tr>
+				<tr class="altrow">
+					<td width="140" class="field-name"><label for="city">City</label>, <label for="state">State</label> <label id="zip">Zip</label></td>
+					<td class="field-value">
+						<cms:Input size="15" maxlength="30" type="text" class="input" struct="memberprofile" structKey="city" />,
+						<cms:Input size="2" maxlength="3" type="text" class="input" struct="memberprofile" structKey="state" />
+						<cms:Input size="5" maxlength="10" type="text" class="input" struct="memberprofile" structKey="zip" />
+					</td>
+				</tr>
+				<tr>
+					<td width="140" class="field-name"><label for="phone1">Phone:</label></td>
+					<td class="field-value"><cms:Input size="15" maxlength="18" type="text" class="input" struct="memberprofile" structKey="phone1" /> (ex. 123-456-7890)</td>
+				</tr>
+			</table>
+		</cms:Content>
+		<cms:Content id="user_fields">
+			<hr />
+			<h2>Establish OLLI Login Settings</h2>
+			<p><em>Your username and password will allow you to log back into your OLLI account in the future.</em></p>
+			<table cellspacing="5" cellpadding="0" border="0" width="530">
+				<tr>
+					<td width="140" class="field-name"><label for="username">Username:</label></td>
+					<td class="field-value"><cms:Input size="15" maxlength="20" type="text" id="username" class="input" /></td>
+				</tr>
+				<tr>
+					<td width="140" class="field-name"><label for="email">Email:</label></td>
+					<td class="field-value"><cms:Input size="50" maxlength="255" type="text" id="email" class="input" /></td>
+				</tr>
+				<tr>
+					<td width="140" class="field-name" valign="top"><br />Password:</td>
+					<td valign="top">Password must be between 5-15 alphanumeric characters<br />
+						<cms:Input type="password" size="15" maxlength="15" id="password" class="input" /></td>
+				</tr>
+				<tr>
+					<td width="140" class="field-name"><label for="confpass">Confirm Password:</label></td>
+					<td class="field-value"><cms:Input type="password"  size="15" maxlength="15" id="confpass" class="input" /></td>
+				</tr>
+			</table>
+			<p><label><cms:Input type="checkbox" id="agree_terms" value="true" />I have read and agree to the <a href="/terms.html" target="_blank">Terms and Conditions</a></label></p>
+		</cms:Content>
+
+		<hr />
+
+		<input type="submit" value="Continue &raquo;" class="full btn"/>
+	</form>
+</cms:Content>

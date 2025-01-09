@@ -461,8 +461,8 @@ div .error .errordesc {
 	/*margin-bottom:1px;*/
 	/*text-align: left;*/
 }
-#login-form .form-row {
-	margin: 10px 0;
+/*#login-form*/ .form-row {
+	margin: 20px 0;
 }
 #login-form input[type="text"], #login-form input[type="password"] {
 	/*border: 1px solid #5c8aab;*/
