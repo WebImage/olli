@@ -2,5 +2,3 @@
 
 class CashNetPaymentOption extends PaymentOption {
 }
-
-?>
