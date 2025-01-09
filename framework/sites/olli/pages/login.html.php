@@ -14,7 +14,8 @@ if (Page::isPostBack()) {
 //	} else {
 	if ($membership = Membership::validateUser($username, $password)) {
 		// Require user to agree to terms - except for admin users
-		if (!Roles::isUserInRole('AdmBase', $membership->getId()) && !$agree_terms) {
+		$is_admin = Roles::isUserInRole('AdmBase', $membership->getId());
+		if (!$is_admin && !$agree_terms) {
 			ErrorManager::addError('You must agree to the Terms and Conditions in order to continue');
 		} else {
 			$first_agree_terms = Membership::getParameter('first_agree_terms', $membership->getId());
@@ -28,7 +29,8 @@ if (Page::isPostBack()) {
 			$tm_last_login = empty($last_login) ? null : strtotime($last_login);
 			$tm_require_update = strtotime('-1 year'); // The user must verify their profile information if they have not logged in since this date.
 			$require_profile_update = $tm_last_login === null || $tm_last_login < $tm_require_update;
-			if ($require_profile_update) {
+
+			if ($require_profile_update && !$is_admin) {
 				$return_path = Page::get('returnpath');
 				if (SessionManager::get('returnpath')) $return_path = SessionManager::get('returnpath');
 				if (empty($return_path)) $return_path = '/';

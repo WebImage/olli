@@ -45,6 +45,7 @@ if (Page::isPostBack()) {
 			$user->setLastLogin($now);
 			Membership::updateUser($user);
 		}
+
 		Page::redirect($return_path);
 	}
 
