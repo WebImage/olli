@@ -43,9 +43,12 @@ class MemberProfileLogic {
 		$member_profile = MemberProfileLogic::getMemberProfileByMembershipId($membership_id);
 		if (!$member_profile) return true;
 
+		// Make sure the profile has been updated recently
+		if (!empty($member_profile->updated) && strtotime($member_profile->updated) < strtotime('-1 year')) return true;
+
 		if (empty($member_profile->fname)) return true;
 		if (empty($member_profile->lname)) return true;
-		if (empty($member_profile->address1)) return true;
+		if (empty($member_profile->addr1)) return true;
 		if (empty($member_profile->city)) return true;
 		if (empty($member_profile->state)) return true;
 		if (empty($member_profile->zip)) return true;

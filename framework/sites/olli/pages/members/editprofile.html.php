@@ -20,8 +20,8 @@ if (Page::isPostBack()) {
 	if (empty($profile->city)) ErrorManager::addError('Please enter your city.');
 	if (empty($profile->state)) ErrorManager::addError('Please enter your state.');
 	if (empty($profile->zip)) ErrorManager::addError('Please enter your zip code.');
-	if (!empty($profile->age) && ( (is_numeric($profile->age) && ($profile->age < 0 || $profile->age > 120)) || !is_numeric($profile->age) )) ErrorManager::addError('Please enter a valid age.');
-	if (!empty($profile->gender) && strlen($profile->gender) > 2) ErrorManager::addError('Please select a gender');
+//	if (!empty($profile->age) && ( (is_numeric($profile->age) && ($profile->age < 0 || $profile->age > 120)) || !is_numeric($profile->age) )) ErrorManager::addError('Please enter a valid age.');
+//	if (!empty($profile->gender) && strlen($profile->gender) > 2) ErrorManager::addError('Please select a gender');
 
 	if (empty($profile->phone1)) ErrorManager::addError('Please enter a contact phone number.');
 	else if (!PhoneHelper::validate($profile->phone1)) ErrorManager::addError('Please enter a valid phone number in the format (###) ###-####.');
@@ -52,6 +52,6 @@ if (Page::isPostBack()) {
 	$profile = MemberProfileLogic::getMemberProfileByMembershipId($user->getId());
 	Page::setStruct('memberprofile', $profile);
 }
-$rs_months = ResultSetHelper::buildResultSetFromArray( array('' => '-- Select Month --', 1=>'January', 2=>'February', 3=>'March', 4=>'April', 5=>'May', 6=>'June', 7=>'July', 8=>'August', 9=>'September', 10=>'October', 11=>'November', 12=>'December') );
-$cbo_birth_month = Page::getControlById('birth_month');
-$cbo_birth_month->setData($rs_months);
+//$rs_months = ResultSetHelper::buildResultSetFromArray( array('' => '-- Select Month --', 1=>'January', 2=>'February', 3=>'March', 4=>'April', 5=>'May', 6=>'June', 7=>'July', 8=>'August', 9=>'September', 10=>'October', 11=>'November', 12=>'December') );
+//$cbo_birth_month = Page::getControlById('birth_month');
+//$cbo_birth_month->setData($rs_months);

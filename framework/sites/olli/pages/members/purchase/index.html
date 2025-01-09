@@ -15,7 +15,7 @@
 	</cms:Content>
 	<cms:Content id="membership_levels">
 
-		<p>Congratulations on your decision to join OLLI. There are many OLLI charter member benefits that you are sure to enjoy.</p>
+		<?php /* <p>Congratulations on your decision to join OLLI. There are many OLLI charter member benefits that you are sure to enjoy.</p> */ ?>
 
 		<cms:Literal id="account_message" />
 
@@ -28,21 +28,21 @@
 			<cms:Input type="hidden" value="0" id="member_gift" />
 
 			<h2>Membership Level</h2>
-				<cms:DataList id="dl_membership_levels">
-					<Template>
-						<ItemTemplate><![CDATA[
-						<div style="background-color:#e1e1e1;padding:5px;padding-right:10px;margin-bottom:5px;">
-							<table cellspacing="0" cellpadding="0" border="0" width="100%"><tr>
-								<td><input type="radio" name="member_level" id="member_level_<Data field="sku_id" />" value="<Data field="sku_id" />" <Data field="selected" /> /> <label for="member_level_<Data field="sku_id" />" /><Data field="name" /></label></td>
-								<td align="right"><Data field="display_price" /></td>
-							</tr></table>
-						</div>
-						]]></ItemTemplate>
-					</Template>
-				</cms:DataList>
-			<hr />
-			<cms:Content id="membership_fields">
+            <cms:DataList id="dl_membership_levels">
+                <Template>
+                    <ItemTemplate><![CDATA[
+                    <div style="background-color:#e1e1e1;padding:5px;padding-right:10px;margin-bottom:5px;">
+                        <table cellspacing="0" cellpadding="0" border="0" width="100%"><tr>
+                            <td><input type="radio" name="member_level" id="member_level_<Data field="sku_id" />" value="<Data field="sku_id" />" <Data field="selected" /> /> <label for="member_level_<Data field="sku_id" />" /><Data field="name" /></label></td>
+                            <td align="right"><Data field="display_price" /></td>
+                        </tr></table>
+                    </div>
+                    ]]></ItemTemplate>
+                </Template>
+            </cms:DataList>
 
+			<cms:Content id="profile_fields">
+                <hr />
 				<h2>General Information</h2>
 				<style type="text/css">
 					table.form {}
@@ -64,20 +64,26 @@
 						<td width="140" class="field-name"><label for="last_name">Last Name:</label></td>
 						<td class="field-value"><cms:Input value="" type="text" id="last_name" /></td>
 					</tr>
+                    <?php /*
 					<tr class="altrow">
 						<td width="140" class="field-name"><label>Gender:</label></td>
-						<td class="field-value"><cms:Input type="radio" name="gender" value="M" />M<cms:Input type="radio" name="gender" value="F"  />F</td>
+						<td class="field-value">
+                            <cms:Input type="radio" name="gender" value="M" /> M
+                            <cms:Input type="radio" name="gender" value="F"  /> F
+                            <cms:Input type="radio" name="gender" value="N"  /> Prefer not to say
+                        </td>
 					</tr>
 
 					<tr>
 						<td width="140" class="field-name"><label for="age">Age:</label></td>
 						<td class="field-value"><cms:Input size="2" maxlength="3" value="" type="text" id="age" /></td>
 					</tr>
+
 					<tr class="altrow">
 						<td width="140" class="field-name"><label for="birth_month">Month of Birthday: </label></td>
 						<td class="field-value"><cms:Select id="birth_month" /></td>
 					</tr>
-
+                    */ ?>
 					<tr>
 						<td width="140" class="field-name"><label for="address1">Address:</label></td>
 						<td class="field-value"><cms:Input size="30" maxlength="50" value="" type="text" id="address1" /></td>
@@ -95,6 +101,8 @@
 						<td class="field-value"><cms:Input size="15" maxlength="18" value="" type="text" id="phone1" /> (ex. 123-456-7890)</td>
 					</tr>
 				</table>
+            </cms:Content>
+            <cms:Content id="user_fields">
 				<hr />
 				<h2>Establish OLLI Login Settings</h2>
 				<p><em>Your username and password will allow you to log back into your OLLI account in the future.</em></p>
@@ -118,8 +126,10 @@
 					</tr>
 				</table>
 				<p><label><cms:Input type="checkbox" id="agree_terms" value="true" />I have read and agree to the <a href="/terms.html" target="_blank">Terms and Conditions</a></label></p>
-				<hr />
 			</cms:Content>
+
+            <hr />
+
 			<input type="submit" value="Continue &raquo;" class="full btn"/>
 		</form>
 	</cms:Content>
