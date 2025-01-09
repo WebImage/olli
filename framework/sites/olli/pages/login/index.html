@@ -10,20 +10,20 @@
             </ul>
 		<?php endif; ?>
 
-        <div style="padding: 20px;">
-            <?php if (ConfigurationManager::get('enabled', 'maintenance')): ?>
-            <p class="maintenance-message"><?= ConfigurationManager::get('message', 'maintenance') ?></p>
-            <?php endif ?>
-            <h1 class="text-center">Returning Member log in</h1>
-            <?php /*
-            <p class="text-center">Choose an option:</p>
+        <?php if (ConfigurationManager::get('enabled', 'maintenance')): ?>
+        <p class="maintenance-message"><?= ConfigurationManager::get('message', 'maintenance') ?></p>
+        <?php endif ?>
+        <h1 class="text-center">Returning Member log in</h1>
+        <?php /*
+        <p class="text-center">Choose an option:</p>
 
-            <h2>A. Enter Your Username + Password</h2>
-            */ ?>
+        <h2>A. Enter Your Username + Password</h2>
+        */ ?>
 
-            <cms:Login/>
+        <div class="login-form">
+            <cms:Login class="login-box"/>
 
-            <div style="margin-top:20px;">
+            <div class="login-form__links">
                 <a href="/members/forgotusername.html">Forgot Username?</a><br/>
                 <a href="/members/forgotpassword.html">Forgot Password?</a>
             </div>

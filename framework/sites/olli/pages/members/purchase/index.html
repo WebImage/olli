@@ -54,15 +54,15 @@
 				<table cellspacing="0" cellpadding="0" border="0" width="530" class="form">
 					<tr>
 						<td width="140" class="field-name"><label for="first_name">First Name:</label></td>
-						<td class="field-value"><cms:Input value="" type="text" id="first_name" /></td>
+						<td class="field-value"><cms:Input value="" type="text" id="first_name" class="input" /></td>
 					</tr>
 					<tr class="altrow">
 						<td width="140" class="field-name"><label for="middle_initial">Middle Initial:</label></td>
-						<td class="field-value"><cms:Input size="1" maxlength="1" value="" type="text" id="middle_initial" /></td>
+						<td class="field-value"><cms:Input size="1" maxlength="1" value="" type="text" id="middle_initial" class="input" /></td>
 					</tr>
 					<tr>
 						<td width="140" class="field-name"><label for="last_name">Last Name:</label></td>
-						<td class="field-value"><cms:Input value="" type="text" id="last_name" /></td>
+						<td class="field-value"><cms:Input value="" type="text" id="last_name" class="input" /></td>
 					</tr>
                     <?php /*
 					<tr class="altrow">
@@ -86,19 +86,19 @@
                     */ ?>
 					<tr>
 						<td width="140" class="field-name"><label for="address1">Address:</label></td>
-						<td class="field-value"><cms:Input size="30" maxlength="50" value="" type="text" id="address1" /></td>
+						<td class="field-value"><cms:Input size="30" maxlength="50" value="" type="text" id="address1" class="input" /></td>
 					</tr>
 					<tr class="altrow">
 						<td width="140" class="field-name"><label for="city">City</label>, <label for="state">State</label> <label id="zip">Zip</label></td>
 						<td class="field-value">
-							<cms:Input size="15" maxlength="30" value="" type="text" id="city" />,
-							<cms:Input size="2" maxlength="3" value="" type="text" id="state" />
-							<cms:Input size="5" maxlength="10" value="" type="text" id="zip" />
+							<cms:Input size="15" maxlength="30" value="" type="text" id="city" class="input" />,
+							<cms:Input size="2" maxlength="3" value="" type="text" id="state" class="input" />
+							<cms:Input size="5" maxlength="10" value="" type="text" id="zip" class="input" />
 						</td>
 					</tr>
 					<tr>
 						<td width="140" class="field-name"><label for="phone1">Phone:</label></td>
-						<td class="field-value"><cms:Input size="15" maxlength="18" value="" type="text" id="phone1" /> (ex. 123-456-7890)</td>
+						<td class="field-value"><cms:Input size="15" maxlength="18" value="" type="text" id="phone1" class="input" /> (ex. 123-456-7890)</td>
 					</tr>
 				</table>
             </cms:Content>
@@ -109,20 +109,20 @@
 				<table cellspacing="5" cellpadding="0" border="0" width="530">
 					<tr>
 						<td width="140" class="field-name"><label for="username">Username:</label></td>
-						<td class="field-value"><cms:Input size="15" maxlength="20" value="" type="text" id="username" /></td>
+						<td class="field-value"><cms:Input size="15" maxlength="20" value="" type="text" id="username" class="input" /></td>
 					</tr>
 					<tr>
 						<td width="140" class="field-name"><label for="email">Email:</label></td>
-						<td class="field-value"><cms:Input size="50" maxlength="255" value="" type="text" id="email" /></td>
+						<td class="field-value"><cms:Input size="50" maxlength="255" value="" type="text" id="email" class="input" /></td>
 					</tr>
 					<tr>
 						<td width="140" class="field-name" valign="top"><br />Password:</td>
 						<td valign="top">Password must be between 5-15 alphanumeric characters<br />
-						<cms:Input type="password" size="15" maxlength="15" id="password" /></td>
+						<cms:Input type="password" size="15" maxlength="15" id="password" class="input" /></td>
 					</tr>
 					<tr>
 						<td width="140" class="field-name"><label for="confpass">Confirm Password:</label></td>
-						<td class="field-value"><cms:Input type="password"  size="15" maxlength="15" id="confpass" /></td>
+						<td class="field-value"><cms:Input type="password"  size="15" maxlength="15" id="confpass" class="input" /></td>
 					</tr>
 				</table>
 				<p><label><cms:Input type="checkbox" id="agree_terms" value="true" />I have read and agree to the <a href="/terms.html" target="_blank">Terms and Conditions</a></label></p>

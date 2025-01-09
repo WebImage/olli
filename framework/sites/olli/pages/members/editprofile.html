@@ -2,19 +2,19 @@
 
 <cms:Content placeHolderId="ph_main">
 	<h1>Update Profile</h1>
-    <form method="post" action="/members/editprofile.html">
+    <form method="post" action="/members/editprofile.html" class="form">
         <table class="form">
             <tr>
                 <td width="140" class="field-name"><label for="first_name">First Name:</label></td>
-                <td class="field-value"><cms:Input value="" type="text" struct="memberprofile" structKey="fname" /></td>
+                <td class="field-value"><cms:Input value="" type="text" struct="memberprofile" structKey="fname" class="input" /></td>
             </tr>
             <tr class="altrow">
                 <td width="140" class="field-name"><label for="middle_initial">Middle Initial:</label></td>
-                <td class="field-value"><cms:Input size="1" maxlength="1" value="" type="text" struct="memberprofile" structKey="mname" /></td>
+                <td class="field-value"><cms:Input size="1" maxlength="1" value="" type="text" struct="memberprofile" structKey="mname" class="input" /></td>
             </tr>
             <tr>
                 <td width="140" class="field-name"><label for="last_name">Last Name:</label></td>
-                <td class="field-value"><cms:Input value="" type="text" struct="memberprofile" structKey="lname" /></td>
+                <td class="field-value"><cms:Input value="" type="text" struct="memberprofile" structKey="lname" class="input" /></td>
             </tr>
             <?php /*
             <tr class="altrow">
@@ -36,23 +36,23 @@
             */ ?>
             <tr>
                 <td width="140" class="field-name"><label for="addr1">Street:</label></td>
-                <td class="field-value"><cms:Input size="30" maxlength="50" value="" type="text" struct="memberprofile" structKey="addr1" /></td>
+                <td class="field-value"><cms:Input size="30" maxlength="50" value="" type="text" struct="memberprofile" structKey="addr1" class="input" /></td>
             </tr>
             <tr>
                 <td width="140" class="field-name"><label for="addr2">Street 2:</label></td>
-                <td class="field-value"><cms:Input size="30" maxlength="50" value="" type="text" struct="memberprofile" structKey="addr2" /></td>
+                <td class="field-value"><cms:Input size="30" maxlength="50" value="" type="text" struct="memberprofile" structKey="addr2" class="input" /></td>
             </tr>
             <tr class="altrow">
-                <td width="140" class="field-name"><label for="city">City</label>, <label for="state">State</label> <label struct="memberprofile" structKey="zip">Zip</label></td>
+                <td width="140" class="field-name"><label for="city">City</label>, <label for="state">State</label> <label struct="memberprofile" structKey="zip" class="input">Zip</label></td>
                 <td class="field-value">
-                    <cms:Input size="15" maxlength="30" value="" type="text" struct="memberprofile" structKey="city" />,
-                    <cms:Input size="2" maxlength="3" value="" type="text" struct="memberprofile" structKey="state" />
-                    <cms:Input size="5" maxlength="10" value="" type="text" struct="memberprofile" structKey="zip" />
+                    <cms:Input size="15" maxlength="30" value="" type="text" struct="memberprofile" structKey="city" class="input" />,
+                    <cms:Input size="2" maxlength="3" value="" type="text" struct="memberprofile" structKey="state" class="input" />
+                    <cms:Input size="5" maxlength="10" value="" type="text" struct="memberprofile" structKey="zip" class="input" />
                 </td>
             </tr>
             <tr>
                 <td width="140" class="field-name"><label for="phone1">Phone:</label></td>
-                <td class="field-value"><cms:Input size="15" maxlength="18" value="" type="text" struct="memberprofile" structKey="phone1" /> (ex. 123-456-7890)</td>
+                <td class="field-value"><cms:Input size="15" maxlength="18" value="" type="text" struct="memberprofile" structKey="phone1" class="input" /> (ex. 123-456-7890)</td>
             </tr>
         </table>
         <input type="submit" value="Save" class="btn"/>

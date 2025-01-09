@@ -430,24 +430,46 @@ div .error .errordesc {
 .left { float: left; }
 .right { float: right; }
 
+.login-form {
+	background-color: #f0f0f0;
+	border-radius: 10px;
+	margin: 20px auto;
+	max-width: 400px;
+	padding: 40px;
+}
+.login-form .input {
+	width: 100%;
+}
+
+.login-form__links {
+	margin-top: 20px;
+}
+
+.login-box {
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 5px;
+	padding: 20px;
+}
+
 #login-form #login-title {
 	font-weight: bold;
 	border-bottom: 1px solid #ccc;
 }
 #login-form label.input {
-	display: block;
-	margin-bottom:1px;
-	text-align: left;
+	/*display: block;*/
+	/*margin-bottom:1px;*/
+	/*text-align: left;*/
 }
 #login-form .form-row {
 	margin: 10px 0;
 }
 #login-form input[type="text"], #login-form input[type="password"] {
-	border: 1px solid #5c8aab;
-	border-radius: 2px;
-	box-sizing: border-box;
-	font-size: 1.1rem;
-	width: 100%;
+	/*border: 1px solid #5c8aab;*/
+	/*border-radius: 2px;*/
+	/*box-sizing: border-box;*/
+	/*font-size: 1.1rem;*/
+	/*width: 100%;*/
 }
 /*#login-form input[type="submit"] {*/
 /*	background-color: #5c8aab;*/

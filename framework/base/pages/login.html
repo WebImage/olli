@@ -1,8 +1,10 @@
 <@Page masterPageFile="~/templates/default.tpl">
 <cms:Content id="mylogintest_container" placeHolderId="ph_main">
-	<cms:Login id="login" class="login-box" />
-	<div style="margin-top:20px;">
-		<a href="/members/forgotusername.html">Forgot Username?</a><br />
-		<a href="/members/forgotpassword.html">Forgot Password?</a>
-	</div>
+    <div class="login-form">
+        <cms:Login id="login" class="login-box" />
+        <div class="login-form__links">
+            <a href="/members/forgotusername.html">Forgot Username?</a><br />
+            <a href="/members/forgotpassword.html">Forgot Password?</a>
+        </div>
+    </div>
 </cms:Content>
