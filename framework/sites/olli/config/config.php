@@ -1,10 +1,14 @@
 <?php
+
 return [
     'settings' => [
 		'maintenance' => [
 			'enabled' => getenv('MAINTENANCE') !== false && getenv('MAINTENANCE') == 'true',
 			'message' => getenv('MAINTENANCE_MESSAGE') !== false ? getenv('MAINTENANCE_MESSAGE') : 'We are currently performing maintenance.  Please check back later.',
 			'alert' => getenv('MAINTENANCE_ALERT') !== false ? getenv('MAINTENANCE_ALERT') : 'We are currently performing maintenance.  The site may not be fully functional.',
+		],
+		'navigation' => [
+			'show_register_button' => getenv('SHOW_REGISTER_BUTTON') === false || getenv('SHOW_REGISTER_BUTTON') == 'true',
 		],
 		'general' => [
 			'MAINTENANCE_MODE' => 'SECOND OK',

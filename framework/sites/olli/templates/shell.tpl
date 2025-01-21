@@ -78,7 +78,9 @@
                         <li><a href="/login.html?logout=1">Log Out</a></li>
                         <?php else: ?>
                         <li class="slide-right">
+                            <?php if (ConfigurationManager::get('show_register_button', 'navigation')): ?>
                             <a href="/register.html">Register</a>
+                            <?php endif ?>
                             &nbsp;
                             <a href="/login/?returnpath=<?= urlencode(PathManager::getPath()) ?>">Login</a>
                         </li>
