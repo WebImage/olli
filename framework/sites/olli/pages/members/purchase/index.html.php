@@ -19,6 +19,12 @@ $membership_nolevels = Page::getControlById('membership_nolevels');
 
 $membership = Membership::getProvider();
 $user = $membership->getUser();
+if (!$user) {
+	$login_link = Page::getControlById('login_link');
+	if ($login_link) {
+		$login_link->visible(true);
+	}
+}
 $req_profile_fields = true;
 $req_user_fields = true;
 

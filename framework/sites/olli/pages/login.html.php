@@ -58,7 +58,7 @@ if (Page::isPostBack()) {
 			Page::redirect($goto);
 		}
 	} else {
-		ErrorManager::addError('Invalid username/password credentials');
+		ErrorManager::addError('Invalid username/password credentials.  Please remember that new accounts are required starting in 2025.  If you had an account prior to 2025, you will need to create a new one by visiting the "Register for Courses" button and selecting a course.');
 	}
 } else if (Page::get('logout')) {
 	NotificationManager::addMessage('You have been successfully logged out.');

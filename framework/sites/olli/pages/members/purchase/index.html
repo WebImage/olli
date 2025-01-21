@@ -41,6 +41,14 @@
                 </Template>
             </cms:DataList>
 
+            <cms:Content id="login_link" visible="false">
+                <hr/>
+                <div class="info-box">
+                    <p>If you have created a new account in 2025,  <a href="/login.html?returnpath=<?= urlencode(PathManager::getPath()) ?>">login here</a>.</p>
+                    <p>If you have <strong>NOT</strong> created a new account in 2025, complete the information below.</p>
+                </div>
+
+            </cms:Content>
 			<cms:Content id="profile_fields">
                 <hr />
 				<h2>General Information</h2>
