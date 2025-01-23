@@ -71,6 +71,9 @@
 									<Column headerText="Date Registered" field="register_date" format="database_format_date('m/d/Y', '%field')" />
 									<Column headerText="Membership" field="sku_name" default="&nbsp;" />
 									<Column headerText="Member Id" field="member_id" width="100" />
+									<Column headerText=" " width="100"><![CDATA[
+                                        <a href="/admin/olli/reports/courses/?t=<Data field="course_term_id"/>&action=dropstudent&membershipid=<Data field="member_id" />" title="Drop selected student">Drop</a>
+                                    ]]></Column>
 								</Columns>
 							</cms:DataGrid>
 						</cms:WrapOutput>

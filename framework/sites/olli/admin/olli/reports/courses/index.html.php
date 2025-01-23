@@ -11,6 +11,14 @@ $course_sku = CourseLogic::getCourseSkuBySkuId($course_sku_id);
 Page::setTitle($course_sku->course_name . ' - ' . $course_sku->name);
 Page::set('product_id', $course_sku->product_id); // Used for redirecting back to course details
 
+$action = Page::get('action');
+
+if ($action == 'dropstudent') {
+	$membership_id = Page::get('membershipid');
+	CourseMemberLogic::dropMembershipFromCourse($membership_id, $course_sku_id, 'Dropped via admin ' . date('m/d/Y H:i:s'));
+	NotificationManager::addMessage('This student has been dropped from the selected course.');
+}
+
 $lbl_students_header = Page::getControlById('lbl_students_header');
 $lbl_students_description = Page::getControlById('lbl_students_description');
 $lbl_students_header->setText($course_sku->course_name);
@@ -23,7 +31,7 @@ $lbl_total_enrolled->setText($rs_course_members->getCount());
 // Initialize membership types for statistics
 $membership_types = array(
 	'Non-member' => 0
-); 
+);
 
 while ($student = $rs_course_members->getNext()) {
 
@@ -32,11 +40,11 @@ while ($student = $rs_course_members->getNext()) {
 	} else {
 		$student->student_name = 'Name not available';
 	}
-	
+
 	$membership_type = (empty($student->sku_name)) ? 'Non-member': $student->sku_name;
 	if (!isset($membership_types[$membership_type])) $membership_types[$membership_type] = 0;
 	$membership_types[$membership_type] ++;
-	
+
 	if (empty($student->email)) $student->email = '';
 	if (empty($student->phone1)) $student->phone1 = '';
 	else {
@@ -44,9 +52,9 @@ while ($student = $rs_course_members->getNext()) {
 		if (strlen($student->phone1) == 11 && substr($student->phone1, 0, 1) == 1) $student->phone1 = substr($student->phone1, 1);
 		if (strlen($student->phone1) == 10) $student->phone1 = '(' . substr($student->phone1, 0, 3) . ') ' . substr($student->phone1, 3, 3) . '-' . substr($student->phone1, 6, 4);
 	}
-	
+
 	if ($student->is_member == 0) $student->sku_name = '';
-	
+
 	$rs_course_members->setAt($rs_course_members->getCurrentIndex(), $student);
 }
 
@@ -59,7 +67,7 @@ $color_index = -1;
 foreach($membership_types as $type=>$num_enrolled) {
 	$color_index ++;
 	if ($color_index > (count($colors)-1)) $color_index = 0;
-	
+
 	$row = new stdClass();
 	$row->type = $type;
 	$row->num_enrolled = $num_enrolled;
@@ -76,7 +84,6 @@ if (count($chart_data) < count($colors)) $colors = array_slice($colors, 0, count
 $chart_member_types = Page::getControlById('chart_member_types');
 $chart_member_types->setText('<img src="http://chart.apis.google.com/chart?cht=p&chd=t:' . urlencode(implode(',', $chart_data)) . '&chs=234x70&chl=' . urlencode(implode('|', $chart_titles)) . '&chco=' . implode(',', $colors) . '&chf=bg,s,ffffff00" border="0" width="234" height="70" />');
 
-
 // Set Students
 $dg_students = Page::getControlById('dg_students');
 $dg_students->setData($rs_course_members);
@@ -87,7 +94,7 @@ if (Page::get('export') == 1) {
 	$lines[] = 'Course Name:,' . $course_sku->course_name;
 	$lines[] = implode(',', $field_headers);
 	while ($member = $rs_course_members->getNext()) {
-		
+
 		$fields = array();
 		$fields[] = $member->last_name;
 		$fields[] = $member->first_name;
@@ -100,12 +107,12 @@ if (Page::get('export') == 1) {
 		$fields[] = $member->zip;
 		$fields[] = $member->sku_name;
 		$fields[] = $member->register_date;
-		
+
 		$lines[] = implode(',', $fields);
 	}
-	
+
 	$output = implode("\r\n", $lines);
-	
+
 	FrameworkManager::loadLibrary('file.filedownload');
 	$file_download = CWI_FILE_FileDownload::initWithFileContents($output, 'CourseExport-' . $course_sku_id . '.csv');
 	#$file_download->setMimeType('application/vnd.ms-excel');

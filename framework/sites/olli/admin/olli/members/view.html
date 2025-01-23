@@ -112,7 +112,7 @@
                             <ItemTemplate><![CDATA[
                                 <tr>
                                     <td style="padding-left: 25px;">
-                                        <a href="../reports/courses/?t=<Data field=" course_term_id" />">
+                                        <a href="../reports/courses/?t=<Data field="course_term_id" />">
                                         <Data field="course_name"/>
                                         </a></td>
                                     <td>
@@ -122,9 +122,8 @@
                                         <Data field="notes"/>
                                     </td>
                                     <td width="100">
-                                        <a href="view.html?membershipid=<?php echo Page::get('membershipid') ?>&coursetermid=<Data field=" course_term_id" />&action=dropcourse" title="Drop selected student from
-                                        <Data field="course_name"/>
-                                        ">Drop</a></td>
+                                        <a href="view.html?membershipid=<?php echo Page::get('membershipid') ?>&coursetermid=<Data field="course_term_id" />&action=dropcourse" title="Drop selected student from <Data field="course_name"/>">Drop</a>
+                                    </td>
                                 </tr>
                                 ]]>
                             </ItemTemplate>
@@ -152,7 +151,7 @@
                                 <GroupItemTemplate groupBy="order_id"><![CDATA[
                                     <div class="panel panel-default panel-spacetop">
                                         <div class="panel-body">
-                                            <span style="font-size:large;">Order #<a href="http://olli.csumb.edu/admin/olli/reports/orders/details.html?orderid=<Data field=" order_id" />"><Data field="order_id"/>
+                                            <span style="font-size:large;">Order #<a href="http://olli.csumb.edu/admin/olli/reports/orders/details.html?orderid=<Data field="order_id" />"><Data field="order_id"/>
                                                 </a></span>
 
                                             <table cellspacing="0" cellpadding="0" border="0">
@@ -244,7 +243,7 @@
                     </HeaderTemplate>
                     <ItemTemplate><![CDATA[
                         <tr>
-                            <td><a href="../reports/?termid=<Data field=" term_id" />">
+                            <td><a href="../reports/?termid=<Data field="term_id" />">
                                 <Data field="academic_year"/>
                                 <Data field="term_name"/>
                                 </a></td>
