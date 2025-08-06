@@ -11,7 +11,7 @@ FrameworkManager::loadLogic('loginmembership');
 $code_sent = false;
 $code = Page::get('code');
 $email = Page::get('email');
-ini_set('display_errors', 1); error_reporting(E_ALL);
+
 if (Page::isPostBack()) {
 	$email = Page::get('email');
 	$phone = Page::get('phone');
@@ -19,89 +19,65 @@ if (Page::isPostBack()) {
 
 	if (!empty($email) && !empty($phone)) {
 		ErrorManager::addError('You must enter an email or phone number but not both');
-	} else if (!$agree_terms) {
-		ErrorManager::addError('You must agree to the Terms and Conditions in order to continue');
+//	} else if (!$agree_terms) {
+//		ErrorManager::addError('You must agree to the Terms and Conditions in order to continue');
 	} else {
-		if (!empty($phone)) {
-			$phone = preg_replace('/[^0-9]+/', '', $phone);
-			if (strlen($phone) < 10) ErrorManager::addError('Please include your entire phone number, including area code');
-			else {
-				$code = LoginMembershipLogic::createLoginCodeForPhone($phone);
-
-				if ($code === null) {
-					ErrorManager::addError('An account was not found for the phone you entered');
-				} else {
-					SessionManager::set('login_code', $code);
-					SessionManager::set('login_phone', $phone);
-
-					/** @var \OLLI\TextMessage\IService $textService */
-					$textService = FrameworkManager::getApplication()->getServiceManager()->get('OLLI\TextMessage\Service');
-
-					$response = $textService->sendMessage([$phone], 'OLLI Login', 'Your login code is ' . $code);
-
-					if ($response->success()) {
-						Page::redirect('/login/pending.html');
-					} else {
-						ErrorManager::addError('There was an error sending your login code.  Please try another login message');
-						foreach($response->getMessages() as $error) {
-							ErrorManager::addError($error);
-						}
-						$message = new MailMessage();
-						$message->setFrom(ConfigurationManager::get('EMAIL_FROM'));
-						$message->setReplyTo(ConfigurationManager::get('EMAIL_FROM'));
-						$message->addRecipient('rjones@corporatewebimage.com');
-						$message->setSubject('OLLI Text Login Error');
-						$message->setBody(implode("\n", $response->getMessages()));
-						$message->send();
-					}
-				}
-			}
-		}
 		if (!empty($email)) {
 			if (!preg_match('/.+@.+\..+/', $email)) ErrorManager::addError('Invalid email');
 			else {
-				$code = LoginMembershipLogic::createLoginCodeForEmail($email);
+				$accounts = LoginMembershipLogic::getMembershipsByEmail($email);
 
-				if ($code === null) {
-					ErrorManager::addError('An account was not found for the email you entered');
+				if (count($accounts) > 0) {
+					$use_account = $accounts[0];
+//					$user = Membership::getUser($use_account->id);
+					if (Roles::isUserInRole('admin', $use_account->id)) ErrorManager::addError('Sorry, you cannot use this page to login at the moment');
+					else {
+						Membership::loginAs($use_account->id);
+						Page::redirect('/login/success.html');
+					}
 				} else {
-					$message = new MailMessage();
-					$message->setFrom(ConfigurationManager::get('EMAIL_FROM'));
-					$message->setReplyTo(ConfigurationManager::get('EMAIL_FROM'));
-					$message->addRecipient($email);
-					$message->setSubject('OLLI Login');
-
-
-
-					$link = new Url((string)Page::getRequestedUrl());
-					$link->setQueryString('');
-					$link->setPath('/login/activate.html');
-					$link->setQueryValues([
-						'email' => $email,
-						'code'  => $code
-					]);
-
-					$text = 'Dear Osher Lifelong Learning Institute student,' . PHP_EOL;
-					$text . PHP_EOL;
-					$text . 'A login request was submitted for the Osher Lifelong Learning Institute website.  If you did not submit this request please ignore this email' . PHP_EOL;
-					$text .= PHP_EOL;
-					$text .= 'To login click the link below.' . PHP_EOL;
-					$text .= PHP_EOL;
-					$text .= $link . PHP_EOL;
-					$text .= 'Alternatively, you may also enter the code below if you left the login window open: ' . PHP_EOL;
-					$text .= 'Code: ' . $code . PHP_EOL;
-					$text .= PHP_EOL;
-					$text .= 'Sincerely,' . PHP_EOL;
-					$text .= '- OLLI Staff';
-
-					$message->setBody($text);
-					$message->send();
-
-					SessionManager::set('login_code', $code);
-					SessionManager::set('login_email', $email);
-
-					Page::redirect('/login/pending.html');
+					ErrorManager::addError('It looks like you do not currently have an account.  Start by clicking "Course Information" in the top navigation to register for a course now.');
 				}
+
+//
+//				if ($code === null) {
+//					ErrorManager::addError('An account was not found for the email you entered');
+//				} else {
+//					$message = new MailMessage();
+//					$message->setFrom(ConfigurationManager::get('EMAIL_FROM'));
+//					$message->setReplyTo(ConfigurationManager::get('EMAIL_FROM'));
+//					$message->addRecipient($email);
+//					$message->setSubject('OLLI Login');
+//
+//					$link = new Url((string)Page::getRequestedUrl());
+//					$link->setQueryString('');
+//					$link->setPath('/login/activate.html');
+//					$link->setQueryValues([
+//						'email' => $email,
+//						'code'  => $code
+//					]);
+//
+//					$text = 'Dear Osher Lifelong Learning Institute student,' . PHP_EOL;
+//					$text . PHP_EOL;
+//					$text . 'A login request was submitted for the Osher Lifelong Learning Institute website.  If you did not submit this request please ignore this email' . PHP_EOL;
+//					$text .= PHP_EOL;
+//					$text .= 'To login click the link below.' . PHP_EOL;
+//					$text .= PHP_EOL;
+//					$text .= $link . PHP_EOL;
+//					$text .= 'Alternatively, you may also enter the code below if you left the login window open: ' . PHP_EOL;
+//					$text .= 'Code: ' . $code . PHP_EOL;
+//					$text .= PHP_EOL;
+//					$text .= 'Sincerely,' . PHP_EOL;
+//					$text .= '- OLLI Staff';
+//
+//					$message->setBody($text);
+//					$message->send();
+//
+//					SessionManager::set('login_code', $code);
+//					SessionManager::set('login_email', $email);
+//
+//					Page::redirect('/login/pending.html');
+//				}
 			}
 		}
 	}

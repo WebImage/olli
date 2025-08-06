@@ -2,6 +2,10 @@
 
 use WebImage\String\Url;
 
+Page::redirect('/login/');
+
+exit;
+
 if (Page::isPostBack()) {
 	$login = Page::getStruct('membership');
 	$username = $login->username;
