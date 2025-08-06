@@ -80,11 +80,15 @@ switch ($form_mode) {
 
 This is an automated message sent to you because you recently requested to reset your password on the Osher Lifelong Learning Institute website.  Please click the link below to reset your password:
 
-http://' . ConfigurationManager::get('DOMAIN') . ConfigurationManager::get('DIR_WS_HOME') . 'members/forgotpassword.html?confemail=' . urlencode($email) . '&verify=' . urlencode($login_key) . '
+https://' . ConfigurationManager::get('DOMAIN') . ConfigurationManager::get('DIR_WS_HOME') . 'members/forgotpassword.html?confemail=' . urlencode($email) . '&verify=' . urlencode($login_key) . '
 
 Please DO NOT RESPOND to this automated message as it is not a manned account.';
 
-					mail($email, 'OLLI Password Reset', $body, 'From:noreply@'. ConfigurationManager::get('DOMAIN'));
+					$headers = [];
+					$header_from = 'no-reply@' . ConfigurationManager::get('DOMAIN');
+					$headers[] = 'From: ' . $header_from;
+					$headers[] = 'Reply-to: ' . $header_from;
+					mail($email, 'OLLI Password Reset', $body, implode("\n", $headers), '-f ' . $header_from);
 					$emailsent->visible(true);
 					$retrievepassword->visible(false);
 					$reset_dao = new PasswordResetDAO();

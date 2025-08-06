@@ -50,7 +50,7 @@ if (Page::isPostBack()) {
             $body .= 'You have ' . $memberships->getCount() . ' username(s) associated with this email address: ' . PHP_EOL;
 
             foreach($unique_usernames as $username => $count) {
-                $login_link = 'http://' . ConfigurationManager::get('DOMAIN') . ConfigurationManager::get('DIR_WS_HOME') . 'login.html?username=' . urlencode($username);
+                $login_link = 'https://' . ConfigurationManager::get('DOMAIN') . ConfigurationManager::get('DIR_WS_HOME') . 'login.html?username=' . urlencode($username);
                 $body .= PHP_EOL;
                 $body .= 'USERNAME: ' . $username . PHP_EOL;
                 $body .= 'LOGIN LINK: ' . $login_link . PHP_EOL;
@@ -63,7 +63,11 @@ if (Page::isPostBack()) {
             $body .= PHP_EOL;
             $body .= 'Please DO NOT RESPOND to this automated message as it is not monitored.' . PHP_EOL;
 
-            mail($email, 'OLLI Username Reminder', $body, 'From:noreply@'. ConfigurationManager::get('DOMAIN'));
+            $headers = [];
+            $header_from = 'no-reply@' . ConfigurationManager::get('DOMAIN');
+            $headers[] = 'From: ' . $header_from;
+            $headers[] = 'Reply-to: ' . $header_from;
+            mail($email, 'OLLI Username Reminder', $body, implode("\n", $headers), '-f ' . $header_from);
             $ctl_email_sent->visible(true);
             $ctl_retrieve_username->visible(false);
         }
